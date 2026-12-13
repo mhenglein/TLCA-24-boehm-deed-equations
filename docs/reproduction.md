@@ -8,12 +8,15 @@ process exit is not enough to call a scientific result reproduced.
 
 Use a unique, unused output path below. Install Lean 4.33.1 and Python 3.11+ independently. The [proof check](../formal/README.md) has no third-party Lean dependencies. The experiment suite is empty. The receipt field `formal` reports the audit and fresh kernel replay separately from the infrastructure label.
 
-Build the PDF with Tectonic 0.17.0 and inspect it with Poppler. The paper links to exact lines in proof commit cde8b2776b641c4f3be86b4c99d736b962d37470. A rebuild can differ in metadata.
+Build the PDFs with Tectonic 0.17.0 and inspect them with Poppler. The first paper links to proof commit cde8b2776b641c4f3be86b4c99d736b962d37470. The second links to a54a69e6c98a06e9f63e63c650e50d146048124f. A rebuild can differ in metadata.
 
 ```sh
 tectonic paper/deeds.tex --outdir output/pdf
 pdfinfo -url output/pdf/deeds.pdf
 pdftotext -layout output/pdf/deeds.pdf -
+tectonic paper/whole-relation.tex --outdir output/pdf
+pdfinfo -url output/pdf/whole-relation.pdf
+pdftotext -layout output/pdf/whole-relation.pdf -
 ```
 
 ## Base checks

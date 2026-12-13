@@ -1,24 +1,21 @@
 # TLCA 24 · Current state
 
-[Question](research/problem.md) · [Paper](output/pdf/deeds.pdf) · [Registry](research/INDEX.md) · [Review](reviews/README.md) · [Checks](results/README.md)
+[Question](research/problem.md) · [Classification](output/pdf/whole-relation.pdf) · [Recovery](output/pdf/deeds.pdf) · [Index](research/INDEX.md) · [Review](reviews/README.md) · [Checks](results/README.md)
 
-## Results
+## Whole-set question
 
-- [C001](research/claims/C001.md) gives exact recovery by a generic table at common positive arity.
-- [C002](research/claims/C002.md) proves normalization and fixed-arity injectivity. Withholding the prefix lengths destroys recovery even of solvability.
-- [C003](research/claims/C003.md) characterizes original solutions by uniform depth of closed joins.
-- [C004](research/claims/C004.md) needs one closed test for proposed counts, or one sufficiently large test with no counts when both residuals normalize.
+[Q001](research/questions/Q001.md) and [issue 4](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/4) concern membership of every closed candidate, at known common positive arity. [C005](research/claims/C005.md) proves recovery exactly at one slot. From two slots on, equal encoded sets can conceal the beta class of I versus the empty set. [C006](research/claims/C006.md) proves the required open inequality and universal closed equality. [C007](research/claims/C007.md) enumerates all closed terms up to beta conversion.
 
-A generic table can be open. The closed criterion uses proof length information. The external finite separation and Plotkin results are [identified here](sources/README.md). These results do not settle every interpretation of the koan.
+## Compatible earlier results
 
-## Remaining question
+- [C001](research/claims/C001.md) recovers the original solutions by a test with fresh variables.
+- [C002](research/claims/C002.md) proves normalization and fixed-arity injectivity of the code. Unequal arities can lose even solvability. A closed normal form cannot have zero leading lambdas.
+- [C003](research/claims/C003.md) uses a uniform depth of closed joins.
+- [C004](research/claims/C004.md) gives a closed certificate for proposed counts and a simpler test for normalizing residuals.
 
-[Q001](research/questions/Q001.md) asks whether two common-arity pairs can have identical whole closed solution sets but different original ones. Start at arity two. Check any proposed counterexample for every first argument. [Issue 4](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/4) remains open.
+The counterexample drops the proof lengths and uses only closed membership. It leaves these positive results intact. This settles the fixed-arity question in beta. Other readings of the koan remain distinct. For example, requiring eta-free source inputs would exclude J.
 
 ## Integration
 
-Codex TLCA-24-generic, base c8c518f, branch codex/TLCA-24-generic. The Lean code at cde8b27 passed [clean replay at 9a76852](results/verification.json). The [paper revision](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/ccbfe48c679667782b0d8a371a9a27e67ed4df6c) clarifies Plotkin's theorem. Final integration SHA and path releases are recorded in [issue 5](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/5). No ongoing write claims after integration.
-
-## Current investigation
-
-[A003](research/approaches/A003.md) and Q001, owner Codex TLCA-24-rows, base 3e4098c, branch codex/TLCA-24-rows. Test the whole relation starting at arity two.
+- Codex TLCA-24-generic integrated the [first paper](output/pdf/deeds.pdf) and claims C001-C004 at [3e4098c](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/3e4098c2ecb5a263eb34ce693a5c4a28e865b005). [Issue 5](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/5) records the release.
+- Codex TLCA-24-rows, branch codex/TLCA-24-rows, base 3e4098c. [A003](research/approaches/A003.md) and [A004](research/approaches/A004.md) cover the follow-up. [Clean replay](results/whole-relation.json) pins [a54a69e](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a54a69e6c98a06e9f63e63c650e50d146048124f). The [integration log](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/11) records the final main revision, hosted checks and path releases.

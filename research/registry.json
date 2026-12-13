@@ -43,13 +43,20 @@
       "status": "active",
       "path": "research/approaches/A003.md",
       "owner": "Codex TLCA-24-rows",
-      "next_step": "Prove a lift or separate two equations",
+      "next_step": "Finish independent mathematical review and integration",
       "depends_on": [
         "C001",
-        "Q001"
+        "C002"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "notes/2026-12-13-rows.md",
+        "sources/README.md",
+        "output/pdf/whole-relation.pdf",
+        "results/whole-relation.json"
+      ],
+      "reviews": [
+        "reviews/whole-relation.md"
+      ]
     },
     {
       "id": "C001",
@@ -136,76 +143,109 @@
     },
     {
       "id": "Q001",
-      "title": "Closed tests without a bound",
+      "title": "Do closed solutions alone determine the original ones?",
       "status": "open",
       "path": "research/questions/Q001.md",
       "owner": "Codex TLCA-24-rows",
-      "next_step": "Test the whole relation at arity two",
+      "next_step": "Finish independent mathematical review and integration",
       "depends_on": [
-        "C001"
+        "C005"
       ],
       "evidence": [
+        "formal/FrontierResearch/Rows.lean",
         "formal/FrontierResearch/Limits.lean",
-        "notes/2026-12-13-attempt.md",
-        "sources/README.md",
-        "results/verification.json"
+        "notes/2026-12-13-rows.md",
+        "output/pdf/whole-relation.pdf",
+        "results/whole-relation.json"
       ],
       "reviews": [
-        "reviews/README.md"
+        "reviews/whole-relation.md"
       ]
     },
     {
       "id": "C005",
-      "title": "Equal closed solution sets can conceal different originals",
-      "status": "conjectured",
+      "title": "The complete closed solution set determines the original set exactly at arity one",
+      "status": "supported",
       "owner": "Codex TLCA-24-rows",
       "path": "research/claims/C005.md",
-      "next_step": "Prove both implications on all closed tuples",
+      "next_step": "Finish independent mathematical review and integration",
       "depends_on": [
         "C006",
-        "C001"
+        "C001",
+        "C002"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/FrontierResearch/Rows.lean",
+        "formal/FrontierResearch/Recovery.lean",
+        "formal/FrontierResearch/Normal.lean",
+        "output/pdf/whole-relation.pdf",
+        "results/whole-relation.json"
+      ],
+      "reviews": [
+        "reviews/whole-relation.md"
+      ]
     },
     {
       "id": "C006",
-      "title": "Detect eta expansion of a free variable",
-      "status": "conjectured",
+      "title": "An expansion that only a free argument reveals",
+      "status": "supported",
       "owner": "Codex TLCA-24-rows",
       "path": "research/claims/C006.md",
-      "next_step": "Check the payload under reductions",
+      "next_step": "Finish independent mathematical review and integration",
       "depends_on": [
         "C007"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/FrontierResearch/Plotkin.lean",
+        "formal/FrontierResearch/Trace.lean",
+        "sources/README.md",
+        "output/pdf/whole-relation.pdf",
+        "results/whole-relation.json"
+      ],
+      "reviews": [
+        "reviews/whole-relation.md"
+      ]
     },
     {
       "id": "C007",
-      "title": "Enumerate closed terms",
-      "status": "conjectured",
+      "title": "A closed stream complete up to beta equality",
+      "status": "supported",
       "owner": "Codex TLCA-24-rows",
       "path": "research/claims/C007.md",
-      "next_step": "Show the queue reaches every basis term",
+      "next_step": "Finish independent mathematical review and integration",
       "depends_on": [
         "A003"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/FrontierResearch/Queue.lean",
+        "formal/FrontierResearch/Basis.lean",
+        "output/pdf/whole-relation.pdf",
+        "results/whole-relation.json"
+      ],
+      "reviews": [
+        "reviews/whole-relation.md"
+      ]
     },
     {
       "id": "A004",
-      "title": "Review the complete relation result",
+      "title": "Review and reproduce the complete relation proof",
       "status": "active",
       "owner": "Codex TLCA-24-rows",
       "path": "research/approaches/A004.md",
-      "next_step": "Check proof scope and replay",
+      "next_step": "Finish independent mathematical review and integration",
       "depends_on": [
         "C005"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/audit.json",
+        "docs/reproduction.md",
+        "results/README.md",
+        "output/pdf/whole-relation.pdf",
+        "results/whole-relation.json"
+      ],
+      "reviews": [
+        "reviews/whole-relation.md"
+      ]
     }
   ]
 }

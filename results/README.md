@@ -1,6 +1,24 @@
 # Verification evidence
 
-[Clean source receipt](verification.json) for [9a76852](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/9a76852eed8408c0a00d98b050c9a38419f3feab), 13 December 2026. The runner cloned the committed checkout without local hard links, hashed the tracked files and checked that the tree stayed clean. The [proof](../formal/FrontierResearch.lean) is identical to cde8b27. Later edits concern documentation and the rendered paper. See [review](../reviews/README.md).
+## Entire closed solution sets
+
+[Clean source receipt](whole-relation.json) at [a54a69e](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a54a69e6c98a06e9f63e63c650e50d146048124f), 13 December 2026. Python 3.12.5, macOS arm64 and the existing Lean 4.33.1 installation. The runner used a fresh local clone with no hard links. After checkout it hashed the tracked inputs and left the tracked tree clean. The subsequent changes affect documentation, evidence and the papers, with no change to the Lean declarations, toolchain, audit or check scripts.
+
+| Check | Outcome |
+| --- | --- |
+| Repository checks and 35 tests | PASS |
+| Lean build with no external Lean packages | PASS |
+| Exact axiom sets, all 203 theorems | PASS |
+| Fresh kernel replay of FrontierResearch and its dependencies | PASS |
+| Experiment manifest | NOT_RUN, zero entries |
+
+The [current inventory](../formal/audit.json) has 30 declarations with no axioms, 15 with just propext, 125 with propext and Quot.sound, and 33 with those two plus Classical.choice. The main two theorems Rows.classification and Rows.counterexample are in the last group. The original 111 axiom sets are unchanged. The additional 92 include the guard, enumeration, recursion and reduction invariants. No project axioms, proof placeholders or native evaluation are used.
+
+The empty experiment manifest yields the aggregate label INFRASTRUCTURE_ONLY. The separate formal, infrastructure and gate fields all read PASS. The receipt covers the sources at that commit, not installation, external peer review or a claim of priority. See the [verification protocol](../docs/reproduction.md).
+
+## First paper, historical check
+
+[Clean source receipt](verification.json) for [9a76852](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/9a76852eed8408c0a00d98b050c9a38419f3feab), 13 December 2026. The runner cloned the committed checkout without local hard links, hashed the tracked files and checked that the tree stayed clean. The proof at that receipt was identical to cde8b27. The new audit above supersedes this inventory for the combined project. See [review](../reviews/README.md).
 
 | Check | Outcome |
 | --- | --- |
@@ -11,6 +29,6 @@
 
 The receipt labels the experiment-free suite INFRASTRUCTURE_ONLY. Read the separate formal and gate fields. Python 3.12.5 and existing Lean binaries were used. No downloaded Lean project dependencies.
 
-The [inventory](../formal/audit.json) allows no axioms for 15 declarations, just propext for 11, propext and Quot.sound for 63, and those two plus Classical.choice for 22. No theorem uses sorryAx or a project axiom. A replay uses Lean's kernel and cannot detect an incorrect mathematical specification.
+The [historical inventory](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/9a76852eed8408c0a00d98b050c9a38419f3feab/formal/audit.json) allowed no axioms for 15 declarations, just propext for 11, propext and Quot.sound for 63, and those two plus Classical.choice for 22. No theorem uses sorryAx or a project axiom. A replay uses Lean's kernel and cannot detect an incorrect mathematical specification.
 
 [Reproduction commands](../docs/reproduction.md) · [Formal guide](../formal/README.md)

@@ -16,11 +16,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A003: Compare the complete binary relation](../research/approaches/A003.md) (active)
   - Owner: Codex TLCA-24-rows
-  - Next: Prove a lift or separate two equations
+  - Next: Finish independent mathematical review and integration
 
-- [A004: Review the complete relation result](../research/approaches/A004.md) (active)
+- [A004: Review and reproduce the complete relation proof](../research/approaches/A004.md) (active)
   - Owner: Codex TLCA-24-rows
-  - Next: Check proof scope and replay
+  - Next: Finish independent mathematical review and integration
 
 ## Claims
 
@@ -40,17 +40,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions or the proof change
 
-- [C005: Equal closed solution sets can conceal different originals](../research/claims/C005.md) (conjectured)
+- [C005: The complete closed solution set determines the original set exactly at arity one](../research/claims/C005.md) (supported)
   - Owner: Codex TLCA-24-rows
-  - Next: Prove both implications on all closed tuples
+  - Next: Finish independent mathematical review and integration
 
-- [C006: Detect eta expansion of a free variable](../research/claims/C006.md) (conjectured)
+- [C006: An expansion that only a free argument reveals](../research/claims/C006.md) (supported)
   - Owner: Codex TLCA-24-rows
-  - Next: Check the payload under reductions
+  - Next: Finish independent mathematical review and integration
 
-- [C007: Enumerate closed terms](../research/claims/C007.md) (conjectured)
+- [C007: A closed stream complete up to beta equality](../research/claims/C007.md) (supported)
   - Owner: Codex TLCA-24-rows
-  - Next: Show the queue reaches every basis term
+  - Next: Finish independent mathematical review and integration
 
 ## Experiments
 
@@ -58,6 +58,6 @@ No records yet.
 
 ## Questions
 
-- [Q001: Closed tests without a bound](../research/questions/Q001.md) (open)
+- [Q001: Do closed solutions alone determine the original ones?](../research/questions/Q001.md) (open)
   - Owner: Codex TLCA-24-rows
-  - Next: Test the whole relation at arity two
+  - Next: Finish independent mathematical review and integration

@@ -1,4 +1,8 @@
-# Independent review on 13 December 2026
+# Independent reviews
+
+The [whole-set review](whole-relation.md) covers C005-C007 and Q001. The account below belongs to the earlier recovery criteria.
+
+## First paper, 13 December 2026
 
 Two new Codex readers worked in separate contexts without the author's conversation. Neither wrote files or ran builds. This is the integrator's account of their findings, separate from external peer review. No conference or journal review is claimed.
 

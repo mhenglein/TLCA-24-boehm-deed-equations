@@ -200,9 +200,10 @@ passes, since the comparison becomes $P(S J)\beq Q(S J)$. Yet $F X$
 and $G X$ disagree on $y$. Hence the joins for these closed table tests
 cannot have uniform depth. Lean checks the transfer
 (\lean{/Limits}{omegaTransfer}{118}) conditional on Plotkin's external result.
-This refutes a test at fixed $X$. Whether the \emph{whole} closed solution
-set, across all first values, determines the original solution set at known
-common arity is a separate question left open here.
+This refutes a test at fixed $X$. Our
+\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/main/output/pdf/whole-relation.pdf}{follow-up proof}
+shows that even the \emph{whole} closed solution set can hide solvability
+at every fixed arity $m\ge 2$. It constructs the required terms in Lean.
 
 \textbf{Arity can disappear.} With the same marker sequence,
 $J$ and $H=\lam a b c.b$ both encode to $\lam s.s c_2$. Compare $(J,J)$
