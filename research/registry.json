@@ -1308,8 +1308,8 @@
       "title": "Must a sufficient finite family at I contain a sufficient member?",
       "status": "open",
       "path": "research/questions/Q005.md",
-      "owner": "Unassigned",
-      "next_step": "Test the two-probe case at arity two without assuming conjunction",
+      "owner": "TLCA-24-finite-member",
+      "next_step": "Check the uniform realization in A016",
       "depends_on": [
         "C040",
         "C041"
@@ -1447,6 +1447,24 @@
       "reviews": [
         "reviews/variants.md"
       ]
+    },
+    {
+      "id": "A016",
+      "title": "Can two insufficient probes suffice at the identity?",
+      "status": "active",
+      "path": "research/approaches/A016.md",
+      "owner": "TLCA-24-finite-member",
+      "next_step": "Realize the two refined equality tests by closed terms",
+      "depends_on": [
+        "C033",
+        "C037",
+        "C040",
+        "C041"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FiniteMember/Pair.lean"
+      ],
+      "reviews": []
     }
   ]
 }

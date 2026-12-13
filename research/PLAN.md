@@ -47,6 +47,13 @@ the [fixed-parameter fixtures](../experiments/records/E001.md) and
 the [βη fixtures](../experiments/records/E002.md). Keep the
 [approved problem](problem.md), paper scope and open family question unchanged.
 
+## Finite families at the identity
+
+[A016](approaches/A016.md) starts with two probes at arity two. Prove the
+logical reduction first. Then test realization of each extra bit, first
+on variables, then on every neutral application under substitution.
+Require actual closed probes before drawing a conclusion about [Q005](questions/Q005.md).
+
 ## Current result
 
 [A013](approaches/A013.md) gives necessary and sufficient conditions

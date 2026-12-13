@@ -66,6 +66,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [A016: Can two insufficient probes suffice at the identity?](../research/approaches/A016.md) (active)
+  - Owner: TLCA-24-finite-member
+  - Next: Realize the two refined equality tests by closed terms
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -269,5 +273,5 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 - [Q005: Must a sufficient finite family at I contain a sufficient member?](../research/questions/Q005.md) (open)
-  - Owner: Unassigned
-  - Next: Test the two-probe case at arity two without assuming conjunction
+  - Owner: TLCA-24-finite-member
+  - Next: Check the uniform realization in A016

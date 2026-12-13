@@ -7,6 +7,13 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
+## Active investigation
+
+[Issue 60](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) · TLCA-24-finite-member ·
+[A016](research/approaches/A016.md). Lean checks that two specified
+refinements would work together by OR and fail separately. Uniform
+realization by closed probes is still required.
+
 ## Probe characterization
 
 [A013](research/approaches/A013.md) characterizes a closed probe at
