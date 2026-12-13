@@ -184,6 +184,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-dispatch
   - Next: Read independently and replay from a clean checkout
 
+- [C034: One closed operator preserves every clean neutral operation](../research/claims/C034.md) (supported)
+  - Owner: TLCA-24-embedding
+  - Next: Check the independent assignment quantifier and replay from clean source
+
 ## Experiments
 
 No records yet.

@@ -1015,6 +1015,22 @@
         "formal/FrontierResearch/Singleton.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C034",
+      "title": "One closed operator preserves every clean neutral operation",
+      "status": "supported",
+      "path": "research/claims/C034.md",
+      "owner": "TLCA-24-embedding",
+      "next_step": "Check the independent assignment quantifier and replay from clean source",
+      "depends_on": [
+        "C033"
+      ],
+      "evidence": [
+        "notes/2026-12-13-embedding.md",
+        "formal/FrontierResearch/Embedding.lean"
+      ],
+      "reviews": []
     }
   ]
 }

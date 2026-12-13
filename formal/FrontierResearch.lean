@@ -17,3 +17,4 @@ import FrontierResearch.Enumerate
 import FrontierResearch.Programs
 import FrontierResearch.Stream
 import FrontierResearch.Singleton
+import FrontierResearch.Embedding
