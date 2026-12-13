@@ -1,6 +1,6 @@
 # TLCA 24 · What can a deed equation tell us?
 
-[Four-page classification](output/pdf/whole-relation.pdf) · [Lean theorem](formal/FrontierResearch/Rows.lean#L227) · [Recovery criteria](output/pdf/deeds.pdf) · [Böhm's question](https://tlca.di.unito.it/opltlca/problem24.pdf)
+[Four-page proof and two appendices](output/pdf/whole-relation.pdf) · [Lean theorem](formal/FrontierResearch/Rows.lean#L227) · [Recovery criteria](output/pdf/deeds.pdf) · [Böhm's question](https://tlca.di.unito.it/opltlca/problem24.pdf)
 
 **With one argument, the closed solutions determine the original solutions. With two or more, they can hide even whether a solution exists.** This holds for every fixed positive arity. We use closed beta normal inputs, shared distinct closed beta-eta normal markers and pure beta conversion. Neither candidate has to normalize.
 

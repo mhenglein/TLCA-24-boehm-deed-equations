@@ -14,13 +14,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions or the proof change
 
-- [A003: Compare the complete binary relation](../research/approaches/A003.md) (active)
-  - Owner: Codex TLCA-24-rows
-  - Next: Finish independent mathematical review and integration
+- [A003: Compare the complete binary relation](../research/approaches/A003.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions or the proof change
 
-- [A004: Review and reproduce the complete relation proof](../research/approaches/A004.md) (active)
-  - Owner: Codex TLCA-24-rows
-  - Next: Finish independent mathematical review and integration
+- [A004: Review and reproduce the complete relation proof](../research/approaches/A004.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions or the proof change
 
 ## Claims
 
@@ -40,17 +40,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions or the proof change
 
-- [C005: The complete closed solution set determines the original set exactly at arity one](../research/claims/C005.md) (supported)
-  - Owner: Codex TLCA-24-rows
-  - Next: Finish independent mathematical review and integration
+- [C005: The complete closed solution set determines the original set exactly at arity one](../research/claims/C005.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions or the proof change
 
-- [C006: An expansion that only a free argument reveals](../research/claims/C006.md) (supported)
-  - Owner: Codex TLCA-24-rows
-  - Next: Finish independent mathematical review and integration
+- [C006: An expansion that only a free argument reveals](../research/claims/C006.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions or the proof change
 
-- [C007: A closed stream complete up to beta equality](../research/claims/C007.md) (supported)
-  - Owner: Codex TLCA-24-rows
-  - Next: Finish independent mathematical review and integration
+- [C007: A closed stream complete up to beta equality](../research/claims/C007.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions or the proof change
 
 ## Experiments
 
@@ -58,6 +58,6 @@ No records yet.
 
 ## Questions
 
-- [Q001: Do closed solutions alone determine the original ones?](../research/questions/Q001.md) (open)
-  - Owner: Codex TLCA-24-rows
-  - Next: Finish independent mathematical review and integration
+- [Q001: Do closed solutions alone determine the original ones?](../research/questions/Q001.md) (resolved)
+  - Owner: Unassigned
+  - Next: The separate eta-free input variant is outside the resolved question

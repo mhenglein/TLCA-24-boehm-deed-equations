@@ -14,7 +14,7 @@
 
 The [current inventory](../formal/audit.json) has 30 declarations with no axioms, 15 with just propext, 125 with propext and Quot.sound, and 33 with those two plus Classical.choice. The main two theorems Rows.classification and Rows.counterexample are in the last group. The original 111 axiom sets are unchanged. The additional 92 include the guard, enumeration, recursion and reduction invariants. No project axioms, proof placeholders or native evaluation are used.
 
-The empty experiment manifest yields the aggregate label INFRASTRUCTURE_ONLY. The separate formal, infrastructure and gate fields all read PASS. The receipt covers the sources at that commit, not installation, external peer review or a claim of priority. See the [verification protocol](../docs/reproduction.md).
+The empty experiment manifest yields the aggregate label INFRASTRUCTURE_ONLY. The separate formal, infrastructure and gate fields all read PASS. The receipt covers the source checkout at that commit. Installation, external peer review and priority are outside its scope. See the [verification protocol](../docs/reproduction.md).
 
 ## First paper, historical check
 

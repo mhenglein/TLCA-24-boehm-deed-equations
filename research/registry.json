@@ -40,10 +40,10 @@
     {
       "id": "A003",
       "title": "Compare the complete binary relation",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A003.md",
-      "owner": "Codex TLCA-24-rows",
-      "next_step": "Finish independent mathematical review and integration",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions or the proof change",
       "depends_on": [
         "C001",
         "C002"
@@ -144,10 +144,10 @@
     {
       "id": "Q001",
       "title": "Do closed solutions alone determine the original ones?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q001.md",
-      "owner": "Codex TLCA-24-rows",
-      "next_step": "Finish independent mathematical review and integration",
+      "owner": "Unassigned",
+      "next_step": "The separate eta-free input variant is outside the resolved question",
       "depends_on": [
         "C005"
       ],
@@ -165,10 +165,10 @@
     {
       "id": "C005",
       "title": "The complete closed solution set determines the original set exactly at arity one",
-      "status": "supported",
-      "owner": "Codex TLCA-24-rows",
+      "status": "established",
+      "owner": "Unassigned",
       "path": "research/claims/C005.md",
-      "next_step": "Finish independent mathematical review and integration",
+      "next_step": "Recheck if definitions or the proof change",
       "depends_on": [
         "C006",
         "C001",
@@ -188,10 +188,10 @@
     {
       "id": "C006",
       "title": "An expansion that only a free argument reveals",
-      "status": "supported",
-      "owner": "Codex TLCA-24-rows",
+      "status": "established",
+      "owner": "Unassigned",
       "path": "research/claims/C006.md",
-      "next_step": "Finish independent mathematical review and integration",
+      "next_step": "Recheck if definitions or the proof change",
       "depends_on": [
         "C007"
       ],
@@ -209,10 +209,10 @@
     {
       "id": "C007",
       "title": "A closed stream complete up to beta equality",
-      "status": "supported",
-      "owner": "Codex TLCA-24-rows",
+      "status": "established",
+      "owner": "Unassigned",
       "path": "research/claims/C007.md",
-      "next_step": "Finish independent mathematical review and integration",
+      "next_step": "Recheck if definitions or the proof change",
       "depends_on": [
         "A003"
       ],
@@ -229,10 +229,10 @@
     {
       "id": "A004",
       "title": "Review and reproduce the complete relation proof",
-      "status": "active",
-      "owner": "Codex TLCA-24-rows",
+      "status": "completed",
+      "owner": "Unassigned",
       "path": "research/approaches/A004.md",
-      "next_step": "Finish independent mathematical review and integration",
+      "next_step": "Recheck if definitions or the proof change",
       "depends_on": [
         "C005"
       ],
