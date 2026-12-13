@@ -29,14 +29,12 @@
 {\LARGE\bfseries Sharp recovery and loss in deed equations}\par
 {\color{ink} AI-assisted working paper \quad
 \href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations}{Lean proof, sources and reviews}}\par
-\textbf{Abstract.} When do closed solutions of a deed equation determine
-the original closed solution set? For closed beta normal forms of fixed
-positive arities, precisely when both arities are one. With eta-free
-bodies it suffices and is necessary that the arities agree. One closed
-translator per arity and marker list then works for all candidates.
-At equal arities above one, a single internal eta redex can hide the
-packed solutions of any equation. We characterize sufficient families
-of closed tests. Lean checks the theorems (Appendix T).
+\textbf{Abstract.} For closed beta normal forms of fixed positive arities with shared admissible
+markers, the closed deed solutions determine the original closed solutions
+exactly when both arities are one. For eta-free bodies, equal arities are necessary and sufficient.
+One translator then works for all closed candidates. At equal arities above one,
+one internal eta redex can hide the packed solutions of any equation.
+We also characterize sufficient tests. Lean checks the theorems (Appendix T).
 
 \sect{1. What information determines a solution?}
 Follow \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
@@ -56,10 +54,11 @@ $d c_i\beq\la x_1\ldots x_k.x_i$ for $1\le i\le k$. Such lists are
  \quad \enc(F,G)=\orig(D F,D G).
 \]
 The codes normalize to deeds. A closed test asks if $S\in\enc(F,G)$.
-Neither $S$ nor $X$ need normalize. A body is \emph{clean} if it has no
-$\la z.Rz$ with $z$ absent from $R$. For fixed lengths and markers,
-\emph{recovery} means that for all pairs $(F,G),(U,V)$ in the stated
-class, both of ordered arities $(m,n)$,
+$S,X$ may diverge. A \emph{clean} term has no $\la z.Rz$ with $z$
+absent from $R$, even under binders. A wholly eta-free input remains clean
+with its prefix restored. Fix $(m,n)$ and require admissibility at both
+lengths. \emph{Recovery} means that for all $(F,G),(U,V)$ in the class
+with these ordered arities,
 \[
  \enc(F,G)=\enc(U,V)\quad\Longrightarrow\quad
  \orig(F,G)=\orig(U,V).
@@ -69,10 +68,9 @@ and iff $m=n$ for clean bodies or for wholly eta-free inputs.
 Appendix I proves failure at unequal lengths and treats open inputs,
 zero arity and Church numerals. Henceforth take $m=n$.
 
-\textbf{Theorem 1 (fixed tests).} Fix closed $X$ before seeing $F,G$.
-Write $P_X,Q_X$ for the bodies with $X$ in the first slot and fresh
-$y_2,\ldots,y_m$ in the others. These bounds for testing $X\in\orig$
-are worst-case optimal for $m\ge2$.
+\textbf{Theorem 1 (fixed tests).} Fix closed $X$ before $F,G$. Put $(X,y_2,\ldots,y_m)$
+with fresh $y_i$ into $P,Q$ to get $P_X,Q_X$. These bounds for testing
+$X\in\orig$ are worst-case optimal for $m\ge2$.
 \[
 \begin{array}{l|l}
 \text{Promise on } P_X,Q_X &\text{Information sufficient}\\ \hline
@@ -81,9 +79,9 @@ are worst-case optimal for $m\ge2$.
 \text{None}&\text{One open test, one free occurrence}
 \end{array}
 \]
-\textbf{Theorem 2 (one internal redex).} For $m\ge2$ and any equation
-$M(x)\beq N(x)$ with at most $x$ free, there exist $F,G,R$ using
-every prefix binder and just one eta redex, in the body of $R$, such that
+\textbf{Theorem 2 (one internal redex).} Given $m\ge2$ and $M,N$ with at most $x$ free, some
+$F,G,R$ use every prefix binder and just one eta redex, in the body
+of $R$, with
 \[
  \begin{gathered}
  \enc(F,G)=\enc(F,R),\qquad \orig(F,R)=\varnothing,\\
@@ -92,7 +90,7 @@ every prefix binder and just one eta redex, in the body of $R$, such that
  \end{gathered}
 \]
 Here $\pair X=\la p.p\,I\,X$, $I=\la x.x$, $J=\la ab.b$ and $(\pair X)J\beq X$.
-One triple works for all marker lists.
+One triple works for all markers.
 
 \textbf{Theorem 3 (uniform translator).} For each $m$ and marker list
 there is a closed $T$, injective on closed beta classes, such that for
@@ -100,9 +98,8 @@ there is a closed $T$, injective on closed beta classes, such that for
 \[
  X\in\orig(F,G)\quad\Longleftrightarrow\quad TX\in\enc(F,G).
 \]
-Thus $\orig=T^{-1}(\enc)$. Appendix J decides encoded inclusion from
-syntax. Appendices K--O prove the embedding behind $T$. Appendices
-P--S characterize sufficient tests (Theorems 5--7). See Appendix T for scope and sources.
+Thus $\orig=T^{-1}(\enc)$. See J for inclusion from syntax, K--O for the embedding,
+P--S for sufficient tests (Theorems 5--7) and T for scope and sources.
 \note{Lean \quad \lean{Classification}{general}{66}, \lean{Classification}{cleanBodies}{43}, \lean{Classification}{cleanInputs}{52}, \lean{Universal}{equation}{195},
 \lean{Universal}{packInj}{215}, \lean{Translator}{translation}{38}.}
 
@@ -881,11 +878,14 @@ number of syntax nodes. Spelling out the application clause gives
  &\forall i\ (P=i\ \Longrightarrow\ X Y\beq D_i Y).
 \end{split}
 \]
-For a variable or lambda use the two observations in the first and
-third rules. Changing the presenter by beta conversion preserves these
-observations by congruence and the smaller judgment for the lambda.
-Hence the existential form above includes conversion anywhere in the
-derivation. For any normal $P$, replacing all its free labels by their
+For variables and lambdas use the observations in the first and third
+rules. \emph{Stability lemma.} If $P\preceq Z$ and $Z'\beq Z$ then
+$P\preceq Z'$. Induct on the derivation. At a variable use congruence
+on the two observations, at a lambda also use induction on the openings.
+At an application keep $X,Y$ and compose $Z'\beq Z\beq X Y$. The
+extra condition on a label head is unchanged. Even replacing $X,Y$
+by beta equals preserves that condition by congruence on both sides.
+Thus the display allows conversions anywhere in the derivation. For any normal $P$, replacing all its free labels by their
 passive terms gives a presenter. Prove this by induction. At a bare
 head $i$ the extra condition holds by reflexivity. At a binder the two
 applications beta reduce to the opened instances, with the same
@@ -1254,7 +1254,8 @@ the binder case by congruence under the same fresh binder. At an
 application use congruence on both children, then the first law exactly
 in the datum case. At the root the second law gives
 $|P|\beq W(H_0(b_P))=S(\overline{P[\sigma]})$. For reflection apply
-the third law to $p=\bar t,q=\bar u$ and beta reduce their applications
+the third law to $p=\bar t,q=\bar u$. These are closed since the bars
+bind all variables of $Y$. Beta reduce their applications
 to the same fresh variables. This also works at $n=0$ and never
 inspects a normal form of $t$ or $u$.
 \note{Lean \quad \lean{Interpret}{exposed}{39}, \lean{Samples}{valid}{30},
@@ -1490,6 +1491,17 @@ shifted away from $v$, and $x*v$ is the literal $x\,v$ since $v$ is local.
 Hence the second lambda rule returns $x$ exactly. No induction on the
 newly generated call is needed.
 
+\textbf{One call in full.} Let $F_i(a,z)=Z\,c\,N_i\,a\,z\,I$ have datum
+value $u$ in slot $a$ and history weight $w$ in slot $z$. Strip five
+application rules from the broad round, from $I$ back to $c$. The fixed
+arguments are normal. The two other steps give $a',z'$. Complete those
+inside the spine to $a'',z''$ of value $u$ and weight $w$. If $Z$
+stood still we have $F_i(a'',z'')$. If it opened, use L to finish its
+delivery, keeping these arguments fixed. The $F$ selector in O picks
+the third branch and extraction gives $a_i$. We obtain
+$F_i(a_i,J(H_{i+1}(a''),z''))$. Its weight is
+$[\ell_i]+(([u]-[\ell_i])+w)=[u]+w$. The sample hypothesis suffices here.
+
 \textbf{Joining two restorations.} For fixed $d,s,w$ use existence of
 this parse as a predicate in the projection lemma of L. Commuting the
 narrow completion of the first broad step past the remaining $k$ broad
@@ -1669,13 +1681,17 @@ the constructor $j^+$ gives exactly $N_{i+1}$. In the selected branch
 finish the appropriate generator and apply extraction with constant
 environment $D_*$. Under $v$ the closed $D_*$ stays fixed and $x$
 is weakened. These are precisely the three narrow completions in (4).
-The only recursion during this completion uses the dotted folds.
-Each selected fold call decreases a number or passes to a proper
-subtree. Case selection discards unused branches before any recursive
-descent. Inside a result use structural steps on the chosen children
-and idle steps on all other payloads. A newly written $D_* D_*$ is
-never contracted. Thus each demanded path is finite, even if a
-payload diverges. This proves (4) and the fixed-row theorem.
+For termination, order the proofs of the program laws by construction
+height. Within one fold use a second natural number, the numeral value
+or the number of nodes of the input tree. Use the lexicographic order
+on these two numbers. The callback keeps the height and takes a
+predecessor or a proper subtree. The laws for the handlers and their
+auxiliary folds have already been proved at smaller height, so their
+inputs may grow. Function results use the representation property at
+their supplied arguments. This measures proof descent. We need only one finite path. Select a case before recurring and leave unrelated
+payloads untouched. A newly written $D_* D_*$ is never contracted.
+Thus each demanded path is finite even if a payload diverges. This
+proves (4) and the fixed-row theorem.
 \note{Lean \quad \lean{Extract}{extract}{69}, \lean{Extract}{materialize}{93},
 \lean{Gate}{feedFree}{39}, \lean{Dispatch}{dispatches}{94}, \lean{Dispatch}{implemented}{125}.}
 
@@ -1911,9 +1927,9 @@ coordinate call the first pair $a,b$ and the second $c,d$. The first
 swap sends $a$ to $c$. Call that swap $\rho$. If $a=b$, then $\rho(b)=c=d$
 and the second swap is idle. If $a\ne b$, then $\rho(b)\ne c$ by
 injectivity and $d\ne c$ by the bit. Interchanging $\rho(b),d$ fixes
-$c$ and sends $\rho(b)$ to $d$. Thus $\pi$ aligns the pairs. If the first two original labels agree, applying $g$
-and both laws gives agreement of the second two. Reverse the pairs
-for the converse.
+$c$ and sends $\rho(b)$ to $d$. Thus $\pi$ aligns the pairs. If the two sides of the first equation
+have equal original labels, applying $g$ and both laws gives equality
+within the second equation. Reverse the pairs for the converse.
 
 \textbf{Why both laws matter.} Apply the closed row construction in
 Appendix K to the row of distinct free variables, then use the marker
@@ -1944,7 +1960,9 @@ $K$ solves every deed equation, so existence alone cannot distinguish
 the original sets.
 
 \textbf{Proof coverage.} Lean checks the ordered classification,
-Theorems 1--7, their controls and the embedding lemma. Its terms use
+Theorems 1--7, their controls and the embedding lemma. The appendices
+give mathematical proofs. The Lean links identify the corresponding
+results, including existence statements proved using choice. Its terms use
 de Bruijn indices. In the ordered classification the two natural-number
 parameters count binders \emph{after} the first. At length $m$
 the function \texttt{slots} places $c_1$ at index $m-1$ and $c_m$ at
