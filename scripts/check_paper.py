@@ -39,14 +39,14 @@ def check_lean_link(path: Path, fragment: str, label: str) -> None:
 def check_source(tex: str, *, pinned: bool = False, historical: bool = False) -> set[str]:
     """Check current links locally and, with a full clone, all links at their own pins."""
     # New results can cite their own proof revision without changing earlier links.
-    macros = re.findall(r"\\newcommand\{\\(lean|markedlean)\}\[3\]\{\\href\{" + re.escape(BASE)
+    macros = re.findall(r"\\newcommand\{\\([a-z]*lean)\}\[3\]\{\\href\{" + re.escape(BASE)
                         + r"([a-f0-9]{40})/formal/FrontierResearch((?:/\w+)*/?)#1\.lean\\#L#3\}", tex)
     pins = {key: (sha, prefix) for key, sha, prefix in macros}
     if "lean" not in pins or len(pins) != len(macros):
         raise ValueError("Missing or duplicate pinned source in Lean link macro")
-    refs = re.findall(r"\\(lean|markedlean)\{(/?\w*)\}\{([\w.\\]+)\}\{(\d+)\}", tex)
+    refs = re.findall(r"\\([a-z]*lean)\{(/?\w*)\}\{([\w.\\]+)\}\{(\d+)\}", tex)
     if (not refs or {ref[0] for ref in refs} != pins.keys()
-            or len(refs) != tex.count(r"\lean{") + tex.count(r"\markedlean{")):
+            or len(refs) != len(re.findall(r"\\[a-z]*lean\{", tex))):
         raise ValueError("Malformed or missing theorem link")
     targets = set()
     checked = {}

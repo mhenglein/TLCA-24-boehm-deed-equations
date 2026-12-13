@@ -27,6 +27,16 @@ class PaperTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing theorem link"):
             check_source(tex.replace(r"\newcommand{\markedlean}", r"\newcommand{\unknown}"))
 
+    def test_deed_proof_pin(self):
+        tex = TEX.read_text()
+        links = check_source(tex)
+        self.assertTrue(any(url.endswith("/DeedProbe/Answer.lean#L38") for url in links))
+        ref = r"\deedlean{Answer}{answer}{38}"
+        with self.assertRaisesRegex(ValueError, "Wrong target"):
+            check_source(tex.replace(ref, r"\deedlean{Answer}{twoDeeds}{38}"))
+        with self.assertRaisesRegex(ValueError, "missing theorem link"):
+            check_source(tex.replace(ref, r"\deedlean{Answer}{answer}{?}"))
+
     def test_standalone_sources(self):
         self.assertEqual(set(PAPERS), set(TEX.parent.glob("*.tex")))
         self.assertEqual(PACKAGE.read_bytes(), source_package())

@@ -19,6 +19,7 @@
 \newtheorem*{remark}{Remark}
 \newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/01489fcff28e0498504b249b218a08f0d5cc3cc8/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\markedlean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/2e994c8e27c0b61f9a5f376222bdd8df05e78546/formal/FrontierResearch/FiniteMember/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\deedlean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/7002256eebedf77916dcdc6ef37d0d2828de2d23/formal/FrontierResearch/DeedProbe/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\bn}{\ne_{\beta}}
 \newcommand{\orig}{\mathcal{O}}
@@ -39,13 +40,13 @@
 
 \begin{abstract}
 For closed $\beta$-normal forms of fixed positive arities with shared admissible
-markers, the closed deed solutions determine the original closed solutions
+markers, the closed solutions of the encoded equation determine the original closed solutions
 exactly when both arities are one. With $\eta$-free bodies, recovery holds exactly at equal arities,
 where one translator works for all closed candidates. At equal arities above one,
 one internal $\eta$-redex can hide the packed solutions of any equation.
 We also characterize the individual tests and families of tests that
 suffice for recovery. On $\eta$-free bodies at equal arities above one,
-two closed tests can suffice together at the identity while neither
+two $\eta$-free deeds can suffice together at the identity while neither
 suffices alone. Lean checks the main results.
 \end{abstract}
 
@@ -149,10 +150,10 @@ argument in Appendices~\ref{app:F}--\ref{app:H} also yields the
 inclusion algorithm of Appendix~\ref{app:J}. Appendices~\ref{app:K}--\ref{app:O}
 prove the embedding behind the translator.
 Appendices~\ref{app:P}--\ref{app:S} characterize sufficient probes
-(Theorems~\ref{th:5}--\ref{th:7}). In \Cref{th:8} two tests recover the
-answer at $I$ by disjunction, yet each fails separately.
-Appendix~\ref{app:T} gives
-the formal statements and verification details.
+(Theorems~\ref{th:5}--\ref{th:7}). In \Cref{th:8,th:9} two tests recover
+the answer at $I$ by disjunction, yet each fails separately. The
+tests can themselves be deeds. Appendix~\ref{app:T} gives the
+verification details.
 
 \section{Fixed tests and the role of normalization}\label{sec:tests}
 \begin{example}[Projection markers]\label{ex:project}
@@ -2260,10 +2261,125 @@ Its readings give exactly \eqref{eq:marked}. The construction uses
 no test for $\beta$-conversion. It specifies which mathematical bits
 suffice, without making membership decidable.
 
+\subsection{When the probes must be deeds}\label{sub:deedtests}
+
+The tests in \Cref{th:8} are closed programs. Their construction
+uses recursion. Must a sufficient pair contain a sufficient member
+if the tests themselves must be deeds?
+
+\begin{theorem}[Deeds as probes]\label{th:9}
+At each common arity $m\ge2$ and for each admissible shared marker
+list there are two $\beta$-distinct, $\eta$-free deeds satisfying
+\Cref{th:8}. Their disjunction recovers the answer at $I$ on clean
+bodies. Neither deed suffices alone, even with arbitrary readout on
+wholly $\eta$-free inputs.
+\end{theorem}
+
+The point is to keep the probe normal before application. Its value
+on a marker may have no normal form.
+
+\paragraph{Two projections.}
+Let $S$ be any closed term. As in Appendix~\ref{app:A}, guard its
+applications by a fresh variable $d$. With bound variables chosen
+away from $d$, put
+\[
+ [x]_d=x,\qquad [\la x.P]_d=\la x.[P]_d,\qquad
+ [P\,Q]_d=d\,[P]_d\,(d\,[Q]_d),\qquad L_S=\la d.[S]_d.
+\]
+The term $L_S$ is closed and $\beta\eta$-normal. Indeed each compiled
+application has variable head and its last argument is an application.
+Induction under the binders excludes both kinds of redex, including
+at the outer binder of $L_S$. Also $L_S\,I\beq S$. Under substitution
+of $I$ for $d$, the two guards disappear by $\beta$ at each application.
+Variables are unchanged and substitution passes under fresh binders.
+This induction uses only the finite syntax of $S$.
+
+For the projections $K,J$ consider the deed
+\[
+                       \la z.z\,I\,I\,L_S\,I\,z .
+\]
+Either projection $c$ gives $c\,I\,I\beq I$. Thus the reading is
+$I\,L_S\,I\,c\beq S\,c$. The first occurrence of $z$ starts the
+computation and the last supplies its argument. Both occurrences
+are needed for this calculation.
+
+\begin{lemma}[Simulation on a finite list]\label{lem:deedprogram}
+For every finite list of closed $\beta$-normal terms $c_i$, there
+is a list $\vec A$ of closed $\beta\eta$-normal terms such that for
+every closed $S$ the term
+\[
+ N_{\vec A}(S)=\la z.z\,\vec A\,L_S\,I\,z
+\]
+is an $\eta$-free deed and $N_{\vec A}(S)\,c_i\beq S\,c_i$ for
+every $i$. Neither distinctness nor a decoder is required.
+\end{lemma}
+
+\begin{proof}
+Barendregt proved that one list of arguments sends any finite
+family of closed normalizable terms to $I$ and used it to simulate
+$K$ on a finite domain \cite[Corollaries~2.14--2.15]{finiteI}.
+Here we give an explicit list of $\beta\eta$-normal arguments for
+markers already in normal form. Write each marker as
+\[
+           \la x_1\ldots x_r.x_j\,P_1\cdots P_p
+           \qquad (1\le j\le r).
+\]
+The head is bound by closedness and normality. Take $k$ bounding
+both $r$ and $p$ throughout the list. The maximum syntax tree
+height suffices, counting a variable as height zero. Take $k=0$
+for an empty list. Write $T_q=\la u_1\ldots u_q.I$, so $T_0=I$.
+The argument list is
+\[
+ \vec A=
+ \underbrace{T_{2k},\ldots,T_{2k}}_{k\ \mathrm{copies}},
+ \quad\underbrace{I,\ldots,I}_{2k\ \mathrm{copies}} .
+\]
+The first $r$ arguments replace every prefix variable by $T_{2k}$.
+That head now receives the $p$ substituted arguments, then $k-r$
+further copies of $T_{2k}$. Since $0\le p+k-r\le 2k$, it discards
+all of these without inspecting them. It consumes $2k-(p+k-r)$
+of the trailing identities to leave $I$. Each remaining identity
+leaves $I$ unchanged. Thus $c_i\,\vec A\beq I$ for every marker,
+even if substitution created redexes in the discarded arguments.
+
+All arguments in the body of $N_{\vec A}(S)$ are normal and
+$\eta$-free. Its head is the bound variable $z$. There is exactly
+one leading abstraction, and it cannot be an $\eta$-redex because
+$z$ also occurs in the operator. Finally,
+\[
+ N_{\vec A}(S)\,c_i\beq c_i\,\vec A\,L_S\,I\,c_i
+       \beq I\,L_S\,I\,c_i\beq S\,c_i . \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \Cref{th:9}]
+Replace each of the two probes in \Cref{th:8} by the deed from
+\Cref{lem:deedprogram}. For every $F$ of arity $m$,
+\[
+ D(F)\,N_{\vec A}(S)
+ \beq F\,(N_{\vec A}(S)\,c_1)\cdots(N_{\vec A}(S)\,c_m)
+ \beq D(F)\,S .
+\]
+The same holds for $G$. Thus each equality bit is unchanged on
+every equation, before choosing a readout. In particular the
+disjunction remains exact. The rows $01$ and $10$ in the table
+above still give true equations, and $00$ still gives a false one.
+These rows preclude every singleton readout and distinguish the
+two deeds by congruence.
+\end{proof}
+
+\paragraph{Why the markers are fixed.}
+The same deed need not simulate $S$ on \emph{all} closed
+$\beta\eta$-normal arguments. Take $S=\la x.\Omega$. Given a deed
+$\la z.z\,Q_1\cdots Q_q$, apply it to $T_q$. It returns $I$,
+including when $q=0$. But $S\,T_q\beq\Omega\bn I$, since $\Omega$
+reduces only to itself. Thus the simulation concerns the specified
+readings, without identifying the programs as $\beta$-classes.
+
 \section{Formal verification and reproducibility}\label{app:T}
 
 Lean checks the ordered classification,
-Theorems~\ref{th:1}--\ref{th:8}, their controls and the embedding lemma. The appendices
+Theorems~\ref{th:1}--\ref{th:9}, their controls and the embedding lemma. The appendices
 give mathematical proofs. The Lean links identify the corresponding
 results, including existence statements proved using choice. Lean terms use
 de Bruijn indices. In the ordered classification the two natural-number
@@ -2524,6 +2640,18 @@ The links below pin each declaration to its checked proof revision.
 \markedlean{Realization}{markedProbe}{67}, \markedlean{Answer}{distinct}{9},
 \markedlean{Answer}{twoProbes}{32}, \markedlean{Answer}{binary}{45},
 \markedlean{Answer}{answer}{65}.\par
+
+\noindent\textit{Deeds as probes} (\ref{sub:deedtests}).\enspace
+\deedlean{Wrap}{delaySafe}{12}, \deedlean{Wrap}{force}{18},
+\deedlean{Wrap}{isDeed}{30}, \deedlean{Wrap}{run}{49},
+\deedlean{Wrap}{readingsEq}{61}, \deedlean{Wrap}{sameBit}{66},
+\deedlean{Pair}{projections}{9}, \deedlean{Pair}{pairFrom}{27},
+\deedlean{Pair}{binary}{43}, \deedlean{Reset}{shape}{21},
+\deedlean{Reset}{discard}{48}, \deedlean{Reset}{atHead}{79},
+\deedlean{Reset}{reset}{99}, \deedlean{Reset}{common}{104},
+\deedlean{Answer}{simulation}{12}, \deedlean{Answer}{twoDeeds}{19},
+\deedlean{Answer}{answer}{38}, \deedlean{Answer}{mixed}{45},
+\deedlean{Answer}{noUniformDeed}{55}.\par
 \endgroup
 
 \paragraph{Disclosure.} AI tools contributed to the research, formalization,
@@ -2531,6 +2659,11 @@ drafting and internal review. This working paper has not undergone
 external peer review.
 
 \begin{thebibliography}{10}
+
+\bibitem{finiteI}
+H.~Barendregt.
+\href{https://doi.org/10.2307/2273041}{A characterization of terms of the $\lambda I$-calculus having a normal form}.
+\emph{Journal of Symbolic Logic} 38(3) (1973), 441--445.
 
 \bibitem{barendregt}
 H.~Barendregt.
