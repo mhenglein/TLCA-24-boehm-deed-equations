@@ -1,33 +1,21 @@
-# TLCA 24 · Current state
+# TLCA 24 · Results and open question
 
-[Question](research/problem.md) · [Classification](output/pdf/whole-relation.pdf) · [Recovery](output/pdf/deeds.pdf) · [Index](research/INDEX.md) · [Review](reviews/README.md) · [Checks](results/README.md)
+[Paper](output/pdf/tlca24.pdf) · [Lean](formal/README.md) · [Original problem](research/problem.md) · [Index](research/INDEX.md) · [Reviews](reviews/release.md) · [Evidence](results/README.md)
 
-## Whole-set question
+## What is proved
 
-[Q001](research/questions/Q001.md) and [issue 4](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/4) concern membership of every closed candidate, at known common positive arity. [C005](research/claims/C005.md) proves recovery exactly at one slot. From two slots on, equal encoded sets can conceal the beta class of I versus the empty set. [C006](research/claims/C006.md) proves the required open inequality and universal closed equality. [C007](research/claims/C007.md) enumerates all closed terms up to beta conversion.
+Use closed beta normal inputs of fixed common positive arity, a shared list of distinct closed beta-eta normal markers and beta conversion. An answer gives the truth value of one encoded equation at a test term. The tests are chosen independently of the inputs.
 
-## Compatible earlier results
+- [C008](research/claims/C008.md) compresses the generic test to one free occurrence. [C009](research/claims/C009.md) needs one fixed closed test for two normalizing residuals or two tests if just one is known to normalize. [C010](research/claims/C010.md) proves the two-test bound is sharp in the worst case above arity one. The general positive results use a supplied decoder. The [finite separation theorem](sources/README.md) supplies it in mathematics. Lean checks projection markers directly.
+- [Q001](research/questions/Q001.md) is settled. [C005](research/claims/C005.md) proves that all closed answers determine the original solution set exactly at arity one. [C011](research/claims/C011.md) hides the packed solutions of an arbitrary equation against the empty set at every higher arity, using every prefix binder. The common encoded set may depend on that equation. [C006](research/claims/C006.md) and [C007](research/claims/C007.md) supply the closed witness and its enumeration internally.
+- [C001](research/claims/C001.md) gives the generic criterion. [C002](research/claims/C002.md) concerns the code itself, including normalization, injectivity and arity limitations. [C003](research/claims/C003.md) and [C004](research/claims/C004.md) use proof lengths. The earlier normal-form size bound is redundant by C009.
 
-- [C001](research/claims/C001.md) recovers the original solutions by a test with fresh variables.
-- [C002](research/claims/C002.md) proves normalization and fixed-arity injectivity of the code. Unequal arities can lose even solvability. A closed normal form cannot have zero leading lambdas.
-- [C003](research/claims/C003.md) uses a uniform depth of closed joins.
-- [C004](research/claims/C004.md) gives a closed certificate for proposed counts and a simpler test for normalizing residuals.
+## What remains open here
 
-The counterexample drops the proof lengths and uses only closed membership. It leaves these positive results intact. This settles the fixed-arity question in beta. Other readings of the koan remain distinct. For example, requiring eta-free source inputs would exclude J.
+[Q002](research/questions/Q002.md) and [issue 16](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/16) ask about eta-free original inputs. [C013](research/claims/C013.md) rules out reasoning from every closed test at just one first entry. [C012](research/claims/C012.md) prevents replacing the two right sides in C011 by distinct eta-free bodies that agree at all abstraction tuples. Both equations can fail at a separating tuple. The next task is to force one true and the other false by varying the first entry, or find a pair that agrees on all entries but differs before closing. Start at arity two.
 
-## Integration
+Böhm's original sheet is open-ended. These results address the stated interpretation and boundary cases. No claim of a general decision procedure or full resolution of other readings.
 
-- Codex TLCA-24-generic integrated the [first paper](output/pdf/deeds.pdf) and claims C001-C004 at [3e4098c](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/3e4098c2ecb5a263eb34ce693a5c4a28e865b005). [Issue 5](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/5) records the release.
-- Codex TLCA-24-rows, branch codex/TLCA-24-rows, base 3e4098c. [A003](research/approaches/A003.md) and [A004](research/approaches/A004.md) cover the follow-up. [Clean replay](results/whole-relation.json) pins [a54a69e](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a54a69e6c98a06e9f63e63c650e50d146048124f). The [integration log](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/11) records the final main revision, hosted checks and path releases.
+## Integration record
 
-## New work
-
-Codex TLCA-24-sharp owns [A005](research/approaches/A005.md), [C008](research/claims/C008.md), [C009](research/claims/C009.md) and [C010](research/claims/C010.md) on codex/TLCA-24-sharp. Base 21030f3. The targets concern uniform choices before seeing either input. Universal loss and publication checks follow.
-
-[A005 milestone](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/ecc9c05b173f27bcede747073755038dd05a96f2) passed local audit and kernel replay. Codex TLCA-24-universal takes over integration on codex/TLCA-24-universal at that base and owns [A006](research/approaches/A006.md), [C011](research/claims/C011.md) and [Q002](research/questions/Q002.md). Combined review is pending.
-
-Codex TLCA-24-eta owns [C012](research/claims/C012.md) and [Q002](research/questions/Q002.md) on codex/TLCA-24-eta, base 4e9e910. A006 passed initial verification. The current test targets the lambda case of its construction.
-
-Codex TLCA-24-release takes over combined integration for [A007](research/approaches/A007.md), base 3200074. All five new claims await independent review and clean reproduction.
-
-C013 on codex/TLCA-24-slice, base 86c1d49. Codex TLCA-24-slice checks the single first-entry variant of Q002 before the publication freeze.
+No file ownership is retained. The release ledger is [A007](research/approaches/A007.md). [Issue 20](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/20) records the exact integrated revision, hosted checks and release readback. The [decision log](research/PLAN.md) links the intermediate attempts. Earlier milestones are [the first paper](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/5) and [the whole-set classification](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/11).

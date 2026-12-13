@@ -250,27 +250,32 @@
     {
       "id": "A005",
       "title": "Sharp recovery by fixed tests",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A005.md",
-      "owner": "Codex TLCA-24-sharp",
-      "next_step": "Check the quantified statements in independent review",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "C001",
         "C004",
         "C005"
       ],
       "evidence": [
-        "notes/2026-12-13-sharp.md"
+        "notes/2026-12-13-sharp.md",
+        "output/pdf/tlca24.pdf",
+        "results/release.json",
+        "results/portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/release.md"
+      ]
     },
     {
       "id": "C008",
       "title": "One free variable suffices",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C008.md",
-      "owner": "Codex TLCA-24-sharp",
-      "next_step": "Review with the consolidated paper and reproduce from clean source",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "A005",
         "C001",
@@ -278,51 +283,66 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Sharp.lean",
-        "notes/2026-12-13-sharp.md"
+        "notes/2026-12-13-sharp.md",
+        "output/pdf/tlca24.pdf",
+        "results/release.json",
+        "results/portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/release.md"
+      ]
     },
     {
       "id": "C009",
       "title": "One or two fixed closed tests",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C009.md",
-      "owner": "Codex TLCA-24-sharp",
-      "next_step": "Review with the consolidated paper and reproduce from clean source",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "A005",
         "C004"
       ],
       "evidence": [
         "formal/FrontierResearch/Fixed.lean",
-        "notes/2026-12-13-sharp.md"
+        "notes/2026-12-13-sharp.md",
+        "output/pdf/tlca24.pdf",
+        "results/release.json",
+        "results/portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/release.md"
+      ]
     },
     {
       "id": "C010",
       "title": "A single closed test can fail",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C010.md",
-      "owner": "Codex TLCA-24-sharp",
-      "next_step": "Review with the consolidated paper and reproduce from clean source",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "A005",
         "C009"
       ],
       "evidence": [
         "formal/FrontierResearch/Optimal.lean",
-        "notes/2026-12-13-sharp.md"
+        "notes/2026-12-13-sharp.md",
+        "output/pdf/tlca24.pdf",
+        "results/release.json",
+        "results/portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/release.md"
+      ]
     },
     {
       "id": "A006",
       "title": "Compile an arbitrary equation into a hidden solution set",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A006.md",
-      "owner": "Codex TLCA-24-universal",
-      "next_step": "Recheck both results in independent review",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "C005",
         "C006",
@@ -330,17 +350,23 @@
       ],
       "evidence": [
         "notes/2026-12-13-universal.md",
-        "notes/2026-12-13-eta.md"
+        "notes/2026-12-13-eta.md",
+        "notes/2026-12-13-slice.md",
+        "output/pdf/tlca24.pdf",
+        "results/release.json",
+        "results/portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/release.md"
+      ]
     },
     {
       "id": "C011",
       "title": "Arbitrary solution sets versus none at every arity above one",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C011.md",
-      "owner": "Codex TLCA-24-universal",
-      "next_step": "Reconstruct the proof and audit the quantified conclusion",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "A006",
         "C005",
@@ -350,76 +376,106 @@
       "evidence": [
         "formal/FrontierResearch/Compiler.lean",
         "formal/FrontierResearch/Universal.lean",
-        "notes/2026-12-13-universal.md"
+        "notes/2026-12-13-universal.md",
+        "output/pdf/tlca24.pdf",
+        "results/release.json",
+        "results/portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/release.md"
+      ]
     },
     {
       "id": "Q002",
       "title": "Does requiring eta-free inputs restore recovery?",
       "status": "open",
       "path": "research/questions/Q002.md",
-      "owner": "Codex TLCA-24-universal",
+      "owner": "Unassigned",
       "next_step": "Match two nontrivial predicates across every first entry, or show that this forces recovery",
       "depends_on": [
-        "C005"
+        "C005",
+        "C012",
+        "C013"
       ],
       "evidence": [
         "notes/2026-12-13-eta.md",
         "notes/2026-12-13-slice.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/release.md"
+      ]
     },
     {
       "id": "C012",
       "title": "One closed tuple of abstractions separates eta-free normal forms",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C012.md",
-      "owner": "Codex TLCA-24-eta",
-      "next_step": "Review the distinction between term equality and predicate equivalence",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "C009",
         "A006"
       ],
       "evidence": [
         "formal/FrontierResearch/Eta.lean",
-        "notes/2026-12-13-eta.md"
+        "notes/2026-12-13-eta.md",
+        "output/pdf/tlca24.pdf",
+        "results/release.json",
+        "results/portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/release.md"
+      ]
     },
     {
       "id": "A007",
       "title": "Independent review and a reproducible release",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A007.md",
-      "owner": "Codex TLCA-24-release",
-      "next_step": "Verify coverage and standalone replay before fixing paper anchors",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "C008",
         "C009",
         "C010",
         "C011",
-        "C012"
+        "C012",
+        "C013"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "notes/2026-12-13-release.md",
+        "scripts/standalone.py",
+        "scripts/check_formal.py",
+        "scripts/check_paper.py",
+        "output/pdf/tlca24.pdf",
+        "results/release.json",
+        "results/portable.json"
+      ],
+      "reviews": [
+        "reviews/release.md"
+      ]
     },
     {
       "id": "C013",
       "title": "One first entry can mislead even for eta-free inputs",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C013.md",
-      "owner": "Codex TLCA-24-slice",
-      "next_step": "Verify the fixed-entry quantifier in independent review",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "C006",
         "C012"
       ],
       "evidence": [
         "notes/2026-12-13-slice.md",
-        "formal/FrontierResearch/Slice.lean"
+        "formal/FrontierResearch/Slice.lean",
+        "output/pdf/tlca24.pdf",
+        "results/release.json",
+        "results/portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/release.md"
+      ]
     }
   ]
 }

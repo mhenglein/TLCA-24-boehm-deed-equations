@@ -1,5 +1,7 @@
 # Independent reviews
 
+[Release 1.0.0](release.md) covers C008-C013 and the combined review. It records the objections and how they were addressed.
+
 The [whole-set review](whole-relation.md) covers C005-C007 and Q001. The account below belongs to the earlier recovery criteria.
 
 ## First paper, 13 December 2026

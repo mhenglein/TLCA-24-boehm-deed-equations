@@ -1,5 +1,22 @@
 # Verification evidence
 
+## Release 1.0.0
+
+[Clean receipt](release.json) and [standalone and paper record](portable.json) for [eb59f18](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/eb59f180bd8224559ab68eaa05a68e551405194e), 13 December 2026. The check began with a fresh GitHub clone. The reproduction script made a second clean checkout without hard links and hashed every tracked file. The [post-review paper](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/c05415d056d62d3027436098929d829e731d0c84) changed the TeX and PDF only. Its rebuild and final hashes are in the post_review_paper field. The [release log](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/20) records the final revision and hosted runs. The paper pins [10705fe](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/10705fe292ecfd203896c37391405224468970a5), which has identical Lean sources and proof inventory.
+
+| Check | Result |
+| --- | --- |
+| Index, links and 40 tooling tests on Python 3.12.5 | PASS |
+| Lean 4.33.1 build, exact axiom sets and fresh kernel replay | PASS |
+| Generated 3,137-line Lean file, warnings as errors, fresh kernel replay | PASS |
+| Nine pages rebuilt and compared, 53 distinct theorem links checked | PASS |
+| Eight other links in the PDF, HTTP readback after redirects | PASS |
+| Experiment suite | NOT_RUN, zero entries |
+
+The proof audit includes 262 explicit theorems and nine proof-valued structure projections. Of those 271 declarations, 41 have no axioms, 16 use only propext, 164 use propext and Quot.sound, and 50 also use Classical.choice. See [the inventory](../formal/audit.json) for the exact set per declaration. No project axioms, proof placeholders or native evaluation are used. This is kernel replay with the same Lean implementation.
+
+The summary label INFRASTRUCTURE_ONLY comes from the empty experiment suite. In the modular receipt, formal, infrastructure and gate each report PASS. The [reproduction protocol](../docs/reproduction.md) lists commands and limits. The two receipts below are retained for the earlier versions only.
+
 ## Entire closed solution sets, historical check
 
 [Clean source receipt](whole-relation.json) at [a54a69e](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a54a69e6c98a06e9f63e63c650e50d146048124f), 13 December 2026. Python 3.12.5, macOS arm64 and the existing Lean 4.33.1 installation. The runner used a fresh local clone with no hard links. After checkout it hashed the tracked inputs and left the tracked tree clean. This is the receipt for C005-C007 at that revision.

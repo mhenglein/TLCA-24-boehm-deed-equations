@@ -1,0 +1,60 @@
+{
+  "revision": "eb59f180bd8224559ab68eaa05a68e551405194e",
+  "verified_utc": "2026-12-13T02:36:03.268672+00:00",
+  "clean_github_checkout": true,
+  "proof_pin": "10705fe292ecfd203896c37391405224468970a5",
+  "python": "3.12.5",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "lean": "4.33.1",
+  "tectonic": "0.17.0",
+  "poppler": "26.11.0",
+  "modules": 22,
+  "audit_entries": 271,
+  "tests": 40,
+  "source_lines": 3137,
+  "commands": [
+    {
+      "command": "python3.12 scripts/reproduce.py --formal --output <new-output-directory>",
+      "formal_log": "formal checks: PASS (v4.33.1; 271 audited declaration(s); fresh kernel replay)",
+      "exit_code": 0
+    },
+    {
+      "command": "python3.12 scripts/standalone.py --check",
+      "output": "Standalone TLCA24.lean: PASS (Lean 4.33.1, fresh kernel replay)",
+      "exit_code": 0
+    },
+    {
+      "command": "python3.12 scripts/check_paper.py --pinned --rebuild",
+      "output": "Source links: PASS (53 distinct Lean declarations)\nPDF: PASS (9 pages, 61 distinct links)",
+      "exit_code": 0
+    }
+  ],
+  "sha256": {
+    "TLCA24.lean": "d8ca3ec5acd9e9066256e3b93cdf9de80ec42d55c4f451ebf446641c2cb7ecda",
+    "tlca24.pdf": "05cc595ef9d68313448211fdedbaa5ffb186fd3762f61eeece8b79cd84aced9a",
+    "audit.json": "a64671ef5278137660a421fb6af1b77ab18871bc0902384c328b32c34c31f383",
+    "release.json": "7f8bf600150a80c6ad40ffe33102d26dd2c8b96a1c9ea61a48d01f5bac91549c"
+  },
+  "external_pdf_links_http_after_redirects": {
+    "https://abella-prover.org/examples/lambda-calculus/cr.html": 200,
+    "https://doi.org/10.1017/S0956796899003548": 200,
+    "https://doi.org/10.2307/2272645": 200,
+    "https://github.com/mhenglein/TLCA-24-boehm-deed-equations": 200,
+    "https://tlca.di.unito.it/opltlca/problem24.pdf": 200,
+    "https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27": 200,
+    "https://www.cs.ru.nl/~henk/HB.Boehm.pdf#page=18": 200,
+    "https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=19": 200
+  },
+  "scope": "The modular and portable checks ran at the top-level revision. The release PDF uses the post-review paper revision. Its text and links were verified again there. The sha256 object names the final release files.",
+  "post_review_paper": {
+    "revision": "c05415d056d62d3027436098929d829e731d0c84",
+    "verified_utc": "2026-12-13T02:40:40.515666+00:00",
+    "clean_github_checkout": true,
+    "command": "python3.12 scripts/check_paper.py --pinned --rebuild",
+    "output": "Source links: PASS (53 distinct Lean declarations)\nPDF: PASS (9 pages, 61 distinct links)",
+    "exit_code": 0,
+    "source_sha256": "c755353eb9041b1f9acd99ce813190fb9194fcf810efa16b88b39a2bc951971d",
+    "pdf_sha256": "05cc595ef9d68313448211fdedbaa5ffb186fd3762f61eeece8b79cd84aced9a",
+    "lean_sources_and_checks_unchanged": true
+  }
+}
