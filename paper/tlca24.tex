@@ -921,9 +921,10 @@ same result. Thus $X$ solves only the second original.
 \small
 \sect{Appendix J. Deciding inclusion from the four bodies}
 
-\textbf{Theorem 4.} Under the hypotheses of Theorem 3 we can decide
-$\enc(F,G)\subseteq\enc(U,W)$ and hence equality. No beta conversion
-test is needed. By Appendix I we need to know whether some closed tuple
+\textbf{Theorem 4.} Let $F,G,U,W$ be closed beta normal forms with
+the same exact arity $m\ge1$ and eta-free bodies. Use shared admissible
+markers. We can decide $\enc(F,G)\subseteq\enc(U,W)$ and hence equality.
+The algorithm never tests beta conversion. By Appendix I we need to know whether some closed tuple
 makes $P\beq Q$ and $R\bn T$, where $P,Q,R,T$ are the four bodies.
 
 \textbf{Record syntax.} Use Appendix H's traversal with one change.
@@ -931,7 +932,9 @@ Name each independent neutral subterm by its \emph{syntax}, before any
 substitution. Compare up to renaming of bound variables. In a context
 of local binders, a call collapses when its operator is a label $i$ and
 its translated argument $t$ mentions no surrounding local. Move the
-argument out of those binders. Record $(i,t,j)$, where $j$ names the
+argument out of those binders. With de Bruijn indices subtract the
+number of surrounding binders from free indices only. Accept the move
+exactly when shifting back restores the argument. Record $(i,t,j)$, where $j$ names the
 original call, and replace the call by $j$. No surrounding local can
 occur in that call, since no earlier collapse hid one. As in Appendix H,
 all four roots are labels, and each recorded argument is normal, eta-free
@@ -961,10 +964,21 @@ equal colours already have beta-equal values by induction, so using a
 single representative per colour preserves all template values. Matching
 keys force equal outputs. This even proves implication on open tuples.
 
+\textbf{Realization lemma.} Take any finite single-valued table
+$(i,t)\mapsto j$ on a finite set of labels. Suppose every $t$ uses
+only those labels freely, is beta normal and eta-free, and in each
+subterm $k\,u$ with $k$ a free label, $u$ uses a local bound above
+that subterm in $t$. Then there are pairwise beta-distinct closed states
+$S_i$ with $S_i(t[S])\beq S_j$ for every entry. The proof is the
+construction starting at \emph{Implement the table} in Appendix H, through
+the tag test for distinctness. It uses only the stated conditions.
+In particular the earlier choice of beta-class representatives plays no
+part in the algorithm.
+
 If the roots stay apart, the final keys yield a single-valued table with
 the prescribed output colours. Renaming free labels preserves all template
 conditions. Choose a bound covering all colours in use, including parameters
-and roots, and all template depths. Appendix H realizes the table by
+and roots, and all template depths. The lemma realizes the table by
 pairwise beta-distinct closed states. Assign each label its colour's state.
 All triples hold, so the converse above supplies the required closed tuple.
 For the example in Appendix F the first merge forces the two calls on $I$
