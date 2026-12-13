@@ -114,7 +114,8 @@ $m-1$ remaining entries. Take
 $(\la u.S_X[y_i:=u\,\rho_i])\,v$ with fresh $u,v$.
 A true equation survives the substitution. Conversely substitute
 $\la p.p\,y_2\cdots y_m$ for $v$ and reduce each selection.
-Only one free occurrence was needed.
+This open test uses just one free occurrence and needs no normalization
+promise. The following closed tests use stronger hypotheses.
 
 \textbf{Closing the table.} Put $\Delta=\la z.zz$, $\Omega=\Delta\Delta$,
 $T_j=\la u_1\ldots u_j.\la w.w$, and $\tg_j=\Omega T_j$.
@@ -195,10 +196,12 @@ $A\beq\pair{A J}$, hence $A K\beq I$. The second now asks
 $f(A J)\beq g(A J)$. The third is automatic for $G$ and holds for $R$
 when $B$ is closed by (1). This proves agreement at every closed tuple.
 
-In the original equation $b$ is fresh, hence rigid. The last comparison
-for $R$ now fails by (1), even for open $A$. For $G$ the first two
-conditions suffice. Freshen the remaining binders before substitution, even if $A$ is open. Take $X=A J$ in one direction. Conversely a pair
-$\pair X$ has projections $I,X$. This proves the stated image exactly.
+For the originals, freshen the remaining binders before substituting $A$,
+even if $A$ is open. Now $b$ is fresh and rigid. Either equality first
+forces $A\beq\pair{A J}$, hence $A K\beq I$. Only then does the last
+comparison for $R$ require $H b\beq H(b^+)$, impossible by (1).
+For $G$ the first two conditions suffice. Take $X=A J$ in one direction.
+Conversely a pair $\pair X$ has projections $I,X$. This gives the exact image.
 Taking $M=N$ proves failure of determination. Page 2 proved the unary case.
 
 \textbf{Example.} Submit $x\beq\Omega$. The first set is exactly the beta
@@ -299,8 +302,9 @@ maximum child height elsewhere, put
  g(0)=0,\quad g(t+1)=2g(t)+1,\quad k=\max\{g^i(h(L)),g^j(h(R))\}.
  \qquad L\sigma_k\eqn{i}{j}R\sigma_k .
 \]
-Here powers mean iteration. The test on the right must hold for some
-$i,j$ with exactly the threshold on the left. Without a bound a tag already
+Here powers mean iteration. The certificate supplies $i,j$, which determine
+$k$. The displayed join must hold with those counts. There is no fixed
+choice of counts in this criterion. Without a bound a tag already
 in the input can collide with a variable, as when $y$ and $\tg_0$ are
 both sent to $\tg_0$.
 
@@ -316,9 +320,12 @@ which tiles finite rectangles, so joins characterize beta conversion.
 Substitution preserves a join with the same counts. Conversely lift the
 two tagged runs as on page 2. A round increases height from $t$ to at
 most $g(t)$ by induction, since substitution adds at most the height of
-the argument. Both lifted ends have height at most $k$. Their tagged
-images agree. A tag cannot match an application since its right child
-has at least $k+1$ initial lambdas. Induction reflects equality. This is
+the argument. Let $U,V$ be the lifted endpoints. Then $h(U),h(V)\le k$
+\emph{before} tagging. Their equal images $U\sigma_k,V\sigma_k$ can be
+much taller. In a comparison of these images a tag cannot match an
+application. Its right child has at least $k+1$ leading lambdas, while
+tagging preserves the leading lambda count of each original subterm.
+Induction now gives $U=V$. This is
 a finite check for supplied counts, since the one-round choices on a
 finite term form a finite tree of choices. It gives no search cutoff.
 
