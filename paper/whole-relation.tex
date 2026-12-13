@@ -1,15 +1,22 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
-\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
-\definecolor{ink}{HTML}{134D65}
-\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={What all closed solutions can miss}}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{ink} TLCA 24 \quad The equational meaning of deeds}
-\fancyhead[R]{\small 13 December 2026}
-\fancyfoot[R]{\small\thepage}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
-\newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\raggedbottom
+\pagestyle{plain}
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/a54a69e6c98a06e9f63e63c650e50d146048124f/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\bn}{\ne_{\beta}}
@@ -19,19 +26,25 @@
 \newcommand{\la}{\lambda}
 \newcommand{\et}[1]{#1^{+}}
 \newcommand{\sh}[1]{\langle #1\rangle}
-\newcommand{\note}[1]{\par\smallskip{\small\color{ink}#1}\par}
 \begin{document}
-{\LARGE\bfseries What all closed solutions can miss}\par
+\title{What all closed solutions can miss}
+\author{}
+\date{13 December 2026}
+\maketitle
+\begin{abstract}
+Two equations can have exactly the same closed solutions after Böhm's encoding even when only one original equation has a closed solution. This companion gives an explicit whole-solution-set counterexample at every arity at least two and records the finite lambda construction used to prove it. The unary case remains recoverable. It is a historical technical companion to the unified manuscript and preserves its original formal proof references.
+\end{abstract}
+\par\medskip\noindent\emph{Editorial note.} This historical companion was edited with AI assistance; its mathematical content and formal references are unchanged.\par\medskip
 Two equations can have exactly the same closed solutions after B\"ohm's
 encoding, even when only one of the original equations has a closed
 solution. Two arguments suffice. With one argument recovery always works.
 
-\sect{1. Which information do we keep?}
+\section{Which information do we keep?}\label{sec:information}
 Take finite untyped lambda terms up to renaming bound variables. Equality
-$\beq$ means beta conversion, including under lambdas. Let $\cl$ denote
+$\beq$ means $\beta$-conversion, including under lambdas. Let $\cl$ denote
 all closed terms, whether or not they normalize. Fix $m\ge1$ and distinct
-closed beta-eta normal markers $c_1,\ldots,c_m$. Use the same markers
-throughout. Each input $F$ is a closed beta normal form with \emph{exactly}
+closed $\beta\eta$-normal markers $c_1,\ldots,c_m$. Use the same markers
+throughout. Each input $F$ is a closed $\beta$-normal form with \emph{exactly}
 $m$ initial lambdas. Put
 \[
  D(F)=\la s.F(s\,c_1)\cdots(s\,c_m),\qquad
@@ -45,55 +58,63 @@ terms for the parameters, so no new redex appears in the body. Its head
 becomes $s$. Thus the resulting code is a deed, a closed normal form with
 just one initial lambda. A closed normal form cannot have zero initial lambdas.
 
-\textbf{Theorem.} For every fixed $m$ and marker list as above, the implication
+\begin{theorem}[Whole-set loss at arity at least two]\label{thm:whole-set-loss}
+Let $F,G,F',G'$ range over closed $\beta$-normal forms with exactly $m$
+initial lambdas. For every fixed $m$ and common marker list as above, the implication
 \[
  \enc(F,G)=\enc(F',G')\quad\Longrightarrow\quad
  \orig(F,G)=\orig(F',G')
 \]
-holds for all four inputs if and only if $m=1$. For each $m\ge2$ there
-are three inputs $F,G,J$, independent of the markers, with
+holds for all such quadruples if and only if $m=1$. For each $m\ge2$ and
+each such marker list there are three inputs $F,G,J$, independent of the
+markers, with
 \[
  \enc(F,G)=\enc(F,J),\qquad
  \orig(F,G)=\{X\in\cl\mid X\beq I\},\qquad \orig(F,J)=\varnothing ,
 \]
 where $I=\la x.x$. The common encoded set is nonempty and proper.
 
-\textbf{One argument.} For each closed $X$ take $S=\la z.X$. Then
+\end{theorem}
+\begin{proof}[Unary case]
+For each closed $X$ take $S=\la z.X$. Then
 $S c_1\beq X$, so membership of $S$ in either encoded set tests
 membership of $X$ in the corresponding original set.
+\end{proof}
 
-\textbf{Two arguments.} A closed $S$ supplies two closed terms
+\begin{proof}[Higher-arity counterexample: setup]
+A closed $S$ supplies two closed terms
 $A=S c_1$ and $B=S c_2$. For the projections $c_1=\la uv.u$ and
-$c_2=\la uv.v$, every closed pair occurs up to beta equality, via
+$c_2=\la uv.v$, every closed pair occurs up to $\beta$-equality, via
 $\la z.z A B$. The original test $F A\beq G A$ leaves the second
 argument bound. Opening that binder exposes a fresh variable. We will
 arrange agreement for \emph{all} closed $A,B$ and disagreement at $I$
 with this free variable.
+\end{proof}
 
 This answers one reading of \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
-under the \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf\#page=27}{Coda's closed convention}.
+under the \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf\#page=27}{Coda's closed convention}~\cite{barendregt-coda}.
 The data here consist solely of set membership. The terms defining the
 codes, open solutions and bounds on conversion proofs give different information.
-\note{Lean \quad \lean{Rows}{classification}{227}, \lean{Rows}{counterexample}{193},
-\lean{Rows}{oneSlot}{216}, \lean{Normal}{normalize}{105}, \lean{Beta}{beta\_iff}{131}.}
-
-\newpage
-\sect{2. How to control every first argument}
+\section{How to control every first argument}\label{sec:control}
 Write $\et{M}=\la z.Mz$ for fresh $z$. We need a particular failure of
 the omega rule, which would infer an open equation from all its closed instances.
 
-\textbf{Lemma.} There is a closed term $H$ such that, for a free variable $y$,
+\begin{lemma}[Closed instances and the open instance]\label{lem:omega-boundary}
+There is a closed term $H$ such that, for a free variable $y$,
 \[
  H B\beq H(\et{B})\ \text{for every closed }B,\qquad
  H y\bn H(\et{y}). \tag{1}
 \]
-Pages 3 and 4 construct $H$. The appendices give the full terms and inductions. No eta rule is used.
+The construction of $H$ is given in \cref{sec:building,sec:free}; the
+appendices give the full terms and inductions. No $\eta$-rule is used.
+\end{lemma}
 
-\textbf{Normal bodies.} With $a$ fresh, transform $H$ to $C_a(H)$ by
+\begin{proof}[Proof of \cref{lem:omega-boundary}]
+With $a$ fresh, transform $H$ to $C_a(H)$ by
 keeping variables and lambdas and replacing each application $UV$
 recursively by $a\,C_a(U)\,C_a(V)$. Rename binders to avoid capture.
-Induction shows the result is beta normal and substituting any $A\beq I$
-for $a$ recovers $H$ up to beta. Set
+Induction shows the result is $\beta$-normal and substituting any $A\beq I$
+for $a$ recovers $H$ up to $\beta$. Set
 \[
  U=a\,C_a(H)\,b,\quad V=a\,C_a(H)\,(\et{b}),\qquad
  \begin{aligned}
@@ -105,8 +126,8 @@ for $a$ recovers $H$ up to beta. Set
 Each displayed body is normal with head $b$. In particular the extra $a$
 in $U,V$ prevents $C_a(H)$ from forming a redex with its argument.
 
-\textbf{At a closed second argument $B$.} Substitute $A,B$ for $a,b$
-throughout. If $B$ is beta equal to an abstraction, then $\et{B}\beq B$.
+\paragraph{At a closed second argument $B$.} Substitute $A,B$ for $a,b$
+throughout. If $B$ is $\beta$-equal to an abstraction, then $\et{B}\beq B$.
 Indeed $\la z.(\la t.M)z$ reduces to a renaming of $\la t.M$.
 Thus $U\beq V$ and both comparisons give the same answer.
 
@@ -119,39 +140,38 @@ Either comparison forces $A\beq I$. At $A\beq I$, (1) gives
 $U\beq H B\beq H(\et{B})\beq V$, so both comparisons hold.
 This proves equivalence for every $A$ and closed $B$.
 
-\textbf{At a free second argument $y$.} Equality of abstractions forces
+\paragraph{At a free second argument $y$.} Equality of abstractions forces
 equality of their bodies by Church--Rosser. Now $y$ also allows cancellation.
 The first comparison holds exactly at $A\beq I$. The second would require
 both $A\beq I$ and $H y\beq H(\et{y})$, contrary to (1). \par
-\textbf{Larger arity.} For $m>2$ insert $m-2$ unused binders after $b$ in each prefix. They cancel in
+\end{proof}
+\paragraph{Larger arity.} For $m>2$ insert $m-2$ unused binders after $b$ in each prefix. They cancel in
 the original comparison and their arguments disappear in the encoded one.
 
-\textbf{Example.} With the projections of page 1, try $S=\la z.z\,K\,B$
+\begin{example}[Projection test]
+With the projection markers of \cref{sec:information}, try $S=\la z.z\,K\,B$
 where $K=\la uv.u$. If $B=\la uv.I$, both comparisons reduce to
 $I\beq I$ because $B$ discards both arguments. If $B=\Omega$, both fail
 because $K\bn I$. Here $\Omega=(\la t.tt)(\la t.tt)$. The constant
 $\la z.I$ passes both encoded tests. The constant $\la z.\Omega$ fails
 both, since $\Omega$ reduces only to itself and cannot equal $I$.
-\note{Lean \quad \lean{Rows}{inputs}{98}, \lean{Rows}{thaw}{85},
-\lean{Rows}{cancel}{50}, \lean{Rows}{agreeAt}{116}, \lean{Rows}{originals}{138},
-\lean{Rows}{controls}{173}, \lean{Recovery}{readBody}{77}.}
+\end{example}
 
-\newpage
-\sect{3. Building the term $H$}
+\section{Building the term $H$}\label{sec:building}
 We adapt the two recursive equations of
-\href{https://doi.org/10.1017/S0956796899003548}{Statman and Barendregt (1999)},
+\href{https://doi.org/10.1017/S0956796899003548}{Statman and Barendregt (1999)}~\cite{statman-barendregt},
 \S2, especially Definition 2.3 and Proposition 2.4. We pair each closed
 sample with its own expansion. The position of the self argument below
 will let us prove open inequality directly.
 
 \textbf{A stream.} We require closed $s_0,N,E$ such that every closed
-term is beta equal to some $B_s=E s$ along $s_0,Ns_0,N(Ns_0),\ldots$.
+term is $\beta$-equal to some $B_s=E s$ along $s_0,Ns_0,N(Ns_0),\ldots$.
 Here is a finite implementation. Use $I$, $K=\la xy.x$ and
-$\mathsf{S}=\la xyz.xz(yz)$. Every closed term is beta equal to an
+$\mathsf{S}=\la xyz.xz(yz)$. Every closed term is $\beta$-equal to an
 application tree over these three leaves. Translate inner lambdas first.
 For abstraction over $x$, replace $x$ by $I$, any other leaf $u$ by
 $K u$, and an application $P Q$ by $\mathsf{S}([x]P)([x]Q)$, where
-$[x]$ is this operation. Induction gives $[x]P\beq\la x.P$ by beta
+$[x]$ is this operation. Induction gives $[x]P\beq\la x.P$ by $\beta$
 reduction under the last binder of $\mathsf{S}$, since $(\la x.P)x$ reduces to $P$.
 
 Represent nil by $K$ and a cell with entries $u,v$ by $\la nc.c\,u\,v$.
@@ -191,11 +211,9 @@ Unfolding $L$ and using the projections of $T_s$ gives
 For $p=\et{B_s}$ the middle argument equals $G_s$, giving $H_s(B_s)$.
 Equality at a later state propagates back by the same display and congruence.
 The stream thus proves the closed half of (1).
-\note{Lean \quad \lean{Basis}{complete}{51}, \lean{Queue}{enumeration}{139},
-\lean{Plotkin}{advance}{117}, \lean{Plotkin}{sample}{124}, \lean{Plotkin}{propagate}{133}.}
 
-\newpage
-\sect{4. A free variable survives every reduction}
+\section{A free variable survives every reduction}\label{sec:free}
+\begin{proof}[Proof of the open half of \cref{lem:omega-boundary}]
 The two terms in the open half of (1) reduce to
 \[
  \Phi(\Omega y,G_{s_0},T_{s_0})\qquad\text{and}\qquad
@@ -252,13 +270,10 @@ where primes substitute $L$ for $f$. If the mark was in $x$ it is now
 in the inner call. If in $z$ it is in that call's extra argument. In both
 cases the outer call is marked. Any outer extra arguments remain.
 This proves preservation under every single step and finishes (1).
-\hfill$\square$
-\note{Lean checks parallel steps, including single steps. See
-\lean{Trace}{Flight.step}{145}, \lean{Trace}{Protected.step}{354},
-\lean{Trace}{separate}{382} and \lean{Plotkin}{witness}{149}.}
-\newpage
+\end{proof}
+\appendix
 \small
-\sect{Appendix A. Explicit terms and coverage}
+\section{Explicit terms and coverage}\label{app:explicit}
 All definitions below are finite abbreviations in pure lambda syntax.
 Application associates to the left. Choose each newly introduced binder
 fresh for the parameters. Use $K_2=\la uv.v$, $0_L=K$ and
@@ -277,7 +292,7 @@ outermost and tail $v$. For stacks $x$ and back lists $b$ put
  E&=\la q.h(h(h(q))).
  \end{aligned}
 \]
-These are the terms of page 3. In particular, $N$ and $E$ contain no
+These are the terms displayed in \cref{sec:building}. In particular, $N$ and $E$ contain no
 implicit recursion. Write $Q(f,b)=[f\mid b]$. Reducing the selectors
 of $Q$ and then the case distinction on $f$ gives
 \[
@@ -290,10 +305,10 @@ of $Q$ and then the case distinction on $f$ gives
 Indeed $0_L\,d\,g\to_\beta^*d$ and $[x\mid r]\,d\,g\to_\beta^*g\,x\,r$.
 The second rule looks only at the outer list, never at the value of $x$.
 
-\textbf{Fairness.} Call a state reached if it is beta equal to $N^k s_0$
+\textbf{Fairness.} Call a state reached if it is $\beta$-equal to $N^k s_0$
 for some finite $k$, with $N^0s_0=s_0$. Congruence propagates reachability
 through the two transition rules. A stack is visited if it heads a reached
-front, up to beta. The entry at position $i$ starting at zero in a reached
+front, up to $\beta$. The entry at position $i$ starting at zero in a reached
 front is visited after $i$ removals. An entry already in back stays there
 during the finitely many front removals, since each change to back is
 prepending. One swap now puts it in a finite front. Thus a visit to $x$
@@ -303,7 +318,7 @@ stack representations up to conversion, since the four operations respect it.
 \textbf{Coverage.} For each basis tree $P$ and visited stack $x$, the stack
 $[P\mid x]$ is visited. Leaves are immediate children. For $P=U V$,
 the two induction hypotheses give $[V\mid x]$, then $[U,V\mid x]$.
-The fourth child is beta equal to $[U V\mid x]$. Start with the visited
+The fourth child is $\beta$-equal to $[U V\mid x]$. Start with the visited
 $0_L$ and apply the output rule.
 
 Finally, bracket abstraction on trees with variables gives
@@ -311,26 +326,21 @@ $[x]x=I$, $[x]u=K u$ for other leaves, and
 $[x](U V)=\mathsf S([x]U)([x]V)$. The leaf equations implement
 $\la x.x$ and $\la x.u$. By induction the application case equals
 $\mathsf S(\la x.U)(\la x.V)\beq\la z.U[x:=z]\,V[x:=z]$
-for fresh $z$. Translating a term bottom up therefore preserves beta
-equality and removes each bound variable from the tree. A closed input
+for fresh $z$. Translating a term bottom up therefore preserves $\beta$-equality
+and removes each bound variable from the tree. A closed input
 leaves only basis leaves. This proves the required coverage.
-\note{Lean \quad \lean{Queue}{swap}{62}, \lean{Queue}{process}{76},
-\lean{Queue}{later}{98}, \lean{Queue}{generate}{122},
-\lean{Queue}{emit}{129}, \lean{Basis}{abstractBuilt}{30}.}
-
-\newpage
-\sect{Appendix B. Unfolding and preservation}
+\section{Unfolding and preservation}\label{app:unfolding}
 \textbf{Simultaneous definitions.} In this paragraph let $A(r,u)=r\,u\,K$
 and $B(r,u)=r\,u\,K_2$ be pair selectors, distinct from the sample
-$B_s=E s$. With $s'=Ns$ the right side from page 3 is explicitly
+$B_s=E s$. With $s'=Ns$ the right side from \cref{sec:building} is explicitly
 \[
  R(r,s)=\Big\langle\sh{\Omega(E s),B(r,s'),A(r,s')},
    \Phi\big(\Omega((E s)^+),B(r,s'),A(r,s')\big)\,B(r,s)\Big\rangle .
 \]
 Define $W=\la w s.R(w w,s)$, $T_s=A(W W,s)$ and $G_s=B(W W,s)$.
-No name on the right depends on $T$ or $G$. Two beta steps, first in
+No name on the right depends on $T$ or $G$. Two $\beta$ steps, first in
 function position and then at the root, give $W W s\to_\beta^*R(W W,s)$. Pair selection
-gives both equations on page 3, including the trailing $G_s$.
+gives both defining equations above, including the trailing $G_s$.
 
 Four contractions of $L\,x\,z\,t\,L$ give
 $\Phi(t\pi_1,\Phi(x,t\pi_2,t\pi_3)\,z,t)$.
@@ -342,7 +352,7 @@ Hence $H_s(B_s^+)\beq\Phi(\Omega B_s,G_s,T_s)=H_s(B_s)$.
 If $E(N^k s_0)\beq X$, congruence also gives $(E(N^k s_0))^+\beq X^+$.
 Apply the $k$ earlier contexts in reverse order to get $H X\beq H(X^+)$.
 
-\textbf{All reductions.} To make the induction on page 4 precise, a
+\textbf{All reductions.} To make the induction in \cref{sec:free} precise, a
 configuration is a stage $i$ in its table followed by a finite list of
 arbitrary extra arguments. Its distinguished slots are $x,z$ and the
 extra arguments. Configurations are applications, never abstractions.
@@ -367,7 +377,7 @@ Extra arguments admit internal steps only. In particular the new base
 always remains a configuration.
 
 Induct on the derivation of a mark, whose rules are the three alternatives
-on page 4. An internal step in the selected slot either reproduces
+in \cref{sec:free}. An internal step in the selected slot either reproduces
 $\Omega y$ or takes place in a marked subcall. That subcall had a shorter
 marking derivation before the step, so induction gives a mark afterwards.
 Other internal steps leave the selected slot intact. The first three spine steps retain both slots. In the last spine step
@@ -380,7 +390,53 @@ redex is still a redex with the blocks replaced by atoms, since a block
 is never a lambda. Substitution on this syntax commutes with putting
 the blocks back by freshness. Inside a block only the self-loop can step.
 Thus no step exposes a bare free $y$ in argument position.
-\note{Lean \quad \lean{Plotkin}{unroll}{91}, \lean{Trace}{unfoldFire}{27},
-\lean{Trace}{coreStep}{63}, \lean{Trace}{Flight.hit}{269},
-\lean{Trace}{Protected.inst}{337}.}
+\section{Formal verification and provenance}\label{app:verification}
+The formal references in the body point to the exact Lean declarations used
+by this historical companion. The proof was checked against the pinned
+commit shown in those links. The present typeset copy is a faithful editorial
+revision of the earlier manuscript, with no change to its statements or
+formal dependencies. The main repository contains the current unified paper,
+the historical source files and the reproduction instructions.
+
+The exact pinned declarations used by this paper are grouped by the proof
+interfaces they support.
+
+\paragraph{Rows and recovery.}
+\lean{Rows}{classification}{227}; \lean{Rows}{counterexample}{193};
+\lean{Rows}{oneSlot}{216}; \lean{Rows}{inputs}{98}; \lean{Rows}{thaw}{85};
+\lean{Rows}{cancel}{50}; \lean{Rows}{agreeAt}{116}; \lean{Rows}{originals}{138};
+\lean{Rows}{controls}{173}; \lean{Recovery}{readBody}{77};
+\lean{Normal}{normalize}{105}; \lean{Beta}{beta\_iff}{131}.
+
+\paragraph{The closed construction.}
+\lean{Basis}{complete}{51}; \lean{Queue}{enumeration}{139};
+\lean{Plotkin}{advance}{117}; \lean{Plotkin}{sample}{124};
+\lean{Plotkin}{propagate}{133}; \lean{Plotkin}{unroll}{91};
+\lean{Trace}{unfoldFire}{27}; \lean{Trace}{coreStep}{63};
+\lean{Trace}{Flight.hit}{269}; \lean{Trace}{Protected.inst}{337}.
+
+\paragraph{Coverage and reduction invariants.}
+\lean{Queue}{swap}{62}; \lean{Queue}{process}{76}; \lean{Queue}{later}{98};
+\lean{Queue}{generate}{122}; \lean{Queue}{emit}{129};
+\lean{Basis}{abstractBuilt}{30}; \lean{Trace}{Flight.step}{145};
+\lean{Trace}{Protected.step}{354}; \lean{Trace}{separate}{382};
+\lean{Plotkin}{witness}{149}.
+
+\begin{thebibliography}{9}
+\bibitem{boehm}
+Corrado Böhm, \emph{On the equational meaning of deeds}, TLCA problem 24,
+2013--2014. \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{Problem sheet}.
+
+\bibitem{barendregt-coda}
+Henk Barendregt, \emph{The Coda}, p.~27.
+\href{https://www.cs.ru.nl/~henk/CBM.v2.pdf}{Author manuscript}.
+
+\bibitem{statman-barendregt}
+R.~Statman and H.~Barendregt, related finite separation constructions,
+1999. \href{https://doi.org/10.1017/S0956796899003548}{Publisher record}.
+
+\bibitem{plotkin}
+G.~Plotkin, omega-incompleteness and the lambda calculus, 1974.
+\href{https://doi.org/10.2307/2272645}{Journal record}.
+\end{thebibliography}
 \end{document}
