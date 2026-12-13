@@ -55,8 +55,7 @@ and $j$ parallel beta rounds. Idle rounds count. Page 3 defines the rounds.
 \begin{enumerate}\setlength\itemsep{2pt}
 \item $F X\beq G X$.
 \item $L\beq R$ with the variables still free.
-\item Some $i,j$ work for \emph{every} closed substitution $\sigma$ for the
-$y$'s, in the sense that $L\sigma\join{i}{j} R\sigma$.
+\item For some fixed $i,j$, $L\sigma\join{i}{j} R\sigma$ for \emph{every} closed substitution $\sigma$ for the $y$'s.
 \item For some $i,j$ the same join holds for the closed substitution
 $\sigma_{k(i,j)}$ defined on page~3.
 \end{enumerate}
@@ -162,7 +161,7 @@ root contraction requires an original lambda on the left since no tag is a
 lambda. Lift the two premises and commute substitution with contraction.
 
 Lift the two runs. Their ends $U,V$ have heights at most $k$ and
-$U\sigma_k=V\sigma_k$. Compare their trees. A tag cannot match a substituted
+$U\sigma_k=V\sigma_k$. Compare their trees. A tag cannot match the image of an
 application since its right child has at least $k+1$ leading lambdas. Substitution
 by these tags never increases the number of leading lambdas. Different free
 variables have different tags. Bound variables stay distinct. Thus the trees
@@ -188,8 +187,10 @@ can diverge. \lean{/Stable}{oneClosed}{28}.
 \textbf{Without normalization, all closed choices at one first value can mislead.}
 Use Plotkin's \href{https://doi.org/10.2307/2272645}{1974 counterexample}
 to the omega rule. There are closed $P,Q$ with $P Z\beq Q Z$ for every
-closed $Z$, yet $P y\ne_\beta Q y$ for a fresh $y$. The latter also follows
-from $P\ne_{\beta\eta}Q$ by abstraction and eta. See Hindley and Seldin (2008), \S7A. Use the projections
+closed $Z$, yet $P\ne_{\beta\eta}Q$. The positive part needs only beta,
+as recorded by Hindley and Seldin (2008), Remark 7.3, pp.~77--78,
+and Theorem 7.4. Hence $P y\ne_\beta Q y$ for a fresh $y$, since
+otherwise abstraction and eta give a contradiction. Use the projections
 $K=\lam a b.a$, $J=\lam a b.b$ as markers. Take
 \[
  F=\lam a b.a\,K\,b,\qquad G=\lam a b.a\,J\,b,\qquad X=\lam z.z\,P\,Q .
