@@ -16,3 +16,4 @@ import FrontierResearch.Transfer
 import FrontierResearch.Enumerate
 import FrontierResearch.Programs
 import FrontierResearch.Stream
+import FrontierResearch.Singleton

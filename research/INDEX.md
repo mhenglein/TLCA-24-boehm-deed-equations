@@ -48,7 +48,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A011: Finite probes chosen before the equation](../research/approaches/A011.md) (active)
   - Owner: TLCA-24-probes
-  - Next: Test finite arbitrary lists at arity two
+  - Next: Review the uniform construction and verify its dependencies
 
 ## Claims
 
@@ -146,35 +146,43 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C024: A finite sufficient list needs a changed slot and an infinite-order reading](../research/claims/C024.md) (supported)
   - Owner: TLCA-24-probes
-  - Next: Check the remaining infinite-order case
+  - Next: Review the uniform construction and verify its dependencies
 
 - [C025: Commuting parallel reductions with a protected self-application](../research/claims/C025.md) (supported)
   - Owner: TLCA-24-gated
-  - Next: Test the projection theorem on the three recursive commands
+  - Next: Review the uniform construction and verify its dependencies
 
 - [C026: Reflection for recursive commands with a valid stream](../research/claims/C026.md) (supported)
   - Owner: TLCA-24-commands
-  - Next: Realize Rules and Samples for all clean bodies
+  - Next: Review the uniform construction and verify its dependencies
 
 - [C027: Narrow case reduction on closed Scott codes](../research/claims/C027.md) (supported)
   - Owner: TLCA-24-programs
-  - Next: Check narrow code extraction and the dispatcher
+  - Next: Review the uniform construction and verify its dependencies
 
 - [C028: Structural enumeration reaches every raw term](../research/claims/C028.md) (supported)
   - Owner: TLCA-24-enumerate
-  - Next: Realize the decoding functions using C030
+  - Next: Review the uniform construction and verify its dependencies
 
 - [C029: Whole histories support a uniform closed assignment](../research/claims/C029.md) (supported)
   - Owner: TLCA-24-samples
-  - Next: Generate both streams by narrow-path programs
+  - Next: Review the uniform construction and verify its dependencies
 
 - [C030: Structural programs computing by narrow paths](../research/claims/C030.md) (supported)
   - Owner: TLCA-24-programs
-  - Next: Check narrow code extraction and the dispatcher
+  - Next: Review the uniform construction and verify its dependencies
 
 - [C031: Exact code generation for every paired sample](../research/claims/C031.md) (supported)
   - Owner: TLCA-24-stream
-  - Next: Implement the interpreter and dispatcher
+  - Next: Review the uniform construction and verify its dependencies
+
+- [C032: Narrow extraction of the literal instantiated tree](../research/claims/C032.md) (supported)
+  - Owner: TLCA-24-extract
+  - Next: Read independently and replay from a clean checkout
+
+- [C033: A single closed probe for every clean equation at a candidate](../research/claims/C033.md) (supported)
+  - Owner: TLCA-24-dispatch
+  - Next: Read independently and replay from a clean checkout
 
 ## Experiments
 
@@ -192,8 +200,8 @@ No records yet.
 
 - [Q003: Do finitely many candidate-dependent probes suffice?](../research/questions/Q003.md) (open)
   - Owner: TLCA-24-probes
-  - Next: Test finite arbitrary lists at arity two
+  - Next: Review the uniform construction and verify its dependencies
 
 - [Q004: Can recursive states realize all clean transitions at once?](../research/questions/Q004.md) (open)
   - Owner: TLCA-24-probes
-  - Next: Check the remaining infinite-order case
+  - Next: Review the uniform construction and verify its dependencies

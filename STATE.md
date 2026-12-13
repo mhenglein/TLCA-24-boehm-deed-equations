@@ -9,21 +9,12 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Uniform finite probes
 
-[A011](research/approaches/A011.md) asks [Q003](research/questions/Q003.md).
-The probes integrator owns these paths. Two independent readers explore
-positive and negative routes without edits. [C024](research/claims/C024.md) now excludes
-every finite list at I without a changed first entry and a nonabsorbing
-second entry of infinite order. [Q004](research/questions/Q004.md) explores
-the remaining possibility of recursive closed states. The gated
-checkout holds [C025](research/claims/C025.md) on commuting reductions
-through an administrative calculation. [C026](research/claims/C026.md)
-proves a conditional invariant for all finite reducts.
-[C029](research/claims/C029.md) checks whole histories and reduces a
-uniform probe to building the dispatcher for one listing. [C027](research/claims/C027.md) supplies Scott
-codes. [C028](research/claims/C028.md) covers all syntax trees.
-[C030](research/claims/C030.md) realizes this enumeration on narrow
-paths. [C031](research/claims/C031.md) filters the enumeration and generates
-the two exact sample codes. Extraction and dispatch remain.
+[A011](research/approaches/A011.md) has a checked positive construction
+on its working branch. [C033](research/claims/C033.md) uses one closed
+test chosen after the candidate and before every equation in the clean
+fragment. At arity two and above none can be omitted. The test at I
+must meet [C024](research/claims/C024.md). Independent review and a
+clean combined replay are pending.
 
 ## Effective comparison
 

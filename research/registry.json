@@ -800,7 +800,7 @@
       "status": "active",
       "path": "research/approaches/A011.md",
       "owner": "TLCA-24-probes",
-      "next_step": "Test finite arbitrary lists at arity two",
+      "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
         "C013",
         "C016",
@@ -816,7 +816,7 @@
       "status": "open",
       "path": "research/questions/Q003.md",
       "owner": "TLCA-24-probes",
-      "next_step": "Test finite arbitrary lists at arity two",
+      "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
         "A011"
       ],
@@ -829,7 +829,7 @@
       "status": "supported",
       "path": "research/claims/C024.md",
       "owner": "TLCA-24-probes",
-      "next_step": "Check the remaining infinite-order case",
+      "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
         "C006",
         "C013",
@@ -847,7 +847,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "TLCA-24-probes",
-      "next_step": "Check the remaining infinite-order case",
+      "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
         "Q003",
         "C021"
@@ -861,7 +861,7 @@
       "status": "supported",
       "path": "research/claims/C025.md",
       "owner": "TLCA-24-gated",
-      "next_step": "Test the projection theorem on the three recursive commands",
+      "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
         "Q004"
       ],
@@ -878,7 +878,7 @@
       "status": "supported",
       "path": "research/claims/C026.md",
       "owner": "TLCA-24-commands",
-      "next_step": "Realize Rules and Samples for all clean bodies",
+      "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
         "C025",
         "C015"
@@ -897,7 +897,7 @@
       "status": "supported",
       "path": "research/claims/C027.md",
       "owner": "TLCA-24-programs",
-      "next_step": "Check narrow code extraction and the dispatcher",
+      "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
         "C025"
       ],
@@ -913,7 +913,7 @@
       "status": "supported",
       "path": "research/claims/C028.md",
       "owner": "TLCA-24-enumerate",
-      "next_step": "Realize the decoding functions using C030",
+      "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
         "Q004"
       ],
@@ -929,7 +929,7 @@
       "status": "supported",
       "path": "research/claims/C029.md",
       "owner": "TLCA-24-samples",
-      "next_step": "Generate both streams by narrow-path programs",
+      "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
         "C026",
         "C015"
@@ -948,7 +948,7 @@
       "status": "supported",
       "path": "research/claims/C030.md",
       "owner": "TLCA-24-programs",
-      "next_step": "Check narrow code extraction and the dispatcher",
+      "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
         "C027",
         "C028"
@@ -967,7 +967,7 @@
       "status": "supported",
       "path": "research/claims/C031.md",
       "owner": "TLCA-24-stream",
-      "next_step": "Implement the interpreter and dispatcher",
+      "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
         "C029",
         "C030"
@@ -977,6 +977,42 @@
         "formal/FrontierResearch/Filter.lean",
         "formal/FrontierResearch/Emit.lean",
         "formal/FrontierResearch/Stream.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C032",
+      "title": "Narrow extraction of the literal instantiated tree",
+      "status": "supported",
+      "path": "research/claims/C032.md",
+      "owner": "TLCA-24-extract",
+      "next_step": "Read independently and replay from a clean checkout",
+      "depends_on": [
+        "C030"
+      ],
+      "evidence": [
+        "notes/2026-12-13-extract.md",
+        "formal/FrontierResearch/Extract.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C033",
+      "title": "A single closed probe for every clean equation at a candidate",
+      "status": "supported",
+      "path": "research/claims/C033.md",
+      "owner": "TLCA-24-dispatch",
+      "next_step": "Read independently and replay from a clean checkout",
+      "depends_on": [
+        "C024",
+        "C029",
+        "C031",
+        "C032"
+      ],
+      "evidence": [
+        "notes/2026-12-13-dispatch.md",
+        "formal/FrontierResearch/Dispatch.lean",
+        "formal/FrontierResearch/Singleton.lean"
       ],
       "reviews": []
     }
