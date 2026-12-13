@@ -1,4 +1,68 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "A001",
+      "title": "Read the first slot and vary the rest",
+      "status": "active",
+      "path": "research/approaches/A001.md",
+      "owner": "Codex TLCA-24-generic",
+      "next_step": "Check the reduction calculus",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C001",
+      "title": "Generic test at common arity",
+      "status": "conjectured",
+      "path": "research/claims/C001.md",
+      "owner": "Codex TLCA-24-generic",
+      "next_step": "Prove reabstraction",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C002",
+      "title": "Normalization and arity loss",
+      "status": "conjectured",
+      "path": "research/claims/C002.md",
+      "owner": "Codex TLCA-24-generic",
+      "next_step": "Check the unused binder",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C003",
+      "title": "Uniform closed joins",
+      "status": "conjectured",
+      "path": "research/claims/C003.md",
+      "owner": "Codex TLCA-24-generic",
+      "next_step": "Lift inert tests",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q001",
+      "title": "Closed tests without a bound",
+      "status": "open",
+      "path": "research/questions/Q001.md",
+      "owner": "Codex TLCA-24-generic",
+      "next_step": "Check omega incompleteness",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [],
+      "reviews": []
+    }
+  ]
 }
