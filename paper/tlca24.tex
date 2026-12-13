@@ -5,12 +5,12 @@
 \hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Sharp recovery and loss in deed equations}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink} TLCA 24 \quad The equational meaning of deeds}
-\fancyhead[R]{\small 13 December 2026 \quad v1.0.0}
+\fancyhead[R]{\small 13 December 2026 \quad v1.1.0}
 \fancyfoot[R]{\small\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
 \newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par}
-\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/10705fe292ecfd203896c37391405224468970a5/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/27c1b5c6c1685e0a78273d72af9b17590d51ed2c/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\bn}{\ne_{\beta}}
 \newcommand{\cl}{\mathcal{C}}
@@ -63,8 +63,8 @@ bounds suffice. A normal form need only exist. For $m\geq2$ they are optimal in 
 \text{None}&\text{One test with one free occurrence}
 \end{array}
 \]
-\textbf{Theorem 2 (all closed answers).} At fixed $m$, equality of $\enc$
-for any two equations forces equality of $\orig$ exactly when $m=1$.
+\textbf{Theorem 2 (all closed answers).} Over all beta normal inputs as
+above, equality of $\enc$ forces equality of $\orig$ exactly when $m=1$.
 For every $m\geq2$ and every equation $M(x)\beq N(x)$ with at most $x$
 free, there are $F,G,R$ using all $m$ prefix variables such that
 \[
@@ -74,16 +74,22 @@ free, there are $F,G,R$ using all $m$ prefix variables such that
  \text{ for some closed } X\}.
  \end{gathered}
 \]
-Here $\pair X=\la p.p\,I\,X$ and $I=\la x.x$. Applying the pair to $J$
-retrieves $X$. The inputs work for all marker lists at once. The common
-encoded set may depend on the submitted equation and the markers.
+Here $\pair X=\la p.p\,I\,X$, $I=\la x.x$, and $(\pair X)J\beq X$.
+The inputs work for all marker lists. The common set may depend on the equation.
+
+\textbf{Theorem 3 (eta-free inputs).} If all four inputs have no eta
+redexes, then $\enc(F,G)\subseteq\enc(U,W)$ implies
+$\orig(F,G)\subseteq\orig(U,W)$ at \emph{every} common arity $m\ge1$.
+In particular equality suffices. An eta redex is $\la z.P z$
+where $z$ is not free in $P$. See Appendices F--H.
 
 These are precise readings of
 \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
 using \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{Barendregt's Coda, p.~27}.
 The sheet allows arbitrary normal forms. Appendix A explains the boundaries.
 \note{Lean \quad \lean{Limits}{opposite}{42}, \lean{Limits}{noProjectionSolution}{48},
-\lean{Rows}{classification}{206}, \lean{Universal}{equation}{178}, \lean{Universal}{packInj}{197}.}
+\lean{Rows}{classification}{206}, \lean{Universal}{equation}{178}, \lean{Universal}{packInj}{197},
+\lean{Finite}{inclusion}{105}.}
 
 \newpage
 \normalsize
@@ -99,8 +105,8 @@ The finite separation theorem of B\"ohm, Dezani-Ciancaglini,
 Peretti and Ronchi Della Rocca gives common closed arguments $\vec U$
 sending each $c_i$ to $\pi_i$ by beta conversion
 (\href{https://www.cs.ru.nl/~henk/HB.Boehm.pdf#page=18}{Barendregt, Thm.~4.6}).
-Take $d=\la z.z\vec U$. Lean assumes the decoder law and verifies the
-projection instance. The existence result for general markers is external.
+Take $d=\la z.z\vec U$. Appendix G and Lean prove the required decoder
+law for all these markers by a direct construction.
 
 Use the table
 \[
@@ -249,22 +255,19 @@ $X K\beq H$ and $X J\beq \la z.H(z^+)$. For any test returning $X$ at slot one, 
 $B(H B)\beq B(H(B^+))$ by (1). For instance $\la z.X$ passes.
 But the fresh variable in the original equation cancels, contradicting (1).
 
-\textbf{Why the proof for entire sets needs a new idea.}
-One fixed tuple of closed abstractions separates every two distinct
-eta-free normal bodies. First expand every free variable $y$ to $y^+$,
-then tag its free occurrence as on page 2. The expansion alone has a
-normal form. In operator position consume the inserted lambda at the first
-argument. Elsewhere retain it. Induct on normal forms, keeping the head
-variable unchanged on an applied spine and processing every argument
-recursively, also under binders. Undo surviving expansions from the leaves
-out, contracting just $\la w.yw$ for distinct variables $w,y$. Once an
-original binder's body is restored it cannot have this shape. This gives
-a left inverse. Page 2 reflects equality through the last tagging step.
+\textbf{Why the whole set suffices.} The eta redex $b^+=\la w.bw$
+on page 3 is crucial. One can already distinguish any two distinct
+eta-free normal bodies on a fixed tuple of closed abstractions. Expand
+each free $y$ to $y^+$, reducing at its first argument where applied,
+then tag as on page 2. Undo surviving expansions from the leaves out.
+Once its body is restored, no original lambda can have the shape
+$\la w.yw$ with $y\ne w$. This gives a left inverse. But merely
+distinguishing terms can make \emph{both} equations false.
 
-Thus two distinct eta-free right sides cannot agree on all tuples of
-abstractions, as required by the lambda case on page 3. But two
-\emph{equations} can both fail on the separating tuple. Whether equal
-entire closed sets still allow loss for eta-free inputs remains open here.
+Instead, keep all four bodies together and record which open instances
+agree. Appendices F--H reproduce exactly those agreements at a closed
+tuple. In the example above, a probe reproducing the failure must
+change the first entry. Theorem 3 gives no decision procedure.
 \note{Lean \quad \lean{Optimal}{oneBit}{19}, \lean{Optimal}{optimal}{77}, \lean{Slice}{failure}{22},
 \lean{Eta}{expand}{48}, \lean{Eta}{separate}{79}, \lean{Eta}{obstruction}{96}, \lean{Eta}{collision}{104}.}
 
@@ -587,4 +590,182 @@ Thus no step exposes a bare free $y$ in argument position.
 \note{Lean \quad \lean{Plotkin}{unroll}{91}, \lean{Trace}{unfoldFire}{27},
 \lean{Trace}{coreStep}{63}, \lean{Trace}{Flight.hit}{269},
 \lean{Trace}{Protected.inst}{337}.}
+\newpage
+\normalsize
+\sect{Appendix F. A finite list of answers}
+
+\textbf{Lemma (closing a finite family).} Let $P_1,\ldots,P_r$ be beta
+normal forms of shape $y\,T_1\cdots T_s$ ($s\ge0$, $y$ a variable)
+with no eta redexes. Given any simultaneous substitution $\sigma$, there is a
+substitution $\tau$ of closed terms for those variables such that
+\[
+ P_i[\sigma]\beq P_j[\sigma]\quad\Longleftrightarrow\quad
+ P_i[\tau]\beq P_j[\tau]\qquad(1\le i,j\le r).
+\]
+The values of $\sigma$ may be open or divergent.
+
+\textbf{Application at arity two.} Suppose $F X\beq G X$ but
+$U X\bn W X$. Apply the lemma to the four bodies with $a:=X$ and $b:=y$
+fresh. Removing the common residual binder preserves and reflects beta
+equality by confluence. Thus the first two instances agree and the last
+two differ. The lemma gives a closed pair $A,B$ with exactly that pattern.
+Use $S=\la z.(\la p.p\,A\,B)(d\,z)$ from page 2. This closed $S$ belongs
+to $\enc(F,G)$ and lies outside $\enc(U,W)$.
+
+For any $m\ge1$ use $m-1$ distinct fresh variables in the remaining
+slots and the corresponding table. This proves Theorem 3 by contraposition. The same
+probe reproduces all pairwise answers for any given finite list. It may
+depend on that list and on $X$. Nothing requires $A\beq X$.
+
+\textbf{Example.} Compare $b\,a=b\,I$ and $b\,a\,I=b\,I\,I$ under
+$\la ab$. The first encoded set lies in the second by congruence. The
+inclusion is strict. Take $A=J$, $B=I$. The first test compares $J$ to
+$I$, while the second compares $J I$ to $I I$, both equal to $I$.
+For both originals the candidate $X=I$ works.
+
+\textbf{Proof plan.} Record the value of each independent neutral
+subexpression by a label. A table says what label an application should
+return. Its arguments can themselves be functions, for example
+$\la z.a\,(z\,z)$. To recognize those arguments we first build a
+classifier which works with two extra names (Appendix G). Then we give
+closed meanings to the labels and verify every recorded application
+(Appendix H). Recognizing arguments must avoid assuming the very table
+equations we are trying to prove.
+
+\textbf{A table entry with a binder.} Let $a$ have value $I$ and $b$
+have value $y$ fresh. The term $a\,(\la z.b\,(z\,z))$ has value
+$\la z.y\,(z\,z)$. Give these three values labels $i,j,\ell$.
+The instruction for $i$ at $\la z.j\,(z\,z)$ should return $\ell$.
+The inner occurrence of $j$ must wait for a local $z$. On opening it
+with a spare name $u$, its argument $u\,u$ cannot be a recorded key,
+since it contains a free spare. This is what lets us inspect the lambda.
+
+\note{Lean \quad \lean{Finite}{finite}{23}, \lean{Finite}{oneProbe}{40},
+\lean{Finite}{profile}{59}, \lean{Finite}{binary}{92},\\
+\lean{Finite}{normalizedRecovery}{115}, \lean{Boundary}{strict}{10},
+\lean{Boundary}{mustMove}{49}.}
+
+\newpage
+\small
+\sect{Appendix G. How to recognize an argument}
+
+Use a finite alphabet of labels including two extra names $u,v$. Let
+$D_i$ be a closed term that stores its label $i$ as a projection tag, then
+stores $k+1$ arguments and gives the result to the next argument. More
+precisely start with $s=\pi_i$ and put
+\[
+ L_0(s)=\la c.c\,s,\qquad L_{j+1}(s)=\la x.L_j(\sh{s,x}),
+ \qquad D_i=L_{k+1}(\pi_i),\quad \sh{s,x}=\la p.p\,s\,x.
+\]
+Binders are fresh. Call these terms passive. A term can \emph{present}
+syntax as follows, allowing beta conversion of the presenting terms.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item $X$ presents label $i$ if $X D_j\beq D_i D_j$ for $j=u,v$.
+\item $X Y$ presents an application if the parts present its parts. When
+the operator is a label $i$, require $X Y\beq D_i Y$ as well.
+\item $X$ presents $\la z.P$ if $X D_j$ presents $P[z:=j]$ for both names.
+\end{itemize}
+\textbf{Claim.} On beta normal, eta-free syntax of bounded depth with
+free names in this alphabet, a closed classifier can return any prescribed
+closed output for each syntax, on \emph{all} its presentations. Take
+$k$ sufficiently large as below.
+
+\textbf{Opening.} Applying to $D_j$ opens a lambda or appends $j$ to
+a neutral term. This preserves presentations by definition. The two
+resulting syntaxes determine the original. For two lambdas the two
+renamings are jointly injective, including under binders. The removed
+index gets the pair $(u,v)$, every old free name $i$ gets $(i,i)$, and
+inner binders stay fixed. For two neutral terms strip the last argument.
+In the mixed case joint injectivity would force the lambda to be exactly
+$\la z.P z$ for the other term $P$, with $z$ fresh. This is excluded.
+Renaming free names preserves eta-freeness because inner bound occurrences
+are unchanged.
+
+\textbf{Reading a neutral term.} Let the head have $p\le k$ arguments.
+Append $D_u$ so even a bare label acts passively. Give $k+1$ more
+arguments, controls indexed $k,k-1,\ldots,0$. The first $k-p$ are stored.
+Control $p$ receives the stack. It drops the $k-p$ padding cells and
+the extra name by first projections, processes the stack of tag and
+$p$ children, and ignores the last $p$ controls. Each operation uses
+only projections and constant functions. To combine two classifiers let
+the first output a classifier for the second. This realizes arbitrary
+outputs on pairs, hence on the stack and on the two openings.
+
+\textbf{Induction.} Depth counts applications and lambdas on a longest
+path. Rank counts only lambdas and descents into arguments. At rank
+zero read a bare label. For positive rank bound $h$ and depth bound $b$,
+open $b$ times. This gives neutral terms of depth at most $2b$ and rank
+at most $h$. Each child has rank at most $h-1$. Recurse, then combine
+the outputs as above. Thus $k=b\,2^h$ suffices. Closed markers present
+themselves, since under successive openings only passive names occur.
+Assigning the corresponding projections proves the decoder law.
+
+\note{Lean \quad \lean{Observer}{inspect}{98}, \lean{Inspect}{combine}{24},
+\lean{Inspect}{neutralSort}{171}, \lean{Opening}{recoverProbes}{123},
+\lean{Discriminate}{discriminate}{85}, \lean{Decoder}{decoder}{144}.}
+
+\newpage
+\small
+\sect{Appendix H. The closed substitution}
+
+\textbf{Make a finite table.} Number the beta classes of terms injectively
+and choose representatives $V_i$. This uses only countability and choice.
+It does not decide conversion. Call the variables bound inside each $P_i$
+local. Replace each free parameter by the label for its value under
+$\sigma$. Keep local variables and lambdas. Process applications from
+the leaves out. Whenever the operator has become a single label $i$ and
+the argument $t$ uses no surrounding local variable, record
+\[
+ (i,t)\longmapsto j,\qquad j=\text{number of the class of } V_i\,(t[V]).
+\]
+Replace the application by $j$. In $t[V]$ substitute the representatives
+for the labels, avoiding capture. Drop unused surrounding binders when
+recording $t$. Identical keys give identical outputs.
+
+Each replacement preserves the value up to beta when labels denote $V_i$.
+Each preserves beta normality and all occurrences of surrounding local
+variables. Only a literal local can become that same local. Thus if a
+translated binder ends in an application to its own variable, it did
+before translation and the operator still contains that variable. This
+proves eta-freeness. In every recorded argument, each label that is applied
+has a first argument containing a surrounding local. Otherwise that
+application would have been replaced. In particular every whole $P_i$,
+having a variable head and no surrounding locals, becomes a single label.
+This is the label of its value under $\sigma$.
+
+\textbf{Implement the table.} Use $n$ labels covering this finite
+construction, plus $u,v$. Choose the capacity in Appendix G for all
+argument templates and both spare names. For each $i$ take a classifier
+$c_i$ returning projection $j$ out of $n+1$ choices for a recorded key
+$(i,t)$, and the last projection otherwise. In particular it takes the
+last option on syntax containing $u$ or $v$ free. With $\pi_j$ now the
+$j$th of $n$ projections put
+\[
+\begin{aligned}
+ B_i&=\la z x.c_i\,x\,(z\,\pi_1\,z)\cdots(z\,\pi_n\,z)\,(D_i\,x),\\
+ Z&=\la p.p\,B_1\cdots B_n,\qquad S_i=B_i Z.
+\end{aligned}
+\]
+These are finite closed terms, and $Z\,\pi_j\,Z\beq S_j$.
+
+\textbf{Why the calls are justified.} Each spare presents itself. Hence
+$S_i$ acts passively on both spares and presents $i$. In a template
+substitute states for labels and either spare for each surrounding
+local. Induct on the syntax to show the result presents the corresponding
+syntax with locals renamed to those spare names. At a lambda use both
+openings. At an application both children already have presentations.
+If the operator is an active label, the argument contains a local,
+so its renamed syntax contains a spare. The classifier on this smaller
+argument therefore selects the passive option. This proves the remaining
+application condition without using any table equation.
+
+Consequently $S_i(t[S])\beq S_j$ for every recorded key. A classifier
+on bare labels distinguishes the states. Replace each free parameter
+by its state. Repeating the translation with $S$ in place of $V$ now
+gives exactly the same final labels. Distinct states are beta unequal,
+proving the lemma.
+
+\note{Lean \quad \lean{Labels}{names}{51}, \lean{Collapse}{translate}{155},
+\lean{Collapse}{collapse}{177}, \lean{Decoder}{display}{59}, \lean{Machine}{jump}{56},
+\lean{Machine}{realize}{81}.}
 \end{document}
