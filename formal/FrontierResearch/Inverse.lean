@@ -94,4 +94,80 @@ theorem readoutReflectsMarkers {m c p q} (hp : Input m p) (hq : Input m q)
   obtain ⟨d,_,r⟩ := Observe.decoder hc
   exact readoutReflects hp hq r h
 
+/-!
+Padding and arity collisions.  A short marker family is the suffix of the
+long family, because the de Bruijn index zero is the innermost, last source
+argument.  The direct equality below is useful independently of conversion.
+-/
+def shortMarkers (k : Nat) (c : Env) : Env := fun i => c (i+k)
+
+theorem normalizedPadding {k c p} :
+    normalized (shortMarkers k c) p =
+      normalized c (ren (fun i => i+k) p) := by
+  unfold normalized shortMarkers tapped
+  rw [subRen]
+
+theorem paddedInput {m k p} (hp : Input m p) :
+    Input (m+k) (ren (fun i => i+k) p) := by
+  refine ⟨scopeRen hp.1 (fun i hi => by omega),
+    renHead hp.2.1 _, renNormal hp.2.2 _⟩
+
+theorem paddedCode {m k c p} (hc : Markers (m+k) c)
+    (hp : Input m p) :
+    code m (shortMarkers k c) (wrap m p) ≈β
+      code (m+k) c (wrap (m+k) (ren (fun i => i+k) p)) := by
+  have hs : Markers m (shortMarkers k c) := by
+    refine ⟨fun i hi => hc.closed (i+k) (by omega),
+      fun i hi => hc.nf (i+k) (by omega),
+      fun i hi => hc.eta (i+k) (by omega), ?_⟩
+    intro i j hi hj e
+    exact Nat.add_right_cancel (hc.distinct (i+k) (j+k) (by omega) (by omega) e)
+  have hshort := (normalize hp hs).1
+  have hlong := (normalize (paddedInput hp) hc).1
+  rw [normalizedPadding] at hshort
+  exact hshort.trans (hlong.symm)
+
+theorem paddedCode_iff {m k c p q} (hc : Markers (m+k) c)
+    (hp : Input m p) (hq : Input (m+k) q) :
+    code m (shortMarkers k c) (wrap m p) ≈β
+      code (m+k) c (wrap (m+k) q) ↔
+      q = ren (fun i => i+k) p := by
+  constructor
+  · intro h
+    have hpad := paddedInput (k:=k) hp
+    have e : code (m+k) c (wrap (m+k) (ren (fun i => i+k) p)) ≈β
+        code (m+k) c (wrap (m+k) q) :=
+      (paddedCode hc hp).symm.trans h
+    have eq : ren (fun i => i+k) p = q := injective hpad hq hc e
+    exact eq.symm
+  · intro h
+    subst q
+    exact paddedCode hc hp
+
+theorem paddedNoLow {k p i} (hi : i < k) :
+    ¬ Universal.Occurs i (ren (fun j => j+k) p) := by
+  intro h
+  obtain ⟨j,_,e⟩ := Observe.occPre h
+  omega
+
+theorem paddedNoFinal {k p} (hk : 0 < k) :
+    ¬ Universal.Occurs 0 (ren (fun j => j+k) p) :=
+  paddedNoLow (i:=0) hk
+
+theorem longerFinalUnused {m k c p q} (hk : 0 < k)
+    (hc : Markers (m+k) c) (hp : Input m p) (hq : Input (m+k) q)
+    (h : code m (shortMarkers k c) (wrap m p) ≈β
+      code (m+k) c (wrap (m+k) q)) :
+    ¬ Universal.Occurs 0 q := by
+  rw [paddedCode_iff hc hp hq] at h
+  subst q
+  exact paddedNoFinal hk
+
+theorem paddedFinalUnused {k p} (hk : 0 < k) :
+    ¬ Universal.Occurs 0 (ren (fun j => j+k) p) :=
+  paddedNoFinal hk
+
+theorem zeroArityPadding {p} (hp : Input 0 p) : False :=
+  noZero hp
+
 end FrontierResearch
