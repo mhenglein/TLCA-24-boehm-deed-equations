@@ -8,4 +8,4 @@ import FrontierResearch.Translator
 import FrontierResearch.ProbeValue
 import FrontierResearch.OpenInputs.Hidden
 import FrontierResearch.BetaEta.Variant
-import FrontierResearch.FiniteMember.Answer
+import FrontierResearch.DeedProbe.Pair

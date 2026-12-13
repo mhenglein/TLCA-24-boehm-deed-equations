@@ -70,6 +70,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [A017: Reproduce closed probe readings with deeds](../research/approaches/A017.md) (active)
+  - Owner: TLCA-24-deed-probes
+  - Next: Prove the common argument list works at arbitrary marker shapes
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -283,3 +287,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q005: Must a sufficient finite family at I contain a sufficient member?](../research/questions/Q005.md) (resolved)
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
+
+- [Q006: Must a sufficient finite family of deed probes at I contain a sufficient member?](../research/questions/Q006.md) (open)
+  - Owner: TLCA-24-deed-probes
+  - Next: Prove the common argument list works at arbitrary marker shapes

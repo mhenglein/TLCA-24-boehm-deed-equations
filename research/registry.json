@@ -1528,6 +1528,38 @@
       "reviews": [
         "reviews/finite-member.md"
       ]
+    },
+    {
+      "id": "A017",
+      "title": "Reproduce closed probe readings with deeds",
+      "status": "active",
+      "path": "research/approaches/A017.md",
+      "owner": "TLCA-24-deed-probes",
+      "next_step": "Prove the common argument list works at arbitrary marker shapes",
+      "depends_on": [
+        "C045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DeedProbe/Wrap.lean",
+        "formal/FrontierResearch/DeedProbe/Pair.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q006",
+      "title": "Must a sufficient finite family of deed probes at I contain a sufficient member?",
+      "status": "open",
+      "path": "research/questions/Q006.md",
+      "owner": "TLCA-24-deed-probes",
+      "next_step": "Prove the common argument list works at arbitrary marker shapes",
+      "depends_on": [
+        "A017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DeedProbe/Wrap.lean",
+        "formal/FrontierResearch/DeedProbe/Pair.lean"
+      ],
+      "reviews": []
     }
   ]
 }

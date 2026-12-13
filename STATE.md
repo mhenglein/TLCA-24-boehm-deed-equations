@@ -7,6 +7,14 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
+## Deed probes at the identity
+
+[Issue 68](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/68) · TLCA-24-deed-probes ·
+[A017](research/approaches/A017.md) · [Q006](research/questions/Q006.md).
+The two binary projections admit a pair of η-free deeds with sufficient
+joint answers and insufficient singletons. The general marker case
+requires a common list of arguments returning I.
+
 ## Two probes at the identity
 
 [Q005](research/questions/Q005.md) has a negative answer for every common

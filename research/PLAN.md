@@ -56,6 +56,14 @@ The [paper](../output/pdf/tlca24.pdf#page=31) gives the construction
 and the four possible answer vectors. Preserve both negative controls
 when changing the definition of sufficiency.
 
+## Restrict the probes to deeds
+
+[A017](approaches/A017.md) starts with the two projections at arity two.
+Construct η-free deeds that reproduce the two closed probes on the
+markers. Test the common argument list at arbitrary marker widths
+before extending the result to all admissible lists. Update the article,
+PDF, ZIP and independent review together.
+
 ## Current result
 
 [A013](approaches/A013.md) gives necessary and sufficient conditions
