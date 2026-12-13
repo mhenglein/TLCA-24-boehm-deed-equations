@@ -55,7 +55,7 @@ theorem mustMove :
   obtain ⟨p,q,x,a,b,e,f,hx,fails,agree⟩ := Slice.failure
   refine ⟨p,q,x,⟨a,e⟩,⟨b,f⟩,hx,fails,?_⟩
   intro c hc
-  obtain ⟨s,cs,r,_⟩ := four hc (p:=p) (q:=q) (u:=p) (w:=p) ⟨a,e⟩ ⟨b,f⟩ ⟨a,e⟩ ⟨a,e⟩ x
+  obtain ⟨s,cs,r,_⟩ := four hc (p:=p) (q:=q) (u:=p) (w:=p) ⟨a,bodies e⟩ ⟨b,bodies f⟩ ⟨a,bodies e⟩ ⟨a,bodies e⟩ x
   exact ⟨(agree c hc).1,⟨s,cs,fun k => fails (r.mp ((codes hc a b s).mpr k))⟩,
     fun _ h z y => z ((agree c hc).2 _ h y)⟩
 

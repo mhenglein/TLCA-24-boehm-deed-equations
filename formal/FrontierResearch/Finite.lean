@@ -52,27 +52,35 @@ theorem bodies {n p} (h : EtaFree (wrap n p)) : EtaFree p := by
   | zero => exact h
   | succ n ih => exact ih h.1
 
+/-- Strip the entire prefix before testing eta-freedom. -/
+def CleanBody (m : Nat) (p : T) := Input m p ∧ EtaFree p
+
 def CleanInput (m : Nat) (p : T) := Input m p ∧ EtaFree (wrap m p)
+
+theorem CleanInput.body {m p} (h : CleanInput m p) : CleanBody m p :=
+  ⟨h.1,bodies h.2⟩
+
+theorem prefixOnly : CleanBody 2 (ap (v 1) (v 0)) ∧ ¬ CleanInput 2 (ap (v 1) (v 0)) := by
+  refine ⟨by simp [CleanBody,Input,Neutral,Head],fun h => h.2.1.2 (v 0) rfl⟩
 
 /-- All pairwise original answers at x are reproduced simultaneously
 by a closed probe depending on this finite family and x. -/
 theorem profile {n c} (hc : Markers (n+1) c) (ts : List T)
-    (good : ∀ t ∈ ts, CleanInput (n+1) t) (x : T) :
+    (good : ∀ t ∈ ts, CleanBody (n+1) t) (x : T) :
     ∃ s, Closed s ∧ ∀ p ∈ ts, ∀ q ∈ ts,
       (Rows.Enc (n+1) c p q s ↔ Solves (wrap (n+1) p) (wrap (n+1) q) x) := by
-  obtain ⟨s,cs,e⟩ := oneProbe hc ts (fun t ht =>
-    ⟨(good t ht).1,bodies (good t ht).2⟩) (row n x)
+  obtain ⟨s,cs,e⟩ := oneProbe hc ts good (row n x)
   refine ⟨s,cs,?_⟩
   intro p hp q hq
   exact (e p hp q hq).trans ((changeSides (residual ..) (residual ..)).trans (wrap_iff ..)).symm
 
 theorem four {n c p q u w} (hc : Markers (n+1) c)
-    (hp : CleanInput (n+1) p) (hq : CleanInput (n+1) q)
-    (hu : CleanInput (n+1) u) (hw : CleanInput (n+1) w) (x : T) :
+    (hp : CleanBody (n+1) p) (hq : CleanBody (n+1) q)
+    (hu : CleanBody (n+1) u) (hw : CleanBody (n+1) w) (x : T) :
     ∃ s, Closed s ∧
       (Rows.Enc (n+1) c p q s ↔ Solves (wrap (n+1) p) (wrap (n+1) q) x) ∧
       (Rows.Enc (n+1) c u w s ↔ Solves (wrap (n+1) u) (wrap (n+1) w) x) := by
-  have all : ∀ t ∈ [p,q,u,w], CleanInput (n+1) t := by
+  have all : ∀ t ∈ [p,q,u,w], CleanBody (n+1) t := by
     simp only [List.mem_cons,List.not_mem_nil,or_false]
     rintro _ (rfl|rfl|rfl|rfl) <;> assumption
   obtain ⟨s,cs,r⟩ := profile hc _ all x
@@ -85,7 +93,7 @@ theorem recovery {n c p q u w} (hc : Markers (n+1) c)
     (h : ∀ s, Closed s → (Rows.Enc (n+1) c p q s ↔ Rows.Enc (n+1) c u w s))
     (x : T) : Solves (wrap (n+1) p) (wrap (n+1) q) x ↔
       Solves (wrap (n+1) u) (wrap (n+1) w) x := by
-  obtain ⟨s,cs,l,r⟩ := four hc hp hq hu hw x
+  obtain ⟨s,cs,l,r⟩ := four hc hp.body hq.body hu.body hw.body x
   exact l.symm.trans ((h s cs).trans r)
 
 /-- The binary instance, with arbitrary shared admissible markers. -/
@@ -102,15 +110,24 @@ theorem codes {m c p q} (hc : Markers m c) (hp : Input m p) (hq : Input m q) (s)
 
 /-- Even inclusion of the closed normalized solution sets suffices
 for inclusion of the originals, for every candidate x. -/
-theorem inclusion {n c p q u w} (hc : Markers (n+1) c)
-    (hp : CleanInput (n+1) p) (hq : CleanInput (n+1) q)
-    (hu : CleanInput (n+1) u) (hw : CleanInput (n+1) w)
+theorem bodyInclusion {n c p q u w} (hc : Markers (n+1) c)
+    (hp : CleanBody (n+1) p) (hq : CleanBody (n+1) q)
+    (hu : CleanBody (n+1) u) (hw : CleanBody (n+1) w)
     (h : ∀ s, Closed s → Solves (normalized c p) (normalized c q) s →
       Solves (normalized c u) (normalized c w) s)
     (x : T) (e : Solves (wrap (n+1) p) (wrap (n+1) q) x) :
     Solves (wrap (n+1) u) (wrap (n+1) w) x := by
   obtain ⟨s,cs,l,r⟩ := four hc hp hq hu hw x
   exact r.mp ((codes hc hu.1 hw.1 _).mpr (h s cs ((codes hc hp.1 hq.1 _).mp (l.mpr e))))
+
+theorem inclusion {n c p q u w} (hc : Markers (n+1) c)
+    (hp : CleanInput (n+1) p) (hq : CleanInput (n+1) q)
+    (hu : CleanInput (n+1) u) (hw : CleanInput (n+1) w)
+    (h : ∀ s, Closed s → Solves (normalized c p) (normalized c q) s →
+      Solves (normalized c u) (normalized c w) s)
+    (x : T) (e : Solves (wrap (n+1) p) (wrap (n+1) q) x) :
+    Solves (wrap (n+1) u) (wrap (n+1) w) x :=
+  bodyInclusion hc hp.body hq.body hu.body hw.body h x e
 
 theorem normalizedRecovery {n c p q u w} (hc : Markers (n+1) c)
     (hp : CleanInput (n+1) p) (hq : CleanInput (n+1) q)

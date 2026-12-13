@@ -11,11 +11,11 @@ namespace FrontierResearch.Universal
 open T Plotkin Rows Trace
 local infixl:72 " ⬝ " => T.ap
 
-/-- Insert the same neutral operator before every application, including under binders. -/
+/-- Guard both children. The final argument is always an application, even under binders. -/
 def compile (d : T) : T → T
   | v i => v i
   | lam p => lam (compile (wk d) p)
-  | ap f a => d ⬝ compile d f ⬝ compile d a
+  | ap f a => d ⬝ compile d f ⬝ (d ⬝ compile d a)
 
 theorem compiled {m d t} (hd : Input m d) (ht : Scope m t) :
     Scope m (compile d t) ∧ Normal (compile d t) := by
@@ -27,7 +27,7 @@ theorem compiled {m d t} (hd : Input m d) (ht : Scope m t) :
   | ap _ _ f a =>
     obtain ⟨i,j⟩ := f hd ht.1
     obtain ⟨u,w⟩ := a hd ht.2
-    exact ⟨⟨⟨hd.1,i⟩,u⟩,by simp [Head],⟨hd.2.1,hd.2.2,j⟩,w⟩
+    exact ⟨⟨⟨hd.1,i⟩,hd.1,u⟩,by simp [Head],⟨hd.2.1,hd.2.2,j⟩,hd.2.1,hd.2.2,w⟩
 
 theorem runCompile {d} {s : Env} (e : sub s d ≈β ident) (t) :
     sub s (compile d t) ≈β sub s t := by
@@ -38,7 +38,7 @@ theorem runCompile {d} {s : Env} (e : sub s d ≈β ident) (t) :
     apply ih
     rw [throughWk]
     exact e.map (ren Nat.succ) (fun j => j.rename _)
-  | ap _ _ f a => exact ((e.app (f e)).trans (identity _)).app (a e)
+  | ap _ _ f a => exact ((e.app (f e)).trans (identity _)).app ((e.app (a e)).trans (identity _))
 
 def pack (x : T) := pair ident x
 def data (a : T) := a ⬝ second

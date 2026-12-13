@@ -1,4 +1,5 @@
 import FrontierResearch.Rows
+import FrontierResearch.OneEta
 
 namespace FrontierResearch.Universal
 open T Plotkin Rows
@@ -153,11 +154,27 @@ theorem deedRow {m p q c s} (hp : Input m p) (hq : Input m q) (hc : Markers m c)
   (changeSides ((normalize hp hc).1.app (.refl s)) ((normalize hq hc).1.app (.refl s))).symm.trans
     (encoded hp hq (fun _ _ => .refl _))
 
+theorem countSpine (n) : etaCount (spine n) = 0 := by
+  have aux (k t) : etaCount (feed k t v) = etaCount t := by
+    induction k generalizing t with
+    | zero => rfl
+    | succ k ih => simp [ih]
+  exact aux n (v n)
+
+theorem single (n f g h) : SingleExpansion (n+2)
+    (left n f h) (right n g h (v n)) (right n g h (eta (v n))) := by
+  have closedField : etaCount (pack (data (v (n+1)))) = 0 := rfl
+  have noRoot (a t b) : rootEta (body n a t h b) = 0 := rfl
+  unfold SingleExpansion left right
+  rw [countWrap (noRoot ..), countWrap (noRoot ..), countWrap (noRoot ..)]
+  simp [body, countSpine, closedField, show etaCount (data (v (n+1))) = 0 from rfl]
+
 /-- For arbitrary closed programs f g the first original set is exactly the
 packed solutions of f x = g x. The second is empty, even on open arguments.
 The same three full inputs work for all admissible marker lists. -/
 theorem universal {f g} (hf : Closed f) (hg : Closed g) (n) :
     ∃ p q r, Full (n+2) p ∧ Full (n+2) q ∧ Full (n+2) r ∧
+      SingleExpansion (n+2) p q r ∧
       (∀ c, Markers (n+2) c →
         Deed (normalized c p) ∧ Deed (normalized c q) ∧ Deed (normalized c r) ∧
         ∀ s, Closed s → (Solves (normalized c p) (normalized c q) s ↔
@@ -167,7 +184,7 @@ theorem universal {f g} (hf : Closed f) (hg : Closed g) (n) :
   obtain ⟨_,_,_,hs,hn,hb,all⟩ := Programs.enumeration
   obtain ⟨h,hh,ok,bad⟩ := witness hs hn hb all
   obtain ⟨a,b,d⟩ := fullInputs hf hg hh n
-  refine ⟨_,_,_,a,b,d,?_,original hf hg hh bad⟩
+  refine ⟨_,_,_,a,b,d,single ..,?_,original hf hg hh bad⟩
   intro c hc
   refine ⟨(normalize a.1 hc).2,(normalize b.1 hc).2,(normalize d.1 hc).2,?_⟩
   intro s ht
@@ -177,6 +194,7 @@ theorem universal {f g} (hf : Closed f) (hg : Closed g) (n) :
 /-- M,N may contain one free variable and any redexes. -/
 theorem equation {m k} (hm : Scope 1 m) (hk : Scope 1 k) (n) :
     ∃ p q r, Full (n+2) p ∧ Full (n+2) q ∧ Full (n+2) r ∧
+      SingleExpansion (n+2) p q r ∧
       (∀ c, Markers (n+2) c → ∀ s, Closed s →
         (Solves (normalized c p) (normalized c q) s ↔ Solves (normalized c p) (normalized c r) s)) ∧
       (∀ x, Solves (wrap (n+2) p) (wrap (n+2) q) (pack x) ↔
@@ -184,9 +202,9 @@ theorem equation {m k} (hm : Scope 1 m) (hk : Scope 1 k) (n) :
       (∀ a, Closed a → (Solves (wrap (n+2) p) (wrap (n+2) q) a ↔
         ∃ x, Closed x ∧ sub (one x) m ≈β sub (one x) k ∧ a ≈β pack x)) ∧
       (∀ a, ¬ Solves (wrap (n+2) p) (wrap (n+2) r) a) := by
-  obtain ⟨p,q,r,hp,hq,hr,e,j⟩ := universal (f:=lam m) (g:=lam k) hm hk n
+  obtain ⟨p,q,r,hp,hq,hr,singleton,e,j⟩ := universal (f:=lam m) (g:=lam k) hm hk n
   have eq (x) := changeSides (Par.beta (idle m) (idle x)).conv (Par.beta (idle k) (idle x)).conv
-  refine ⟨p,q,r,hp,hq,hr,fun c hc => (e c hc).2.2.2,
+  refine ⟨p,q,r,hp,hq,hr,singleton,fun c hc => (e c hc).2.2.2,
     fun x => (j _).1.trans ((packIff ..).trans (eq x)),?_,fun a => (j a).2⟩
   intro a ha
   exact ((j _).1.trans (exactImage ha)).trans
