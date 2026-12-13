@@ -60,7 +60,7 @@ prove the underlying lemma. [Probe.translation](formal/FrontierResearch/Translat
 is the exact statement.
 
 An exact probe may have to [change the first entry](formal/FrontierResearch/Boundary.lean#L49).
-At the identity, [Appendix P](output/pdf/tlca24.pdf#page=22) also shows
+At the identity, [Appendix P](output/pdf/tlca24.pdf#page=23) also shows
 why closed normal forms in the second slot cannot suffice.
 
 ## How many fixed tests?

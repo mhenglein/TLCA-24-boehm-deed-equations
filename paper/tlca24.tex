@@ -1015,7 +1015,10 @@ $\tau$ in scope and every body $P$,
  P[e\circ\tau]\beq e(P[\tau]). \tag{3}
 \]
 In particular $e(s)e(t)\beq e(s\,t)$. The argument of $U$ is an
-ordinary abstraction. There is no quotation of its input.
+ordinary closed abstraction. There is no quotation of its input.
+For \emph{any} closed $U$, $e(t)$ is closed on this scope and
+$t\beq s$ implies $e(t)\beq e(s)$ by congruence alone. Only reflection
+and (3) require the construction.
 
 \textbf{First fix a finite row.} Extend a finite assignment $\sigma$
 in scope by $I$ elsewhere. We will build a closed $U_\sigma$ with
@@ -1034,8 +1037,11 @@ a combinator by $K$, and from an application by applying $\mathsf S$
 to the two abstractions. Each rule gives the actual lambda by beta.
 This works also when $n=0$ and for divergent terms.
 
-Write $b_i$ for such a tree for $\tau_i$, with leaves now variables
-for the corresponding entries, so $b_i[\sigma]\beq\tau_i$.
+Use fresh parameter names $z_1,\ldots,z_{n+3}$ for the row entries.
+For example $\sigma(z_1)=I$ and $\sigma(z_{j+3})=y_j$.
+Write $b_i$ for the tree of $\tau_i$ with these names as leaves.
+Then $b_i[\sigma]\beq\tau_i$, hence $e(b_i[\sigma])\beq e(\tau_i)$.
+The $z$'s disappear before $e$ is applied. Its scope still has size $n$.
 Each $b_i$ and also $P[b]$ is a body. Variable heads stay variable
 heads. A replacement cannot supply a fresh bound variable as a last
 argument. If the last argument is that variable, its occurrence in
@@ -1120,7 +1126,7 @@ $(0,h,I)$, $G_i$ with $(i,I,I)$, and $F_i(x,z)$ with $(i,x,z)$.
 Write $H_i(x)=F_i(x,G_i)$ and $S(p)=W(H_0(A(p)))$.
 
 For a list of data pairs $a_i,b_i$ require the following paths.
-Each opens the head once, then uses only narrow steps, for arbitrary
+Each opens $Z$ once, then uses only narrow steps, for arbitrary
 arguments. We supply that program in Appendix O.
 \[
 \begin{aligned}
@@ -1130,8 +1136,10 @@ arguments. We supply that program in Appendix O.
 \end{aligned} \tag{4}
 \]
 Then $H_i(a_i)$ by $G_i$ and $H_i(b_i)$ by $F_i$ both reach
-$F_i(a_i,J(H_{i+1}(b_i),G_i))$. Equality at $i+1$ for any pair
-propagates to $i$ by expanding both $F_i$'s. Thus $H_0(a_i)\beq H_0(b_i)$.
+$F_i(a_i,J(H_{i+1}(b_i),G_i))$. If $H_{j+1}(u)\beq H_{j+1}(v)$,
+expanding $F_j$ on each side gives $H_j(u)\beq H_j(v)$ by congruence.
+Apply this implication $i$ times with $u=a_i,v=b_i$, from $j=i-1$
+down to zero. For $i=0$ the direct join suffices. Thus $H_0(a_i)\beq H_0(b_i)$.
 
 \textbf{Reading the records.} Use values as in Appendix H, syntax over
 local variables and labels naming beta classes. Write $x*y$ for literal
@@ -1143,7 +1151,9 @@ Fix labels $\ell_i$. The following inductive rules are predicates on
 all raw terms. A missing parse means the predicate is false.
 
 \emph{Data.} $A(q)$ has the label of $p\,y_1\cdots y_n$ when $q\beq p$
-and $p$ is closed. $B(h,t)$ has value $x*y$ when the history $h$
+and $p$ is closed. There is no recursive parse of $q$ here. This leaf
+admits \emph{every} closed $q$, taking $p=q$, including $\Omega$.
+$B(h,t)$ has value $x*y$ when the history $h$
 weighs $[x]$ and the term $t$ has value $y$.
 
 \emph{Histories.} $F_i(a,z)$ adds the point weight of the datum $a$
@@ -1155,7 +1165,8 @@ combines its two term values literally. $W(h)$ has value $x$ when $h$
 weighs $[x]$. At a lambda retain the binder over the body value if the
 result is eta-free. If the body value is $x\,v$ for the new variable $v$
 absent from $x$, give the lambda value $x$. This last rule reads a
-record. It never contracts eta in the object calculus.
+record. It never contracts eta in the object calculus. In particular it
+does not act on the contents of $A$.
 \note{Lean \quad \lean{Commands}{Rules.identify}{108}, \lean{History}{Apply.unique}{37},
 \lean{History}{Has.unique}{183}.}
 
@@ -1192,6 +1203,9 @@ cancellation leaves its old weight. For $W$ use weakening. The new
 argument $v$ is local, so the body value is $x\,v$. The second lambda
 rule restores $x$. If the step was narrow no opening occurred and no
 child requires restoration. This proves both hypotheses of Appendix L.
+For any closed $p$, the atom rule gives $A(p)$ the label of
+$p\,y_1\cdots y_n$. Thus $H_0(A(p))$ has its point weight and
+$S(p)$ has that label, with no listing hypothesis on $p$.
 Projection and uniqueness now show that $S(p)\beq S(q)$ for closed
 $p,q$ implies $p\,y_1\cdots y_n\beq q\,y_1\cdots y_n$.
 
@@ -1220,7 +1234,7 @@ law for $U_\sigma=\la z.S(z)$. Reflection follows by reopening as above.
 \normalsize
 \sect{Appendix O. One finite program for the list}
 
-It remains to implement (4). All paths on these two pages are narrow.
+It remains to implement (4). All paths in this appendix are narrow.
 The program computes syntax. The labels, representatives and weights
 of Appendices M and N occur only in the proof.
 
@@ -1258,6 +1272,15 @@ weakening their paths. The final subcodes are closed.
 For primitive recursion take $D_b=\Lambda x.b\cdot(x\cdot x)$ and
 $R_b=D_b\cdot D_b$. Then $R_b$ reduces to $b\cdot R_b$. Let $b$ take
 the callback and the input by $\Lambda$ and split the input by cases.
+More explicitly, write $\Lambda x y.t$ for $\Lambda x.\Lambda y.t$.
+Use respectively
+\[
+\begin{aligned}
+ b_N&=\Lambda r u.u\,z\,(\Lambda p.f\cdot p\cdot(r\cdot p))\,I,\\
+ b_C&=\Lambda r u.u\,g\,(\Lambda p q.f\cdot(r\cdot p)\cdot(r\cdot q))\,
+                   (\Lambda p.h\cdot(r\cdot p))\,I .
+\end{aligned}
+\]
 For zero return the initial value. For successor pass the predecessor
 and its recursive result to the step function. For a tree use the index
 at a variable, both recursive results at application and one at a lambda.
@@ -1269,7 +1292,7 @@ callback is needed only on smaller inputs.
 \lean{Folds}{foldNat}{119}, \lean{Folds}{foldTree}{124}.}
 
 \newpage
-\sect{Appendix O (continued). From codes to calls}
+\sect{Appendix O (continued). Generating both samples}
 \small
 \textbf{Coverage.} Enumerate pairs from $(0,0)$ by
 $(0,j)\mapsto(j+1,0)$ and $(i+1,j)\mapsto(i,j+1)$. Starting at
@@ -1286,8 +1309,8 @@ Check normality by excluding lambda operators and checking children.
 At a binder ending in application to index zero, require zero to occur
 in the operator. Occurrence is a tree fold returning a function of the
 index, incremented under a binder. Exclude a lambda root. Replace any
-failed check by variable zero. This gives exactly the required list,
-including valid samples at unused indices.
+failed check by variable zero. This gives exactly the required list of \emph{operations}, including valid samples at unused
+indices. We never filter the values assigned to their parameters.
 
 \textbf{Generation.} A fixed finite row padded by $I$ is a finite case
 split on an index. To compute $P[\sigma]$ on codes, fold into a function
@@ -1302,37 +1325,89 @@ $N_i$ by dotted application produce codes for the two samples. Replacing
 $d$ by any closed $D_*$ gives the required heads, by induction through
 the traversal. All other inserted terms are closed.
 
-\textbf{Extraction.} Use the tree recursion on a code with raw handlers
-returning functions of an environment. At a variable call the environment
-by dotted application. At application invoke both recursive results and
-juxtapose the answers, leaving redexes intact. At a lambda introduce
-a real binder and invoke the weakened result on the extended environment.
-It returns the new variable at zero and calls the weakened old environment
-on a predecessor otherwise. The weakened lookup path gives the shifted
-entry. Induction on the code now gives the literal substituted term,
-including under binders, without evaluating the entries. Write $E(C,d)$
-for this operation with constant environment $d$.
-
-\textbf{Dispatch.} Use as the program of Appendix L
-$\la c i x z k.k\,(c\,w\,g\,f\,I)$, with parameter $d$.
-For $w,g,f$ take the right sides of (4) in reverse order, using $x$
-for $h$, $d\,d$ for every call head, and the literal successor constructor
-on $i$. In place of $a_i,b_i$ use $E(L\cdot i,d), E(R\cdot i,d)$.
-After delivery $d=D_*$. Applying the five slots and selecting the branch
-uses multiple binders and final $I$ arguments. Finish extraction in that
-branch. This proves all three narrow completions on arbitrary payloads
-without opening newly generated calls. This finishes the embedding lemma.
+\textbf{Why this specification is finite.} Here are the operations of
+the two folds more explicitly. Variables stand for natural numbers
+in the following recursion on syntax codes. Write $v_j$ for the
+variable constructor. Under a binder lift a renaming $\rho$ by
+$\rho^+(0)=0$ and $\rho^+(j+1)=1+\rho(j)$.
+The renaming fold maps a variable $j$ to $v_{\rho(j)}$, maps
+applications componentwise and invokes the body result on $\rho^+$.
+The substitution fold does the same, with lookup at a variable and
+environment extension
+\[
+ \theta^+(0)=v_0,\qquad
+ \theta^+(j+1)=\operatorname{rename}(\operatorname{succ},\theta(j)).
+\]
+For the other fold carry a depth $r$. At $j<r$ return literal $v_j$.
+Otherwise use the closed payload $\overline{\sigma_{j-r}}$ in an atom.
+Under a binder call the body result at $r+1$. At application call both
+results at $r$ and use the two flag cases of N. Comparisons and truncated
+subtraction use primitive recursion with predecessor. Literal syntax
+constructors alone build the command spines. These rules use only the
+operations realized on the previous page, including folds with function
+results. They never invoke the protected program. In particular $L,R$
+are fixed before we build $D_*$. No effectiveness of the label numbering
+is assumed.
 \note{Lean \quad \lean{Enumerate}{covers}{212}, \lean{Programs}{enumerationMaps}{63},
-\lean{Filter}{accepted}{158}, \lean{Stream}{generate}{86},
-\lean{Extract}{materialize}{93}, \lean{Dispatch}{implemented}{143}.}
+\lean{Filter}{accepted}{158}, \lean{Stream}{generate}{86}.}
+
+\newpage
+\normalsize
+\sect{Appendix O (continued). Extraction and dispatch}
+
+\textbf{Extraction.} In $b_C$ use the following raw handlers. Choose
+$v$ fresh and write $\Lambda$ for the two-binder abstraction as above.
+\[
+ \begin{aligned}
+ g&=\Lambda i e.e\cdot i,\\
+ f&=\Lambda p q e.(p\cdot e)(q\cdot e),\\
+ h&=\Lambda p e.\la v.p\cdot(\Lambda j.j\,v\,e\,I).
+ \end{aligned}
+\]
+Set $E(C,d)=R_{b_C}\cdot C\cdot(\Lambda i.d)$. In general let $e$
+satisfy $e\cdot N_j\longrightarrow^*\theta(j)$ narrowly for all $j$.
+We claim $R_{b_C}\cdot C_t\cdot e$ reduces narrowly to the literal
+$t[\theta]$. Induct on $t$. Unroll once and split the code. Handler $g$
+gives exactly the assumed lookup. Handler $f$ combines the two paths
+without contracting the resulting application. Handler $h$ introduces
+a real binder. Its new environment returns $v$ at zero. On a successor
+it invokes the weakened $e$ on the predecessor, giving the shifted
+entry by renaming the lookup path. Thus the induction hypothesis applies
+under the binder and proves the claim. This argument leaves even
+divergent substitutions intact.
+
+\textbf{Dispatch.} Put $\mathcal R(d)=\la c j x z k.k\,(c\,w\,g'\,f'\,I)$ in
+Appendix L. In this display write all calls with head $d\,d$.
+Let $j^+=\la a b k.k(b\cdot j)$ with the new binders fresh. Use
+\[
+ \begin{aligned}
+ w&=\la v.W(H_0(B(x,v))),\\
+ g'&=J(H_{j^+}(E(R\cdot j,d)),G_j),\\
+ f'&=F_j(E(L\cdot j,d),J(H_{j^+}(x),z)).
+ \end{aligned}
+\]
+Here $R$ denotes the right generator. Subscripts use
+literal numeral slots. Delivery replaces $d$ by $D_*$, hence every
+call head by $Z$. Four multi-binder steps and a sender with $I$
+give $c\,w\,g'\,f'\,I$. The projection takes three arguments under
+multiple binders and a last $I$, so this too is narrow. For $j=N_i$
+the constructor $j^+$ gives exactly $N_{i+1}$. In the selected branch
+finish the appropriate generator and apply extraction with constant
+environment $D_*$. Under $v$ the closed $D_*$ stays fixed and $x$
+is weakened. These are precisely the three narrow completions in (4).
+No generated recursive call has to open. This proves the program
+hypothesis and completes the embedding lemma.
+\note{Lean \quad \lean{Extract}{extract}{69}, \lean{Extract}{materialize}{93},
+\lean{Dispatch}{dispatches}{112}, \lean{Dispatch}{implemented}{143}.}
 
 \newpage
 \normalsize
 \sect{Appendix P. What an exact probe must do}
 For $m\ge2$, zero tests cannot distinguish the equations on bodies
-$y=y$ and $y=y\,y$ with $y$ the last parameter. Their original answers
-differ at every candidate by uniqueness of normal forms. Both inputs
-are eta-free including the prefix. Thus one test is optimal.
+$y=y$ and $y=y\,y$ with $y=x_m$. Supplying $X$ only replaces
+$x_1$. At $m=2$ the latter compares $\la y.y$ and $\la y.yy$ for
+every $X$, even $I$. Extra binders just prefix the same two normal
+forms. Both inputs are eta-free. Thus one test is optimal.
 
 \textbf{A stronger necessity at $I$.} Allow any finite list of closed
 tests and any function of their answers. If this recovers the original
