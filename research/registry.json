@@ -1799,6 +1799,45 @@
         "formal/FrontierResearch/Diagonal.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "A021",
+      "title": "Consolidate the statements and check the reading copy",
+      "status": "active",
+      "path": "research/approaches/A021.md",
+      "owner": "TLCA-24-recovery-publication",
+      "next_step": "Review the checked milestones together before integration",
+      "depends_on": [
+        "C049",
+        "C050",
+        "C051",
+        "C052",
+        "C053",
+        "C054"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Reading.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C055",
+      "title": "Two fixed η-free deeds for the constant and rigid cases",
+      "status": "supported",
+      "path": "research/claims/C055.md",
+      "owner": "TLCA-24-recovery-publication",
+      "next_step": "Finish independent review and combined clean verification",
+      "depends_on": [
+        "A021",
+        "C033",
+        "C035",
+        "C046",
+        "C052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Reading.lean"
+      ],
+      "reviews": []
     }
   ]
 }

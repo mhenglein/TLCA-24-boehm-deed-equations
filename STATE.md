@@ -15,7 +15,9 @@ begins with the [exact information boundary](research/claims/C049.md).
 [Issue 71](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/71) · [A019](research/approaches/A019.md) ·
 TLCA-24-candidates covers [recovery at one candidate](research/claims/C050.md).
 [Issue 72](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/72) · [A020](research/approaches/A020.md) ·
-TLCA-24-undecidability checks the computational limits.
+TLCA-24-undecidability establishes the [decision dichotomy](research/claims/C053.md).
+[Issue 73](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/73) · [A021](research/approaches/A021.md) ·
+TLCA-24-recovery-publication covers final statements, review and verification.
 
 ## Deed probes at the identity
 

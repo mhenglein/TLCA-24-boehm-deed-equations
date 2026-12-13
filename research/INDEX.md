@@ -86,6 +86,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-undecidability
   - Next: Review the checked milestones together before integration
 
+- [A021: Consolidate the statements and check the reading copy](../research/approaches/A021.md) (active)
+  - Owner: TLCA-24-recovery-publication
+  - Next: Review the checked milestones together before integration
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -302,6 +306,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C054: The individual recovery criterion is undecidable on closed candidate syntax](../research/claims/C054.md) (supported)
   - Owner: TLCA-24-undecidability
+  - Next: Finish independent review and combined clean verification
+
+- [C055: Two fixed η-free deeds for the constant and rigid cases](../research/claims/C055.md) (supported)
+  - Owner: TLCA-24-recovery-publication
   - Next: Finish independent review and combined clean verification
 
 ## Experiments
