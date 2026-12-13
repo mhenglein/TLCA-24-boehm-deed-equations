@@ -1,3 +1,4 @@
+import FrontierResearch.Rows
 import FrontierResearch.Limits
 import FrontierResearch.Stable
 namespace FrontierResearch
