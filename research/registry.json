@@ -492,6 +492,26 @@
       ],
       "evidence": [],
       "reviews": []
+    },
+    {
+      "id": "C014",
+      "title": "A finite classifier and an unconditional marker decoder",
+      "status": "supported",
+      "path": "research/claims/C014.md",
+      "owner": "Codex TLCA-24-eta-all",
+      "next_step": "Review the classifier and its use in finite application tables",
+      "depends_on": [
+        "A008"
+      ],
+      "evidence": [
+        "notes/2026-12-13-inspection.md",
+        "formal/FrontierResearch/Observer.lean",
+        "formal/FrontierResearch/Inspect.lean",
+        "formal/FrontierResearch/Opening.lean",
+        "formal/FrontierResearch/Discriminate.lean",
+        "formal/FrontierResearch/Decoder.lean"
+      ],
+      "reviews": []
     }
   ]
 }

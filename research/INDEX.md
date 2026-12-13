@@ -92,6 +92,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if the hypotheses, proof or tooling change
 
+- [C014: A finite classifier and an unconditional marker decoder](../research/claims/C014.md) (supported)
+  - Owner: Codex TLCA-24-eta-all
+  - Next: Review the classifier and its use in finite application tables
+
 ## Experiments
 
 No records yet.
