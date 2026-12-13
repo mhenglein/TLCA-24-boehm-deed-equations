@@ -1,5 +1,9 @@
 # Independent reviews
 
+[Information and decision boundaries](information-boundary.md)
+covers Theorems 10–13, the raw translator and the two deeds for
+rigid and constant cases. It records the Theorem 13 objection and repair.
+
 [Deeds as probes](deed-probes.md) covers Theorem 9, the finite
 simulation, its limit and the separate definition and source checks.
 

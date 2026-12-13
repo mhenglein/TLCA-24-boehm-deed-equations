@@ -1,5 +1,40 @@
 # Verification evidence
 
+## Information and decision boundaries
+
+[Receipt](information-boundary.json) · [Proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/cba14310bb0332a2fd3d3170bd05ae5618bf9477) · [Publication](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/d95702937d500b32a7b1116251b3c9c409cb9a2c) ·
+[Independent readings](../reviews/information-boundary.md) ·
+[Integration and hosted checks](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/73) · [Reproduce](../docs/reproduction.md)
+
+The four proof checkpoints are [6c38477](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/6c384779fddb3b709481189e995aaebec5d92c8c) for observations,
+[a2dd0bc](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a2dd0bcb723c88af30895ec50814b5e982436a1c) for individual candidates,
+[fbaf6aa](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/fbaf6aafd88bed347a562dd198e080ea0cd71b3c) for the decision problems and
+[cba1431](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/cba14310bb0332a2fd3d3170bd05ae5618bf9477) for the raw statements. A clean clone of the last
+revision passed 45 tooling tests and both fixture suites. E002 includes
+an expected UNKNOWN. Neither suite proves a general statement.
+
+Lean 4.33.1 audited 1,132 declarations in 95 modules including the
+aggregate. The 1,041 previous axiom sets are unchanged. Among the 91
+new entries, three need no axioms, five use only `propext`, 42 also
+use `Quot.sound` and the remaining 41 use those two and
+`Classical.choice`. There are no project axioms. Fresh kernel replays
+passed for the modular proof and the standalone file of 13,643 lines.
+The receipt gives the exact dependencies for the additions
+and the source hashes. The [full audit](../formal/audit.json)
+covers all 1,132 declarations.
+
+A clean check at [d957029](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/d95702937d500b32a7b1116251b3c9c409cb9a2c) rebuilt the three PDFs from
+the packaged LaTeX. The 43-page article has 239 distinct targets
+including 226 pinned Lean links. All 213 earlier targets remain.
+The 81 linked proof files across four revisions matched their GitHub
+tree entries. All 13 other targets responded, including the DOI
+for Barendregt's paper on a full request after a range timeout.
+Both companion PDFs and their own proof pins are unchanged.
+The check compared page renders, text and links. Visual inspection
+covered the complete set, including a new pass over revised pages.
+The receipt records the exact source versions and tools. Later
+ledger edits leave the verified proof and publication files unchanged.
+
 ## Deed probes at the identity
 
 [Receipt](deed-probes.json) · [Main commit and proof checks](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/68) ·

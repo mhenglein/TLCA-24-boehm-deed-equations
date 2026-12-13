@@ -12,7 +12,7 @@
 
 **Which candidates survive?** On unrestricted inputs at common arity ≥ 2, any finite list of candidates with head normal forms can be hidden. A closed term that can never expose a lambda is recoverable. Even among terms that can expose arbitrarily many lambdas, both answers occur. [Exact criterion and proofs](output/pdf/tlca24.pdf#page=37) · [Lean criterion](formal/FrontierResearch/Candidates.lean#L60).
 
-**Can we decide?** Even at the identity, no algorithm decides whether a proposed η-free deed suffices on all clean equations. On unrestricted inputs at common arity ≥ 2, it is also undecidable which closed candidates are recoverable. [Theorem 13](output/pdf/tlca24.pdf#page=39) · [Lean diagonal](formal/FrontierResearch/Diagonal.lean#L67).
+**Can we decide?** At common arity ≥ 2, no algorithm decides whether a proposed η-free deed suffices on all clean equations, even at the identity. On unrestricted inputs at common arity ≥ 2, it is also undecidable which closed candidates are recoverable. [Theorem 13](output/pdf/tlca24.pdf#page=39) · [Lean diagonal](formal/FrontierResearch/Diagonal.lean#L67).
 
 **Scope and credit.** This AI-assisted working paper follows [Barendregt’s Coda, p. 27](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27). It builds on finite separation by Böhm and coauthors, Plotkin’s ω-incompleteness result, work of Statman and Barendregt and Scott’s undecidability theorem. [Sources and prior work](sources/README.md) give exact dependencies. The original question is open-ended. We make no claim of priority or of covering every interpretation. An open input gives an open code. At arity zero there is no closed beta-normal input. Human review remains open.
 
@@ -67,4 +67,4 @@ python3 scripts/standalone.py --check
 python3 scripts/check_paper.py --pinned --rebuild
 ```
 
-[Clean checkout and PDF checks](docs/reproduction.md) · [External review guide](docs/external-review.md) · [Claims](research/INDEX.md) · [State](STATE.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Cite](CITATION.cff)
+[Current receipt](results/information-boundary.json) · [Independent readings](reviews/information-boundary.md) · [Clean checkout and PDF checks](docs/reproduction.md) · [External review guide](docs/external-review.md) · [Claims](research/INDEX.md) · [State](STATE.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Cite](CITATION.cff)

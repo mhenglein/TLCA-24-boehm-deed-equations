@@ -5,13 +5,21 @@ This plan records priorities, not assignments. Current ownership belongs in
 
 ## Four milestones after Q006
 
-Work in order. Start with [A018](approaches/A018.md) on the exact
-boundary for deeds and open tests with one free occurrence. Then
-classify recovery at individual candidates, determine whether probe
-sufficiency is decidable and consolidate the Lean statements and
-publication. Check each milestone before pushing. Keep ordinary
-arguments, verified claims and remaining cases distinct. The final
-publication includes the editable LaTeX, matching PDFs and source ZIP.
+The four steps are complete within the scope of the
+[paper](../output/pdf/tlca24.pdf). Each builds on the preceding proof.
+
+1. [A018](approaches/A018.md) fixes the observations and the marker list.
+2. [A019](approaches/A019.md) fixes one candidate and allows arbitrary bodies.
+3. [A020](approaches/A020.md) separates deciding sufficiency at a fixed
+   candidate from deciding recoverability with the candidate as input.
+4. [A021](approaches/A021.md) gives the raw tests, the
+   [independent readings](../reviews/information-boundary.md) and the
+   [proof and publication checks](../results/information-boundary.json).
+
+A further question is whether either side of the negative decision
+results can be recognized by a procedure that may run forever on
+other inputs. The present proofs rule out total decisions on the
+stated promises.
 
 ## Publication requirement
 
@@ -119,3 +127,7 @@ The earlier finite construction allows the probe to depend on the bodies. A011 r
 | 2026-12-13 | Classify the induced action at I, then characterize arbitrary families by two swaps per coordinate. | [A013](approaches/A013.md), [C040](claims/C040.md), [C041](claims/C041.md) | Separate sufficiency from finding a sufficient member inside a given list in [Q005](questions/Q005.md). |
 | 2026-12-13 | Preserve a mark on the bare first or last variable and clear it on a completed application. | [A016](approaches/A016.md), [C044](claims/C044.md), [C045](claims/C045.md) | Disjunction recovers the original bit while each singleton fails. |
 | 2026-12-13 | Match all readings of each closed probe by an η-free deed. | [A017](approaches/A017.md), [C046](claims/C046.md), [C047](claims/C047.md) | The negative answer survives. The list of arguments depends on the fixed markers. |
+| 2026-12-13 | Preserve all bits with deeds on fixed markers and count the free occurrences in an open test. | [A018](approaches/A018.md), [C049](claims/C049.md) | At equal lengths one free occurrence suffices. Unequal lengths fail. |
+| 2026-12-13 | Compare the β-classes left by one fixed candidate and separate the divergent cases. | [A019](approaches/A019.md), [C050](claims/C050.md), [C051](claims/C051.md), [C052](claims/C052.md) | The semantic criterion applies at every common positive arity. |
+| 2026-12-13 | Reduce from all closed programs to η-free deeds and diagonalize on syntax codes. | [A020](approaches/A020.md), [C053](claims/C053.md), [C054](claims/C054.md) | The promise still allows undecidability. Distinguish the two inputs to the decision problems. |
+| 2026-12-13 | Realize two closed assignments before choosing the equation and check the paper against the raw statements. | [A021](approaches/A021.md), [C055](claims/C055.md) | Keep recursive undecidability, the direct formal diagonal and the paper-only extensions separate. |

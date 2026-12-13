@@ -1622,43 +1622,53 @@
     {
       "id": "A018",
       "title": "Classify observations by free occurrences",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A018.md",
-      "owner": "TLCA-24-information",
-      "next_step": "Review the checked milestones together before integration",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C008",
         "C018",
         "C046"
       ],
       "evidence": [
-        "formal/FrontierResearch/Information.lean"
+        "formal/FrontierResearch/Information.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/information-boundary.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/information-boundary.md"
+      ]
     },
     {
       "id": "C048",
       "title": "η-free deeds retain all closed observations at fixed markers",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C048.md",
-      "owner": "TLCA-24-information",
-      "next_step": "Finish independent review and combined clean verification",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A018",
         "C046"
       ],
       "evidence": [
-        "formal/FrontierResearch/Information.lean"
+        "formal/FrontierResearch/Information.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/information-boundary.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/information-boundary.md"
+      ]
     },
     {
       "id": "C049",
       "title": "The exact zero or one free occurrence boundary",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C049.md",
-      "owner": "TLCA-24-information",
-      "next_step": "Finish independent review and combined clean verification",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A018",
         "C008",
@@ -1667,17 +1677,22 @@
         "C048"
       ],
       "evidence": [
-        "formal/FrontierResearch/Information.lean"
+        "formal/FrontierResearch/Information.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/information-boundary.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/information-boundary.md"
+      ]
     },
     {
       "id": "A019",
       "title": "Recovery at one closed candidate",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A019.md",
-      "owner": "TLCA-24-candidates",
-      "next_step": "Review the checked milestones together before integration",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C005",
         "C006",
@@ -1687,51 +1702,66 @@
       "evidence": [
         "formal/FrontierResearch/Candidates.lean",
         "formal/FrontierResearch/Divergence.lean",
-        "formal/FrontierResearch/Residuals.lean"
+        "formal/FrontierResearch/Residuals.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/information-boundary.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/information-boundary.md"
+      ]
     },
     {
       "id": "C050",
       "title": "A marker-independent criterion for recovery at one candidate",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C050.md",
-      "owner": "TLCA-24-candidates",
-      "next_step": "Finish independent review and combined clean verification",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A019",
         "C040",
         "C048"
       ],
       "evidence": [
-        "formal/FrontierResearch/Candidates.lean"
+        "formal/FrontierResearch/Candidates.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/information-boundary.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/information-boundary.md"
+      ]
     },
     {
       "id": "C051",
       "title": "One pair hides every member of a prescribed finite family with head normal forms",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C051.md",
-      "owner": "TLCA-24-candidates",
-      "next_step": "Finish independent review and combined clean verification",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A019",
         "C005",
         "C046"
       ],
       "evidence": [
-        "formal/FrontierResearch/Candidates.lean"
+        "formal/FrontierResearch/Candidates.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/information-boundary.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/information-boundary.md"
+      ]
     },
     {
       "id": "C052",
       "title": "Divergent candidates separate at every positive finite order and at infinity",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C052.md",
-      "owner": "TLCA-24-candidates",
-      "next_step": "Finish independent review and combined clean verification",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A019",
         "C006",
@@ -1739,17 +1769,23 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Residuals.lean",
-        "formal/FrontierResearch/Divergence.lean"
+        "formal/FrontierResearch/Divergence.lean",
+        "formal/FrontierResearch/Reading.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/information-boundary.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/information-boundary.md"
+      ]
     },
     {
       "id": "A020",
       "title": "Deciding whether a probe suffices",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A020.md",
-      "owner": "TLCA-24-undecidability",
-      "next_step": "Review the checked milestones together before integration",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C048",
         "C050",
@@ -1758,17 +1794,22 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Candidates.lean",
-        "formal/FrontierResearch/Diagonal.lean"
+        "formal/FrontierResearch/Diagonal.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/information-boundary.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/information-boundary.md"
+      ]
     },
     {
       "id": "C053",
       "title": "Single-probe sufficiency is decidable exactly when the original bit is constant",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C053.md",
-      "owner": "TLCA-24-undecidability",
-      "next_step": "Finish independent review and combined clean verification",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A020",
         "C033",
@@ -1776,17 +1817,22 @@
         "C048"
       ],
       "evidence": [
-        "formal/FrontierResearch/Diagonal.lean"
+        "formal/FrontierResearch/Diagonal.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/information-boundary.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/information-boundary.md"
+      ]
     },
     {
       "id": "C054",
       "title": "The individual recovery criterion is undecidable on closed candidate syntax",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C054.md",
-      "owner": "TLCA-24-undecidability",
-      "next_step": "Finish independent review and combined clean verification",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A020",
         "C050",
@@ -1796,17 +1842,22 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Candidates.lean",
-        "formal/FrontierResearch/Diagonal.lean"
+        "formal/FrontierResearch/Diagonal.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/information-boundary.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/information-boundary.md"
+      ]
     },
     {
       "id": "A021",
       "title": "Consolidate the statements and check the reading copy",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A021.md",
-      "owner": "TLCA-24-recovery-publication",
-      "next_step": "Review the checked milestones together before integration",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C049",
         "C050",
@@ -1816,17 +1867,22 @@
         "C054"
       ],
       "evidence": [
-        "formal/FrontierResearch/Reading.lean"
+        "formal/FrontierResearch/Reading.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/information-boundary.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/information-boundary.md"
+      ]
     },
     {
       "id": "C055",
       "title": "Two fixed η-free deeds for the constant and rigid cases",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C055.md",
-      "owner": "TLCA-24-recovery-publication",
-      "next_step": "Finish independent review and combined clean verification",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A021",
         "C033",
@@ -1835,9 +1891,14 @@
         "C052"
       ],
       "evidence": [
-        "formal/FrontierResearch/Reading.lean"
+        "formal/FrontierResearch/Reading.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/information-boundary.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/information-boundary.md"
+      ]
     }
   ]
 }

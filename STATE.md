@@ -9,15 +9,29 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Work after Q006
 
-[Issue 70](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/70) · [A018](research/approaches/A018.md) ·
-TLCA-24-information. The [ordered plan](research/PLAN.md#four-milestones-after-q006)
-begins with the [exact information boundary](research/claims/C049.md).
-[Issue 71](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/71) · [A019](research/approaches/A019.md) ·
-TLCA-24-candidates covers [recovery at one candidate](research/claims/C050.md).
-[Issue 72](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/72) · [A020](research/approaches/A020.md) ·
-TLCA-24-undecidability establishes the [decision dichotomy](research/claims/C053.md).
-[Issue 73](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/73) · [A021](research/approaches/A021.md) ·
-TLCA-24-recovery-publication covers final statements, review and verification.
+1. [A018](research/approaches/A018.md) · [Issue 70](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/70).
+   At fixed markers η-free deeds convey every closed observation.
+   One free occurrence restores unrestricted recovery exactly at equal
+   lengths. [Theorem 10](research/claims/C049.md).
+2. [A019](research/approaches/A019.md) · [Issue 71](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/71).
+   The [criterion for a single candidate](research/claims/C050.md)
+   uses β-classes. At equal lengths above one, one pair hides any
+   prescribed finite list of candidates with head normal forms.
+   [Divergence alone does not decide recovery](research/claims/C052.md).
+3. [A020](research/approaches/A020.md) · [Issue 72](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/72).
+   On all pairs from a fixed clean class, probe sufficiency is
+   [decidable](research/claims/C053.md) exactly when all comparisons
+   at the candidate are true. On the full clean class at equal
+   lengths above one it is undecidable even for η-free deeds at I.
+4. [A021](research/approaches/A021.md) · [Issue 73](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/73).
+   The [reading guide](formal/FrontierResearch/Reading.lean) gives
+   the raw translator, [two fixed deeds](research/claims/C055.md)
+   for the positive class, and both order splits.
+
+[Independent readings](reviews/information-boundary.md) ·
+[Checks](results/information-boundary.json) · [Plan](research/PLAN.md#four-milestones-after-q006).
+The proof, publication and ledger paths are released. The exact
+complexity of the decision problems beyond undecidability remains open.
 
 ## Deed probes at the identity
 
@@ -84,14 +98,14 @@ the existence of a closed ω-incompleteness pair.
 The [current article](output/pdf/tlca24.pdf) and two earlier papers
 share a [standalone LaTeX package](output/latex/tlca24-source.zip).
 See the [edition review](reviews/typesetting.md) and
-[rebuild checks](results/README.md#deed-probes-at-the-identity).
-The article cites three proof revisions. The two companions each retain
+[rebuild checks](results/README.md#information-and-decision-boundaries).
+The article cites four proof revisions. The two companions each retain
 their own revision. The original question is unchanged.
 
 [A012](research/approaches/A012.md) records the integration and branch audit.
 The [LaTeX](paper/tlca24.tex) and [reading copy](output/pdf/tlca24.pdf)
-match. [Independent readings](reviews/publication.md) and
-[clean verification](results/README.md) cover the four milestones.
+match. [Earlier readings](reviews/publication.md) and
+[clean verification](results/README.md) cover the earlier publication.
 The proof, paper and evidence paths are released. The independent
 readings were AI-assisted. Human review and any priority assessment
 remain separate.

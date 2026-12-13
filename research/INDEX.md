@@ -74,21 +74,21 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [A018: Classify observations by free occurrences](../research/approaches/A018.md) (active)
-  - Owner: TLCA-24-information
-  - Next: Review the checked milestones together before integration
+- [A018: Classify observations by free occurrences](../research/approaches/A018.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [A019: Recovery at one closed candidate](../research/approaches/A019.md) (active)
-  - Owner: TLCA-24-candidates
-  - Next: Review the checked milestones together before integration
+- [A019: Recovery at one closed candidate](../research/approaches/A019.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [A020: Deciding whether a probe suffices](../research/approaches/A020.md) (active)
-  - Owner: TLCA-24-undecidability
-  - Next: Review the checked milestones together before integration
+- [A020: Deciding whether a probe suffices](../research/approaches/A020.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [A021: Consolidate the statements and check the reading copy](../research/approaches/A021.md) (active)
-  - Owner: TLCA-24-recovery-publication
-  - Next: Review the checked milestones together before integration
+- [A021: Consolidate the statements and check the reading copy](../research/approaches/A021.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 ## Claims
 
@@ -280,37 +280,37 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C048: η-free deeds retain all closed observations at fixed markers](../research/claims/C048.md) (supported)
-  - Owner: TLCA-24-information
-  - Next: Finish independent review and combined clean verification
+- [C048: η-free deeds retain all closed observations at fixed markers](../research/claims/C048.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C049: The exact zero or one free occurrence boundary](../research/claims/C049.md) (supported)
-  - Owner: TLCA-24-information
-  - Next: Finish independent review and combined clean verification
+- [C049: The exact zero or one free occurrence boundary](../research/claims/C049.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C050: A marker-independent criterion for recovery at one candidate](../research/claims/C050.md) (supported)
-  - Owner: TLCA-24-candidates
-  - Next: Finish independent review and combined clean verification
+- [C050: A marker-independent criterion for recovery at one candidate](../research/claims/C050.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C051: One pair hides every member of a prescribed finite family with head normal forms](../research/claims/C051.md) (supported)
-  - Owner: TLCA-24-candidates
-  - Next: Finish independent review and combined clean verification
+- [C051: One pair hides every member of a prescribed finite family with head normal forms](../research/claims/C051.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C052: Divergent candidates separate at every positive finite order and at infinity](../research/claims/C052.md) (supported)
-  - Owner: TLCA-24-candidates
-  - Next: Finish independent review and combined clean verification
+- [C052: Divergent candidates separate at every positive finite order and at infinity](../research/claims/C052.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C053: Single-probe sufficiency is decidable exactly when the original bit is constant](../research/claims/C053.md) (supported)
-  - Owner: TLCA-24-undecidability
-  - Next: Finish independent review and combined clean verification
+- [C053: Single-probe sufficiency is decidable exactly when the original bit is constant](../research/claims/C053.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C054: The individual recovery criterion is undecidable on closed candidate syntax](../research/claims/C054.md) (supported)
-  - Owner: TLCA-24-undecidability
-  - Next: Finish independent review and combined clean verification
+- [C054: The individual recovery criterion is undecidable on closed candidate syntax](../research/claims/C054.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C055: Two fixed η-free deeds for the constant and rigid cases](../research/claims/C055.md) (supported)
-  - Owner: TLCA-24-recovery-publication
-  - Next: Finish independent review and combined clean verification
+- [C055: Two fixed η-free deeds for the constant and rigid cases](../research/claims/C055.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 ## Experiments
 
