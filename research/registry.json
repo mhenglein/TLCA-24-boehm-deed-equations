@@ -587,10 +587,10 @@
     {
       "id": "A009",
       "title": "Locate the boundary of recovery",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A009.md",
-      "owner": "TLCA-24-boundary",
-      "next_step": "Verify C017 to C020 and review the combined statements",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C002",
         "C011",
@@ -598,16 +598,22 @@
         "C015",
         "C016"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "results/sharp-boundary.json",
+        "results/sharp-portable.json",
+        "output/pdf/tlca24.pdf"
+      ],
+      "reviews": [
+        "reviews/sharp-boundary.md"
+      ]
     },
     {
       "id": "C017",
       "title": "One internal eta redex suffices for arbitrary loss",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C017.md",
-      "owner": "TLCA-24-boundary",
-      "next_step": "Independent review and combined clean replay",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C011",
         "C015",
@@ -617,17 +623,22 @@
         "notes/2026-12-13-one-eta.md",
         "formal/FrontierResearch/Finite.lean",
         "formal/FrontierResearch/OneEta.lean",
-        "formal/FrontierResearch/Universal.lean"
+        "formal/FrontierResearch/Universal.lean",
+        "results/sharp-boundary.json",
+        "results/sharp-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/sharp-boundary.md"
+      ]
     },
     {
       "id": "C018",
       "title": "Classify all ordered positive arity pairs",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C018.md",
-      "owner": "TLCA-24-boundary",
-      "next_step": "Independent review and combined clean replay",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C005",
         "C017"
@@ -636,34 +647,44 @@
         "notes/2026-12-13-arities.md",
         "formal/FrontierResearch/Arities.lean",
         "formal/FrontierResearch/Classification.lean",
-        "formal/FrontierResearch/Relation.lean"
+        "formal/FrontierResearch/Relation.lean",
+        "results/sharp-boundary.json",
+        "results/sharp-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/sharp-boundary.md"
+      ]
     },
     {
       "id": "C019",
       "title": "Decode known lengths and classify all arity collisions",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C019.md",
-      "owner": "TLCA-24-boundary",
-      "next_step": "Independent review and combined clean replay",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C002",
         "C014"
       ],
       "evidence": [
         "notes/2026-12-13-inverse.md",
-        "formal/FrontierResearch/Inverse.lean"
+        "formal/FrontierResearch/Inverse.lean",
+        "results/sharp-boundary.json",
+        "results/sharp-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/sharp-boundary.md"
+      ]
     },
     {
       "id": "C020",
       "title": "Decode the conventional Church numerals without eta conversion",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C020.md",
-      "owner": "TLCA-24-boundary",
-      "next_step": "Independent review and combined clean replay",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C002",
         "C014"
@@ -672,9 +693,14 @@
         "notes/2026-12-13-church.md",
         "formal/FrontierResearch/Church.lean",
         "formal/FrontierResearch/Normal.lean",
-        "formal/FrontierResearch/Decoder.lean"
+        "formal/FrontierResearch/Decoder.lean",
+        "results/sharp-boundary.json",
+        "results/sharp-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/sharp-boundary.md"
+      ]
     }
   ]
 }

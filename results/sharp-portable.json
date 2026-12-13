@@ -18,7 +18,8 @@
       "pages": 14,
       "lean_targets": 83,
       "distinct_links": 91,
-      "pdf_sha256": "1fcd05578ba7d8434fb8c58970fa99277665df08da883ac8ba9cec87592d7583"
+      "pdf_sha256": "9117bded3e1522c9715fad3cf1df04473a7c4cb407bbd8786d61c6869dd33b50",
+      "paper_revision": "35bcb8a3b29213c1ab3a4e8427aad736034f929c"
     }
   ]
 }

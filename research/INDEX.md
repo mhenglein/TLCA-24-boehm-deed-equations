@@ -38,9 +38,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if the hypotheses, proof or tooling change
 
-- [A009: Locate the boundary of recovery](../research/approaches/A009.md) (active)
-  - Owner: TLCA-24-boundary
-  - Next: Verify C017 to C020 and review the combined statements
+- [A009: Locate the boundary of recovery](../research/approaches/A009.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 ## Claims
 
@@ -108,21 +108,21 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if the hypotheses, proof or tooling change
 
-- [C017: One internal eta redex suffices for arbitrary loss](../research/claims/C017.md) (supported)
-  - Owner: TLCA-24-boundary
-  - Next: Independent review and combined clean replay
+- [C017: One internal eta redex suffices for arbitrary loss](../research/claims/C017.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C018: Classify all ordered positive arity pairs](../research/claims/C018.md) (supported)
-  - Owner: TLCA-24-boundary
-  - Next: Independent review and combined clean replay
+- [C018: Classify all ordered positive arity pairs](../research/claims/C018.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C019: Decode known lengths and classify all arity collisions](../research/claims/C019.md) (supported)
-  - Owner: TLCA-24-boundary
-  - Next: Independent review and combined clean replay
+- [C019: Decode known lengths and classify all arity collisions](../research/claims/C019.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C020: Decode the conventional Church numerals without eta conversion](../research/claims/C020.md) (supported)
-  - Owner: TLCA-24-boundary
-  - Next: Independent review and combined clean replay
+- [C020: Decode the conventional Church numerals without eta conversion](../research/claims/C020.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 ## Experiments
 

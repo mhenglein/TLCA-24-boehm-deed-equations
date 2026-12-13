@@ -10,8 +10,10 @@ infrastructure tests, 432 exact declaration audits, fresh modular and
 standalone kernel replays, and all 91 distinct rendered paper links passed.
 The receipt's overall INFRASTRUCTURE_ONLY label reflects an empty experiment
 registry. Its formal field is PASS. No computational search is used to infer
-completeness. The modular proof, audit, test and script hashes are in the
-receipt. The draft paper links to the matching proof at 6dff66a.
+completeness. The receipt includes the modular proof, audit, test and script hashes.
+The [revised draft](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/35bcb8a3b29213c1ab3a4e8427aad736034f929c)
+links to the matching proof at 6dff66a. Its final two wording changes were
+checked by re-rendering pages 1 and 14 and rebuilding all links.
 
 ## Version 1.1.0 · Eta-free recovery
 

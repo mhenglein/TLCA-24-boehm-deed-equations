@@ -1,5 +1,7 @@
 # Independent reviews
 
+[Sharp boundary, arities and exact decoding](sharp-boundary.md) records the separate mathematical and formal readings for A009.
+
 [Eta-free inputs, version 1.1.0](eta-free.md) covers C014-C016, the proof of Q002 and the two boundary examples.
 
 [Release 1.0.0](release.md) covers C008-C013 and the combined review. It records the objections and how they were addressed.
