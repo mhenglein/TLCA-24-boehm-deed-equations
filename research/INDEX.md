@@ -144,6 +144,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [C024: A finite sufficient list needs a changed slot and an infinite-order reading](../research/claims/C024.md) (supported)
+  - Owner: TLCA-24-probes
+  - Next: Check the remaining infinite-order case
+
 ## Experiments
 
 No records yet.
@@ -161,3 +165,7 @@ No records yet.
 - [Q003: Do finitely many candidate-dependent probes suffice?](../research/questions/Q003.md) (open)
   - Owner: TLCA-24-probes
   - Next: Test finite arbitrary lists at arity two
+
+- [Q004: Can recursive states realize all clean transitions at once?](../research/questions/Q004.md) (open)
+  - Owner: TLCA-24-probes
+  - Next: Check the remaining infinite-order case

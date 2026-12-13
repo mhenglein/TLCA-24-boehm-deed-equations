@@ -11,7 +11,10 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 [A011](research/approaches/A011.md) asks [Q003](research/questions/Q003.md).
 The probes integrator owns these paths. Two independent readers explore
-positive and negative routes without edits. The first case is binary.
+positive and negative routes without edits. [C024](research/claims/C024.md) now excludes
+every finite list at I without a changed first entry and a nonabsorbing
+second entry of infinite order. [Q004](research/questions/Q004.md) explores
+the remaining possibility of recursive closed states.
 
 ## Effective comparison
 

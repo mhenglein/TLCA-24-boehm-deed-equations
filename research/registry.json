@@ -822,6 +822,38 @@
       ],
       "evidence": [],
       "reviews": []
+    },
+    {
+      "id": "C024",
+      "title": "A finite sufficient list needs a changed slot and an infinite-order reading",
+      "status": "supported",
+      "path": "research/claims/C024.md",
+      "owner": "TLCA-24-probes",
+      "next_step": "Check the remaining infinite-order case",
+      "depends_on": [
+        "C006",
+        "C013",
+        "C017"
+      ],
+      "evidence": [
+        "notes/2026-12-13-probe-limits.md",
+        "formal/FrontierResearch/ProbeLimits.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q004",
+      "title": "Can recursive states realize all clean transitions at once?",
+      "status": "open",
+      "path": "research/questions/Q004.md",
+      "owner": "TLCA-24-probes",
+      "next_step": "Check the remaining infinite-order case",
+      "depends_on": [
+        "Q003",
+        "C021"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
