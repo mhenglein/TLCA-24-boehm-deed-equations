@@ -3,3 +3,4 @@ import FrontierResearch.Limits
 import FrontierResearch.Criteria
 import FrontierResearch.Sharp
 import FrontierResearch.Optimal
+import FrontierResearch.Universal

@@ -315,6 +315,56 @@
         "notes/2026-12-13-sharp.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A006",
+      "title": "Compile an arbitrary equation into a hidden solution set",
+      "status": "active",
+      "path": "research/approaches/A006.md",
+      "owner": "Codex TLCA-24-universal",
+      "next_step": "Test the eta-free restriction separately",
+      "depends_on": [
+        "C005",
+        "C006",
+        "C007"
+      ],
+      "evidence": [
+        "notes/2026-12-13-universal.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C011",
+      "title": "Arbitrary solution sets versus none at every arity above one",
+      "status": "supported",
+      "path": "research/claims/C011.md",
+      "owner": "Codex TLCA-24-universal",
+      "next_step": "Reconstruct the proof and audit the quantified conclusion",
+      "depends_on": [
+        "A006",
+        "C005",
+        "C006",
+        "C007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Compiler.lean",
+        "formal/FrontierResearch/Universal.lean",
+        "notes/2026-12-13-universal.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q002",
+      "title": "Does requiring eta-free inputs restore recovery?",
+      "status": "open",
+      "path": "research/questions/Q002.md",
+      "owner": "Codex TLCA-24-universal",
+      "next_step": "Test the role of eta expansion at lambda-headed arguments",
+      "depends_on": [
+        "C005"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

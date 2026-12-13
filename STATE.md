@@ -23,3 +23,5 @@ The counterexample drops the proof lengths and uses only closed membership. It l
 ## New work
 
 Codex TLCA-24-sharp owns [A005](research/approaches/A005.md), [C008](research/claims/C008.md), [C009](research/claims/C009.md) and [C010](research/claims/C010.md) on codex/TLCA-24-sharp. Base 21030f3. The targets concern uniform choices before seeing either input. Universal loss and publication checks follow.
+
+[A005 milestone](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/ecc9c05b173f27bcede747073755038dd05a96f2) passed local audit and kernel replay. Codex TLCA-24-universal takes over integration on codex/TLCA-24-universal at that base and owns [A006](research/approaches/A006.md), [C011](research/claims/C011.md) and [Q002](research/questions/Q002.md). Combined review is pending.

@@ -28,3 +28,4 @@ For each route, record:
 | Date | Decision | Evidence | Consequence |
 |---|---|---|---|
 | 2026-12-13 | Compress the test and remove height bounds, then test optimality. | [A005](approaches/A005.md) | Compare arbitrary original equations with the empty set. |
+| 2026-12-13 | Retain all prefix arguments and encode an arbitrary equation via a pair. | [A006](approaches/A006.md) | Test eta-free inputs separately. |

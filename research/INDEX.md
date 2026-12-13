@@ -26,6 +26,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-24-sharp
   - Next: Check the quantified statements in independent review
 
+- [A006: Compile an arbitrary equation into a hidden solution set](../research/approaches/A006.md) (active)
+  - Owner: Codex TLCA-24-universal
+  - Next: Test the eta-free restriction separately
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -68,6 +72,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-24-sharp
   - Next: Review with the consolidated paper and reproduce from clean source
 
+- [C011: Arbitrary solution sets versus none at every arity above one](../research/claims/C011.md) (supported)
+  - Owner: Codex TLCA-24-universal
+  - Next: Reconstruct the proof and audit the quantified conclusion
+
 ## Experiments
 
 No records yet.
@@ -77,3 +85,7 @@ No records yet.
 - [Q001: Do closed solutions alone determine the original ones?](../research/questions/Q001.md) (resolved)
   - Owner: Unassigned
   - Next: The separate eta-free input variant is outside the resolved question
+
+- [Q002: Does requiring eta-free inputs restore recovery?](../research/questions/Q002.md) (open)
+  - Owner: Codex TLCA-24-universal
+  - Next: Test the role of eta expansion at lambda-headed arguments
