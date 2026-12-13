@@ -95,3 +95,41 @@ Record commands, inputs, seeds, limits, tool versions, source hashes, and the
 commit used. Run the repository checks after organizational changes and the
 experiment commands relevant to changed files. Run `scripts/reproduce.py` from
 a clean committed checkout before calling a result reproducible.
+
+## Publication standard for every manuscript
+
+Keep the main article, companions and appendices in editable LaTeX.
+Preserve public PDF and source paths, bylines, disclosures, citations,
+theorem scope, negative cases, and the distinction between a working
+paper, checked results and outside review. Historical companions retain
+their proof revisions. Never infer a paper author from software metadata.
+Do not submit, post preprints or contact readers without separate approval.
+
+- Use the single-column 11pt A4 article class, about 30 mm margins,
+  black Latin Modern or Computer Modern text and matching mathematics.
+  Use justified, indented paragraphs, restrained headings, a conventional
+  title, date and abstract, unobtrusive links and plain page numbers.
+  Let TeX paginate naturally. Avoid banners, coloured elements, boxes,
+  page templates and forced breaks for a page count.
+- Give the question, assumptions, principal result and proof idea early.
+  Include a worked example, proof, related work, limits and open questions.
+  Move long constructions and implementation details to appendices.
+  Use standard numbered sections, amsthm statements and proofs, aligned
+  mathematical notation, booktabs tables, labels, automatic references,
+  citations and a bibliography. Avoid manual numbering and Unicode
+  approximations to formulas. Give one accurate disclosure per paper.
+- Keep each paper readable without Lean. Group links to individual
+  declarations in the verification appendix. Cite a fixed revision and
+  state what the kernel checks, the assumptions, tools and commands.
+  The current paper must match the linked proof sources.
+- Keep the README links to the main PDF, editable source, downloadable
+  source ZIP and build instructions. Update page references and preserve
+  links in historical reviews against the editions they describe.
+  Include every local input in the source package. See
+  [the build protocol](docs/reproduction.md#rebuild-the-paper).
+- Before integrating, compare the previous text, statements and targets,
+  obtain an independent reading, build every paper from the clean package
+  and inspect all rendered pages. Resolve missing glyphs, overflows,
+  broken references and material warnings. Run repository checks, then
+  verify the public main files and hosted checks. Record the exact
+  revisions, review, tools, results and remaining limitations.

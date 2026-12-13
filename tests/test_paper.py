@@ -1,8 +1,10 @@
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from zipfile import ZipFile
 
-from scripts.check_paper import TEX, check_lean_link, check_source
+from scripts.check_paper import PACKAGE, PAPERS, TEX, check_lean_link, check_source, source_package
 
 
 class PaperTests(unittest.TestCase):
@@ -14,6 +16,23 @@ class PaperTests(unittest.TestCase):
         broken = TEX.read_text().replace(r"\lean{Universal}{equation}", r"\lean{Universal}{universal}")
         with self.assertRaisesRegex(ValueError, "Wrong target"):
             check_source(broken)
+
+    def test_standalone_sources(self):
+        self.assertEqual(set(PAPERS), set(TEX.parent.glob("*.tex")))
+        self.assertEqual(PACKAGE.read_bytes(), source_package())
+        with ZipFile(BytesIO(PACKAGE.read_bytes())) as archive:
+            for paper in PAPERS:
+                self.assertEqual(archive.read(paper.name), paper.read_bytes())
+                source = paper.read_text()
+                self.assertIn(r"\documentclass[11pt,a4paper]{article}", source)
+                self.assertIn(r"\begin{abstract}", source)
+                self.assertIn(r"\begin{thebibliography}", source)
+                self.assertNotRegex(source, r"\\(?:newpage|clearpage|pagebreak)\b|fancyhdr")
+
+    def test_historical_links(self):
+        deeds, relation = (check_source(p.read_text(), historical=True) for p in PAPERS[1:])
+        self.assertTrue(any("/FrontierResearch.lean#L" in url for url in deeds))
+        self.assertTrue(any("/FrontierResearch/Rows.lean#L" in url for url in relation))
 
     def test_local_lean_links(self):
         with TemporaryDirectory(prefix="TLCA-24-links-") as tmp:

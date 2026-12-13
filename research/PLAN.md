@@ -14,6 +14,12 @@ a revision published, [rebuild from clean source](../docs/reproduction.md#rebuil
 inspect the rendered pages, then verify both files and links at the
 public commit. [Publication check](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/47).
 
+Use the [publication standard](../AGENTS.md#publication-standard-for-every-manuscript)
+for every article, companion and appendix. Keep the
+[standalone source package](../output/latex/tlca24-source.zip) current
+and test it against the published copies. [Issue 63](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/63)
+records the conversion and the public checks.
+
 ## Publication checks
 
 [A012](approaches/A012.md) covers the proof simplification and publication

@@ -1,6 +1,6 @@
 # TLCA 24 · Sharp recovery and loss in deed equations
 
-[Read the paper (PDF)](output/pdf/tlca24.pdf) · [Editable LaTeX](paper/tlca24.tex) · [Lean proof](formal/FrontierResearch.lean) · [Verification](docs/reproduction.md)
+[Read the paper (PDF)](output/pdf/tlca24.pdf) · [Editable LaTeX](paper/tlca24.tex) · [Download all sources (ZIP)](https://raw.githubusercontent.com/mhenglein/TLCA-24-boehm-deed-equations/main/output/latex/tlca24-source.zip) · [Lean proof](formal/FrontierResearch.lean) · [Verification](docs/reproduction.md)
 
 **[Böhm’s question](https://tlca.di.unito.it/opltlca/problem24.pdf).** What can the solutions of the encoded equation D(F) S =β D(G) S tell us about the solutions of F X =β G X?
 
@@ -22,7 +22,7 @@ At a common arity, choose a closed term T before seeing F, G or X. For all such 
 
     F X =β G X    if and only if    D(F) (T X) =β D(G) (T X).
 
-[Theorem 3](output/pdf/tlca24.pdf#page=4) and [Probe.translation](formal/FrontierResearch/Translator.lean#L38) also show that T preserves and reflects beta equality. For an open X, a [closed probe](formal/FrontierResearch/Singleton.lean#L20) can still be chosen before the equation.
+[Theorem 3](output/pdf/tlca24.pdf#page=2) and [Probe.translation](formal/FrontierResearch/Translator.lean#L38) also show that T preserves and reflects beta equality. For an open X, a [closed probe](formal/FrontierResearch/Singleton.lean#L20) can still be chosen before the equation.
 
 | What the observer has | What follows |
 | --- | --- |
@@ -35,12 +35,14 @@ At a common arity, choose a closed term T before seeing F, G or X. For all such 
 
 ## Reproduce
 
-Use Python 3.11+, Lean 4.33.1 with Lake and Tectonic. The Lean proof needs no external packages. From the repository root run
+For the paper alone, unzip the [source package](output/latex/tlca24-source.zip) and run `tectonic tlca24.tex`. Each historical companion also builds independently.
+
+For the full check, use a full clone with Python 3.11+, Lean 4.33.1 with Lake, Tectonic and Poppler. The Lean proof needs no external packages.
 
 ```sh
 python3 scripts/check_formal.py
 python3 scripts/standalone.py --check
-tectonic --outdir output/pdf paper/tlca24.tex
+python3 scripts/check_paper.py --pinned --rebuild
 ```
 
 [Clean checkout and PDF checks](docs/reproduction.md) · [External review guide](docs/external-review.md) · [Claims](research/INDEX.md) · [State](STATE.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Cite](CITATION.cff)

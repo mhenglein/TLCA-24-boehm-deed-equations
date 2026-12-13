@@ -68,9 +68,8 @@ initial lambdas. For every fixed $m$ and common marker list as above, the implic
  \enc(F,G)=\enc(F',G')\quad\Longrightarrow\quad
  \orig(F,G)=\orig(F',G')
 \]
-holds for all such quadruples if and only if $m=1$. For each $m\ge2$ and
-each such marker list there are three inputs $F,G,J$, independent of the
-markers, with
+holds for all such quadruples if and only if $m=1$. For each $m\ge2$
+there are three inputs $F,G,J$ such that for every such marker list
 \[
  \enc(F,G)=\enc(F,J),\qquad
  \orig(F,G)=\{X\in\cl\mid X\beq I\},\qquad \orig(F,J)=\varnothing ,
@@ -88,9 +87,9 @@ A closed $S$ supplies two closed terms
 $A=S c_1$ and $B=S c_2$. For the projections $c_1=\la uv.u$ and
 $c_2=\la uv.v$, every closed pair occurs up to $\beta$-equality, via
 $\la z.z A B$. The original test $F A\beq G A$ leaves the second
-argument bound. Opening that binder exposes a fresh variable. We will
-arrange agreement for \emph{all} closed $A,B$ and disagreement at $I$
-with this free variable.
+argument bound. Opening that binder exposes a fresh variable. We construct
+two equations whose truth values agree at every closed pair $A,B$
+but differ when $A=I$ and the second argument is free.
 
 This answers one reading of B\"ohm's question~\cite{bohm}
 under the closed convention of Barendregt's Coda~\cite{barendregt}.
@@ -370,12 +369,12 @@ arbitrary extra arguments. Its distinguished slots are $x,z$ and the
 extra arguments. Configurations are applications, never abstractions.
 The possible one-step changes of their base stages are exhausted by
 \[
-\begin{array}{c|l|l}
-i&\text{internal step in one slot}&\text{spine contraction}\\ \hline
+\begin{array}{cll}\toprule
+i&\text{internal step in one slot}&\text{spine contraction}\\ \midrule
 0& x,z,t&1\\
 1& x,z,t&2\\
 2& x,z,t&3\ \text{with }(u,r,n,v)=(t\pi_1,t\pi_2,t\pi_3,t)\\
-3& x,z,u,r,n,v&0\ \text{with }(x,z,t)=(u',\Phi(x,r',n')\,z,v').
+3& x,z,u,r,n,v&0\ \text{with }(x,z,t)=(u',\Phi(x,r',n')\,z,v').\\\bottomrule
 \end{array}
 \]
 Here slots are the actual parameters, renamed beneath any binders.

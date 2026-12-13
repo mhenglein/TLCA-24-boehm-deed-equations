@@ -22,15 +22,42 @@ The [modular proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/co
 
 ## Rebuild the paper
 
-Install Tectonic and Poppler. Use a full clone containing the proof revision in the `\lean` macro of [the LaTeX source](../paper/tlca24.tex). The first Tectonic run can fetch missing TeX resources.
+Download the [standalone LaTeX sources](../output/latex/tlca24-source.zip)
+and unzip them. Each manuscript includes its bibliography. There are
+no local fonts, style files or figures to fetch. In the extracted
+directory, use `tectonic tlca24.tex` for the main paper. The two other
+commands are in `BUILD.txt`. The first run may fetch standard TeX packages.
+
+For the complete check, use a full Git clone, Python 3.11 or later,
+Tectonic and Poppler. Run this from the repository root.
 
 ```sh
 python3 scripts/check_paper.py --pinned --rebuild
 ```
 
-This checks the names and lines in the source, compares each linked module with the cited revision, rebuilds in a temporary directory, and compares extracted text and PDF link targets. It ignores PDF metadata. A shallow checkout can omit `--pinned`. With no flags the check only needs Python. To inspect the pages run `pdftoppm -scale-to 1200 -png output/pdf/tlca24.pdf "$out/page"`. Release verification used Tectonic 0.17.0 and Poppler (pdftotext 26.06.0).
+This checks the ZIP against the three editable files, verifies declaration
+names and lines at the three cited commits, and compares the current
+paper's cited Lean modules with the checkout. It builds the packaged
+sources in a temporary directory, checks the TeX logs and compares the
+text, link targets and rendered pages with the published PDFs. Both
+copies are rendered with the same Poppler at 900 pixels on the long
+edge. PDF creation times may differ. A shallow clone can omit `--pinned` to
+skip historical line checks and the comparison against Git objects.
 
-The earlier papers on deeds ([LaTeX](../paper/deeds.tex), [PDF](../output/pdf/deeds.pdf)) and the whole relation ([LaTeX](../paper/whole-relation.tex), [PDF](../output/pdf/whole-relation.pdf)) retain their own proof commits. They are historical records. [The unified paper](../paper/tlca24.tex) supersedes them for the current results.
+For a paper edit, run `python3 scripts/check_paper.py --pinned --build`
+to regenerate all three PDFs and the ZIP after checking them. Render
+each PDF with Poppler and inspect every page before integrating. For example,
+`pdftoppm -scale-to 1200 -png output/pdf/tlca24.pdf "$out/page"` renders
+the main article. These checks used Tectonic 0.17.0 and Poppler 26.06.0.
+
+The [unified paper](../output/pdf/tlca24.pdf) supersedes two historical
+companions. Their updated typography keeps the earlier results, dependencies
+and proof revisions.
+
+| Earlier paper | Editable source | Proof revision |
+| --- | --- | --- |
+| [What can a deed equation tell us?](../output/pdf/deeds.pdf) | [deeds.tex](../paper/deeds.tex) | [cde8b27](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/cde8b2776b641c4f3be86b4c99d736b962d37470) |
+| [What all closed solutions can miss](../output/pdf/whole-relation.pdf) | [whole-relation.tex](../paper/whole-relation.tex) | [a54a69e](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a54a69e6c98a06e9f63e63c650e50d146048124f) |
 
 The current paper and proof correspond to the commit you check out.
 [Version 1.1.0](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/releases/tag/v1.1.0)
