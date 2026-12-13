@@ -18,6 +18,7 @@
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 \newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/01489fcff28e0498504b249b218a08f0d5cc3cc8/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\markedlean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/2e994c8e27c0b61f9a5f376222bdd8df05e78546/formal/FrontierResearch/FiniteMember/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\bn}{\ne_{\beta}}
 \newcommand{\orig}{\mathcal{O}}
@@ -43,7 +44,8 @@ exactly when both arities are one. With $\eta$-free bodies, recovery holds exact
 where one translator works for all closed candidates. At equal arities above one,
 one internal $\eta$-redex can hide the packed solutions of any equation.
 We also characterize the individual tests and families of tests that
-suffice for recovery. The main results are formalized in Lean.
+suffice for recovery. At the identity, two closed tests can suffice
+together although neither suffices alone. Lean checks the main results.
 \end{abstract}
 
 \section{What information determines a solution?}\label{sec:results}
@@ -146,7 +148,9 @@ argument in Appendices~\ref{app:F}--\ref{app:H} also yields the
 inclusion algorithm of Appendix~\ref{app:J}. Appendices~\ref{app:K}--\ref{app:O}
 prove the embedding behind the translator.
 Appendices~\ref{app:P}--\ref{app:S} characterize sufficient probes
-(Theorems~\ref{th:5}--\ref{th:7}). Appendix~\ref{app:T} gives
+(Theorems~\ref{th:5}--\ref{th:7}). In \Cref{th:8} two tests recover the
+answer at $I$ by disjunction, yet each fails separately.
+Appendix~\ref{app:T} gives
 the formal statements and verification details.
 
 \section{Fixed tests and the role of normalization}\label{sec:tests}
@@ -386,9 +390,9 @@ permutations in each coordinate and proves both decoder laws directly.
 \begin{remark}
 Lean also proves the criteria of Theorems~\ref{th:5}--\ref{th:7} for open probes,
 and the last two for open candidates. Classical choices give no general
-algorithm for $\beta$-classes or for finding certificates. We have
-not shown whether every sufficient finite family at $I$ must contain a
-sufficient member. No priority claim is made.
+algorithm for $\beta$-classes or for finding certificates. By
+\Cref{th:8}, a sufficient pair at $I$ can have no sufficient member.
+No priority claim is made.
 \end{remark}
 
 \appendix
@@ -2029,10 +2033,235 @@ Then $A\bn B$ since otherwise $B$ absorbs every argument.
 Thus $A A\beq B\bn A$, excluding $A\beq I$ and failing the test $a\,a=a$
 at $I$. The table decoder realizes these readings.
 
+\subsection{Two insufficient probes can suffice}\label{sub:two}
+
+A single exact test exists by \Cref{th:3}. Must a sufficient finite
+family contain such a test? Already at two slots the answer is negative.
+
+\begin{theorem}[Two probes]\label{th:8}
+Fix any arity $m\ge2$ and admissible shared markers. There are two
+closed probes $S_a\bn S_y$ such that for every pair of inputs with
+clean bodies,
+\[
+ I\in\orig(F,G)\quad\Longleftrightarrow\quad
+ S_a\in\enc(F,G)\ \text{ or }\ S_y\in\enc(F,G).
+\]
+Neither probe alone suffices, even with arbitrary readout and even
+on wholly $\eta$-free inputs.
+\end{theorem}
+
+Write $a,y$ for the first and last prefix variables. Let $R$ assign
+$I$ to $a$ and leave the remaining variables free and distinct.
+For a slot $j$, set $b_j(P)=1$ if the entire body $P$ is the
+variable $j$, and $b_j(P)=0$ otherwise. We compare binder
+positions, so renaming does not matter. With de Bruijn indices
+$a$ is $m-1$ and $y$ is zero. An occurrence inside a larger
+expression does not count. We shall realize the two tests
+\begin{equation}\label{eq:marked}
+ S_j\in\enc(F,G)\quad\Longleftrightarrow\quad
+ P[R]\beq Q[R]\ \text{ and }\ b_j(P)=b_j(Q)
+ \qquad(j=a,y).
+\end{equation}
+
+\begin{proof}[Deduction of \Cref{th:8} from \eqref{eq:marked}]
+The first comparison on the right is exactly the original bit at $I$
+by opening the remaining binders. If both marks disagree across the
+pair, one body must be $a$ and the other $y$. Their values $I,y$ are
+distinct normal forms. Thus every true comparison passes at least
+one test, and either positive answer suffices.
+
+Here are all four answer vectors, with the common prefix omitted.
+\begin{center}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+$P$ & $Q$ & $S_a$ & $S_y$ & Original at $I$\\
+\midrule
+$a$ & $a$       & 1 & 1 & 1\\
+$a$ & $a\,a$    & 0 & 1 & 1\\
+$y$ & $a(a\,y)$ & 1 & 0 & 1\\
+$y$ & $y\,y$    & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries remain clean after abstraction. In particular the third row
+uses $a(a\,y)$ because abstracting $y$ over $a\,y$ would introduce an
+$\eta$-redex. The last row shares one bit with each of the preceding
+two rows but has the opposite original answer. This rules out every
+single-bit readout. Different bits on the second row also show
+$S_a\bn S_y$ by congruence.
+\end{proof}
+
+\begin{lemma}[One marked slot]\label{lem:marked}
+For the finite row $\sigma$ of \Cref{prop:row} and a chosen slot $j$,
+there is a closed row $u$ such that for all neutral clean normal bodies
+$P,Q$ on the parameters,
+\[
+ P[u]\beq Q[u]\quad\Longleftrightarrow\quad
+ P[\sigma]\beq Q[\sigma]\ \text{ and }\ b_j(P)=b_j(Q).
+\]
+\end{lemma}
+
+\begin{proof}
+We modify the construction of Appendices~\ref{app:K}--\ref{app:O}.
+The extra mark must survive on a bare parameter and disappear on
+every completed application. In particular we cannot keep the old
+sample equation for a bare parameter.
+
+\paragraph{Packets.}
+Fix the scope $Y=(y_1,\ldots,y_n)$ of the row. For any $t$ in
+that scope put $\bar t=\la y_1\ldots y_n.t$ and write $\ell(t)$
+for the label of its \emph{open} $\beta$-class. Use the closed packets
+\[
+ L_k(t)=\Omega\,T_k\,\bar t,\qquad
+ T_0=I,\quad T_1=\la xy.y,\qquad k\in\{0,1\}.
+\]
+Every reduct of $L_k(t)$ is $\Omega\,T_k\,r$ with $\bar t$
+reducing to $r$. Indeed the only contraction inside $\Omega$
+reproduces it, $T_k$ is normal, and neither application above
+$\Omega$ has a lambda on the left. Induct on the reduction length.
+A common reduct of $L_k(t)$ and $L_l(w)$ therefore has both
+$T_k$ and $T_l$ in the same position, so $k=l$ and the last
+arguments have a common reduct. Apply the abstractions to the
+variables of $Y$ to recover $t\beq w$, also when $Y$ is empty.
+This argument needs no normal form of either value.
+
+\paragraph{Program.}
+Use the pieces in Appendix~\ref{app:K} with one change. A parameter
+$x$ now produces $A(L_{b_j(x)}(\sigma_x))$. Take the enumeration
+from Appendix~\ref{app:O}, replacing each bare variable at the root
+by $v_0\,v_0$, with $v_0$ the parameter of index zero. This
+enumerates all clean neutral normal applications $P_i$ and nothing
+else. Use their root data $a_i$ on the left of the sample equations.
+On the right take $b_i=A(L_0(P_i[\sigma]))$.
+
+Here are the changes to the two code generators. Test the root
+constructor of the enumerated tree before either fold. In the left
+fold at depth $r$, an index $h<r$ stays local. Otherwise look up
+$\sigma_{h-r}$, compare the parameter index $h-r$ with the chosen
+index, and insert the corresponding closed packet in the atom.
+The protected program variable remains outside the locals as in
+Appendix~\ref{app:O}. On the right, the substitution fold copies
+a parameter's tree, builds application nodes from the two results,
+and shifts the environment under each binder. Wrap the resulting
+tree in $n$ lambdas and attach the fixed syntax for $\Omega\,T_0$
+and then $A$. This is tree construction even when a copied operator
+is a lambda. No redex of the copied tree is evaluated. All new
+operations are constructor cases, index tests and fixed trees.
+Thus the same extraction and dispatch program with these generators
+gives \eqref{eq:dispatch}, with narrow completions after each opening.
+The join in Appendix~\ref{app:M} gives $H_0(a_i)\beq H_0(b_i)$.
+
+\paragraph{Modified judgments.}
+Use the values and weights of Appendix~\ref{app:M} with stream
+labels $\ell_i=\ell(P_i[\sigma])$. Add a natural number, the mark,
+to each judgment. \emph{Replace} the old atom rule. Now $A(q)$
+has label $\ell(t)$ and mark $k$ if $q\beq L_k(t)$ with $t$ in
+scope $Y$. There is no parse inside $q$. For all remaining rules
+keep the old premises on values and weights.
+\begin{itemize}
+\item $F_i$ and $J$ add the two marks. Every $G_i$ has mark zero.
+Thus $H_0$ preserves the datum's mark, and $W$ passes on the mark
+of its history.
+\item In $B(h,t)$ use the same operation $x*y$ on the history and
+argument values. If it yields a label, reset the mark to zero.
+If it yields the literal application $x\,y$, keep the mark of $h$.
+\item A local variable, a literal variable-headed application and
+a retained lambda have mark zero. The second lambda rule, which reads
+$x\,v$ back as $x$ at a fresh local $v$, keeps the body's mark.
+\end{itemize}
+Both components are unique by induction on a parse. At an atom,
+two packets convertible to the same $q$ agree in label and mark
+by cancellation above. The tags inside $q$ cannot compete with
+an outer constructor. Elsewhere the inversions in Appendix~\ref{app:N}
+still distinguish the rules. Child values determine the case of $*$,
+and the two lambda rules are disjoint on a fixed body value.
+Renaming locals preserves the judgments, transporting values and
+weights as before and keeping marks. Indeed it fixes closed packets,
+preserves conversion and preserves the presence of a local.
+
+\paragraph{Balance of the samples.}
+The piece traversal gives the values of \Cref{lem:parse} together
+with a mark. Induct on the body under any number of local binders.
+A parameter has its prescribed label and mark, a local has mark
+zero, and exposure through $W(H_0(-))$ preserves both components.
+An application with literal operator has local head by normality
+and has mark zero. A datum operator uses the rule for $B$ with
+the exposed argument. A lambda uses the retained rule, since the
+occurrence argument of Appendix~\ref{app:H} for its body value is
+unchanged. At the root $P_i=x\,t_1\cdots t_p$ we have $p\ge1$ and
+no surrounding locals. Starting with the label of $\sigma_x$,
+each successive argument has no free local, so each $*$ produces
+a label. In particular the last one resets the mark. Thus $a_i$
+and $b_i$ have the same label $\ell_i$ and both have mark zero.
+Weakening gives this at every depth.
+
+\paragraph{Conservation.}
+For any fixed depth, sort, weight and mark, a narrow step preserves
+the judgment and a broad step admits a narrow path restoring it.
+Induct simultaneously on the given parse. At $A(q)$ a reduct of
+$q$ still converts to the same packet, even if $q$ did not literally
+have packet shape. Local heads and the passive heads of $B,J$ stay
+fixed. Restore the children and reapply the same rule, using the
+unchanged values in $*$. Under a lambda restore the body inside the
+binder. The choice of rule concerns the restored \emph{value}, not
+the raw reduct. Hence even if a reduction creates an $\eta$-redex
+in the raw body, the old rule and its mark still apply.
+
+For a call, the step inversion in Appendix~\ref{app:N} leaves the
+head unchanged or opens it once. Restore its arguments inside the
+resulting spine before any copying. With unchanged head rebuild the
+judgment. Otherwise complete \eqref{eq:dispatch} narrowly. The
+weights are unchanged by \Cref{lem:restore}'s calculation, since
+both samples have label $\ell_i$. For $F_i$ with child marks $r,s$
+the new sum is $0+((r+0)+s)=r+s$. For $G_i$ each summand is zero.
+For $W(h)$ let the restored history have weight $[x]$ and mark $r$.
+Weaken it under the new binder $v$. In $B(h,v)$ the fresh $v$ forces
+the literal case of $*$, so the result is $x\,v$ with mark $r$.
+Passing through $H_0$ and $W$ keeps both. Since $v$ is absent from
+$x$, the second lambda rule returns $x$ with mark $r$. This is why
+resetting the mark on every application would fail. In the narrow
+case no call opens and all child restorations are empty.
+
+Apply \Cref{lem:project} to the two term judgments at depth zero
+of $S(L_k(t))$ and $S(L_l(w))$. They have respective values
+$\ell(t),\ell(w)$ and marks $k,l$. If these terms are convertible,
+the common restored parse and uniqueness give $t\beq w$ and $k=l$.
+
+\paragraph{Action.}
+Put $u_x=S(L_{b_j(x)}(\sigma_x))$. These terms are closed. For
+every clean neutral normal $P$ we claim
+\[
+ P[u]\beq S(L_{b_j(P)}(P[\sigma])) .
+\]
+First, for every subterm $Q$ under any number of local binders,
+$Q[u]$ converts to the exposure of its piece. A local is unchanged
+and a parameter gives $u_x$. A lambda follows by congruence under
+its binder, since each $u_x$ is closed. In an application apply
+congruence to both children. For a literal operator this finishes
+the step. For a datum operator exposed as $W(h)$ and an argument
+exposed as $t$, use $W(h)\,t\beq W(H_0(B(h,t)))$ from
+\eqref{eq:dispatch}. This proves the induction, including applications
+inside abstraction arguments.
+
+For a bare parameter the claim is immediate. Every other root is a
+sampled application $P_i$. Its exposure is $W(H_0(a_i))$, convertible
+to $W(H_0(b_i))=S(L_0(P_i[\sigma]))$, as required. The action and
+reflection just proved give the forward implication of the lemma.
+For the reverse implication use equal marks, congruence under the
+$n$ binders and congruence of the state context.
+\end{proof}
+
+Apply \Cref{lem:marked} to $\sigma=R$, first marking $a$ and then
+$y$. For each resulting row take the closed probe
+$\la z.(d\,z)\,u_1\cdots u_m$ with the shared marker decoder $d$.
+Its readings give exactly \eqref{eq:marked}. The construction uses
+no test for $\beta$-conversion. It specifies which mathematical bits
+suffice, without making membership decidable.
+
 \section{Formal verification and reproducibility}\label{app:T}
 
 Lean checks the ordered classification,
-Theorems~\ref{th:1}--\ref{th:7}, their controls and the embedding lemma. The appendices
+Theorems~\ref{th:1}--\ref{th:8}, their controls and the embedding lemma. The appendices
 give mathematical proofs. The Lean links identify the corresponding
 results, including existence statements proved using choice. Lean terms use
 de Bruijn indices. In the ordered classification the two natural-number
@@ -2066,7 +2295,7 @@ The first command audits the declarations and replays the compiled modules.
 The second checks a single file and replays it with the same kernel.
 The audit permits propositional extensionality, quotient soundness
 and classical choice. It records the exact dependencies of each result.
-The linked declarations below refer to the checked proof revision.
+The links below pin each declaration to its checked proof revision.
 
 \subsection{Guide to the formal statements}
 \begingroup
@@ -2281,7 +2510,18 @@ The linked declarations below refer to the checked proof revision.
 \lean{ProbeFamily}{listCriterion}{57},
 \lean{ProbeValue}{syntaxProbe}{10},
 \lean{ProbeValue}{valueInsufficient}{24},
-\lean{ProbeValue}{leftUnitInsufficient}{46}.\par
+\lean{ProbeValue}{leftUnitInsufficient}{46}.
+
+\noindent\textit{Two insufficient probes} (\ref{sub:two}).\enspace
+\markedlean{Pair}{either}{37}, \markedlean{Pair}{joint}{55},
+\markedlean{Pair}{alone}{75}, \markedlean{Track}{Track.bind}{107},
+\markedlean{Track}{Track.unique}{116}, \markedlean{Conserve}{restore}{48},
+\markedlean{Conserve}{conserve}{115}, \markedlean{Conserve}{packetState}{130},
+\markedlean{Paint}{zeroAtRoot}{90}, \markedlean{Schedule}{schedule}{76},
+\markedlean{Realization}{evaluate}{22}, \markedlean{Realization}{markedRow}{55},
+\markedlean{Realization}{markedProbe}{67}, \markedlean{Answer}{distinct}{9},
+\markedlean{Answer}{twoProbes}{32}, \markedlean{Answer}{binary}{45},
+\markedlean{Answer}{answer}{65}.\par
 \endgroup
 
 \paragraph{Disclosure.} AI tools contributed to the research, formalization,

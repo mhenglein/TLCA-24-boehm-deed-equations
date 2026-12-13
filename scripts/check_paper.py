@@ -38,32 +38,36 @@ def check_lean_link(path: Path, fragment: str, label: str) -> None:
 
 def check_source(tex: str, *, pinned: bool = False, historical: bool = False) -> set[str]:
     """Check current links locally and, with a full clone, all links at their own pins."""
-    match = re.search(re.escape(BASE) + r"([a-f0-9]{40})/formal/FrontierResearch(/?)#1", tex)
-    if not match:
-        raise ValueError("Missing pinned source in Lean link macro")
-    sha, separator = match.groups()
-    refs = re.findall(r"\\lean\{(/?\w*)\}\{([\w.\\]+)\}\{(\d+)\}", tex)
-    if not refs or len(refs) != tex.count(r"\lean{"):
+    # New results can cite their own proof revision without changing earlier links.
+    macros = re.findall(r"\\newcommand\{\\(lean|markedlean)\}\[3\]\{\\href\{" + re.escape(BASE)
+                        + r"([a-f0-9]{40})/formal/FrontierResearch((?:/\w+)*/?)#1\.lean\\#L#3\}", tex)
+    pins = {key: (sha, prefix) for key, sha, prefix in macros}
+    if "lean" not in pins or len(pins) != len(macros):
+        raise ValueError("Missing or duplicate pinned source in Lean link macro")
+    refs = re.findall(r"\\(lean|markedlean)\{(/?\w*)\}\{([\w.\\]+)\}\{(\d+)\}", tex)
+    if (not refs or {ref[0] for ref in refs} != pins.keys()
+            or len(refs) != tex.count(r"\lean{") + tex.count(r"\markedlean{")):
         raise ValueError("Malformed or missing theorem link")
     targets = set()
     checked = {}
-    for module, label, line in refs:
-        suffix = separator + module
-        if suffix and not re.fullmatch(r"/\w+", suffix):
+    for key, module, label, line in refs:
+        sha, prefix = pins[key]
+        suffix = prefix + module
+        if suffix and not re.fullmatch(r"(?:/\w+)+", suffix):
             raise ValueError(f"Invalid Lean path: {suffix}")
         path = f"formal/FrontierResearch{suffix}.lean"
         targets.add(f"{BASE}{sha}/{path}#L{line}")
         if historical and not pinned:
             continue  # A shallow clone may lack the earlier proofs.
-        if path not in checked:
+        if (sha, path) not in checked:
             if pinned:
                 data = subprocess.check_output(["git", "show", f"{sha}:{path}"], cwd=ROOT)
                 if not historical and data != (ROOT / path).read_bytes():
                     raise ValueError(f"Proof differs from paper pin: {path}")
             else:
                 data = (ROOT / path).read_bytes()
-            checked[path] = data.decode().splitlines()
-        lines = checked[path]
+            checked[sha, path] = data.decode().splitlines()
+        lines = checked[sha, path]
         name = label.replace(r"\_", "_")
         if not (0 < int(line) <= len(lines) and re.match(
                 rf"(?:@\[\w+\] )?theorem {re.escape(name)}\b", lines[int(line) - 1])):
@@ -127,7 +131,7 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--build", action="store_true", help="publish local PDFs and source ZIP")
     mode.add_argument("--rebuild", action="store_true", help="verify all PDFs from the source ZIP")
-    parser.add_argument("--pinned", action="store_true", help="check all three proof pins in a full clone")
+    parser.add_argument("--pinned", action="store_true", help="check all proof pins in a full clone")
     args = parser.parse_args()
     package = source_package()
     if not args.build and PACKAGE.read_bytes() != package:

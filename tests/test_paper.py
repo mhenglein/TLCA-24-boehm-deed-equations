@@ -17,6 +17,16 @@ class PaperTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Wrong target"):
             check_source(broken)
 
+    def test_marked_proof_pin(self):
+        tex = TEX.read_text()
+        links = check_source(tex)
+        self.assertTrue(any("/FiniteMember/Answer.lean" in url for url in links))
+        altered = tex.replace(r"\markedlean{Answer}{twoProbes}", r"\markedlean{Answer}{binary}")
+        with self.assertRaisesRegex(ValueError, "Wrong target"):
+            check_source(altered)
+        with self.assertRaisesRegex(ValueError, "missing theorem link"):
+            check_source(tex.replace(r"\newcommand{\markedlean}", r"\newcommand{\unknown}"))
+
     def test_standalone_sources(self):
         self.assertEqual(set(PAPERS), set(TEX.parent.glob("*.tex")))
         self.assertEqual(PACKAGE.read_bytes(), source_package())
