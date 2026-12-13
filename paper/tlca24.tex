@@ -5,12 +5,12 @@
 \hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Sharp recovery and loss in deed equations}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink} TLCA 24 \quad The equational meaning of deeds}
-\fancyhead[R]{\small 13 December 2026 \quad Draft}
+\fancyhead[R]{\small 13 December 2026 \quad Working paper}
 \fancyfoot[R]{\small\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
 \newcommand{\sect}[1]{\par\medskip\pdfbookmark[1]{#1}{page-\thepage}{\Large\bfseries\color{ink}#1}\par}
-\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/5eb220b32038f0e8fe21528677e34846fc270619/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/01489fcff28e0498504b249b218a08f0d5cc3cc8/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\bn}{\ne_{\beta}}
 \newcommand{\cl}{\mathcal{C}}
@@ -29,49 +29,54 @@
 {\LARGE\bfseries Sharp recovery and loss in deed equations}\par
 {\color{ink} AI-assisted working paper \quad
 \href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations}{Lean proof, sources and reviews}}\par
-\textbf{Example.} Let $K=\la ab.a$ and $J=\la ab.b$. No closed $X$ solves
-$KX\beq JX$. Otherwise $\la b.X$ would equal the identity, so applying
-both sides to $K$ and to $J$ would equate two distinct normal forms.
-With $K,J$ as markers the encoded question is simply $S K\beq S J$.
-Every table $\la z.z\,X\,X$ passes. What if we could ask about
-\emph{every} closed $S$?
+\textbf{Abstract.} Can the closed solutions of a deed equation determine
+those of the original equation? For closed beta normal forms of fixed
+positive arities, this holds precisely when both arities are one. If the
+bodies contain no eta redex, recovery holds exactly at equal arity. One fixed
+closed term then translates every candidate to an exact test.
+At any equal arity above one, a single internal eta redex can hide
+the solutions of an arbitrary equation. We also characterize which
+families of closed tests suffice. The proofs are formalized in Lean.
 
 \sect{1. What information determines a solution?}
-Use finite pure untyped lambda terms up to renaming bound variables.
-Application associates left. Equality $\beq$ is beta conversion, including
-under lambdas. No eta rule is used. A deed is a closed beta normal form
-with exactly one initial lambda. An open input gives an open code.
-At $m=0$ no closed input exists (Appendices A, I).
-Take closed beta normal forms $F,G$ with
-the same exact number $m\geq1$ of initial lambdas. Use a common list of
-distinct closed beta-eta normal markers $c_1,\ldots,c_m$. Put
+Follow \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
+in \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{Barendregt's Coda, p.~27}.
+Use untyped lambda terms up to bound renaming and beta conversion
+$\beq$, including under binders. A deed is a closed beta normal form
+with exactly one initial lambda. Take $F=\la x_1\ldots x_m.P$ closed and beta
+normal with exactly $m\ge1$ leading lambdas, and similarly $G$ of
+arity $n$ with body $Q$. Use a shared sequence of distinct closed
+beta-eta normal markers, in order. Put
 \[
  D(F)=\la s.F(s c_1)\cdots(s c_m),\quad
  \orig(F,G)=\{X\text{ closed}: F X\beq G X\},
  \quad \enc(F,G)=\orig(D F,D G).
 \]
-The code normalizes to a deed (Appendix A). By beta congruence, normalizing
-the codes leaves $\enc$ unchanged. Neither $X$ nor $S$ needs to normalize.
-A test asks whether $D(F)S\beq D(G)S$. Can its answer determine
-membership in $\orig$? The tests themselves need not be decidable. Write $F=\la x_1\ldots x_m.P$ and similarly $G$ with body
-$Q$. The residual $P_X$ substitutes $X$ for $x_1$ and fresh variables
-$y_2,\ldots,y_m$ for the rest. Define $Q_X$ likewise.
+The codes normalize to deeds. A test at $S$ asks if $S\in\enc(F,G)$.
+We fix the lengths and markers. Does equality of $\enc$ for two
+equations imply equality of $\orig$? Neither $S$ nor $X$ need normalize.
+A body is \emph{clean} if it contains no $\la z.Rz$ with $z$ absent from $R$.
 
-\textbf{Theorem 1 (fixed tests).} Fix the arity, markers and closed $X$
-before seeing $F,G$. For membership of $X$ in $\orig(F,G)$ the following
-bounds suffice. A normal form need only exist. For $m\geq2$ they are optimal in the worst case.
+\textbf{Classification.} Recovery holds iff $m=n=1$ in general,
+and iff $m=n$ for clean bodies or for wholly eta-free inputs.
+Appendix I proves failure at unequal lengths and treats open inputs,
+zero arity and Church numerals. Henceforth take $m=n$.
+
+\textbf{Theorem 1 (fixed tests).} Fix closed $X$ before seeing $F,G$.
+Write $P_X,Q_X$ for the bodies with $X$ in the first slot and fresh
+$y_2,\ldots,y_m$ in the others. These bounds for testing $X\in\orig$
+are worst-case optimal for $m\ge2$.
 \[
 \begin{array}{l|l}
-\text{Promise on } P_X,Q_X &\text{Information needed}\\ \hline
+\text{Promise on } P_X,Q_X &\text{Information sufficient}\\ \hline
 \text{Both have beta normal forms}&\text{One closed test}\\
 \text{At least one has a beta normal form}&\text{Two closed tests, both must pass}\\
 \text{None}&\text{One test with one free occurrence}
 \end{array}
 \]
-\textbf{Theorem 2 (all closed answers).} Over all beta normal inputs as
-above, equality of $\enc$ forces equality of $\orig$ exactly when $m=1$.
-For every $m\geq2$ and every equation $M(x)\beq N(x)$ with at most $x$
-free, choose $F,G,R$ using every binder and just one eta redex in total, in $R$, with
+\textbf{Theorem 2 (one internal redex).} For $m\ge2$ and any equation
+$M(x)\beq N(x)$ with at most $x$ free, there exist $F,G,R$ using
+every prefix binder and just one eta redex in total, in $R$, such that
 \[
  \begin{gathered}
  \enc(F,G)=\enc(F,R),\qquad \orig(F,R)=\varnothing,\\
@@ -79,31 +84,29 @@ free, choose $F,G,R$ using every binder and just one eta redex in total, in $R$,
  \text{ for some closed } X\}.
  \end{gathered}
 \]
-Here $\pair X=\la p.p\,I\,X$, $I=\la x.x$, and $(\pair X)J\beq X$.
-The inputs work for all marker lists. The common set may depend on the equation.
+Here $\pair X=\la p.p\,I\,X$, $I=\la x.x$, $J=\la ab.b$ and $(\pair X)J\beq X$.
+One triple works for all marker lists.
 
-\textbf{Theorem 3 (one change of argument).} Call a body \emph{clean} if
-it has no eta redex $\la z.Rz$ with $z$ absent from $R$. For each $m$
-and marker list there is a closed $T$, injective on closed beta classes,
-such that for \emph{all} closed $X$ and inputs with clean bodies
+\textbf{Theorem 3 (uniform translator).} For each $m$ and marker list
+there is a closed $T$, injective on closed beta classes, such that for
+\emph{all} closed $X$ and inputs with clean bodies
 \[
  X\in\orig(F,G)\quad\Longleftrightarrow\quad TX\in\enc(F,G).
 \]
-Thus $\orig=T^{-1}(\enc)$, so even inclusion transfers. Appendix J
-decides encoded inclusion from syntax. Appendices K--P prove Theorem 3.
-
-We study the information in solutions, one reading of
-\href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
-as framed in \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{Barendregt's Coda, p.~27}.
-Appendix I covers unequal lengths, open inputs and Church numerals.
-\note{Lean \quad \lean{Limits}{opposite}{42}, \lean{Limits}{noProjectionSolution}{48},
-\lean{Rows}{classification}{206},\\
-\lean{Universal}{equation}{195}, \lean{Universal}{packInj}{215},
-\lean{Finite}{codes}{107}, \lean{Translator}{translation}{38}.}
+Thus $\orig=T^{-1}(\enc)$. Appendix J decides encoded inclusion from
+syntax. Appendices K--O prove the embedding behind $T$. Appendices
+P--S characterize sufficient tests. See Appendix T for scope and sources.
+\note{Lean \quad \lean{Classification}{general}{66}, \lean{Classification}{cleanBodies}{43}, \lean{Classification}{cleanInputs}{52}, \lean{Universal}{equation}{195},
+\lean{Universal}{packInj}{215}, \lean{Translator}{translation}{38}.}
 
 \newpage
 \normalsize
 \sect{2. One free occurrence, or one or two closed tests}
+\textbf{Example.} Let $K=\la ab.a$. No closed $X$ solves $KX\beq JX$.
+Otherwise applying both sides to $K$ and to $J$ gives $K\beq X\beq J$. With
+markers $K,J$ the encoded test asks $S K\beq S J$. Every
+$\la z.z\,X\,X$ passes. A single solution need not identify an original one.
+
 \textbf{Reading the arguments.} A test compares the two bodies at the tuple
 $(S c_1,\ldots,S c_m)$. If $F X\beq G X$, applying both sides to the remaining
 entries preserves equality whenever $S c_1\beq X$. Thus a failed test
@@ -1477,4 +1480,246 @@ Cancellation forces $a\beq I$, then (1) separates the equations.
 \lean{ProbeLimits}{collision}{428}, \lean{ProbeLimits}{necessary}{461},\\
 \lean{Singleton}{forced}{46},
 \lean{Rows}{forces}{90}, \lean{Control}{conditionsInsufficient}{28}.}
+\newpage
+\normalsize
+\sect{Appendix Q. Which single tests work at the identity?}
+Fix $m\ge2$. Write $a=x_1$, $y=x_m$. A \emph{probe} is a closed test
+term $S$. Write $P[r]$ for capture-avoiding substitution of a row $r$
+for the slots in a body $P$. A probe \emph{suffices} at $X$ if its
+one bit, equality of the two bodies at $d=(S c_i)_i$, determines
+equality at $r=(X,y_2,\ldots,y_m)$. We identify tail slots with these
+fresh variables. The rule may be any function fixed before seeing the
+equation. All bodies below are beta normal with a variable head.
+
+\textbf{Theorem 4.} At $X=I$, sufficiency on whole eta-free inputs is
+equivalent to sufficiency on clean bodies. Here is an intrinsic criterion
+for both. For $m=2$ use $r=(I,y)$ and $d=(A,B)$. In general let $t,u$
+range over \emph{all} terms on the $m-1$ tail variables. Form $t'$ by
+retaining variables and binders and replacing each application $f\,v$
+recursively by $a\,f'\,(a\,v')$, avoiding capture. Put
+\[
+        C(t)=a\,t',\qquad E(t)=C(t)[d].
+\]
+The probe suffices iff $E$ preserves and reflects beta equality on these
+terms, and the following laws hold.
+\[
+\begin{aligned}
+ E(r_i)&\beq d_i, &
+ E(t\,u)&\beq E(t)\,E(u),\\
+ E(t\,L[r])&\beq E(t)\,L[d]
+\end{aligned}
+\]
+for every clean beta-normal abstraction $L$ on the $m$ slots. The last
+law accounts for arguments that cannot themselves be input bodies.
+
+\textbf{Proof.} The diagonal gives two true bits. The test $y=y\,y$
+fails at $r$, so any sufficient singleton must give the exact bit.
+This works at every $X$. At $I$ the wholly clean comparison
+$a(a\,y)=y$ forces the same equality at $d$. In any clean body ending
+in a final argument $y$, replace just that argument by $a(a\,y)$.
+This preserves both values up to beta. The new final argument is an
+application, so restoring the prefix creates no eta redex. Only the
+innermost prefix binder could have done so. Hence exactness transfers
+to all clean bodies. Restriction gives the converse.
+
+The guards make $C(t)$ a clean, neutral beta normal form even for
+divergent $t$. Induction gives $C(t)[r]\beq t$. Thus exactness implies
+preservation and reflection. Whenever $P[r]\beq t$, comparison to
+$C(t)$ gives $P[d]\beq E(t)$. Apply this to a slot, $C(t)\,C(u)$
+and $C(t)\,L$ to obtain the three laws.
+
+Conversely induction gives $E(P[r])\beq P[d]$. Use the slot law at a
+variable. For an application its operator is neutral. If its argument
+is neutral, use multiplication and both induction hypotheses. Otherwise
+use the last law and the hypothesis on the operator. Preservation and
+reflection finish the proof. Applying the same induction to $C(t)$
+forces every beta-preserving map obeying the laws to agree with $E$
+modulo beta. All $E(t)$ are closed.
+\note{Lean \quad \lean{ProbeBinary}{stripIff}{100}, \lean{ProbeBinary}{presentation}{152},
+\lean{ProbeBinary}{binaryCriterion}{219}, \lean{ProbeBinary}{identityCriterion}{214},\\
+\lean{ProbeBinary}{uniqueAction}{228}, \lean{ProbeBinary}{closedInduced}{223},
+\lean{ProbeLocal}{localCriterion}{69}.}
+
+\newpage
+\sect{Appendix R. A positive test at any candidate}
+\textbf{Stable maps.} A function on terms is stable if it sends each
+single parallel reduction (Appendix A) to a beta equality. It then
+preserves conversion by joining two reduction paths. For a relation
+of pairs $(t,v)$, a stable $f$ with $f(t)\beq v$ on all pairs exists
+exactly when beta-equal first components have beta-equal second
+components. Necessity follows from stability. For sufficiency choose
+one related output for each represented input class and $I$ elsewhere.
+No computability or lambda definability is required.
+
+Thus in Theorem 4 we can replace preservation and reflection by two
+positive laws. Require stable $f,g$ on all syntax with
+$f(t)\beq E(t)$ and $g(E(t))\beq t$ on the indicated scope.
+Apply the preceding fact to the graph of $E$ and its converse.
+
+\textbf{Generated values.} Now let $m\ge1$, fix $X$ and take any indexed
+family of probes $S_j$. Write $r=(X,y_2,\ldots,y_m)$ and $d_j=(S_j c_i)_i$.
+A state consists of an original term, a vector of terms indexed by $j$
+and three flags. Start with the columns $(r_i,(d_{j,i})_j)$ for the
+slots. Close under just these operations.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item Apply one state to another, component by component.
+\item Multiply a state on the right by $(L[r],(L[d_j])_j)$, for any
+clean beta-normal abstraction $L$ on the slots.
+\end{enumerate}
+Assign flags before substitution. For a slot or $L$, record whether
+it uses the last slot $y$ freely, is literally $y$, and is safe to
+abstract over $y$ without forming an eta redex at the root. For $U V$
+take the disjunction of the two use flags, false, and the implication
+that if $V$ is bare $y$ then $U$ uses $y$. Keep every intermediate
+state. For clean bodies all states are visible. For whole eta-free
+inputs observe only those with the last flag true. For instance at two
+slots $a\,y$ fails that test but $(a\,y)\,y$ passes.
+
+These are exactly the columns of values of admissible bodies. Each
+construction builds a clean neutral normal body. Conversely split a
+body at its last application, as in the induction in Appendix Q.
+The flag rule is precisely the test at the innermost binder. This
+argument does not reduce any value.
+
+\textbf{Theorem 5 (single probe).} For $m\ge2$, one probe suffices at
+$X$ iff there exist stable $f,g$ such that for every visible state
+$(t,v)$, dropping flags and identifying a one-entry vector with its entry,
+\[
+                   f(t)\beq v,\qquad g(v)\beq t .
+\]
+Indeed the diagonal argument forces exactness. The two extension
+conditions are its two directions. At $m=1$ allow also the case that
+all original values are beta equal. Then zero tests suffice. Otherwise
+a false comparison and the diagonal again force exactness.
+\note{Lean \quad \lean{ProbeLocal}{extendsIff}{31}, \lean{ProbeLocal}{splitIff}{49},
+\lean{ProbeStates}{tagApp}{17}, \lean{ProbeStates}{seenIff}{89},
+\lean{ProbeFamily}{singleCriterion}{104},\\
+\lean{ProbeFamily}{singleWhole}{89}, \lean{ProbeFamily}{singleBody}{94},
+\lean{ProbeFamily}{emptyCriterion}{132}.}
+
+\newpage
+\sect{Appendix S. Families and arbitrary readout}
+A family suffices if any two equations with the same vector of probe
+bits have the same original bit at $X$. Equivalently, some function of the
+bit vector returns the original bit on all realized vectors. The
+family may be empty, finite or infinite. In each visible state from
+Appendix R replace terms by natural numbers naming their beta classes
+injectively. Such names exist by countability. Write $(x,u)$ for the
+original label and vector of probe labels.
+
+\textbf{Theorem 6 (two swaps).} In each coordinate independently choose
+four labels $a,b,c,d$, with repetitions allowed. Swap $a$ and $c$,
+then swap the current image of $b$ with $d$. Let $\pi$ be the resulting
+operation on vectors. The family suffices iff for \emph{each} such $\pi$
+there are functions $D$ from vectors to numbers and $g$ on numbers with
+\[
+           D(u)=x,\qquad D(\pi u)=g(x)
+              \qquad\text{for every visible }(x,u).
+\]
+Both functions may depend on $\pi$. These two conditions use individual
+states. They do not assume a rule for combining the answers.
+
+\textbf{Proof.} Suppose the family suffices. A vector $u$ determines
+$x$ because two identical vectors give the same bits as a reflexive
+equation. Whenever $(x,u)$ and $(y,\pi u)$ are visible, prescribe
+$g(x)=y$. To see consistency, suppose another vector $v$ with label
+$x$ leads to label $z$ at $\pi v$. The pair $u,v$ and its image have
+the same coordinate equalities, since the swaps are bijections.
+Thus $y=z$. Extend $g$ arbitrarily elsewhere.
+
+Now prescribe $D$ by both displayed laws. On the old vectors this
+works by uniqueness of $x$. On the new vectors it works by injectivity
+of $\pi$ and the same uniqueness. On their overlap it works by the
+prescription for $g$. Extend to all other vectors arbitrarily.
+
+Conversely, take two pairs of vectors giving identical bits. In each
+coordinate call the first pair $a,b$ and the second $c,d$. The first
+swap sends $a$ to $c$. The image of $b$ and $d$ are either both $c$
+or both distinct from $c$, so the second swap fixes $c$. Thus $\pi$
+aligns both pairs. If the first two original labels agree, applying $g$
+and both laws gives agreement of the second two. Reverse the pairs
+for the converse.
+
+\textbf{Why both laws matter.} Apply the closed row construction in
+Appendix K to the row of distinct free variables, then use the marker
+decoder. The resulting single probe equates exactly the identical
+clean bodies, by uniqueness of normal forms. Hence its full value
+determines the original value at \emph{any} candidate. Yet $y$ and
+$a(a\,y)$ from Appendix Q are distinct and agree at $I$, so its bit
+fails even for whole eta-free inputs.
+
+Nor do the three conditions in Appendix P suffice with $A\bn B$
+and $A B\beq B$ added. Take its nonabsorbing $B$ and $A=\la z.B$.
+Then $A\bn B$ since otherwise $B$ absorbs every argument.
+Thus $A A\beq B\bn A$, excluding $A\beq I$ and failing the test $a\,a=a$
+at $I$. The table decoder realizes these readings.
+\note{Lean \quad \lean{ProbeRelabel}{movePair}{24}, \lean{ProbeRelabel}{covarianceIff}{98},
+\lean{ProbeFamily}{familyCriterion}{31}, \lean{ProbeFamily}{listCriterion}{57},\\
+\lean{ProbeValue}{syntaxProbe}{10}, \lean{ProbeValue}{valueInsufficient}{24}, \lean{ProbeValue}{leftUnitInsufficient}{46}.}
+\newpage
+\sect{Appendix T. Scope, related work and references}
+\small
+\textbf{Interpretation.} B\"ohm asked what can be learned about an
+original equation. We ask about determining membership and entire
+closed solution sets from equality bits, with lengths and markers known.
+The two candidate arguments may differ. This leaves other readings
+of the question open. In particular, receiving the codes as syntax
+provides more information (Appendix I). An absorbing fixed point of
+$K$ solves every deed equation, so existence alone cannot distinguish
+the original sets.
+
+\textbf{Proof coverage.} Lean checks the ordered classification,
+Theorems 1--6, their controls and the embedding lemma. Its terms use
+de Bruijn indices. In the ordered classification the two natural-number
+parameters count binders \emph{after} the first. Lean allows distinct
+closed beta-normal markers with either eta freedom or a closed decoder.
+The paper's main hypothesis implies this. The two literature shortcuts
+on pages 2 and 3 are ordinary arguments. The formal proofs construct the
+decoder and witness directly (Appendices G and B--E). The elementary
+step joining argument follows M.~Takahashi, \emph{Parallel Reductions in
+$\lambda$-Calculus}, Information and Computation 118 (1995), 120--127.
+
+\textbf{Problem and separation.}
+C.~B\"ohm, \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{On the equational meaning of deeds},
+TLCA 24 (2013, sheet revised 2014).
+H.~Barendregt, \emph{Gems of Corrado B\"ohm},
+\href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{author version, p.~27},
+and LMCS 16(3), article 15 (2020), Koan 6.9.
+For the finite separation used on page 2 see
+\href{https://www.cs.ru.nl/~henk/HB.Boehm.pdf#page=18}{Theorem 4.6},
+credited to C.~B\"ohm, M.~Dezani-Ciancaglini, P.~Peretti and
+S.~Ronchi Della Rocca, \emph{A discrimination algorithm inside
+$\lambda\beta$-calculus}, Theoretical Computer Science 8 (1979), 271--291.
+
+\textbf{Closed arguments.}
+G.~Plotkin, \href{https://doi.org/10.2307/2272645}{The $\lambda$-calculus is
+$\omega$-incomplete}, JSL 39 (1974), 313--317.
+For the persistence property see G.~Manzonetto, A.~Polonsky, A.~Saurin
+and J.~G.~Simonsen, \emph{The fixed point property and a technique to
+harness double fixed point combinators}, JLC 29 (2019), 831--880,
+\href{https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=19}{manuscript p.~19}.
+R.~Statman and H.~Barendregt,
+\href{https://doi.org/10.1017/S0956796899003548}{Applications of Plotkin-terms},
+JFP 9 (1999), 565--575, \S2, supply the identification method adapted
+in Appendices B and M. Their Definition 1.6 asks for an effective
+map on closed terms respecting beta equality. Theorem 3 uses a map
+reflecting equality too. Appendix K also preserves ordinary application
+on images of open terms. Compare P.~Selinger,
+\href{https://www.mscs.dal.ca/~selinger/papers/combinatory.pdf#page=8}{The lambda calculus is algebraic}
+(2002), Proposition 8, which uses a derived application.
+
+\textbf{Equality patterns.} The two orbits of ordered pairs under
+permutation are classical. See M.~Boja\'nczyk, B.~Klin and S.~Lasota,
+\href{https://lmcs.episciences.org/1157/pdf#page=6}{Automata theory in nominal sets},
+LMCS 10(3), article 4 (2014), Example 2.5. Appendix S uses independent
+permutations in each coordinate and proves both decoder laws directly.
+
+\textbf{Limits.} The criteria need not be finite or decidable. We have
+not shown whether every sufficient finite family at $I$ must contain a
+sufficient member. No priority claim is made. AI tools contributed to
+research, formalization, drafting and internal review. This working
+paper has not undergone external peer review.
+\note{Verification \quad Lean 4.33.1, no external proof packages.
+\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations}{Source, checks and further references}.
+Run \texttt{python3 scripts/check\_formal.py} from the repository root.}
 \end{document}
