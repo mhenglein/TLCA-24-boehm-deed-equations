@@ -29,14 +29,14 @@
 {\LARGE\bfseries Sharp recovery and loss in deed equations}\par
 {\color{ink} AI-assisted working paper \quad
 \href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations}{Lean proof, sources and reviews}}\par
-\textbf{Abstract.} Can the closed solutions of a deed equation determine
-those of the original equation? For closed beta normal forms of fixed
-positive arities, this holds precisely when both arities are one. If the
-bodies contain no eta redex, recovery holds exactly at equal arity. One fixed
-closed term then translates every candidate to an exact test.
-At any equal arity above one, a single internal eta redex can hide
-the solutions of an arbitrary equation. We also characterize which
-families of closed tests suffice. The proofs are formalized in Lean.
+\textbf{Abstract.} When do closed solutions of a deed equation determine
+the original closed solution set? For closed beta normal forms of fixed
+positive arities, precisely when both arities are one. With eta-free
+bodies it suffices and is necessary that the arities agree. One closed
+translator per arity and marker list then works for all candidates.
+At equal arities above one, a single internal eta redex can hide the
+packed solutions of any equation. We characterize sufficient families
+of closed tests. Lean checks the theorems (Appendix T).
 
 \sect{1. What information determines a solution?}
 Follow \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
@@ -45,18 +45,25 @@ Take untyped lambda terms up to bound renaming. Equality $\beq$ means
 beta conversion, including under binders. A deed is a closed beta normal form
 with exactly one initial lambda. Take $F=\la x_1\ldots x_m.P$ closed and beta
 normal with exactly $m\ge1$ leading lambdas, and similarly $G$ of
-arity $n$ with body $Q$. Use a shared sequence of distinct closed
-beta-eta normal markers, in order. Put
+arity $n$ with body $Q$. Share one sequence of distinct closed beta-normal
+markers in order. For each length $k=m,n$ require a closed $d$ with
+$d c_i\beq\la x_1\ldots x_k.x_i$ for $1\le i\le k$. Such lists are
+\emph{admissible}. Eta-free markers and positive Church numerals qualify
+(Appendices G, I). Put
 \[
  D(F)=\la s.F(s c_1)\cdots(s c_m),\quad
  \orig(F,G)=\{X\text{ closed}: F X\beq G X\},
  \quad \enc(F,G)=\orig(D F,D G).
 \]
-The codes normalize to deeds. A test at $S$ asks if $S\in\enc(F,G)$.
-We fix the lengths and markers. Does equality of $\enc$ for two
-equations imply equality of $\orig$? Neither $S$ nor $X$ need normalize.
-A body is \emph{clean} if it contains no $\la z.Rz$ with $z$ absent from $R$.
-
+The codes normalize to deeds. A closed test asks if $S\in\enc(F,G)$.
+Neither $S$ nor $X$ need normalize. A body is \emph{clean} if it has no
+$\la z.Rz$ with $z$ absent from $R$. For fixed lengths and markers,
+\emph{recovery} means that for all pairs $(F,G),(U,V)$ in the stated
+class, both of ordered arities $(m,n)$,
+\[
+ \enc(F,G)=\enc(U,V)\quad\Longrightarrow\quad
+ \orig(F,G)=\orig(U,V).
+\]
 \textbf{Classification.} Recovery holds iff $m=n=1$ in general,
 and iff $m=n$ for clean bodies or for wholly eta-free inputs.
 Appendix I proves failure at unequal lengths and treats open inputs,
@@ -71,7 +78,7 @@ are worst-case optimal for $m\ge2$.
 \text{Promise on } P_X,Q_X &\text{Information sufficient}\\ \hline
 \text{Both have beta normal forms}&\text{One closed test}\\
 \text{At least one has a beta normal form}&\text{Two closed tests, both must pass}\\
-\text{None}&\text{One test with one free occurrence}
+\text{None}&\text{One open test, one free occurrence}
 \end{array}
 \]
 \textbf{Theorem 2 (one internal redex).} For $m\ge2$ and any equation
@@ -114,12 +121,12 @@ excludes its closed first entry. At $m=1$ the test $S=\la z.X$ is exact.
 
 For general $m$ take a closed decoder $d$ such that $d c_i\beq\pi_i$,
 where $\pi_i=\la x_1\ldots x_m.x_i$. For projection markers take $d=I$.
-The finite separation theorem of B\"ohm, Dezani-Ciancaglini,
+For eta-free markers, the finite separation theorem of B\"ohm, Dezani-Ciancaglini,
 Peretti and Ronchi Della Rocca gives common closed arguments $\vec U$
 sending each $c_i$ to $\pi_i$ by beta conversion
 (\href{https://www.cs.ru.nl/~henk/HB.Boehm.pdf#page=18}{Barendregt, Thm.~4.6}).
 Take $d=\la z.z\vec U$. Appendix G and Lean prove the required decoder
-law for all these markers by a direct construction.
+law for these markers directly.
 
 Use the table
 \[
@@ -134,7 +141,7 @@ $(\la u.S_X[y_i:=u\,\rho_i])\,v$ with fresh $u,v$.
 A true equation survives the substitution. Conversely substitute
 $\la p.p\,y_2\cdots y_m$ for $v$ and reduce each selection.
 The written probe has exactly one free occurrence, the final $v$.
-Reduction may copy it. No normalization promise is needed.
+This open test lies outside the closed set. Reduction may copy $v$.
 
 \textbf{Closing the table.} Put $\Delta=\la z.zz$, $\Omega=\Delta\Delta$,
 $T_j=\la u_1\ldots u_j.\la w.w$, and $\tg_j=\Omega T_j$.
@@ -164,14 +171,14 @@ of these images implies $W=U$ even for arbitrary terms. No beta steps
 are allowed in this comparison. A free variable cannot match an
 application in both images, since the last argument would need two
 different numbers of leading lambdas. Tagging preserves this number.
-All remaining cases follow by shapes, distinctness and induction.
+Appendix A gives the full argument, including literal copies of tags.
 Hence $V$ reduces to $U$. The converse follows by substitution.
 \note{Lean \quad \lean{Criteria}{viaReads}{8}, \lean{Recovery}{generic}{84}, \lean{Sharp}{oneFree}{63},
 \lean{Fixed}{reflectNormal}{29}, \lean{Fixed}{reflectPair}{91}, \lean{Fixed}{reflectLeft}{107}, \lean{Fixed}{fixedTests}{139}.}
 
 \newpage
 \sect{3. How much can the entire closed set hide?}
-Write $B^+=\la w.Bw$ for fresh $w$. We need a closed $H$ satisfying
+\textbf{Witness lemma.} Write $B^+=\la w.Bw$ for fresh $w$. We need a closed $H$ satisfying
 \[
  H B\beq H(B^+)\quad(B\text{ closed}),\qquad
  H y\bn H(y^+)\quad(y\text{ fresh}). \tag{1}
@@ -182,7 +189,7 @@ Write $B^+=\la w.Bw$ for fresh $w$. We need a closed $H$ satisfying
 There is a closed $P$ constant up to beta on closed arguments, yet
 every reduct of $P x$ retains fresh $x$. Take $H=\la z.P(\Omega z)$.
 The closed assertion follows. Both $\Omega y$ and $\Omega(y^+)$
-reproduce themselves and cannot supply a lambda. As on page 2 each
+reproduce themselves and cannot supply a lambda. Take the outer step first (Appendix A). As on page 2 each
 reduction of $P$ applied to either block lifts to one of $P x$.
 Thus every reduct on the first side contains a free $y$ as the immediate
 argument of an application. On the second side every free $y$ is inside
@@ -365,6 +372,70 @@ two uses of the encoding therefore make different demands on syntax.
 \href{https://abella-prover.org/examples/lambda-calculus/cr.html}{Takahashi's method}.}
 
 \newpage
+\small
+\sect{Appendix A (continued). Three reduction lemmas}
+
+\textbf{Joint injectivity in Theorem 1.} Use literal equality modulo
+bound renaming in this paragraph. Let $\sigma_0,\sigma_1$ be the two
+substitutions on page 2. If $P\sigma_k=Q\sigma_k$ for $k=0,1$, then
+$P=Q$, even when $P,Q$ already contain tags. Here free variables
+outside the chosen list are fixed. The same assertion holds beneath
+any number of fresh binders.
+
+\emph{Proof.} Induct on $P$, comparing the outer constructors.
+An unchanged variable stays a variable. No other term can become
+that variable. A replaced variable has two images
+$\Omega T_j,\Omega T_{j+1}$. Another variable with the same images
+is that same variable by injectivity of the indices. A lambda never
+gives these images. If an application $U V$ gave them, then
+$V\sigma_0=T_j$ and $V\sigma_1=T_{j+1}$. But substitution preserves
+the number of leading lambdas of \emph{any} term. This follows by
+induction since none of the substituted terms starts with a lambda.
+The two counts $j+1,j+2$ differ. This rules out both orientations of
+the variable--application case. A lambda and an application retain
+distinct outer constructors. For two applications apply induction to
+both corresponding children. For two lambdas choose the same fresh
+binder and apply induction with that variable fixed. No reduction was
+used, so literal copies of tags introduce no further case.
+
+\textbf{Rigidity and cancellation.} If $L$ has no lambda reduct, every
+reduction of $L\,U$ ends in $L'\,U'$ with $L\to^*L'$ and $U\to^*U'$.
+Indeed a first contraction across this application would need a lambda
+reduct of $L$. By confluence, having a lambda reduct is equivalent to
+being convertible to a lambda, since reduction preserves an outer
+lambda. Thus $L\,U$ is rigid too. Induction on the length of a spine
+shows that two equal-length applications of the same rigid head can
+be beta equal only if the corresponding arguments have common reducts.
+Apply this to the two paths to a common reduct, stripping one argument
+at a time. This is the cancellation used on pages 3 and 4.
+
+\textbf{Witness lemma.} There is a closed $H$ satisfying both statements
+in (1). For the short proof on page 3 the only free name in
+$P(\Omega z)$ is $z$, which the definition of $H$ binds. In the direct
+proof in Appendices B--E, the enumerator, initial state and $L$ are
+closed, and likewise both projections of the recursive pair at the
+initial state. Hence $\la p.\Phi(\Omega p,G_{s_0},T_{s_0})$ is closed.
+Appendix B propagates the closed equalities. Appendices C and E
+exclude a join of the two initial configurations with arguments
+$\Omega y$ and $\Omega(y^+)$. In either proof we may take the outer
+beta step first on both sides. If the original terms were convertible,
+these chosen reducts would also be convertible, hence joinable, even
+if another path had reduced under the binder before applying $H$.
+
+\textbf{Guard lemma.} At a variable the compiler leaves it alone.
+Under a lambda use a fresh binder and weaken the guard. In an
+application $D\,U'\,(D\,V')$ both new heads are neutral and the last
+argument is an application. Thus no new beta redex arises and no
+compiled body can be an application ending in a bare variable.
+Source eta redexes disappear even under binders. If $D\beq I$ after
+substitution, induction under the same binders gives
+$D\,U'\,(D\,V')\beq U\,V$ with that substitution. The final uncompiled
+argument of $C$ is handled separately in Theorem 2.
+\note{Lean \quad \lean{Fixed}{sameLead}{72}, \lean{Fixed}{reflectPair}{91},
+\lean{Rows}{peel}{14}, \lean{Rows}{cancel}{50}, \lean{Trace}{separate}{382},
+\lean{Compiler}{runCompile}{32}.}
+
+\newpage
 \normalsize
 \sect{Appendix B. Constructing the witness}
 We use local names in these appendices. We adapt the equations of
@@ -506,7 +577,7 @@ outermost and tail $v$. For stacks $x$ and back lists $b$ put
  E&=\la q.h(h(h(q))).
  \end{aligned}
 \]
-These are the terms of page 6. In particular, $N$ and $E$ contain no
+These are the terms of Appendix B. In particular, $N$ and $E$ contain no
 implicit recursion. Write $Q(f,b)=[f\mid b]$. Reducing the selectors
 of $Q$ and then the case distinction on $f$ gives
 \[
@@ -551,7 +622,7 @@ leaves only basis leaves. This proves the required coverage.
 \sect{Appendix E. Unfolding and preservation}
 \textbf{Simultaneous definitions.} In this paragraph let $A(r,u)=r\,u\,K$
 and $B(r,u)=r\,u\,K_2$ be pair selectors, distinct from the sample
-$B_s=E s$. With $s'=Ns$ the right side from page 6 is explicitly
+$B_s=E s$. With $s'=Ns$ the right side from Appendix B is explicitly
 \[
  R(r,s)=\Big\langle\sh{\Omega(E s),B(r,s'),A(r,s')},
    \Phi\big(\Omega((E s)^+),B(r,s'),A(r,s')\big)\,B(r,s)\Big\rangle .
@@ -559,7 +630,7 @@ $B_s=E s$. With $s'=Ns$ the right side from page 6 is explicitly
 Define $W=\la w s.R(w w,s)$, $T_s=A(W W,s)$ and $G_s=B(W W,s)$.
 No name on the right depends on $T$ or $G$. Two beta steps, first in
 function position and then at the root, give $W W s\to_\beta^*R(W W,s)$. Pair selection
-gives both equations on page 6, including the trailing $G_s$.
+gives both equations in Appendix B, including the trailing $G_s$.
 
 Four contractions of $L\,x\,z\,t\,L$ give
 $\Phi(t\pi_1,\Phi(x,t\pi_2,t\pi_3)\,z,t)$.
@@ -571,7 +642,7 @@ Hence $H_s(B_s^+)\beq\Phi(\Omega B_s,G_s,T_s)=H_s(B_s)$.
 If $E(N^k s_0)\beq X$, congruence also gives $(E(N^k s_0))^+\beq X^+$.
 Apply the $k$ earlier contexts in reverse order to get $H X\beq H(X^+)$.
 
-\textbf{All reductions.} To make the induction on page 7 precise, a
+\textbf{All reductions.} To make the induction in Appendix C precise, a
 configuration is a stage $i$ in its table followed by a finite list of
 arbitrary extra arguments. Its distinguished slots are $x,z$ and the
 extra arguments. Configurations are applications, never abstractions.
@@ -596,7 +667,7 @@ Extra arguments admit internal steps only. In particular the new base
 always remains a configuration.
 
 Induct on the derivation of a mark, whose rules are the three alternatives
-on page 7. An internal step in the selected slot either reproduces
+in Appendix C. An internal step in the selected slot either reproduces
 $\Omega y$ or takes place in a marked subcall. That subcall had a shorter
 marking derivation before the step, so induction gives a mark afterwards.
 Other internal steps leave the selected slot intact. The first three spine steps retain both slots. In the last spine step
@@ -793,6 +864,67 @@ projections supplies the decoder.
 \lean{Discriminate}{discriminate}{85}, \lean{Decoder}{decoder}{144}.\\
 \lean{Discriminate}{presentationUnique}{98} also follows by prescribing
 $K,J$ to distinct syntaxes.}
+
+\newpage
+\sect{Appendix G (continued). The classifier as a term}
+\small
+Here are the quantifiers and the actual recursion for the classifier,
+to distinguish this finite construction from the uniform program in
+Appendix O. Write $P\preceq X$ for the presentation relation of
+Appendix G. The syntax $P$ is over the finite alphabet. The presenter
+$X$ is a raw term and can even diverge. The rules recurse on the
+number of syntax nodes. Spelling out the application clause gives
+\[
+\begin{split}
+ P Q\preceq Z\quad\Longleftrightarrow\quad
+ \exists X,Y.\;&P\preceq X,\quad Q\preceq Y,\quad Z\beq X Y,\\
+ &\forall i\ (P=i\ \Longrightarrow\ X Y\beq D_i Y).
+\end{split}
+\]
+For a variable or lambda use the two observations in the first and
+third rules. Changing the presenter by beta conversion preserves these
+observations by congruence and the smaller judgment for the lambda.
+Hence the existential form above includes conversion anywhere in the
+derivation. For any normal $P$, replacing all its free labels by their
+passive terms gives a presenter. Prove this by induction. At a bare
+head $i$ the extra condition holds by reflexivity. At a binder the two
+applications beta reduce to the opened instances, with the same
+passive replacement on all other labels.
+
+\textbf{Composing classifiers.} A classifier for a relation must supply,
+for \emph{each} prescribed closed output function $f$, one closed term
+taking every presenter of $P$ to $f(P)$ up to beta. Suppose observations
+$X l$ and $X r$ present $U,V$ for two already classifiable relations,
+where $l,r$ are closed, and the syntax wanted is $b(U,V)$. For each
+$U$ choose a classifier $C_U$ for $V\mapsto f(b(U,V))$. Classify the
+first observation by $U\mapsto C_U$, obtaining $C$. Then use
+\[
+                     \la x.(C(x l))(x r).
+\]
+Indeed its first result is $C_U$ by the first law and the final result
+is $f(b(U,V))$ by the second. This construction never compares $X$
+with another term. Define $b$ arbitrarily on pairs not used.
+
+\textbf{Term at a leaf.} Let $f$ be the output prescribed for neutral
+leaves. For a stack of length zero, use $\la s.s\,f(1)\cdots f(N)$
+with $N$ the alphabet size and $f(i)$ the output for the bare label.
+For length $p+1$ compose the classifier at length $p$ and the lower
+rank argument classifier by the preceding formula, with $l=K,r=J$
+and $b(U,V)=U V$. Here $K,J$ are the two projections.
+This builds all handlers in (2), using the desired output function
+at each invocation. Set the output arbitrarily on out-of-bound trees.
+The base at rank zero needs only the zero handler, with the others
+constant. Thus the rank recursion makes strictly smaller calls.
+
+Finally, for $b$ levels combine with $l=D_u,r=D_v$ using the inverse
+of the opening pair already proved unique. Each such call decreases
+the number of levels left. The stack argument needs the doubled depth
+bound only at the leaves. Applying the result to a finite list of
+distinct closed beta-eta normal forms, choose bounds covering their
+trees, and prescribe their selectors. This proves the decoder law.
+\note{Lean \quad \lean{Inspect}{Seen.change}{64}, \lean{Inspect}{combine}{24},
+\lean{Inspect}{unpackStack}{114}, \lean{Inspect}{zeroSort}{180},
+\lean{Discriminate}{byLayers}{52}, \lean{Discriminate}{discriminate}{85}.}
 
 \newpage
 \small
@@ -1064,6 +1196,72 @@ record with its value. The hard direction is to prevent extra equalities.
 \lean{Embedding}{action}{100}, \lean{Embedding}{embedding}{121}, \lean{Singleton}{singleton}{20}.}
 
 \newpage
+\sect{Appendix K (continued). The fixed-row theorem}
+\small
+\textbf{Statement.} Fix a scope $Y=(y_1,\ldots,y_n)$ and a finite list of
+terms $\sigma_j$ with free variables in $Y$, extended by $I$ at every
+other parameter. There is one closed $U_\sigma$ for which
+$e_\sigma(t)=U_\sigma\bar t$ reflects beta conversion on \emph{all}
+terms in scope and
+\[
+      P[e_\sigma\circ\sigma]\beq e_\sigma(P[\sigma])
+\]
+for every neutral clean normal body $P$ on the parameters.
+The following proof states all obligations on the implementation
+before constructing it. The finite classifier in G is used to select
+markers. The operator itself requires no classifier of closed arguments.
+
+\textbf{Records.} Use a closed term context $S(p)$ with one input,
+and a second context $W(H_0(a))$ that exposes a datum $a$ as a term.
+In particular $S(p)=W(H_0(A(p)))$. Here $A$ stores a payload, $H_0$
+starts a history, and $B$ adds an argument to a history.
+For each $P$ compute a piece by the following recursion, keeping each
+locally bound variable literal. Exposure of a literal is the literal
+itself. Denote exposure of either kind of piece by $|{-}|$.
+\[
+\begin{array}{l|l}
+\text{Source}&\text{Piece}\\ \hline
+ \text{parameter }j &\text{datum } A(\overline{\sigma_j})\\
+ \text{local }v &\text{literal }v\\
+ \la v.Q &\text{literal }\la v.|Q|\\
+ Q R,\ Q\text{ produces literal }t &\text{literal }t\,|R|\\
+ Q R,\ Q\text{ produces datum }a &\text{datum }B(H_0(a),|R|)
+\end{array}
+\]
+Here $|Q|$ means expose the recursively computed piece of $Q$.
+A neutral root with no surrounding locals produces a datum $a_P$,
+since its head is a parameter. Set $b_P=A(\overline{P[\sigma]})$.
+
+\textbf{Three obligations.} For all raw $h,t$, all such bodies $P$ and
+all closed $p,q$, the implementation must give
+\[
+\begin{aligned}
+ W(h)\,t &\beq W(H_0(B(h,t))),\\
+ H_0(a_P)&\beq H_0(b_P),\\
+ S(p)\beq S(q)&\ \Longrightarrow\ p\,y_1\cdots y_n\beq q\,y_1\cdots y_n .
+\end{aligned}
+\]
+The first two are positive computation laws in M and O. The third
+is a conservation result in L--N. It prevents the construction from
+identifying unrelated values.
+
+\textbf{Deduction.} Put $U_\sigma=\la z.S(z)$. Replace each parameter
+by $S(\overline{\sigma_j})$ and leave local variables untouched. The
+result on \emph{every} subterm $Q$ is beta equal to $|Q|$. Induct under
+any number of local binders. The parameter images are closed even
+when $\sigma_j$ is open. The variable cases follow by definition,
+the binder case by congruence under the same fresh binder. At an
+application use congruence on both children, then the first law exactly
+in the datum case. At the root the second law gives
+$|P|\beq W(H_0(b_P))=S(\overline{P[\sigma]})$. For reflection apply
+the third law to $p=\bar t,q=\bar u$ and beta reduce their applications
+to the same fresh variables. This also works at $n=0$ and never
+inspects a normal form of $t$ or $u$.
+\note{Lean \quad \lean{Interpret}{exposed}{39}, \lean{Samples}{valid}{30},
+\lean{Samples}{replay}{49}, \lean{Conservation}{reflect}{161}, \lean{Embedding}{embedding}{121}.}
+
+\newpage
+\normalsize
 \sect{Appendix L. How to delay a recursive call}
 
 We need to finish a program once it starts without allowing it to
@@ -1246,6 +1444,66 @@ $H_0(a_i)\beq H_0(b_i)$ to obtain $S(\overline{P[\sigma]})$, proving (3).
 \lean{Samples}{valid}{30}, \lean{Samples}{replay}{49}, \lean{Samples}{transfer}{61}.}
 
 \newpage
+\sect{Appendix N (continued). The restoration invariant}
+\small
+The issue is arbitrary reduction, including steps under binders before
+any requested dispatch. Here are the precise assertions used in the
+conservation proof. Write $J_d^s(t,w)$ for an M-parse at local depth $d$
+of raw $t$, sort $s$ and weight $w$. For terms and data use the point
+weight of their value. For histories allow sums and differences.
+Assume (4) with narrow completions after the first opening and assume
+$a_i,b_i$ both have data weight $[\ell_i]$ at \emph{every} depth.
+These sample assertions were proved by the syntax traversal alone.
+Write $\Rightarrow$ for one broad round and $\rightsquigarrow$ for a
+narrow round. The simultaneous induction on the given parse proves
+\[
+\begin{aligned}
+ J_d^s(t,w),\ t\rightsquigarrow u
+     &\ \Longrightarrow\ J_d^s(u,w),\\
+ J_d^s(t,w),\ t\Rightarrow u
+     &\ \Longrightarrow\ \exists v.\ u\rightsquigarrow^*v,\ J_d^s(v,w).
+\end{aligned}
+\]
+The existential conclusion is sufficient even if a broad round destroys
+the visible record. We do not assert the second successor itself parses.
+
+\textbf{Inversion of a step.} Passive tagged constructors have a fixed
+outer spine since the head $\Omega$ only reproduces itself. Thus the
+rule for pairs adds the restored weights, and $B$ uses the unchanged
+two values in $*$. For $A$ a stepped payload stays beta equal to the
+same closed representative. A local head has no root contraction.
+An abstraction retains its binder, and restoration inside it preserves
+the body value and hence the chosen lambda rule.
+
+For a call $Z\,c\,i\,x\,z\,I$ none of its application nodes above $Z$
+has a lambda operator before the round. Inverting the parallel rule
+successively gives the same selector, numeral and final $I$, a step on
+each argument, and either unchanged $Z$ or exactly its first opening.
+The latter is impossible in a narrow round. In a broad round restore
+the two arguments by induction \emph{inside the stepped spine} before
+finishing the opened head. This order matters because a completion may
+copy its arguments. With unchanged head rebuild the same rule. Otherwise
+complete the selected path in (4) on those restored arguments.
+The two history cases then have the weights computed on the preceding
+page. For $W$ weaken the restored history under $v$. Its value $x$ is
+shifted away from $v$, and $x*v$ is the literal $x\,v$ since $v$ is local.
+Hence the second lambda rule returns $x$ exactly. No induction on the
+newly generated call is needed.
+
+\textbf{Joining two restorations.} For fixed $d,s,w$ use existence of
+this parse as a predicate in the projection lemma of L. Commuting the
+narrow completion of the first broad step past the remaining $k$ broad
+rounds still leaves just $k$ broad rounds from a restored source, so
+the induction there decreases even if terms grow. If $S(p)\beq S(q)$,
+restore both term parses from a common reduct and join the narrow paths.
+At that join uniqueness equates the two point weights. The indicator
+test equates their labels, which gives exactly the third obligation in K.
+\note{Lean \quad \lean{Conservation}{splitAsk}{11}, \lean{Conservation}{Samples.advance}{49},
+\lean{Conservation}{Samples.refill}{60}, \lean{History}{Has.bind}{170},\\
+\lean{Conservation}{restore}{80}, \lean{Conservation}{conserve}{147},
+\lean{Budget}{projectEqual}{270}.}
+
+\newpage
 \normalsize
 \sect{Appendix O. One finite program for the list}
 
@@ -1411,8 +1669,13 @@ the constructor $j^+$ gives exactly $N_{i+1}$. In the selected branch
 finish the appropriate generator and apply extraction with constant
 environment $D_*$. Under $v$ the closed $D_*$ stays fixed and $x$
 is weakened. These are precisely the three narrow completions in (4).
-No generated recursive call has to open. This proves the program
-hypothesis and completes the embedding lemma.
+The only recursion during this completion uses the dotted folds.
+Each selected fold call decreases a number or passes to a proper
+subtree. Case selection discards unused branches before any recursive
+descent. Inside a result use structural steps on the chosen children
+and idle steps on all other payloads. A newly written $D_* D_*$ is
+never contracted. Thus each demanded path is finite, even if a
+payload diverges. This proves (4) and the fixed-row theorem.
 \note{Lean \quad \lean{Extract}{extract}{69}, \lean{Extract}{materialize}{93},
 \lean{Gate}{feedFree}{39}, \lean{Dispatch}{dispatches}{94}, \lean{Dispatch}{implemented}{125}.}
 
@@ -1484,10 +1747,11 @@ Cancellation forces $a\beq I$, then (1) separates the equations.
 \normalsize
 \sect{Appendix Q. Which single tests work at the identity?}
 Fix $m\ge2$. Write $a=x_1$, $y=x_m$. A \emph{probe} is a closed test
-term $S$. Write $P[r]$ for capture-avoiding substitution of a row $r$
-for the slots in a body $P$. A probe \emph{suffices} at $X$ if its
-one bit, equality of the two bodies at $d=(S c_i)_i$, determines
-equality at $r=(X,y_2,\ldots,y_m)$. We identify tail slots with these
+term $S$. Put $d_i=S c_i$, $d=(d_1,\ldots,d_m)$,
+$r_1=X$ and $r_i=y_i$ for $i>1$. Write $L[r]$ for simultaneous,
+capture-avoiding replacement of free slots $x_i$ by $r_i$ in any $L$.
+A probe \emph{suffices} at $X$ if the bit $P[d]\beq Q[d]$ determines
+the bit $P[r]\beq Q[r]$. We identify tail slots with these
 fresh variables. The rule may be any function fixed before seeing the
 equation. All bodies below are beta normal with a variable head.
 
@@ -1516,14 +1780,17 @@ $a(a\,y)=y$ forces the same equality at $d$. In any clean body ending
 in a final argument $y$, replace just that argument by $a(a\,y)$.
 This preserves both values up to beta. The new final argument is an
 application, so restoring the prefix creates no eta redex. Only the
-innermost prefix binder could have done so. Hence exactness transfers
+innermost prefix binder could have done so. Each outer binder has a lambda body. Hence exactness transfers
 to all clean bodies. Restriction gives the converse.
 
 The guards make $C(t)$ a clean, neutral beta normal form even for
 divergent $t$. Induction gives $C(t)[r]\beq t$. Thus exactness implies
 preservation and reflection. Whenever $P[r]\beq t$, comparison to
 $C(t)$ gives $P[d]\beq E(t)$. Apply this to a slot, $C(t)\,C(u)$
-and $C(t)\,L$ to obtain the three laws.
+and $C(t)\,L$ to obtain the three laws. In both applications the
+operator is neutral and the argument is clean and beta normal.
+Their roots are applications, so reabstracting gives exactly $m$
+leading lambdas. We are now using the clean-body condition.
 
 Conversely induction gives $E(P[r])\beq P[d]$. Use the slot law at a
 variable. For an application its operator is neutral. If its argument
@@ -1563,11 +1830,22 @@ slots. Close under just these operations.
 \item Multiply a state on the right by $(L[r],(L[d_j])_j)$, for any
 clean beta-normal abstraction $L$ on the slots.
 \end{enumerate}
-Assign flags before substitution. For a slot or $L$, record whether
-it uses the last slot $y$ freely, is literally $y$, and is safe to
-abstract over $y$ without forming an eta redex at the root. For $U V$
-take the disjunction of the two use flags, false, and the implication
-that if $V$ is bare $y$ then $U$ uses $y$. Keep every intermediate
+Assign flags before substitution. Write $(u,b,s)$ for free use of
+the last slot $y$, being bare $y$, and safety at the root. With
+$\mathbf{1},\mathbf{0}$ denoting truth and falsehood the rules are
+\[
+\begin{array}{c|ccc}
+ & u & b & s\\\hline
+ x_i & i=m & i=m & \mathbf{1}\\
+ L\text{ an abstraction}& y\in\mathrm{FV}(L)&\mathbf{0}&\mathbf{1}\\
+ U V & u_U\lor u_V&\mathbf{0}& b_V\Rightarrow u_U .
+\end{array}
+\]
+The first two columns compute their stated predicates by induction.
+In the last, only an application can end in bare $y$. For that
+application $\la y.U V$ is an eta redex precisely if $b_V$ holds
+and $u_U$ fails. All outer prefix binders have lambda bodies.
+Keep every intermediate
 state. For clean bodies all states are visible. For whole eta-free
 inputs observe only those with the last flag true. For instance at two
 slots $a\,y$ fails that test but $(a\,y)\,y$ passes.
@@ -1575,8 +1853,7 @@ slots $a\,y$ fails that test but $(a\,y)\,y$ passes.
 These are exactly the columns of values of admissible bodies. Each
 construction builds a clean neutral normal body. Conversely split a
 body at its last application, as in the induction in Appendix Q.
-The flag rule is precisely the test at the innermost binder. This
-argument does not reduce any value.
+These rules never reduce a value.
 
 \textbf{Theorem 6 (single probe).} For $m\ge2$, one probe suffices at
 $X$ iff there exist stable $f,g$ such that for every visible state
@@ -1613,8 +1890,8 @@ there are functions $D$ from vectors to numbers and $g$ on numbers with
            D(u)=x,\qquad D(\pi u)=g(x)
               \qquad\text{for every visible }(x,u).
 \]
-Both functions may depend on $\pi$. These two conditions use individual
-states. They do not assume a rule for combining the answers.
+Both functions may depend on $\pi$ and need not be effective. Only
+visible states impose constraints. A swap of equal labels is the identity.
 
 \textbf{Proof.} Suppose the family suffices. A vector $u$ determines
 $x$ because two identical vectors give the same bits as a reflexive
@@ -1629,19 +1906,20 @@ works by uniqueness of $x$. On the new vectors it works by injectivity
 of $\pi$ and the same uniqueness. On their overlap it works by the
 prescription for $g$. Extend to all other vectors arbitrarily.
 
-Conversely, take two pairs of vectors giving identical bits. In each
+\textbf{Alignment lemma and converse.} Take two pairs of vectors giving identical bits. In each
 coordinate call the first pair $a,b$ and the second $c,d$. The first
-swap sends $a$ to $c$. The image of $b$ and $d$ are either both $c$
-or both distinct from $c$, so the second swap fixes $c$. Thus $\pi$
-aligns both pairs. If the first two original labels agree, applying $g$
+swap sends $a$ to $c$. Call that swap $\rho$. If $a=b$, then $\rho(b)=c=d$
+and the second swap is idle. If $a\ne b$, then $\rho(b)\ne c$ by
+injectivity and $d\ne c$ by the bit. Interchanging $\rho(b),d$ fixes
+$c$ and sends $\rho(b)$ to $d$. Thus $\pi$ aligns the pairs. If the first two original labels agree, applying $g$
 and both laws gives agreement of the second two. Reverse the pairs
 for the converse.
 
 \textbf{Why both laws matter.} Apply the closed row construction in
 Appendix K to the row of distinct free variables, then use the marker
 decoder. The resulting single probe equates exactly the identical
-clean bodies, by uniqueness of normal forms. Hence its full value
-determines the original value at \emph{any} candidate. Yet $y$ and
+clean bodies, by uniqueness of normal forms. Hence its full beta class
+determines the original beta class at \emph{any} candidate. Yet $y$ and
 $a(a\,y)$ from Appendix Q are distinct and agree at $I$, so its bit
 fails even for whole eta-free inputs.
 
@@ -1659,8 +1937,8 @@ at $I$. The table decoder realizes these readings.
 \textbf{Interpretation.} B\"ohm asked what can be learned about an
 original equation. We ask about determining membership and entire
 closed solution sets from equality bits, with lengths and markers known.
-The two candidate arguments may differ. This leaves other readings
-of the question open. In particular, receiving the codes as syntax
+The Coda uses closed forms of a common arity. We also examine
+unequal arities. Other interpretations remain open. In particular, receiving the codes as syntax
 provides more information (Appendix I). An absorbing fixed point of
 $K$ solves every deed equation, so existence alone cannot distinguish
 the original sets.
@@ -1668,9 +1946,15 @@ the original sets.
 \textbf{Proof coverage.} Lean checks the ordered classification,
 Theorems 1--7, their controls and the embedding lemma. Its terms use
 de Bruijn indices. In the ordered classification the two natural-number
-parameters count binders \emph{after} the first. Lean allows distinct
-closed beta-normal markers with either eta freedom or a closed decoder.
-The paper's main hypothesis implies this. The two literature shortcuts
+parameters count binders \emph{after} the first. At length $m$
+the function \texttt{slots} places $c_1$ at index $m-1$ and $c_m$ at
+zero. Lean permits distinct closed beta-normal markers with either
+eta freedom or a closed decoder. The classification needs this premise
+only on the left list, as unequal lengths fail independently of the
+markers. We impose it on both lists when forming deeds. The eta count
+in Theorem 2 concerns the three inputs and their bodies alone.
+
+The two literature shortcuts
 on pages 2 and 3 are ordinary arguments. The formal proofs construct the
 decoder and witness directly (Appendices G and B--E). The elementary
 step joining argument follows M.~Takahashi, \emph{Parallel Reductions in
@@ -1711,7 +1995,9 @@ permutation are classical. See M.~Boja\'nczyk, B.~Klin and S.~Lasota,
 LMCS 10(3), article 4 (2014), Example 2.5. Appendix S uses independent
 permutations in each coordinate and proves both decoder laws directly.
 
-\textbf{Limits.} The criteria need not be finite or decidable. We have
+\textbf{Limits.} Lean also proves the criteria of Theorems 5--7 for open probes,
+and the last two for open candidates. Classical choices give no general
+algorithm for beta classes or for finding certificates. We have
 not shown whether every sufficient finite family at $I$ must contain a
 sufficient member. No priority claim is made. AI tools contributed to
 research, formalization, drafting and internal review. This working
