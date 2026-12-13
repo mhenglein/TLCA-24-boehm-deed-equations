@@ -1,5 +1,7 @@
 # Independent reviews
 
+[Publication review and reading guide](publication.md) covers the integrated proof, the independent readings and the new negative control. These are internal AI-assisted reviews. Human peer review is pending.
+
 [Uniform probes and embedding](probes.md) covers the successive
 mathematical and Lean readings of C024–C035.
 

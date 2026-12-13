@@ -1,5 +1,35 @@
 # Verification evidence
 
+## A012 · Human review copy
+
+[Clean checkout receipt](polish.json) · [Standalone and paper receipt](polish-portable.json) · [Independent readings](../reviews/publication.md) · [Publication record](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/50)
+
+The [clean checkout](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/9f0d95d036f2e48b61a2a16e9ac35e5884770ec7) passed 41 tooling tests and the
+modular proof check with Lean 4.33.1. All formal, script and test sources
+match the receipt. The separate standalone file builds with warnings
+as errors and no package imports. Both kernel replays passed.
+
+| Check | Outcome |
+| --- | --- |
+| Source-located Lean declarations | 821 across 66 modules including the aggregate |
+| Exact axiom sets | 107 empty, 53 propext only, 2 Classical.choice only, 420 propext and Quot.sound, 239 all three |
+| Standalone source | 9,284 lines with SHA-256 in the portable receipt |
+| Current paper | 23 pages, 134 Lean targets in 58 modules and 9 other links |
+| Earlier papers | 4 and 6 pages, 23 and 32 Lean targets at their respective revisions |
+
+The [final paper checkout](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/42839155b473a9f7b486876915cb79b4b942de9e)
+changed only the README, LaTeX and PDF after the clean proof check.
+A clean rebuild matched the full text and all link targets. The changed
+first three pages were inspected again. Pages 4–23 rendered identically
+to the preceding inspected draft at 480 pixels on the longer side.
+All nine external targets returned HTTP 200, including the cited PDF pages.
+The older papers also matched their sources. These comparisons ignore
+PDF metadata. The receipt records the hash of the actual published bytes.
+
+No experiment was registered. The experiment field is NOT_RUN and the
+combined status is INFRASTRUCTURE_ONLY. The separate formal, infrastructure
+and gate fields all passed.
+
 ## A011 · One closed translator
 
 [Clean checkout](probes.json) · [Standalone and paper checks](probes-portable.json) · [Review record](../reviews/probes.md) · [Issue 34](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/34)

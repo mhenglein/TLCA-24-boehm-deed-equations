@@ -7,9 +7,15 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
-## Publication pass
+## Working paper for human review
 
-[A012](research/approaches/A012.md) is active. TLCA-24-polish owns the combined proof, evidence and paper. The [converse test](research/claims/C036.md) has passed from TLCA-24-controls to the integrator for combined verification.
+[A012](research/approaches/A012.md) records the integration and branch audit.
+The [LaTeX](paper/tlca24.tex) and [reading copy](output/pdf/tlca24.pdf)
+match. [Independent readings](reviews/publication.md) and
+[clean verification](results/README.md) cover the four milestones.
+The proof, paper and evidence paths are released. The independent
+readings were AI-assisted. Human review and any priority assessment
+remain separate.
 
 ## Uniform finite probes
 
@@ -26,7 +32,7 @@ every open candidate, chosen before either body. One bit is optimal
 from arity two. [C024](research/claims/C024.md) explains why a finite
 list at I needs a nonabsorbing second reading of infinite order.
 
-The [independent readings](reviews/probes.md) and [clean replay](results/probes.json) cover A011. The integrator releases the proof, paper and record paths. The next task is a publication and simplification pass for human review.
+The [independent readings](reviews/probes.md) and [clean replay](results/probes.json) cover A011. The [constant-table example](research/claims/C036.md) shows that the necessary conditions together do not characterize sufficient probes.
 
 ## Effective comparison
 
