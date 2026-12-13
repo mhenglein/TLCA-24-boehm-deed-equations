@@ -1953,6 +1953,41 @@
         "formal/FrontierResearch/Existence/Certificates.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "A023",
+      "title": "Reuse of one candidate as its own probe",
+      "status": "active",
+      "path": "research/approaches/A023.md",
+      "owner": "TLCA-24-same-witness",
+      "next_step": "Check the combined proof and manuscript with independent readers",
+      "depends_on": [
+        "C001",
+        "C018",
+        "C051"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C058",
+      "title": "When the same closed X works in both equations",
+      "status": "supported",
+      "path": "research/claims/C058.md",
+      "owner": "TLCA-24-same-witness",
+      "next_step": "Check the combined proof and manuscript with independent readers",
+      "depends_on": [
+        "A023",
+        "C001",
+        "C051"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Reuse/Rigidity.lean",
+        "formal/FrontierResearch/Reuse/Reflection.lean",
+        "formal/FrontierResearch/Reuse/Answer.lean",
+        "formal/FrontierResearch/Reuse/Controls.lean"
+      ],
+      "reviews": []
     }
   ]
 }

@@ -15,6 +15,10 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 - [C057](research/claims/C057.md) · Adaptive termination on all replies and on genuine inputs · TLCA-24-existence-bits · [Issue 74](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/74).
 
+- [A023](research/approaches/A023.md) · Reuse of one candidate as its own probe · TLCA-24-same-witness · [Issue 75](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/75).
+
+- [C058](research/claims/C058.md) · When the same closed X works in both equations · TLCA-24-same-witness · [Issue 75](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/75).
+
 ## Work after Q006
 
 1. [A018](research/approaches/A018.md) · [Issue 70](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/70).

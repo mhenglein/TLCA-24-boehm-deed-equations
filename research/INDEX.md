@@ -94,6 +94,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-existence-bits
   - Next: Check the combined proof and manuscript with independent readers
 
+- [A023: Reuse of one candidate as its own probe](../research/approaches/A023.md) (active)
+  - Owner: TLCA-24-same-witness
+  - Next: Check the combined proof and manuscript with independent readers
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -322,6 +326,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C057: Adaptive termination on all replies and on genuine inputs](../research/claims/C057.md) (supported)
   - Owner: TLCA-24-existence-bits
+  - Next: Check the combined proof and manuscript with independent readers
+
+- [C058: When the same closed X works in both equations](../research/claims/C058.md) (supported)
+  - Owner: TLCA-24-same-witness
   - Next: Check the combined proof and manuscript with independent readers
 
 ## Experiments
