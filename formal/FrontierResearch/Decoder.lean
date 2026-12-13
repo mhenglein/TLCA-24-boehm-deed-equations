@@ -144,6 +144,8 @@ theorem finiteBound (m : Nat) (f : Nat → Nat) : ∃ b, ∀ i, i < m → f i �
 theorem decoder {m c} (hc : Markers m c) :
     ∃ d, Closed d ∧ Reads m c d (markers m) := by
   classical
+  rcases hc.separation with clean | supplied
+  case inr => exact supplied
   obtain ⟨b,h⟩ := finiteBound m (fun i => depth (c i))
   let out (t : T) := if e : ∃ i, i < m ∧ c i = t then markers m (Classical.choose e) else ident
   have closed (t) : Closed (out t) := by
@@ -157,7 +159,7 @@ theorem decoder {m c} (hc : Markers m c) :
   intro i hi
   have si := hc.closed i hi
   have ni := hc.nf i hi
-  have ei := hc.eta i hi
+  have ei := clean i hi
   have a := e (c i) (c i) ⟨ni,ei,Nat.le_trans (bounded _).1 (h i hi),h i hi,visible si ni ei _⟩
   have ok : ∃ j, j < m ∧ c j = c i := ⟨i,hi,rfl⟩
   obtain ⟨w,k⟩ := Classical.choose_spec ok
@@ -165,3 +167,26 @@ theorem decoder {m c} (hc : Markers m c) :
   rwa [dif_pos ok,hc.distinct _ _ w hi k] at a
 
 end FrontierResearch.Observe
+
+namespace FrontierResearch
+
+/-- Taking the first m markers in source order discards the low k indices.
+A decoder for all slots can output any prescribed table on the retained slots. -/
+theorem Markers.take {m k c} (hc : Markers (m+k) c) :
+    Markers m (fun i => c (i+k)) := by
+  refine ⟨fun i hi => hc.closed _ (by omega),fun i hi => hc.nf _ (by omega),.inr ?_,
+    fun i j hi hj e => Nat.add_right_cancel (hc.distinct (i+k) (j+k) (by omega) (by omega) e)⟩
+  obtain ⟨d,hd,h⟩ := Observe.decoder hc
+  let a : Env := fun i => if k ≤ i then markers m (i-k) else ident
+  have cl : ∀ i, i < m+k → Closed (a i) := by
+    intro i hi
+    unfold a
+    split
+    · exact selectorClosed (by omega)
+    · simp [Closed,ident]
+  refine ⟨_,viaScope hd (tableScope cl),?_⟩
+  intro i hi
+  have z := viaReads h a (i+k) (by omega)
+  simpa [a] using z
+
+end FrontierResearch

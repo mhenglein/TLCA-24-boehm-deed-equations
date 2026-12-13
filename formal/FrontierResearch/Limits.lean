@@ -16,7 +16,7 @@ def two : Env := fun i => markers 3 (i+1)
 theorem twoOK : Markers 2 two :=
   ⟨fun i h => (selectors 3).closed _ (by omega),
    fun i h => (selectors 3).nf _ (by omega),
-   fun i h => (selectors 3).eta _ (by omega),
+   .inl (by intros; simp [two,markers]),
    fun i j a b h => Nat.succ.inj ((selectors 3).distinct (i+1) (j+1) (by omega) (by omega) h)⟩
 
 theorem lostArity :
@@ -62,7 +62,7 @@ def single : Env := fun _ => konst
 def constI := lam ident
 
 theorem singleOK : Markers 1 single := by
-  refine ⟨fun _ _ => ?_,fun _ _ => ?_,fun _ _ => ?_,by intros; omega⟩ <;>
+  refine ⟨fun _ _ => ?_,fun _ _ => ?_,.inl (fun _ _ => ?_),by intros; omega⟩ <;>
     simp [Closed,single,konst]
 
 theorem reuseFails :

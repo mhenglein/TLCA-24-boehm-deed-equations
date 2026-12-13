@@ -21,7 +21,8 @@ def Deed (d : T) := Closed d ∧ ∃ p, d = lam p ∧ Neutral p
 structure Markers (m : Nat) (c : Env) : Prop where
   closed : ∀ i, i < m → Closed (c i)
   nf : ∀ i, i < m → Normal (c i)
-  eta : ∀ i, i < m → EtaFree (c i)
+  separation : (∀ i, i < m → EtaFree (c i)) ∨
+    ∃ d, Closed d ∧ Reads m c d (markers m)
   distinct : ∀ i j, i < m → j < m → c i = c j → i = j
 
 theorem wrapInj {m p q} (e : wrap m p = wrap m q) : p = q := by
@@ -40,7 +41,7 @@ theorem selectors (m) : Markers m (markers m) := by
     | succ n ih =>
       simp only [wrap,EtaFree]
       exact ⟨ih,by cases n <;> simp⟩
-  exact ⟨fun _ h => selectorClosed h,fun i _ => nf m i,fun i _ => et m i,
+  exact ⟨fun _ h => selectorClosed h,fun i _ => nf m i,.inl (fun i _ => et m i),
     fun _ _ _ _ h => v.inj (wrapInj (m:=m) h)⟩
 
 theorem noZero {p} (h : Input 0 p) : False := by
