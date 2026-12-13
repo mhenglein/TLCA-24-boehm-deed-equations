@@ -390,7 +390,7 @@
       "title": "Does requiring eta-free inputs restore recovery?",
       "status": "open",
       "path": "research/questions/Q002.md",
-      "owner": "Unassigned",
+      "owner": "Codex TLCA-24-eta-all",
       "next_step": "Match two nontrivial predicates across every first entry, or show that this forces recovery",
       "depends_on": [
         "C005",
@@ -476,6 +476,22 @@
       "reviews": [
         "reviews/release.md"
       ]
+    },
+    {
+      "id": "A008",
+      "title": "Compare both eta-free equations on every closed row",
+      "status": "active",
+      "path": "research/approaches/A008.md",
+      "owner": "Codex TLCA-24-eta-all",
+      "next_step": "Prove or refute recovery at two slots, allowing every closed first entry",
+      "depends_on": [
+        "C005",
+        "C006",
+        "C012",
+        "C013"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

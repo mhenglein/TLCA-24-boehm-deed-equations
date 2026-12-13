@@ -34,6 +34,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if the hypotheses, proof or tooling change
 
+- [A008: Compare both eta-free equations on every closed row](../research/approaches/A008.md) (active)
+  - Owner: Codex TLCA-24-eta-all
+  - Next: Prove or refute recovery at two slots, allowing every closed first entry
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -99,5 +103,5 @@ No records yet.
   - Next: The separate eta-free input variant is outside the resolved question
 
 - [Q002: Does requiring eta-free inputs restore recovery?](../research/questions/Q002.md) (open)
-  - Owner: Unassigned
+  - Owner: Codex TLCA-24-eta-all
   - Next: Match two nontrivial predicates across every first entry, or show that this forces recovery
