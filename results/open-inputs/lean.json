@@ -1,0 +1,141 @@
+{
+  "base": "5f3685caf0eafdeeb69acc7a7ad3b2d7fcbc46e7",
+  "lean_commit": "b2b62629a0030ba98a9ffa2a11e424ff9b835a85",
+  "runtime": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "module_count": 77,
+  "base_declarations": 877,
+  "added_modules": [
+    "FrontierResearch.OpenInputs.Classification",
+    "FrontierResearch.OpenInputs.Fresh",
+    "FrontierResearch.OpenInputs.Guard",
+    "FrontierResearch.OpenInputs.Hidden",
+    "FrontierResearch.OpenInputs.Relative"
+  ],
+  "added_declarations": 29,
+  "allowlist_check": "PASS",
+  "axioms": {
+    "FrontierResearch.OpenInputs.classification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.cleanGuard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.constantBody": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.diagonalTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.equalPositive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.freezeClean": [
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.gap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.guardIff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.guardedLoss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.hiddenClash": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.hiddenDiagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.impossible01": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.longClosed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.necessaryLengths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.neutralRigid": [
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.oneFresh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.recoverProgram": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.refillRow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.relativePrograms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.relativeStream": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.reopened": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.rowAbove": [],
+    "FrontierResearch.OpenInputs.solvedFlip": [],
+    "FrontierResearch.OpenInputs.swap": [],
+    "FrontierResearch.OpenInputs.twice": [],
+    "FrontierResearch.OpenInputs.unaryTest": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.zeroOne": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FrontierResearch.OpenInputs.zeroZero": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sha256": {
+    "Classification.lean": "312934ba5354b26ceda0a1cd778defd8cbc2607a2ec3e22a83bf09dcc0b13b86",
+    "Fresh.lean": "76901300594479c10b8db1c88aba549cba1bd173c8f6d8505606a5aac0f1270e",
+    "Guard.lean": "b6afb59024c8e32e694c36b6bc64c6da87084f815962b0a51e13d1ee82b02faa",
+    "Hidden.lean": "234b74aa177aaa4aa51d956a43adbaf332bff884da0e7504f51b41404bb34ecf",
+    "Relative.lean": "57c496e0573fa2b08c2bd4ecf8372a7b5ff56ee142cbb653e8cf285320445625"
+  }
+}

@@ -14,7 +14,13 @@ python3 scripts/standalone.py --check
 python3 scripts/standalone.py > "$out/TLCA24.lean"
 ```
 
-The first command after creating the temporary directory clones the committed revision, hashes tracked files, checks the ledger, tests the tooling, builds the Lean modules, checks the exact inventory and replays the kernel. See `receipt.json` and `formal.log` inside the output directory. The experiment suite is empty, so its status is NOT_RUN and the aggregate label is INFRASTRUCTURE_ONLY. Check the separate `formal`, `infrastructure` and `gate` fields. The standalone check uses a separate temporary directory and replays the single compiled file. A release includes that source and its SHA-256 digest.
+The first command after creating the temporary directory clones the committed revision, hashes tracked files, checks the ledger, tests the tooling, builds the Lean modules, checks the exact inventory and replays the kernel. See `receipt.json` and `formal.log` inside the output directory. The same run checks the [fixed-parameter examples](../experiments/records/E001.md) and [βη examples](../experiments/records/E002.md). Check `research_experiments`, `formal`, `infrastructure` and `gate` separately. A passing example suite says nothing about cases outside those fixtures. The standalone check uses a separate temporary directory and replays the single compiled file. A release includes that source and its SHA-256 digest.
+
+For the [two variants](../reviews/variants.md), the shared inventory covers
+both sets of declarations. To repeat the isolated βη check, run
+`python3 experiments/beta-eta/verify.py`. It compiles the native module
+in a temporary directory, checks its registered axiom sets and replays it.
+Use the full check above to detect missing modules or unlisted declarations.
 
 ## Review copy
 

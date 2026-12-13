@@ -58,6 +58,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [A014: Hold free input names fixed under β conversion](../research/approaches/A014.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
+
+- [A015: Compare both equations by βη conversion](../research/approaches/A015.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -224,9 +232,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [C042: Recovery with fixed free parameters under β](../research/claims/C042.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
+
+- [C043: Closed recovery and inclusion under βη](../research/claims/C043.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
+
 ## Experiments
 
-No records yet.
+- [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
+  - Owner: Unassigned
+  - Next: Rerun with each clean reproduction
+
+- [E002: Check closed βη examples](../experiments/records/E002.md) (completed)
+  - Owner: Unassigned
+  - Next: Rerun with each clean reproduction
 
 ## Questions
 

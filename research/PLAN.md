@@ -38,6 +38,15 @@ Obtain independent paper-only and formal readings. Record any dissent,
 reproduction evidence and a venue assessment. Human authorship, disclosure
 and submission are separate decisions. Keep external review open.
 
+## Variants of the observation
+
+[A014](approaches/A014.md) keeps free parameters fixed under β.
+[A015](approaches/A015.md) uses βη at both equations for closed inputs.
+[Integration](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/66) covers the joint audit,
+the [fixed-parameter fixtures](../experiments/records/E001.md) and
+the [βη fixtures](../experiments/records/E002.md). Keep the
+[approved problem](problem.md), paper scope and open family question unchanged.
+
 ## Current result
 
 [A013](approaches/A013.md) gives necessary and sufficient conditions

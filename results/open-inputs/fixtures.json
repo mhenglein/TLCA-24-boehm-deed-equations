@@ -1,0 +1,24 @@
+{
+  "revision": "4d18cd2e0b046c88a1a6e582f662f3a0c804f061",
+  "python": "3.12.5",
+  "run": {
+    "status": "PASS",
+    "summary": "Named beta reduction on small fixtures",
+    "limit_per_side": 80,
+    "positive": 91,
+    "negative": 165,
+    "unknown": 0,
+    "failed": [],
+    "source_sha256": "6eb53ce1df966854e403d0b46f54ee7e888d9c0b67cde4218a04628fc5d56623"
+  },
+  "cutoff_control": {
+    "status": "UNKNOWN",
+    "summary": "Named beta reduction on small fixtures",
+    "limit_per_side": 0,
+    "positive": 12,
+    "negative": 4,
+    "unknown": 240,
+    "failed": [],
+    "source_sha256": "6eb53ce1df966854e403d0b46f54ee7e888d9c0b67cde4218a04628fc5d56623"
+  }
+}

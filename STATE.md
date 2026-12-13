@@ -22,9 +22,20 @@ The [two internal readings](reviews/character.md) and
 ledger and publication paths for A013 are released. No decision
 procedure is claimed. [Q005](research/questions/Q005.md) asks whether
 a sufficient finite family must contain a sufficient member at I.
-The [open-input](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/61)
-and [beta-eta](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/62)
-investigations are separate from this result.
+
+## Additional results under different assumptions
+
+[Fixed parameters under β](research/claims/C042.md) allow a free head to
+force the first reading. Even wholly η-free inputs can lose information
+at equal lengths above one. One fresh name restores the equal-length result.
+
+[Closed inputs under βη](research/claims/C043.md) give recovery exactly at
+equal positive lengths counted before contraction. The inclusion test
+works at a common length. Only the separate fixed-first example assumes
+the existence of a closed ω-incompleteness pair.
+
+[Integration record](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/66) ·
+[Internal review](reviews/variants.md) · [Checks](results/README.md#two-variants)
 
 ## Working paper for human review
 

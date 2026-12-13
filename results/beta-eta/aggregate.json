@@ -1,0 +1,52 @@
+{
+  "revision": "3fea7e138c4becc977a601d757b33b3b2813dd19",
+  "created_utc": "2026-12-13T16:16:25.351435+00:00",
+  "python": "3.12.5",
+  "infrastructure": "PASS",
+  "research_experiments": {
+    "status": "NOT_RUN",
+    "registered": 0,
+    "scheduled": 0,
+    "not_scheduled": [],
+    "rows": [],
+    "meaning": "Reports experiment verdicts and limits; does not establish a general scientific claim."
+  },
+  "formal": "PASS",
+  "gate": "PASS",
+  "commands": [
+    {
+      "command": [
+        "{python}",
+        "scripts/check.py",
+        "--receipt",
+        "checks.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/experiments.py",
+        "--output",
+        "experiments"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/check_formal.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test.",
+  "status": "INFRASTRUCTURE_ONLY",
+  "source_count": 243,
+  "variant_files_sha256": {
+    "experiments/beta-eta/check.py": "fd029e40c46b732267d96fbcc1f8bbccfc28f670246059203cf3408b74048304",
+    "experiments/beta-eta/verify.py": "385cccc060548ad6442b5b14a00231abdc659a5ebd02b5c29a59fa085e14b723",
+    "formal/FrontierResearch/BetaEta/Variant.lean.md": "d32a363a9aebfa417254824dd3e02ffed115795f1f963d6ec7dda02fd09f7d25"
+  },
+  "formal_log": "formal checks: PASS (v4.33.1; 877 audited declaration(s); fresh kernel replay)"
+}

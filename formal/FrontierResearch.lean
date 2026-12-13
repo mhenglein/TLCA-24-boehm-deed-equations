@@ -6,3 +6,5 @@ import FrontierResearch.Classification
 import FrontierResearch.Decision
 import FrontierResearch.Translator
 import FrontierResearch.ProbeValue
+import FrontierResearch.OpenInputs.Hidden
+import FrontierResearch.BetaEta.Variant

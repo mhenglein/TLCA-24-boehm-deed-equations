@@ -33,6 +33,19 @@ At a common arity, choose a closed term T before seeing F, G or X. For all such 
 
 [Fixed tests with normalization promises](output/pdf/tlca24.pdf#page=2) · [Limits on probes](output/pdf/tlca24.pdf#page=27) · [Family criterion](formal/FrontierResearch/ProbeFamily.lean#L31) · [Proof guide](formal/README.md) · [Original scope](research/problem.md)
 
+## Two separate variants
+
+- With [fixed free parameters under β](notes/open-inputs.md), even η-free
+  inputs can lose information at every common length above one. Allowing
+  one fresh name in probes restores every diagonal. The [full table](research/claims/C042.md)
+  includes length zero. Open wrappers fall outside the closed deeds.
+- With [closed inputs under βη](notes/beta-eta.md), recovery works exactly
+  at equal positive lengths, even with internal η redexes. Count the
+  given prefixes before contraction. See the [scope of the Lean proof](research/claims/C043.md).
+
+These results extend the [checked library](formal/README.md#two-variants).
+The three manuscripts retain their original β questions and proof revisions.
+
 ## Reproduce
 
 For the paper alone, unzip the [source package](output/latex/tlca24-source.zip) and run `tectonic tlca24.tex`. Each historical companion also builds independently.
@@ -40,7 +53,8 @@ For the paper alone, unzip the [source package](output/latex/tlca24-source.zip) 
 For the full check, use a full clone with Python 3.11+, Lean 4.33.1 with Lake, Tectonic and Poppler. The Lean proof needs no external packages.
 
 ```sh
-python3 scripts/check_formal.py
+out=$(mktemp -d "${TMPDIR:-/tmp}/TLCA-24-check.XXXXXX")
+python3 scripts/reproduce.py --formal --output "$out/check"
 python3 scripts/standalone.py --check
 python3 scripts/check_paper.py --pinned --rebuild
 ```

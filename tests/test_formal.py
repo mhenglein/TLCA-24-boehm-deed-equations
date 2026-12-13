@@ -202,6 +202,9 @@ class FormalCheckTests(unittest.TestCase):
         self.assertNotIn("\nimport ", source)
         self.assertLess(source.index("theorem subSub "), source.index("theorem betaSub "))
         self.assertEqual(source.count("theorem oneFree "), 1)
+        for module in ("OpenInputs.Classification", "BetaEta.Variant"):
+            section = source.split(f"-- FrontierResearch.{module}\n", 1)[1]
+            self.assertIn("theorem classification ", section.split("-- FrontierResearch.", 1)[0])
         with tempfile.TemporaryDirectory(prefix="TLCA-24-graph-") as tmp:
             root = Path(tmp)
             (root / "FrontierResearch.lean").write_text("import FrontierResearch.Missing")

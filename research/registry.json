@@ -1316,6 +1316,131 @@
       ],
       "evidence": [],
       "reviews": []
+    },
+    {
+      "id": "A014",
+      "title": "Hold free input names fixed under β conversion",
+      "status": "completed",
+      "path": "research/approaches/A014.md",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
+      "depends_on": [
+        "C006",
+        "C007",
+        "C008",
+        "C014",
+        "C018"
+      ],
+      "evidence": [
+        "notes/open-inputs.md",
+        "formal/FrontierResearch/OpenInputs/Classification.lean"
+      ],
+      "reviews": [
+        "reviews/variants.md"
+      ]
+    },
+    {
+      "id": "A015",
+      "title": "Compare both equations by βη conversion",
+      "status": "completed",
+      "path": "research/approaches/A015.md",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
+      "depends_on": [
+        "C014",
+        "C018",
+        "C019",
+        "C021",
+        "C022",
+        "C023"
+      ],
+      "evidence": [
+        "notes/beta-eta.md",
+        "formal/FrontierResearch/BetaEta/Variant.lean"
+      ],
+      "reviews": [
+        "reviews/variants.md"
+      ]
+    },
+    {
+      "id": "C042",
+      "title": "Recovery with fixed free parameters under β",
+      "status": "established",
+      "path": "research/claims/C042.md",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
+      "depends_on": [
+        "A014",
+        "C018"
+      ],
+      "evidence": [
+        "notes/open-inputs.md",
+        "formal/FrontierResearch/OpenInputs/Relative.lean",
+        "formal/FrontierResearch/OpenInputs/Guard.lean",
+        "formal/FrontierResearch/OpenInputs/Fresh.lean",
+        "formal/FrontierResearch/OpenInputs/Classification.lean",
+        "formal/FrontierResearch/OpenInputs/Hidden.lean",
+        "results/open-inputs/lean.json"
+      ],
+      "reviews": [
+        "reviews/variants.md"
+      ]
+    },
+    {
+      "id": "C043",
+      "title": "Closed recovery and inclusion under βη",
+      "status": "established",
+      "path": "research/claims/C043.md",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
+      "depends_on": [
+        "A015",
+        "C023"
+      ],
+      "evidence": [
+        "notes/beta-eta.md",
+        "formal/FrontierResearch/BetaEta/Variant.lean",
+        "results/beta-eta/lean.json"
+      ],
+      "reviews": [
+        "reviews/variants.md"
+      ]
+    },
+    {
+      "id": "E001",
+      "title": "Check fixed-parameter β examples",
+      "status": "completed",
+      "path": "experiments/records/E001.md",
+      "owner": "Unassigned",
+      "next_step": "Rerun with each clean reproduction",
+      "depends_on": [
+        "A014"
+      ],
+      "evidence": [
+        "experiments/open-inputs/check.py",
+        "results/open-inputs/fixtures.json"
+      ],
+      "reviews": [
+        "reviews/variants.md"
+      ]
+    },
+    {
+      "id": "E002",
+      "title": "Check closed βη examples",
+      "status": "completed",
+      "path": "experiments/records/E002.md",
+      "owner": "Unassigned",
+      "next_step": "Rerun with each clean reproduction",
+      "depends_on": [
+        "A015"
+      ],
+      "evidence": [
+        "experiments/beta-eta/check.py",
+        "results/beta-eta/controls.json"
+      ],
+      "reviews": [
+        "reviews/variants.md"
+      ]
     }
   ]
 }

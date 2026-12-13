@@ -1,5 +1,16 @@
 # Verification evidence
 
+## Two variants
+
+[Joint verification and public revision](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/66) ·
+[Internal review](../reviews/variants.md) · [Run from a clean clone](../docs/reproduction.md)
+
+The [fixed-parameter](open-inputs/README.md) and [βη](beta-eta/README.md)
+directories preserve the earlier, separate handoff checks. The combined
+library includes both. [E001](../experiments/records/E001.md) and
+[E002](../experiments/records/E002.md) exercise the examples independently
+of Lean. Neither bounded check proves its corresponding theorem.
+
 ## Typeset manuscripts
 
 [Edition hashes and checks](typesetting.json) · [Internal reading](../reviews/typesetting.md) · [Build instructions](../docs/reproduction.md#rebuild-the-paper) · [Public commit and hosted checks](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/63)
@@ -22,8 +33,8 @@ every page and rechecked the changed pages after corrections.
 | [Closed tests](../output/pdf/deeds.pdf) | 5 | 23 | 7 |
 | [Whole solution sets](../output/pdf/whole-relation.pdf) | 7 | 32 | 3 |
 
-The formal sources, audit files, proof checker and approved problem are
-unchanged from [5f3685c](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/5f3685caf0eafdeeb69acc7a7ad3b2d7fcbc46e7).
+At that edition the formal sources, audit files, proof checker and approved
+problem were unchanged from [5f3685c](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/5f3685caf0eafdeeb69acc7a7ad3b2d7fcbc46e7).
 This check verified the cited declarations at the three proof revisions.
 It did not run a new Lean build or any experiments. See the recorded
 kernel replays below.

@@ -1,5 +1,9 @@
 # Independent reviews
 
+[Two variants](variants.md) covers the independent mathematical readings
+of the fixed-parameter β and closed βη proofs, including which corollaries
+are ordinary arguments and which theorem is conditional.
+
 [Typeset manuscripts](typesetting.md) records the editorial review of
 all three articles and points to their reproducibility checks. Page
 numbers in earlier reviews refer to the editions reviewed there.

@@ -1,4 +1,23 @@
 {
   "version": 1,
-  "experiments": []
+  "experiments": [
+    {
+      "id": "E001",
+      "command": [
+        "{python}",
+        "experiments/open-inputs/check.py"
+      ],
+      "timeout_seconds": 60,
+      "mode": "acceptance"
+    },
+    {
+      "id": "E002",
+      "command": [
+        "{python}",
+        "experiments/beta-eta/check.py"
+      ],
+      "timeout_seconds": 60,
+      "mode": "acceptance"
+    }
+  ]
 }
