@@ -1,6 +1,7 @@
 import FrontierResearch.Machine
 /-!
-Numbers for beta classes are used only to choose a finite table.
+The finite table and the uniform embedding both use numbers for beta
+classes in their proofs. The generated programs never compute these numbers.
 No decidability of conversion is assumed or obtained.
 -/
 namespace FrontierResearch.Diagram

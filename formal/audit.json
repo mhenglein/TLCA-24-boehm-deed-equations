@@ -6254,14 +6254,6 @@
       ]
     },
     {
-      "name": "FrontierResearch.Program.spend",
-      "module": "FrontierResearch",
-      "allowed_axioms": [
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    {
       "name": "FrontierResearch.Program.stableEvaluator",
       "module": "FrontierResearch",
       "allowed_axioms": [
@@ -6407,6 +6399,32 @@
     },
     {
       "name": "FrontierResearch.Probe.translation",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Budget.feedFree",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probe.conditionsInsufficient",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probe.constantFails",
       "module": "FrontierResearch",
       "allowed_axioms": [
         "Classical.choice",

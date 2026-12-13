@@ -34,27 +34,32 @@ theorem Path.feed {m p q} (h : Path m p q) (n s) :
   | zero => exact h
   | succ n ih => exact ih (h.app _)
 
+/-- Earlier applications contract under a block of binders. Only the
+last step needs a simple function (a sender) or a simple argument. -/
+theorem feedFree (n t σ a) (last : Simple (lam t) ∨ Simple (a 0)) :
+    Path 0 (feed (n+1) (sub σ (wrap (n+1) t)) a) (sub (fill (n+1) a σ) t) := by
+  induction n generalizing σ with
+  | zero =>
+    have h := freeBeta (b:=sub (ext σ) t) (a:=a 0) (last.imp_left (·.subst σ))
+    rw [subSub] at h
+    have j : (fun i => sub (one (a 0)) (ext σ i)) = push (a 0) σ := by
+      funext i; cases i <;> simp [one,ext,push,subRen]
+    rw [j] at h
+    exact h
+  | succ n ih =>
+    have h := freeBeta (b:=sub (ext σ) (wrap (n+1) t)) (a:=a (n+1)) (.inl .many)
+    rw [subSub] at h
+    have j : (fun i => sub (one (a (n+1))) (ext σ i)) = push (a (n+1)) σ := by
+      funext i; cases i <;> simp [one,ext,push,subRen]
+    rw [j] at h
+    exact joinFree (h.feed (n+1) a) (ih _)
+
 /-- The final sender ensures the last contraction is free even after
 arbitrary substitutions into the body. -/
 theorem deliver (n t s a) :
     Path 0 (feed (n+1) (sub s (wrap (n+1) (v 0 ⬝ t))) a)
-      (sub (fill (n+1) a s) (v 0 ⬝ t)) := by
-  induction n generalizing s with
-  | zero =>
-    have e := freeBeta (b:=v 0 ⬝ sub (ext s) t) (a:=a 0) (.inl .send)
-    change Path 0 _ (sub (one (a 0)) (sub (ext s) (v 0 ⬝ t))) at e
-    rw [subSub] at e
-    have h : (fun i => sub (one (a 0)) (ext s i)) = push (a 0) s := by
-      funext i; cases i <;> simp [one,ext,push,subRen]
-    rw [h] at e
-    exact e
-  | succ n ih =>
-    have e := freeBeta (b:=sub (ext s) (wrap (n+1) (v 0 ⬝ t))) (a:=a (n+1)) (.inl .many)
-    rw [subSub] at e
-    have h : (fun i => sub (one (a (n+1))) (ext s i)) = push (a (n+1)) s := by
-      funext i; cases i <;> simp [one,ext,push,subRen]
-    rw [h] at e
-    exact joinFree (e.feed (n+1) a) (ih _)
+      (sub (fill (n+1) a s) (v 0 ⬝ t)) :=
+  feedFree n _ s a (.inl .send)
 
 /-- The source program t has one parameter for the protected operator.
 We put that parameter in slot d and translate applications with slot i.

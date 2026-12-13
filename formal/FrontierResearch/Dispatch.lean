@@ -9,27 +9,9 @@ local infixl:72 " ⬝ " => T.ap
 
 def pick (j w g f : T) := j ⬝ w ⬝ g ⬝ f ⬝ ident
 
-theorem spend (n t σ a) (e : a 0 = ident) :
-    Path 0 (feed (n+1) (sub σ (wrap (n+1) t)) a) (sub (fill (n+1) a σ) t) := by
-  induction n generalizing σ with
-  | zero =>
-    have h := freeBeta (b:=sub (ext σ) t) (a:=a 0) (.inr (e.symm ▸ Simple.unit))
-    rw [subSub] at h
-    have j : (fun i => sub (one (a 0)) (ext σ i)) = push (a 0) σ := by
-      funext i; cases i <;> simp [one,ext,push,subRen]
-    rw [j] at h
-    exact h
-  | succ n ih =>
-    have h := freeBeta (b:=sub (ext σ) (wrap (n+1) t)) (a:=a (n+1)) (.inl .many)
-    rw [subSub] at h
-    have j : (fun i => sub (one (a (n+1))) (ext σ i)) = push (a (n+1)) σ := by
-      funext i; cases i <;> simp [one,ext,push,subRen]
-    rw [j] at h
-    exact joinFree (h.feed (n+1) a) (ih _)
-
 theorem select (i : Nat) (w g f : T) (h : i < 4) :
     Path 0 (pick (markers 4 i) w g f) (Realizers.args w g f i) := by
-  have j := spend 3 (v i) v (Realizers.args w g f) rfl
+  have j := feedFree 3 (v i) v (Realizers.args w g f) (.inr .unit)
   rw [subId,sub,slot h] at j
   exact j
 
