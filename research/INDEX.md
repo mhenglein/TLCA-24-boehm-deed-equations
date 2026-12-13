@@ -82,6 +82,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-candidates
   - Next: Review the checked milestones together before integration
 
+- [A020: Deciding whether a probe suffices](../research/approaches/A020.md) (active)
+  - Owner: TLCA-24-undecidability
+  - Next: Review the checked milestones together before integration
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -290,6 +294,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C052: Divergent candidates separate at every positive finite order and at infinity](../research/claims/C052.md) (supported)
   - Owner: TLCA-24-candidates
+  - Next: Finish independent review and combined clean verification
+
+- [C053: Single-probe sufficiency is decidable exactly when the original bit is constant](../research/claims/C053.md) (supported)
+  - Owner: TLCA-24-undecidability
+  - Next: Finish independent review and combined clean verification
+
+- [C054: The individual recovery criterion is undecidable on closed candidate syntax](../research/claims/C054.md) (supported)
+  - Owner: TLCA-24-undecidability
   - Next: Finish independent review and combined clean verification
 
 ## Experiments

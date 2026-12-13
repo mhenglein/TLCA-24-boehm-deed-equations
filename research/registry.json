@@ -1742,6 +1742,63 @@
         "formal/FrontierResearch/Divergence.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "A020",
+      "title": "Deciding whether a probe suffices",
+      "status": "active",
+      "path": "research/approaches/A020.md",
+      "owner": "TLCA-24-undecidability",
+      "next_step": "Review the checked milestones together before integration",
+      "depends_on": [
+        "C048",
+        "C050",
+        "C051",
+        "C052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Candidates.lean",
+        "formal/FrontierResearch/Diagonal.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C053",
+      "title": "Single-probe sufficiency is decidable exactly when the original bit is constant",
+      "status": "supported",
+      "path": "research/claims/C053.md",
+      "owner": "TLCA-24-undecidability",
+      "next_step": "Finish independent review and combined clean verification",
+      "depends_on": [
+        "A020",
+        "C033",
+        "C046",
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Diagonal.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C054",
+      "title": "The individual recovery criterion is undecidable on closed candidate syntax",
+      "status": "supported",
+      "path": "research/claims/C054.md",
+      "owner": "TLCA-24-undecidability",
+      "next_step": "Finish independent review and combined clean verification",
+      "depends_on": [
+        "A020",
+        "C050",
+        "C051",
+        "C052",
+        "C053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Candidates.lean",
+        "formal/FrontierResearch/Diagonal.lean"
+      ],
+      "reviews": []
     }
   ]
 }

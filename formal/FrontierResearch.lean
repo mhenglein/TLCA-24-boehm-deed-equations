@@ -11,3 +11,4 @@ import FrontierResearch.BetaEta.Variant
 import FrontierResearch.DeedProbe.Answer
 import FrontierResearch.Information
 import FrontierResearch.Divergence
+import FrontierResearch.Diagonal
