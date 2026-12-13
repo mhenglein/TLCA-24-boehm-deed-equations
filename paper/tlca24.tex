@@ -5,12 +5,12 @@
 \hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Sharp recovery and loss in deed equations}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink} TLCA 24 \quad The equational meaning of deeds}
-\fancyhead[R]{\small 13 December 2026 \quad v1.1.0}
+\fancyhead[R]{\small 13 December 2026 \quad Draft}
 \fancyfoot[R]{\small\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
 \newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par}
-\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/c324982a6374c3d7a452564c0117bb84e23b93ec/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/0a889415a75cb6b9dbd3ec1df9301cac97fdd8bc/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\bn}{\ne_{\beta}}
 \newcommand{\cl}{\mathcal{C}}
@@ -68,7 +68,7 @@ bounds suffice. A normal form need only exist. For $m\geq2$ they are optimal in 
 \textbf{Theorem 2 (all closed answers).} Over all beta normal inputs as
 above, equality of $\enc$ forces equality of $\orig$ exactly when $m=1$.
 For every $m\geq2$ and every equation $M(x)\beq N(x)$ with at most $x$
-free, there are $F,G,R$ using all $m$ prefix variables such that
+free, choose $F,G,R$ using every binder and just one eta redex in total, in $R$, with
 \[
  \begin{gathered}
  \enc(F,G)=\enc(F,R),\qquad \orig(F,R)=\varnothing,\\
@@ -79,9 +79,9 @@ free, there are $F,G,R$ using all $m$ prefix variables such that
 Here $\pair X=\la p.p\,I\,X$, $I=\la x.x$, and $(\pair X)J\beq X$.
 The inputs work for all marker lists. The common set may depend on the equation.
 
-\textbf{Theorem 3 (eta-free inputs).} Let $F,G,U,W$ be closed beta normal
-forms of the same exact arity $m\ge1$, without eta redexes. Use the same
-distinct closed beta-eta normal markers for both equations. With beta
+\textbf{Theorem 3 (eta-free bodies).} Let $F,G,U,W$ be closed beta normal
+forms of the same exact arity $m\ge1$, with no eta redex in any body after stripping
+the prefix. Use the same markers throughout. With beta
 conversion alone, $\enc(F,G)\subseteq\enc(U,W)$ implies
 $\orig(F,G)\subseteq\orig(U,W)$. In particular equality suffices. An eta
 redex is $\la z.P z$ where $z$ is not free in $P$. See Appendices F--H.
@@ -92,8 +92,8 @@ using \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{Barendregt's Coda, p.
 The sheet allows arbitrary normal forms. Appendix A explains the boundaries.
 \note{Lean \quad \lean{Limits}{opposite}{42}, \lean{Limits}{noProjectionSolution}{48},
 \lean{Rows}{classification}{206},\\
-\lean{Universal}{equation}{178}, \lean{Universal}{packInj}{197},
-\lean{Finite}{codes}{99}, \lean{Finite}{inclusion}{105}.}
+\lean{Universal}{equation}{195}, \lean{Universal}{packInj}{215},
+\lean{Finite}{codes}{107}, \lean{Finite}{bodyInclusion}{113}.}
 
 \newpage
 \normalsize
@@ -182,7 +182,7 @@ existence result.
 \textbf{Proof of Theorem 2.} Let $m=n+2$. Abstract $a,b,y_1,\ldots,y_n$
 over the three bodies below. Set $T=b\,y_1\cdots y_n$, $D=a K$, $Z=a J$,
 $f=\la x.M(x)$ and $g=\la x.N(x)$. For a closed program $W$ form $W'$
-by recursively replacing $U V$ by $D\,U'\,V'$, retaining variables and
+by recursively replacing $U V$ by $D\,U'\,(D\,V')$, retaining variables and
 lambdas and avoiding capture. Put $C(W,t)=D\,W'\,t$. Use
 \[
 \begin{array}{ll}
@@ -191,8 +191,10 @@ lambdas and avoiding capture. Put $C(W,t)=D\,W'\,t$. Use
  R:&T\,\pair{Z}\,C(g,Z)\,C(H,b^+).
 \end{array}
 \]
-All prefix variables occur. All bodies are neutral beta normal forms,
-since each inserted operator has a variable head, including the one guarding the outer call.
+Every prefix variable occurs. Each inserted operator has a variable head.
+The bodies are neutral beta normal forms. Every translated application ends
+in an application, so no translated lambda is an eta redex. The pair ends
+in $Z=a J$ and the bodies end in calls. Only $b^+$ contributes an eta redex.
 Whenever $D\beq I$ after substitution, $W'$ then equals $W$ by induction
 under fresh binders, so $C(W,t)$ gives $W$ applied to the substituted $t$.
 
@@ -219,8 +221,8 @@ class of $\pair\Omega$. In both encoded equations a constant test
 returning $\Omega$ fails, since it would force $\Omega$ equal to a lambda.
 A constant test returning a function that ignores $n+3$ arguments
 and gives $I$ passes.
-\note{Lean \quad \lean{Rows}{cancel}{50}, \lean{Compiler}{runCall}{71}, \lean{Universal}{fullInputs}{67},
-\lean{Universal}{atRigid}{79}, \lean{Universal}{sameRow}{109}, \lean{Universal}{original}{124}, \lean{Universal}{accepts}{219}, \lean{Universal}{rejects}{201}.}
+\note{Lean \quad \lean{Rows}{cancel}{50}, \lean{Compiler}{runCall}{71}, \lean{Universal}{fullInputs}{68},
+\lean{Universal}{atRigid}{80}, \lean{Universal}{sameRow}{110}, \lean{Universal}{original}{125}, \lean{Universal}{accepts}{237}, \lean{Universal}{rejects}{219}.}
 
 \newpage
 \sect{4. Sharpness and the eta-free boundary}
@@ -654,8 +656,8 @@ with a spare name $u$, its argument $u\,u$ cannot be a recorded key,
 since it contains a free spare. This is what lets us inspect the lambda.
 
 \note{Lean \quad \lean{Finite}{finite}{23}, \lean{Finite}{oneProbe}{40},
-\lean{Finite}{profile}{59}, \lean{Finite}{binary}{92},\\
-\lean{Finite}{normalizedRecovery}{115}, \lean{Boundary}{strict}{10},
+\lean{Finite}{profile}{68}, \lean{Finite}{binary}{100},\\
+\lean{Finite}{normalizedRecovery}{132}, \lean{Boundary}{strict}{10},
 \lean{Boundary}{mustMove}{49}.}
 
 \newpage

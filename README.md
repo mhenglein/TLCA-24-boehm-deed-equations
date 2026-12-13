@@ -2,12 +2,14 @@
 
 [Read the paper](output/pdf/tlca24.pdf) · [Check the Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem24.pdf) · [Sources](sources/README.md)
 
-**Eta-free inputs restore recovery at every positive arity.** At arity two, write each input as λab.P. The entire closed solution set of the encoded equation determines the original solutions, even when a proposed solution diverges. An eta redex is a subterm λz.M z where z is absent from the free variables of M.
+**Zero internal eta redexes guarantee recovery. One can hide the solutions of any equation at arity two or higher.** [Sharp boundary and proof](research/claims/C017.md).
+
+At arity two, write each input as λab.P. The entire closed solution set of the encoded equation determines the original solutions, even when a proposed solution diverges. An eta redex is a subterm λz.M z where z is absent from the free variables of M.
 
 | Closed inputs of the same arity | One argument | Two or more arguments |
 | --- | --- | --- |
 | Beta normal | Recovery | [Loss is possible](research/claims/C011.md) |
-| Beta normal and eta-free | Recovery | [Recovery](research/questions/Q002.md) |
+| Beta normal with eta-free bodies | Recovery | [Recovery](research/questions/Q002.md) |
 
 Recovery here means that two equations with the same closed encoded solutions have the same original solutions. In the eta-free case even inclusion transfers. All equations use beta equality.
 
@@ -17,7 +19,7 @@ Take K = λab.a and J = λab.b. No closed X solves K X =β J X. That would make 
 
 Suppose X solves just the first of two binary equations. Substitute X for a and leave b fresh in the four bodies. The first pair agrees and the second pair differs. The [finite pattern theorem](formal/FrontierResearch/Finite.lean#L23) reproduces those comparisons at a closed pair A,B. A [closed decoder](formal/FrontierResearch/Decoder.lean#L144) turns that pair into one test that separates the encoded equations.
 
-The test can depend on all four bodies. It may have to [change the first entry](formal/FrontierResearch/Boundary.lean#L49), even if every test reading X there succeeds. See [Theorem 3 and its proof](output/pdf/tlca24.pdf#page=10), [the binary case](formal/FrontierResearch/Finite.lean#L92) and [all arities](formal/FrontierResearch/Finite.lean#L115).
+The test can depend on all four bodies. It may have to [change the first entry](formal/FrontierResearch/Boundary.lean#L49), even if every test reading X there succeeds. See [Theorem 3 and its proof](output/pdf/tlca24.pdf#page=10), [the binary case](formal/FrontierResearch/Finite.lean#L100) and [all arities](formal/FrontierResearch/Finite.lean#L132).
 
 ## How many fixed tests?
 
@@ -35,7 +37,7 @@ These are logical equivalences. Testing beta equality need not terminate. For a 
 
 ## What all closed answers can miss when eta redexes are allowed
 
-Give [the construction](formal/FrontierResearch/Universal.lean#L178) any equation M(x) =β N(x). It returns three normal forms F,G,R at any chosen arity m ≥ 2. Every prefix binder occurs. Both equations have the same closed encoded solutions for every admissible shared marker list.
+Give [the construction](formal/FrontierResearch/Universal.lean#L195) any equation M(x) =β N(x). It returns three normal forms F,G,R at any chosen arity m ≥ 2. Every prefix binder occurs. The only eta redex in the three inputs is in R. Both equations have the same closed encoded solutions for every admissible shared marker list.
 
 | Original equation | Original solutions |
 | --- | --- |

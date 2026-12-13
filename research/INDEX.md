@@ -108,6 +108,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if the hypotheses, proof or tooling change
 
+- [C017: One internal eta redex suffices for arbitrary loss](../research/claims/C017.md) (supported)
+  - Owner: TLCA-24-boundary
+  - Next: Independent review and combined clean replay
+
 ## Experiments
 
 No records yet.

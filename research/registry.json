@@ -600,6 +600,26 @@
       ],
       "evidence": [],
       "reviews": []
+    },
+    {
+      "id": "C017",
+      "title": "One internal eta redex suffices for arbitrary loss",
+      "status": "supported",
+      "path": "research/claims/C017.md",
+      "owner": "TLCA-24-boundary",
+      "next_step": "Independent review and combined clean replay",
+      "depends_on": [
+        "C011",
+        "C015",
+        "C016"
+      ],
+      "evidence": [
+        "notes/2026-12-13-one-eta.md",
+        "formal/FrontierResearch/Finite.lean",
+        "formal/FrontierResearch/OneEta.lean",
+        "formal/FrontierResearch/Universal.lean"
+      ],
+      "reviews": []
     }
   ]
 }
