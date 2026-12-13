@@ -2744,14 +2744,14 @@ ordinary conclusion follows by repeating a single probe.
 
 Hide $F,G$. A query at $S$ returns the exact truth value of
 $D(F)S\beq D(G)S$, even for divergent terms. We count queries and
-allow arbitrary computation between them. Fix a common arity $m\ge2$
-and shared admissible markers.
+allow arbitrary deterministic choices, including noncomputable ones.
+Fix a common arity $m\ge2$ and shared admissible markers.
 
 \begin{theorem}[Finite observations]\label{th:14}
 No finite list or bounded adaptive tree decides whether $\orig(F,G)$
 is nonempty. This holds even for wholly clean inputs using every
-prefix binder, with a promise of at most one solution class, and
-even allowing open probes. The two indistinguishable instances may
+prefix binder, with at most one closed $\beta$-class of original
+solutions, even allowing open probes. The two indistinguishable instances may
 share $F$. The obstruction also applies to strategies required to
 stop on every total assignment of bits to probes.
 \end{theorem}
@@ -2779,7 +2779,9 @@ the class of $L_A$ when $i\in A$ and is empty otherwise. At arity
 two with $N=2$ and $A=\{0\}$ this is the table $\la p.p\,K\,I$.
 The selector $J$ gives a solution and $K$ gives none.
 
-At one probe, each row $i$ has a left value and each column $A$
+This is an equality query in the sense of Pitassi, Shirley and
+Shraibman~\cite[Definitions 9--11]{equality}. At one probe, each
+row $i$ has a left value and each column $A$
 a right value, taken up to $\beta$. The rows matching a given column
 are either empty or one block of the partition by left value.
 Thus there are at most $N+1$ possible sets of matching rows.
@@ -2865,8 +2867,8 @@ Indeed reuse alone would recover its bit from all closed tests.
 
 Now suppose $X\beq (L R)[X]$. Rename all free names of the template
 to $a$. Comparing $a$ with $L R$ gives $X c_1\beq L[A]\,R[A]$.
-Both operators are rigid, since $L$ is neutral and $A$ rigid.
-Cancel to get $X\beq L[A]$. Then $b$ and $L c_2$ agree on the
+The operators $X$ and $L[A]$ are rigid, since $L$ is neutral
+and $A$ rigid. Decompose the applications to get $X\beq L[A]$. Then $b$ and $L c_2$ agree on the
 encoded test at $X$. But $b\bn L[X]\,c_2$ since a rigid application
 cannot reduce to a variable. The second comparison is allowed because
 $c_2$ is closed and normal. This proves (1) implies (3).
@@ -2949,8 +2951,9 @@ corresponding implication.
 
 For recoverability take $fZ=Z$. Invoke \Cref{th:12} at $I$ and
 at rigid terms. For its complement use
-$fZ=\la h.Z\,(\la u.\Omega)\,(h I)$. At $I$ this gives a constant
-function returning $\Omega$. For rigid $Z$, application by
+$fZ=\la h.Z\,(\la u.\Omega)\,(h I)$. At $I$ the body reduces
+to $(\la u.\Omega)(h I)$ and then to $\Omega$, so $fI\beq\la h.\Omega$.
+For rigid $Z$, application by
 $Z(\la u.\Omega)$ is injective by cancellation. The reader
 construction in the proof of \Cref{th:12} gives nonrecoverability.
 
@@ -3026,8 +3029,10 @@ $\Pi^0_3$. We make no completeness claim.
 Lean checks the ordered classification,
 Theorems~\ref{th:1}--\ref{th:12}, the direct decision theorem on syntax codes
 in Appendix~\ref{app:algorithm}, their controls and the embedding lemma.
-For \Cref{th:14} Lean checks the collision, trees, obstruction for
-locally determined answers and the prefix criterion. The inference
+For \Cref{th:14} the raw finite collision even allows arbitrary
+marker terms. Normalization uses the stated admissibility hypothesis.
+Lean checks the trees, the obstruction for locally determined answers
+and the prefix criterion. The inference
 from a terminating run to a finite transcript is on paper.
 Lean checks \Cref{th:15}. For \Cref{th:16} it checks the diagonals
 on syntax codes, the finite verifier and the quantifier formulas.
@@ -3401,6 +3406,11 @@ G.~Manzonetto, A.~Polonsky, A.~Saurin and J.~G.~Simonsen.
 G.~Nelson and D.~C.~Oppen.
 \href{https://people.eecs.berkeley.edu/~necula/Papers/NelsonOppenCong.pdf#page=2}{Fast decision procedures based on congruence closure}.
 \emph{Journal of the ACM} 27(2) (1980), 356--364.
+
+\bibitem{equality}
+T.~Pitassi, M.~Shirley and A.~Shraibman.
+\href{https://morganfshirley.com/papers/equality-oracles.pdf#page=6}{The strength of equality oracles in communication}.
+ITCS 2023, LIPIcs 251, article 89. Definitions 9--11.
 
 \bibitem{plotkin}
 G.~Plotkin.
