@@ -322,14 +322,15 @@
       "status": "active",
       "path": "research/approaches/A006.md",
       "owner": "Codex TLCA-24-universal",
-      "next_step": "Test the eta-free restriction separately",
+      "next_step": "Recheck both results in independent review",
       "depends_on": [
         "C005",
         "C006",
         "C007"
       ],
       "evidence": [
-        "notes/2026-12-13-universal.md"
+        "notes/2026-12-13-universal.md",
+        "notes/2026-12-13-eta.md"
       ],
       "reviews": []
     },
@@ -359,11 +360,30 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "Codex TLCA-24-universal",
-      "next_step": "Test the role of eta expansion at lambda-headed arguments",
+      "next_step": "Analyze when a closed tuple can make exactly one equation true",
       "depends_on": [
         "C005"
       ],
-      "evidence": [],
+      "evidence": [
+        "notes/2026-12-13-eta.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C012",
+      "title": "One closed tuple of abstractions separates eta-free normal forms",
+      "status": "supported",
+      "path": "research/claims/C012.md",
+      "owner": "Codex TLCA-24-eta",
+      "next_step": "Review the distinction between term equality and predicate equivalence",
+      "depends_on": [
+        "C009",
+        "A006"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Eta.lean",
+        "notes/2026-12-13-eta.md"
+      ],
       "reviews": []
     }
   ]

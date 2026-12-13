@@ -6,7 +6,7 @@ With Python 3.11+ and Lean 4.33.1 including Lake and leanchecker on PATH, run fr
 python3 scripts/check_formal.py
 ```
 
-There are no package dependencies. The command checks the version, builds the library, checks each exact axiom set in [audit.json](audit.json) against [AxiomAudit.lean](AxiomAudit.lean) and runs `lake env leanchecker --fresh FrontierResearch`. This replays the aggregate and imports in a new Lean kernel environment. It uses the same Lean implementation. The aggregate is the audit entry module for all 250 named theorems.
+There are no package dependencies. The command checks the version, builds the library, checks each exact axiom set in [audit.json](audit.json) against [AxiomAudit.lean](AxiomAudit.lean) and runs `lake env leanchecker --fresh FrontierResearch`. This replays the aggregate and imports in a new Lean kernel environment. It uses the same Lean implementation. The aggregate is the audit entry module for all 258 named theorems.
 
 ## Whole closed solution sets
 

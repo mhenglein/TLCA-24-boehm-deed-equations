@@ -28,7 +28,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A006: Compile an arbitrary equation into a hidden solution set](../research/approaches/A006.md) (active)
   - Owner: Codex TLCA-24-universal
-  - Next: Test the eta-free restriction separately
+  - Next: Recheck both results in independent review
 
 ## Claims
 
@@ -76,6 +76,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-24-universal
   - Next: Reconstruct the proof and audit the quantified conclusion
 
+- [C012: One closed tuple of abstractions separates eta-free normal forms](../research/claims/C012.md) (supported)
+  - Owner: Codex TLCA-24-eta
+  - Next: Review the distinction between term equality and predicate equivalence
+
 ## Experiments
 
 No records yet.
@@ -88,4 +92,4 @@ No records yet.
 
 - [Q002: Does requiring eta-free inputs restore recovery?](../research/questions/Q002.md) (open)
   - Owner: Codex TLCA-24-universal
-  - Next: Test the role of eta expansion at lambda-headed arguments
+  - Next: Analyze when a closed tuple can make exactly one equation true

@@ -250,3 +250,11 @@ import FrontierResearch
 #print axioms FrontierResearch.Universal.packInj
 #print axioms FrontierResearch.Universal.rejects
 #print axioms FrontierResearch.Universal.accepts
+#print axioms FrontierResearch.Eta.clean
+#print axioms FrontierResearch.Eta.unchanged
+#print axioms FrontierResearch.Eta.Expands.lift
+#print axioms FrontierResearch.Eta.expand
+#print axioms FrontierResearch.Eta.abstractions
+#print axioms FrontierResearch.Eta.separate
+#print axioms FrontierResearch.Eta.obstruction
+#print axioms FrontierResearch.Eta.collision

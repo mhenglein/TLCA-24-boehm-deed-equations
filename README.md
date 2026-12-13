@@ -33,6 +33,6 @@ With Python 3.11+ and Lean 4.33.1 on PATH, run from the repository root
 python3 scripts/check_formal.py
 ```
 
-The [Lean guide](formal/README.md) explains the statements and the 250-declaration audit. The classification needs no outside existence theorem. A [standalone binary proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/ce9f693b375232e744b23e0a7f56dab3dd4eee2b/standalone/A003Guard.md) checks the guard separately and shares the closed stream and witness construction.
+The [Lean guide](formal/README.md) explains the statements and the 258-declaration audit. The classification needs no outside existence theorem. A [standalone binary proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/ce9f693b375232e744b23e0a7f56dab3dd4eee2b/standalone/A003Guard.md) checks the guard separately and shares the closed stream and witness construction.
 
 [State](STATE.md) · [Claim index](research/INDEX.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Reproduction](docs/reproduction.md) · [Paper sources](paper/)
