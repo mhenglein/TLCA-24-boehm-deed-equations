@@ -583,6 +583,23 @@
       "reviews": [
         "reviews/eta-free.md"
       ]
+    },
+    {
+      "id": "A009",
+      "title": "Locate the boundary of recovery",
+      "status": "active",
+      "path": "research/approaches/A009.md",
+      "owner": "TLCA-24-boundary",
+      "next_step": "Verify C017 to C020 and review the combined statements",
+      "depends_on": [
+        "C002",
+        "C011",
+        "C014",
+        "C015",
+        "C016"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

@@ -38,6 +38,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if the hypotheses, proof or tooling change
 
+- [A009: Locate the boundary of recovery](../research/approaches/A009.md) (active)
+  - Owner: TLCA-24-boundary
+  - Next: Verify C017 to C020 and review the combined statements
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)

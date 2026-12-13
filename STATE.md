@@ -4,6 +4,10 @@
 
 Use closed beta normal inputs of a fixed common positive arity, a shared list of distinct closed beta-eta normal markers and beta conversion. A closed probe solves a deed equation if applying both encoded terms to that probe gives beta equal results.
 
+## Active investigation
+
+[A009](research/approaches/A009.md) tests the single internal eta redex, unequal arities, exact decoding and Church numerals. The integrator owns the ledger, marker interface, compiler and review. Separate workers own Arities and Inverse.
+
 ## Eta-free inputs
 
 [Q002](research/questions/Q002.md) is resolved. At arity two, and at every positive arity, inclusion of the closed encoded solution sets implies inclusion of the original solution sets. Apply this twice to obtain equality. [C016](research/claims/C016.md) covers all candidates for the original equation, even open or divergent ones.
@@ -22,4 +26,4 @@ The probe can depend on the bodies and X. [C013](research/claims/C013.md) and [m
 
 Böhm's sheet is open-ended. The results answer the specified questions about solution sets. They do not prescribe a unique reading of the original question.
 
-[A008](research/approaches/A008.md) records the proof. [Issue 16](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/16) records the answer and [issue 24](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/24) records the integrated revision, hosted checks and release. No active file claims remain after handoff. See the [decision log](research/PLAN.md) for earlier milestones and [issue 20](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/20) for version 1.0.0.
+[A008](research/approaches/A008.md) records the proof. [Issue 16](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/16) records the answer and [issue 24](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/24) records the integrated revision, hosted checks and release. The v1.1.0 claims were released at handoff. See the [decision log](research/PLAN.md) for earlier milestones and [issue 20](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/20) for version 1.0.0.
