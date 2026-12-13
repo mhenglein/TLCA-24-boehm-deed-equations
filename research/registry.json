@@ -1903,25 +1903,33 @@
     {
       "id": "A022",
       "title": "Finite information about solution existence",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A022.md",
-      "owner": "TLCA-24-existence-bits",
-      "next_step": "Check the combined proof and manuscript with independent readers",
+      "owner": "Unassigned",
+      "next_step": "See Q007 for termination on genuine inputs alone",
       "depends_on": [
         "C001",
         "C033",
         "C040"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/claims/C056.md",
+        "research/claims/C057.md",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/observations.json"
+      ],
+      "reviews": [
+        "reviews/observations.md"
+      ]
     },
     {
       "id": "C056",
       "title": "No finite observation decides existence, even with adaptive probes",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C056.md",
-      "owner": "TLCA-24-existence-bits",
-      "next_step": "Check the combined proof and manuscript with independent readers",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A022",
         "C001",
@@ -1931,17 +1939,22 @@
       "evidence": [
         "formal/FrontierResearch/Existence/Count.lean",
         "formal/FrontierResearch/Existence/Matrix.lean",
-        "formal/FrontierResearch/Existence/Adaptive.lean"
+        "formal/FrontierResearch/Existence/Adaptive.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/observations.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/observations.md"
+      ]
     },
     {
       "id": "C057",
       "title": "Adaptive termination on all replies and on genuine inputs",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C057.md",
-      "owner": "TLCA-24-existence-bits",
-      "next_step": "Check the combined proof and manuscript with independent readers",
+      "owner": "Unassigned",
+      "next_step": "See Q007 for termination on genuine inputs alone",
       "depends_on": [
         "A022",
         "C056",
@@ -1950,32 +1963,44 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Existence/Limit.lean",
-        "formal/FrontierResearch/Existence/Certificates.lean"
+        "formal/FrontierResearch/Existence/Certificates.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/observations.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/observations.md"
+      ]
     },
     {
       "id": "A023",
       "title": "Reuse of one candidate as its own probe",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A023.md",
-      "owner": "TLCA-24-same-witness",
-      "next_step": "Check the combined proof and manuscript with independent readers",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C001",
         "C018",
         "C051"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/claims/C058.md",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/observations.json"
+      ],
+      "reviews": [
+        "reviews/observations.md"
+      ]
     },
     {
       "id": "C058",
       "title": "When the same closed X works in both equations",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C058.md",
-      "owner": "TLCA-24-same-witness",
-      "next_step": "Check the combined proof and manuscript with independent readers",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A023",
         "C001",
@@ -1985,17 +2010,22 @@
         "formal/FrontierResearch/Reuse/Rigidity.lean",
         "formal/FrontierResearch/Reuse/Reflection.lean",
         "formal/FrontierResearch/Reuse/Answer.lean",
-        "formal/FrontierResearch/Reuse/Controls.lean"
+        "formal/FrontierResearch/Reuse/Controls.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/observations.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/observations.md"
+      ]
     },
     {
       "id": "A024",
       "title": "Semidecision in the syntax model",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A024.md",
-      "owner": "TLCA-24-semidecision",
-      "next_step": "Check the combined proof and manuscript with independent readers",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C033",
         "C035",
@@ -2006,16 +2036,25 @@
         "C054",
         "C058"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/claims/C059.md",
+        "research/claims/C060.md",
+        "research/claims/C061.md",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/observations.json"
+      ],
+      "reviews": [
+        "reviews/observations.md"
+      ]
     },
     {
       "id": "C059",
       "title": "Neither side of individual candidate recovery is semidecidable",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C059.md",
-      "owner": "TLCA-24-semidecision",
-      "next_step": "Check the combined proof and manuscript with independent readers",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A024",
         "C050",
@@ -2024,17 +2063,22 @@
         "C054"
       ],
       "evidence": [
-        "formal/FrontierResearch/Semidecision/Diagonal.lean"
+        "formal/FrontierResearch/Semidecision/Diagonal.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/observations.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/observations.md"
+      ]
     },
     {
       "id": "C060",
       "title": "Semidecision of single-probe sufficiency at any closed candidate",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C060.md",
-      "owner": "TLCA-24-semidecision",
-      "next_step": "Check the combined proof and manuscript with independent readers",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A024",
         "C033",
@@ -2047,34 +2091,44 @@
         "formal/FrontierResearch/Semidecision/Mark.lean",
         "formal/FrontierResearch/Semidecision/Compile.lean",
         "formal/FrontierResearch/Semidecision/Probes.lean",
-        "formal/FrontierResearch/Semidecision/Answer.lean"
+        "formal/FrontierResearch/Semidecision/Answer.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/observations.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/observations.md"
+      ]
     },
     {
       "id": "C061",
       "title": "Finite certificates and quantifier bounds for recognition",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C061.md",
-      "owner": "TLCA-24-semidecision",
-      "next_step": "Check the combined proof and manuscript with independent readers",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A024",
         "C059",
         "C060"
       ],
       "evidence": [
-        "formal/FrontierResearch/Semidecision/Verify.lean"
+        "formal/FrontierResearch/Semidecision/Verify.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/observations.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/observations.md"
+      ]
     },
     {
       "id": "A025",
       "title": "Observation results and publication checks",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A025.md",
-      "owner": "TLCA-24-observations",
-      "next_step": "Check the combined proof and manuscript with independent readers",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C056",
         "C057",
@@ -2083,7 +2137,32 @@
         "C060",
         "C061"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Observations.lean",
+        "formal/audit.json",
+        "docs/reproduction.md",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/observations.json"
+      ],
+      "reviews": [
+        "reviews/observations.md"
+      ]
+    },
+    {
+      "id": "Q007",
+      "title": "Can adaptive tests decide existence when required to stop only on genuine equations?",
+      "status": "open",
+      "path": "research/questions/Q007.md",
+      "owner": "Unassigned",
+      "next_step": "Find one fixed negative without a finite certificate or construct all negative certificates at arity two",
+      "depends_on": [
+        "C056",
+        "C057"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Existence/Certificates.lean"
+      ],
       "reviews": []
     }
   ]

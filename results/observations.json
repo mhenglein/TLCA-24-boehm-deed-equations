@@ -1,0 +1,704 @@
+{
+  "revision": "5c1a8c373c13e5f6b131061cc10f1ed83555a856",
+  "created_utc": "2026-12-13T22:14:43.178927+00:00",
+  "python": "3.12.5",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "infrastructure": "PASS",
+  "research_experiments": {
+    "status": "PASS",
+    "registered": 2,
+    "scheduled": 2,
+    "not_scheduled": [],
+    "rows": [
+      {
+        "id": "E001",
+        "command": [
+          "{python}",
+          "experiments/open-inputs/check.py"
+        ],
+        "mode": "acceptance",
+        "timeout_seconds": 60,
+        "status": "PASS",
+        "exit_code": 0,
+        "result": {
+          "status": "PASS",
+          "summary": "Named beta reduction on small fixtures",
+          "limit_per_side": 80,
+          "positive": 91,
+          "negative": 165,
+          "unknown": 0,
+          "failed": [],
+          "source_sha256": "6eb53ce1df966854e403d0b46f54ee7e888d9c0b67cde4218a04628fc5d56623"
+        },
+        "elapsed_seconds": 0.078,
+        "logs": [
+          "E001.stdout.log",
+          "E001.stderr.log"
+        ]
+      },
+      {
+        "id": "E002",
+        "command": [
+          "{python}",
+          "experiments/beta-eta/check.py"
+        ],
+        "mode": "acceptance",
+        "timeout_seconds": 60,
+        "status": "PASS",
+        "exit_code": 0,
+        "result": {
+          "controls": {
+            "arity-sensitive-code": "DISTINCT_NORMAL_FORMS",
+            "different-programs": "DISTINCT_NORMAL_FORMS",
+            "divergent-code": "JOIN",
+            "divergent-erased": "JOIN",
+            "divergent-eta": "JOIN",
+            "divergent-first": "JOIN",
+            "divergent-second": "JOIN",
+            "divergent-self": "JOIN",
+            "driver-fails": "DISTINCT_NORMAL_FORMS",
+            "guard-erased": "JOIN",
+            "no-termination-inference": "UNKNOWN",
+            "one-redex-beta-identity": "DISTINCT_NORMAL_FORMS",
+            "one-redex-beta-self-application": "DISTINCT_NORMAL_FORMS",
+            "one-redex-code-identity": "JOIN",
+            "one-redex-code-self-application": "JOIN",
+            "one-redex-eta-identity": "JOIN",
+            "one-redex-eta-self-application": "JOIN"
+          },
+          "counts": {
+            "DISTINCT_NORMAL_FORMS": 37,
+            "JOIN": 116,
+            "UNKNOWN": 1
+          },
+          "fuel": 40,
+          "max_length": 5,
+          "python": "3.12.5",
+          "status": "PASS",
+          "summary": "All expected outcomes including UNKNOWN matched"
+        },
+        "elapsed_seconds": 0.074,
+        "logs": [
+          "E002.stdout.log",
+          "E002.stderr.log"
+        ]
+      }
+    ],
+    "meaning": "Reports experiment verdicts and limits; does not establish a general scientific claim."
+  },
+  "formal": "PASS",
+  "gate": "PASS",
+  "commands": [
+    {
+      "command": [
+        "{python}",
+        "scripts/check.py",
+        "--receipt",
+        "checks.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/experiments.py",
+        "--output",
+        "experiments"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/check_formal.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test.",
+  "source_sha256": {
+    "formal/AxiomAudit.lean": "418c3a35267dc3233522af4836afb96d58eecafa5f08f864fa493ac67e02a025",
+    "formal/FrontierResearch.lean": "c54e9629111fa7d040266f0ed5b7345511f695474d39b5e6f7fc681e2fdc9bf6",
+    "formal/FrontierResearch/Arities.lean": "8d412afe0454ef2f89b213ff08840434b2259618479a570ebcd368c85b9c63b0",
+    "formal/FrontierResearch/Basis.lean": "a2bf14de0f2a911b060e735d852058996bfcee4c1079abffcd6c1be093e303b9",
+    "formal/FrontierResearch/Beta.lean": "aa80b6f18d8453d433359cf7ed3c5c78e38d1a196ae560480c3cbeaf649d30fc",
+    "formal/FrontierResearch/BetaEta/Variant.lean": "8e1dbbd53dfbef8ceaaedc64d058fd2800a308ce60a2693d95195ecb6eac1bb4",
+    "formal/FrontierResearch/Boundary.lean": "22a1ba84a5b3194c091a274ac9173eefa4dece628f2a2796f33a7640ab219114",
+    "formal/FrontierResearch/Budget.lean": "451909ec3cf4ad0a1d118a764b3259e79364e03db74f601e0fe49bfb67b3419d",
+    "formal/FrontierResearch/Candidates.lean": "197a0d482c0dae4e8a4f3d3fbea532585af7f0b5990fbd4f9557732a930e136e",
+    "formal/FrontierResearch/Church.lean": "befada1227129edfa1de67e26ffea05bbfb51a8f8b710771144678eaeb994014",
+    "formal/FrontierResearch/Classification.lean": "e02e28b36a46753e52e1a316d49a2d1839f36994b03c2f0b4d13056f03e7cb44",
+    "formal/FrontierResearch/Collapse.lean": "6ef5b56443e517772826c7da6c8f054cce4134443f987ffbbbb9abf826fa350f",
+    "formal/FrontierResearch/Commands.lean": "3086a787d62d632c2b3d3d1c7aab35607b28fc9786dadd42fcb7c017f2b2fd92",
+    "formal/FrontierResearch/CompileGraph.lean": "e5fcbdc73047a0d1791001b07e39d48a445c57227e769081aaa809a7ec9b9f32",
+    "formal/FrontierResearch/Compiler.lean": "c4ef160c07932596211813f8b86c89409ed582bd960300f3c42fb0038a0c32cc",
+    "formal/FrontierResearch/Computable.lean": "5180ed8dc00748e742c86c6ead0bb60efd5757ad4fbbc4e1f4458694ab3eeb31",
+    "formal/FrontierResearch/Conservation.lean": "ece5648366ef79b695a2a48e7d3b1b33f1aa9d3580e9b563e45c3a330172e584",
+    "formal/FrontierResearch/Control.lean": "397e67c34a1e2fd1d3abcf1e0330d2ee8559a4c9dfe0460ed3b410eb62d6de43",
+    "formal/FrontierResearch/Criteria.lean": "dc531af6e5f061b7d48731d266a29247b90a598d8cdb7e6b1d8b251b9ea686d0",
+    "formal/FrontierResearch/Decision.lean": "549718c7e1868c438b434024714895af077736b560e524ea8e12749b0b1d5622",
+    "formal/FrontierResearch/Decoder.lean": "cdd0f33e816184b53ca9a318cd17ba7377e530d970abc07db1d9ad8f9f2dc545",
+    "formal/FrontierResearch/DeedProbe/Answer.lean": "18edf119536e495e6c7c757687905ed0868e63865d2f59d070da3b2a9020c599",
+    "formal/FrontierResearch/DeedProbe/Pair.lean": "ed5b838a9e19b941fb69a77c8391ace5757b8ce97131d8bd268d236bd34811aa",
+    "formal/FrontierResearch/DeedProbe/Reset.lean": "04de9defad1468d4fa229231d79ecbdf6d5859aa794a1d92065b60ee3b4e56bb",
+    "formal/FrontierResearch/DeedProbe/Wrap.lean": "4949735f90d97ce694c92e1e63bfa65a071c2e25eb2afdd7d411e27bb53ef32b",
+    "formal/FrontierResearch/Diagonal.lean": "7ccf1cfc0bc25616f32be53f3050d3af5efa128510d8683e0899cc84ad554e86",
+    "formal/FrontierResearch/Discriminate.lean": "3037eea981ea4778be0a7d480037928c975cb5800066416658ba12fe28e213b7",
+    "formal/FrontierResearch/Dispatch.lean": "f4a93a617b072573dce6eab8672a4a9e5289a47de70071839a79a9481944e235",
+    "formal/FrontierResearch/Divergence.lean": "798d502ca50e76ed86e126ac06c8d2d56daafe9511d249f0e9b2d35d8cc187d8",
+    "formal/FrontierResearch/Embedding.lean": "6ba6e019917c1bf546bd58cacf3cf7783ed39dc7f417dfa386e4b95c3cfbe744",
+    "formal/FrontierResearch/Emit.lean": "7ffee4241e2d0dd22cf4c789b7bb3eedb901213ad4ecd94a0012e3f50703f90c",
+    "formal/FrontierResearch/Enumerate.lean": "76f82e226f7bfd004024d2b759dcd6afff74b56ae99c3778a983de6e8c250dd2",
+    "formal/FrontierResearch/Eta.lean": "4a7d9b2f8ef20bf1fc1e15d05239c20d3ee67a7b32967bb38185cfe569a23f97",
+    "formal/FrontierResearch/Existence/Adaptive.lean": "dd3216d9c3eb7e1b278361c72517d9eaa2c8fb65a7395935c398c94d009f520a",
+    "formal/FrontierResearch/Existence/Certificates.lean": "1eb0c22819d1f0b4d0f2048dd74fb071cf8cf9500047fb1f4d877bbd69fd9515",
+    "formal/FrontierResearch/Existence/Count.lean": "2cf6a58b67221e5bda7a0f717c0aa679982a56c2d6f3cd647fe805efad539d5e",
+    "formal/FrontierResearch/Existence/Limit.lean": "206ba11695c656575c8bd4d4524ab81c50ee5c7d574d461cf9d4987c68653437",
+    "formal/FrontierResearch/Existence/Matrix.lean": "8dee42b796886f26c18f499b9ea6e659e2807b7dfd2e451249664d4e3fd0d553",
+    "formal/FrontierResearch/Extract.lean": "26bf0d789b59854fc12e46c234f098591ba22ca1d3a728bba5c9e1be89423a47",
+    "formal/FrontierResearch/Filter.lean": "8ca4ef374e53d2cbcba4660d79d2a50665c010da9eb3586324a52283b464aa0e",
+    "formal/FrontierResearch/Finite.lean": "f5dd5e0d0bdfb20be62ba4992d423377bffb0441aa5e0254c162fe636b04c8e2",
+    "formal/FrontierResearch/FiniteMember/Answer.lean": "b6ffbf9755e6b17f3bbf4e6a09b6336b08ab47e5ca46178065e2a0868b4853e8",
+    "formal/FrontierResearch/FiniteMember/Conserve.lean": "d9a0b0fcb214119785f87556576850797f9db4a5ee87031391074a54a0709c9f",
+    "formal/FrontierResearch/FiniteMember/Paint.lean": "2f50c09d865ce03ced3330eb528142fe7ae5ea771525753132a4274c8d7e618d",
+    "formal/FrontierResearch/FiniteMember/Pair.lean": "8c433f835cc3673f8955453028d2fd987f0e1147038b6ee7209c7b9f2df1d8e5",
+    "formal/FrontierResearch/FiniteMember/Realization.lean": "0226179d674cee896bbeca82ca39452b7d354e9ba2f085c47477ffdb48aff8d6",
+    "formal/FrontierResearch/FiniteMember/Schedule.lean": "68f47c8ba484254c9d4798a30830493c4ce38a6fc8a223ba4f3da5e6520fc768",
+    "formal/FrontierResearch/FiniteMember/Track.lean": "1d20bb7a29f900c012803726902a10e7cc1ad3d0fc5ede9bde68368327d11a4e",
+    "formal/FrontierResearch/Fixed.lean": "38a736e4a18642ee3ee83060c4571b2a4f4ac3db5f53ebd6c1447b0d26cfb697",
+    "formal/FrontierResearch/Folds.lean": "83dabeb968bb667b467f752e045d76c69e0c0c783c2cf7a4e8db052a60700123",
+    "formal/FrontierResearch/Gate.lean": "78df1b75ffd586642b440717e027f77c1e242d81f013969a69034996d9a0a143",
+    "formal/FrontierResearch/Graph.lean": "6561cf117037a0eff5a68c0dfc13f5e69badc7477030b6911cb44df78f130ef4",
+    "formal/FrontierResearch/History.lean": "3b304d99ad0083613302a4550993ddaf05f879d1c57224029c4c8cbc1204d8cc",
+    "formal/FrontierResearch/Information.lean": "89905ccf95cc4201b9d116b5c75d1224ff21c3015fbcef35c8118a27b666de30",
+    "formal/FrontierResearch/Inspect.lean": "cce41a601baeaded8941ba7aba336daca19eba02b268985cd1311da758ad8022",
+    "formal/FrontierResearch/Interpret.lean": "699c99a0d8a128b418b5cffca4ca023393bdbfa1dce93459dea6a0c58ae11635",
+    "formal/FrontierResearch/Inverse.lean": "40180200a4a3136038eb779a536a93535196ed828e8ab7b2931c7a7ca98e91fb",
+    "formal/FrontierResearch/Labels.lean": "5b4a019d959f3ea94c77e959757431eeb820fb3e5d2e6b6440fbfd80e885afa0",
+    "formal/FrontierResearch/Limits.lean": "5b5cf9482114f0fe17e61ec82e0d497d044fcc9528c23935bc20c10c409d94e3",
+    "formal/FrontierResearch/Machine.lean": "efa44c198892b01f4e455805a7499e428a9fd45cf2f0b1f11361f4460b18d2c2",
+    "formal/FrontierResearch/Normal.lean": "9c6a2aaee3b18d5b07752e95406c6a0c03d0292bd2b080d3e918120c2506c423",
+    "formal/FrontierResearch/Observations.lean": "a418e589096a908d294209f1ff3ad0a8763af2ae07de3027f1a91d4914e1185d",
+    "formal/FrontierResearch/Observer.lean": "695426185ddeb8674ccaf5364748c9082c57515f6302930f8a3add53fc0baf7e",
+    "formal/FrontierResearch/OneEta.lean": "277d52d9bea6fa264fe82b64f17f6993e394596de2145b83a00051e0bed2fd1a",
+    "formal/FrontierResearch/OpenInputs/Classification.lean": "312934ba5354b26ceda0a1cd778defd8cbc2607a2ec3e22a83bf09dcc0b13b86",
+    "formal/FrontierResearch/OpenInputs/Fresh.lean": "76901300594479c10b8db1c88aba549cba1bd173c8f6d8505606a5aac0f1270e",
+    "formal/FrontierResearch/OpenInputs/Guard.lean": "b6afb59024c8e32e694c36b6bc64c6da87084f815962b0a51e13d1ee82b02faa",
+    "formal/FrontierResearch/OpenInputs/Hidden.lean": "234b74aa177aaa4aa51d956a43adbaf332bff884da0e7504f51b41404bb34ecf",
+    "formal/FrontierResearch/OpenInputs/Relative.lean": "57c496e0573fa2b08c2bd4ecf8372a7b5ff56ee142cbb653e8cf285320445625",
+    "formal/FrontierResearch/Opening.lean": "6f308e75df39a50b7298a64a9476a993130f03e6b74b6290f5f646d5848ff40b",
+    "formal/FrontierResearch/Optimal.lean": "e6653f5abfc1e556d5a7ac3fefe218ae042e87a76302e6ad438010df2e53d55d",
+    "formal/FrontierResearch/Partition.lean": "153102b5dda27d2a0de19741b28a0d539377042b1b35a5214005eb20736eaedd",
+    "formal/FrontierResearch/Plotkin.lean": "11c55b0b28f414d0483960d3318ae103869db6d4254b5942aa8259a15f3c52dc",
+    "formal/FrontierResearch/ProbeBinary.lean": "38c48ec8b8863b1ba949e71fe48b31546eb187f2b75a9504e4a50e158fdeac0d",
+    "formal/FrontierResearch/ProbeFamily.lean": "9da49c14be1ba2d86fc3b5abaa847bce05578803ae38824e079eb5590d98b587",
+    "formal/FrontierResearch/ProbeLimits.lean": "a765472a6fdde7b1b8bb23bfcb77255498c6f26662f541d9172be156be55b38b",
+    "formal/FrontierResearch/ProbeLocal.lean": "45c6c61a0d7be7361d96b5bd431ac57d6a90a28554a7e9b01ca7d2d0483e54bf",
+    "formal/FrontierResearch/ProbeRelabel.lean": "e2cba667b15258b89d90c1eafbebae106d0cf7b983eb00595c424efd6618747a",
+    "formal/FrontierResearch/ProbeStates.lean": "2fbdfc433231b0a0992a50a6f25575017e429c14c62bc64444b405fb1daa8f47",
+    "formal/FrontierResearch/ProbeValue.lean": "eed00b3044aa38474e558f4105d11a9de8b21f70cdaee7b792e6100e0ff7dd75",
+    "formal/FrontierResearch/Programs.lean": "c97ade65d9d13311d8657efd121833e348695daa7ef868b5dedcdfe8f3cbd02a",
+    "formal/FrontierResearch/Queue.lean": "f8e0522929c80459d766bddec9638bccebc6d1df1ea212181912be445341dbde",
+    "formal/FrontierResearch/Reading.lean": "bed08cce50181c70572242e05d4834a9892afb5f50e2a8bd3cb0b7684e86686b",
+    "formal/FrontierResearch/Realize.lean": "ac8ddca88f39e518d17f98319a471e03e5af57c6730c6fa021718b64700ed2d0",
+    "formal/FrontierResearch/Recovery.lean": "c63c80cd1d9186fb3eb03a8225544c03c2652650f142caef0bcf04b39fc48a96",
+    "formal/FrontierResearch/Recursors.lean": "a035abb27f34af4621845e4563a7345c95ac8d9bde67378e343ac510846628d1",
+    "formal/FrontierResearch/Relation.lean": "31b6b8cffb1c43628daede48abef182a9e7c366830759dffef0e5bf2e44e7c88",
+    "formal/FrontierResearch/Residuals.lean": "c0a54cb551e68a5ed566f4618e8a72ca32e329b9aa2e9b7f49b861ea1d08d241",
+    "formal/FrontierResearch/Reuse/Answer.lean": "655f89bd829bccb90f8be6f70a435ed635e24b69eb42edf1f8e65b1a64f317a8",
+    "formal/FrontierResearch/Reuse/Controls.lean": "08e5c317efc621787514543be47239aeaf543e89ae4961ebd21f6df52f3996bb",
+    "formal/FrontierResearch/Reuse/Reflection.lean": "d6d934744143278a4446e1cebf279b84d16ef8af9f67298f1dc52b5d87b2ec8f",
+    "formal/FrontierResearch/Reuse/Rigidity.lean": "6ee94b4ff5ca7625d8d7005e66dbbb8f96d403c0b72ddfd8e4c51aba06220bd9",
+    "formal/FrontierResearch/Rows.lean": "1d5e393e5f7cbeff4444334cf4238d0557e3d6cd387184f4dcede2d6df30cf39",
+    "formal/FrontierResearch/Samples.lean": "bceddd380fb45d9fe26cfa3c97ed1e0122f6bb9955cda3bf405a53b44eedabd3",
+    "formal/FrontierResearch/Semidecision/Answer.lean": "780b9cec57dfd073aa12fd54501ceb25cb4c5be3a1b07734f9c24c3dbc69939d",
+    "formal/FrontierResearch/Semidecision/Compile.lean": "5e35cf6c86c792fc5a41493cb39133ac8a117c5f4232c9729195fefdc7f78c08",
+    "formal/FrontierResearch/Semidecision/Diagonal.lean": "3117bd96bbb6fa772dfe69d3c7babf47ddb0db723debeb63ef70bd7d0318ba37",
+    "formal/FrontierResearch/Semidecision/Mark.lean": "0a252514997c6c99360056532269f4e7a31b0c9aa21b35736e6a3305ae139729",
+    "formal/FrontierResearch/Semidecision/Probes.lean": "4c33d6467e824fd0ddcfe1c40750f31fb7d6dc9cca986ade9c23062962387f3f",
+    "formal/FrontierResearch/Semidecision/Verify.lean": "72d863be63c0ff47eef2e3158859ac9066805df3b53ed70dc50ce93339d80414",
+    "formal/FrontierResearch/Sharp.lean": "f594cddbc4e0011883d33ebe3f37eaf5026ce5cbef9a3278fe5aef9dbd3758cf",
+    "formal/FrontierResearch/Singleton.lean": "66a346ac00aa7ea50f740fbed88f2ced8adfeadff01c25e735d0cc9d84170624",
+    "formal/FrontierResearch/Slice.lean": "1d8dc5083ddd49d6e897ed9289b5022d9d5ff72027375cd17b21eee0a7953341",
+    "formal/FrontierResearch/Stable.lean": "554148e8d16b36a05c968b465aa0a1d156ae08877a4ba5c322da895f00e15625",
+    "formal/FrontierResearch/Stream.lean": "bc7ce3888773bf9ae59bc2dee756ec39addd3debd26dfaa9c62d763cfd34e7f7",
+    "formal/FrontierResearch/Syntax.lean": "6b3a438744a1a035a8737745761be7b7bf2f36c42ad6c72c734a592dae702591",
+    "formal/FrontierResearch/Table.lean": "1f3da570eb4cf3934011cd0cd6cffd5e60bb1fd70350d179024f81e9c0dc77c0",
+    "formal/FrontierResearch/Trace.lean": "12ff3ae55bb0ae3aadb3ccd68dc393f6b04575a81d5cfc7e969fdf4cdf054239",
+    "formal/FrontierResearch/Transfer.lean": "d834c37b9f1b8ebc4bdc12b54e386cfc71e73dd0abefcb8e8b47c24b49200c19",
+    "formal/FrontierResearch/Translator.lean": "66196ba9925dd0c71f9bfab5eaf73c67e5532970cd96578ee5f3ca0147341741",
+    "formal/FrontierResearch/Uniform.lean": "8cf0b04643c2e3cb1d2926383d7667bf3ed5e26d8c7baa09ebcd422ec1f4a684",
+    "formal/FrontierResearch/Universal.lean": "dae66a5e69d6087d72e6150457b9a965bb4d3df63516f73523f9fe0b0433958d",
+    "formal/audit.json": "d46bc721328a265b617def91c89f09a47e164dd441e4bfe8ac71c3bdef83e3b9",
+    "formal/lakefile.toml": "eb10f6e80a6077ca04fb6e85f4366227475fc2247f274ffc324cf0eef7d3f1d6",
+    "formal/lean-toolchain": "52e96a84e7ba88b3f9f74c1c621b8aa56a41de57c95c8e5a027d1366990dc5cb",
+    "scripts/check_formal.py": "103dd24513e852ed8fb3ab70d33e81e1d14af676f535495e00a27c84b231b08c",
+    "scripts/reproduce.py": "fb396059c56fe9d1b2075943a39c39668e09debf28eb60dbbe7328edc908ed05",
+    "scripts/standalone.py": "229757a31ddde11e1f7d533039c6a11a527a482bba45183d60fb12bc032cd7b7"
+  },
+  "status": "PASS",
+  "proof": {
+    "base": "075afc469787d53a3452d655bd25b23ad4500b1e",
+    "new": 93,
+    "prior_preserved": 1132,
+    "modules_including_aggregate": 111,
+    "declarations": 1225,
+    "project_axioms": [],
+    "foundations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "theorems": {
+      "FrontierResearch.Existence.large": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.pigeon": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.columns": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.capacity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.digit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.vectorSafe": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.frameInput": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.lookup": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.lhsInput": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.rhsInput": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.finite": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.Tree.agree": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.adaptive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.Single.existsSolution": [],
+      "FrontierResearch.Existence.collision": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.termNumber": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.total": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.Hard.split": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.genuine": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.correct": [],
+      "FrontierResearch.Existence.positive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.termination": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.finitePrefix": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Existence.certainSame": [],
+      "FrontierResearch.Reuse.SameX.read": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.expand": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.SameX.rigid": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.SameX.test": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.Separates.rigid": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.SameX.second": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.SameX.point": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.switch": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.appVar": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.closedVar": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.noApp": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.neutral": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.rowRigid": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.varEq": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.reflect": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.firstSub": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.reuse": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.classification": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.Separates.noReturn": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.SameX.noReturn": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.copied": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.separates": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.rigidFailure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.returns": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.omegaWorks": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.unaryException": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.Chain.step": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.Chain.head": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Reuse.identityFails": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.Mark.step": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.reflect": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.Mark.rename": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.Mark.inst": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.marked": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.Mark.path": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.Mark.unique": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.candidate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.diagonal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.weaken": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.erase": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.compile": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.program": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.compileTable": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.noReturn": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.finiteOrder": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.deed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.separator": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.sufficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.atI": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.witness": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.mustSeparate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.insufficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.normalAtIff": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.nonLamIff": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.runExists": [
+        "propext"
+      ],
+      "FrontierResearch.Semi.stepExists": [
+        "propext"
+      ],
+      "FrontierResearch.Semi.follows": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.cleanIff": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.joined": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.sameIff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.probeForm": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.pointForm": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Semi.Step.sound": [
+        "propext"
+      ],
+      "FrontierResearch.Semi.verified": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Observations.allReplies": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Observations.identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Observations.allLengths": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FrontierResearch.Observations.finite": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "fresh_replay": "formal checks: PASS (v4.33.1; 1225 audited declaration(s); fresh kernel replay)"
+  },
+  "standalone": {
+    "command": "python3 scripts/standalone.py --check",
+    "checks": "Standalone TLCA24.lean: PASS (Lean 4.33.1, fresh kernel replay)",
+    "lines": 15140,
+    "sha256": "477389978c98eefd45691bc6aabda387161369ebe226dcd45ce9ec53cfbee34d"
+  },
+  "publication": {
+    "revision": "5a673dda0baa1373ce7150b063cea3af2346fdba",
+    "command": "python3 scripts/check_paper.py --pinned --rebuild",
+    "tectonic": "0.17.0",
+    "pdftotext": "26.06.0",
+    "pdftoppm": "26.11.0",
+    "pdfinfo": "26.11.0",
+    "previous_edition": "075afc469787d53a3452d655bd25b23ad4500b1e",
+    "retained_main_links": 239,
+    "sha256": {
+      "output/latex/tlca24-source.zip": "b5c08a063b59531fb5e3e40a4c4ffdd9cf24c50132f7168595acbae909828050",
+      "output/pdf/deeds.pdf": "91d14526a2d89764f1b58ba581d1b92e1cb61f9f1f771a69f718db24ad35514e",
+      "output/pdf/tlca24.pdf": "7d61db572319995d70a568208824ad1a787fa41b9c3ce567fe22f8f96ca04980",
+      "output/pdf/whole-relation.pdf": "6e837f86713f7fadae9450562ae2269204788c8f7504a18d3178dec84b9317c9",
+      "paper/deeds.tex": "bab3e5aec6ca3622cc36d2bc524aa8a3b66d0cc2141a3b1591c2f8b90344bde3",
+      "paper/tlca24.tex": "a7701398d1315259d5256300812789e343a314618bc6965b78b8cfc9bbfc7146",
+      "paper/whole-relation.tex": "b00543655291938e9542d6eb925b39044da967bc297ac3d7f2fc60ba15e8422c",
+      "scripts/check_paper.py": "7556c7b79fb39f352343ff86adfb79b8b9a327238e74f84e2e279fbacb99a9b2",
+      "tests/test_paper.py": "eaee1595245410276420e353d1f2115831d6439ccf5c2b983f46945b3abd030c"
+    },
+    "checks": [
+      "tlca24.tex: 252 distinct Lean links (lines verified)",
+      "tlca24.pdf: PASS (47 pages, 268 distinct links)",
+      "deeds.tex: 23 distinct Lean links (lines verified)",
+      "deeds.pdf: PASS (5 pages, 30 distinct links)",
+      "whole-relation.tex: 32 distinct Lean links (lines verified)",
+      "whole-relation.pdf: PASS (7 pages, 35 distinct links)"
+    ]
+  }
+}

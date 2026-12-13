@@ -24,7 +24,7 @@ Use the full check above to detect missing modules or unlisted declarations.
 
 ## Review copy
 
-The main article cites [the earlier proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/01489fcff28e0498504b249b218a08f0d5cc3cc8), [the extension for Theorem 8](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/2e994c8e27c0b61f9a5f376222bdd8df05e78546) and [the extension for Theorem 9](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/7002256eebedf77916dcdc6ef37d0d2828de2d23). [Theorems 10–13 and the raw translator](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/cba14310bb0332a2fd3d3170bd05ae5618bf9477) use the later proof revision. Check the matching theorem names and source lines with the command below. The [current guide](../formal/README.md) maps the main results to declarations. For independent reading, start from [the problem](https://tlca.di.unito.it/opltlca/problem24.pdf) and the [manuscript](../output/pdf/tlca24.pdf) before consulting the formalization.
+The main article cites [the earlier proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/01489fcff28e0498504b249b218a08f0d5cc3cc8), [the extension for Theorem 8](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/2e994c8e27c0b61f9a5f376222bdd8df05e78546) and [the extension for Theorem 9](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/7002256eebedf77916dcdc6ef37d0d2828de2d23). [Theorems 10–13 and the raw translator](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/cba14310bb0332a2fd3d3170bd05ae5618bf9477) use the next revision. [Theorems 14–16](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/5c1a8c373c13e5f6b131061cc10f1ed83555a856) use the combined proof. Check the matching theorem names and source lines with the command below. The [current guide](../formal/README.md) maps the main results to declarations. For independent reading, start from [the problem](https://tlca.di.unito.it/opltlca/problem24.pdf) and the [manuscript](../output/pdf/tlca24.pdf) before consulting the formalization.
 
 ## Rebuild the paper
 
@@ -42,7 +42,7 @@ python3 scripts/check_paper.py --pinned --rebuild
 ```
 
 This checks the ZIP against the three editable files, verifies declaration
-names and lines at the five cited commits, and compares the current
+names and lines at all seven cited commits, and compares the current
 paper's cited Lean modules with the checkout. It builds the packaged
 sources in a temporary directory, checks the TeX logs and compares the
 text, link targets and rendered pages with the published PDFs. Both
@@ -56,7 +56,7 @@ each PDF with Poppler and inspect every page before integrating. For example,
 `pdftoppm -scale-to 1200 -png output/pdf/tlca24.pdf "$out/page"` renders
 the main article. This edition used Tectonic 0.17.0 with Poppler
 26.11.0 for `pdftoppm` and `pdfinfo`, and 26.06.0 for `pdftotext` and
-`pdffonts`. The [current receipt](../results/information-boundary.json) lists the
+`pdffonts`. The [current receipt](../results/observations.json) lists the
 proof and publication revisions, file digests and checks. The
 [earlier edition receipt](../results/typesetting.json) records the
 original typesetting review.

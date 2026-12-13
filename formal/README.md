@@ -8,9 +8,42 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 1,132 declarations across 95 modules, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+The audit covers 1,225 declarations across 111 modules, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
 
-## Read the new statements
+## Existence, reuse and recognition
+
+[Observations](FrontierResearch/Observations.lean) gives four short entry points.
+Here `n+2` is the actual arity. Original solutions are always closed.
+
+| Question | Statements to read |
+| --- | --- |
+| Can a fixed list decide existence? | [Raw collision](FrontierResearch/Observations.lean#L12), [matrix](FrontierResearch/Existence/Matrix.lean#L67), [count](FrontierResearch/Existence/Count.lean#L73) |
+| What if the next test depends on the replies? | [Finite trees](FrontierResearch/Existence/Adaptive.lean#L80), [all replies](FrontierResearch/Observations.lean#L19), [genuine inputs](FrontierResearch/Existence/Certificates.lean#L65) |
+| When can X serve as its own test? | [Equivalence](FrontierResearch/Reuse/Answer.lean#L74), [different marker lists and lengths](FrontierResearch/Observations.lean#L33), [rigid counterexample](FrontierResearch/Reuse/Controls.lean#L60) |
+| Can a program recognize just one side? | [Candidates](FrontierResearch/Semidecision/Diagonal.lean#L35), [sufficiency](FrontierResearch/Semidecision/Probes.lean#L22), [insufficiency](FrontierResearch/Semidecision/Answer.lean#L21), [both failures at I](FrontierResearch/Observations.lean#L39) |
+
+[The verifier](FrontierResearch/Semidecision/Verify.lean#L114) checks a finite
+witness of insufficiency when the candidate separates inputs. To try
+one, save this example as a Lean file and run `lake env lean` on it
+from the built formal directory.
+
+```lean
+import FrontierResearch
+open FrontierResearch FrontierResearch.T FrontierResearch.Semi
+def beta : Step := .contract .idle .idle
+def matchAtI : Script := ([beta,beta],[beta,.app beta beta,beta])
+#eval verify true 2 (markers 2) constI (v 0) (ap (v 0) (v 0)) matchAtI
+#eval verify true 2 (markers 2) constI (v 0) (ap (v 0) (v 0)) ([],[])
+```
+
+The expected values are `true` and `false`. The constant probe returns
+I on both bodies. The empty script fails to establish that equality.
+Take Ω as the separating candidate. The checker needs only the probe,
+the two bodies and the scripts once separation has been proved.
+The ordinary semidecision argument and quantifier bounds are in
+[C061](../research/claims/C061.md).
+
+## Read the earlier statements
 
 For [Theorem 10](FrontierResearch/Information.lean#L158), m,n are the actual positive arities. The `slots` function reverses each prefix for de Bruijn indices. For the fixed-arity results below, n+1 or n+2 is the actual arity. The marker assumption includes distinctness, closedness, normality and either η-freedom or a decoder. All equality judgments use β-conversion.
 

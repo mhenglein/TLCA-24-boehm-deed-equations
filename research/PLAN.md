@@ -5,12 +5,20 @@ This plan records priorities, not assignments. Current ownership belongs in
 
 ## Existence and reuse
 
+The four steps below cover [Theorems 14–16](../output/pdf/tlca24.pdf#page=40).
+See the [review](../reviews/observations.md) for the formal scope.
+
 1. [A022](approaches/A022.md) separates checking a candidate from
    finding whether any solution exists. Treat adaptive queries explicitly.
 2. [A023](approaches/A023.md) classifies reuse of one closed term in both equations, starting at two.
 3. [A024](approaches/A024.md) tests both semidecision directions for the candidate and probe problems.
 4. [A025](approaches/A025.md) consolidates the Lean interfaces, focuses the LaTeX manuscript, rebuilds
    the reading copies and source ZIP, and checks review and replay from clean sources.
+
+[Q007](questions/Q007.md) remains open. At arity two, either construct a
+fixed unsolvable equation surviving every finite list with a varying
+solvable match, or produce a negative certificate at every unsolvable
+input. Keep the termination promise explicit.
 
 ## Four milestones after Q006
 
@@ -137,3 +145,7 @@ The earlier finite construction allows the probe to depend on the bodies. A011 r
 | 2026-12-13 | Compare the β-classes left by one fixed candidate and separate the divergent cases. | [A019](approaches/A019.md), [C050](claims/C050.md), [C051](claims/C051.md), [C052](claims/C052.md) | The semantic criterion applies at every common positive arity. |
 | 2026-12-13 | Reduce from all closed programs to η-free deeds and diagonalize on syntax codes. | [A020](approaches/A020.md), [C053](claims/C053.md), [C054](claims/C054.md) | The promise still allows undecidability. Distinguish the two inputs to the decision problems. |
 | 2026-12-13 | Realize two closed assignments before choosing the equation and check the paper against the raw statements. | [A021](approaches/A021.md), [C055](claims/C055.md) | Keep recursive undecidability, the direct formal diagonal and the paper-only extensions separate. |
+| 2026-12-13 | Realize every subset by clean equations and count the possible replies. | [A022](approaches/A022.md), [C056](claims/C056.md), [C057](claims/C057.md) | Distinguish bounded queries, all reply functions and genuine inputs. |
+| 2026-12-13 | Compare the same X at two markers. Cancel and close a minimal collision. | [A023](approaches/A023.md), [C058](claims/C058.md) | Reuse is independent of common length above one. |
+| 2026-12-13 | Use rigid marks for the positive diagonal and an infinite final argument for the negative diagonal. | [A024](approaches/A024.md), [C060](claims/C060.md) | Recognition of insufficiency splits at separation. |
+| 2026-12-13 | State the raw results, inspect the model assumptions and replay both builds. | [A025](approaches/A025.md) | Keep [Q007](questions/Q007.md) separate. |

@@ -7,27 +7,33 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
-## Existence, witnesses and decision problems
+## Existence, reuse and semidecision
 
-- [A022](research/approaches/A022.md) · Finite information about solution existence · TLCA-24-existence-bits · [Issue 74](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/74).
+Fix a common arity ≥ 2. The [short Lean guide](formal/FrontierResearch/Observations.lean)
+uses the raw D of the sheet for the first three statements.
 
-- [C056](research/claims/C056.md) · No finite observation decides existence, even with adaptive probes · TLCA-24-existence-bits · [Issue 74](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/74).
+- [A022](research/approaches/A022.md) · [Issue 74](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/74).
+  [C056](research/claims/C056.md) rules out bounded adaptive detection
+  of existence on wholly clean inputs. [C057](research/claims/C057.md)
+  excludes stopping on every total reply. Stopping only on genuine
+  equations remains open in [Q007](research/questions/Q007.md).
+- [A023](research/approaches/A023.md) · [Issue 75](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/75).
+  [C058](research/claims/C058.md) proves exact reuse of X on all
+  normal inputs iff X separates them. Equivalently X is rigid and
+  does not return through a normal application.
+- [A024](research/approaches/A024.md) · [Issue 76](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/76).
+  [C059](research/claims/C059.md) rules out recognizing either side of
+  candidate recovery. [C060](research/claims/C060.md) gives the sharp
+  semidecision split for probes. [C061](research/claims/C061.md)
+  records the finite verifier and the ordinary model argument.
+- [A025](research/approaches/A025.md) · [Issue 77](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/77).
+  [Theorems 14–16](output/pdf/tlca24.pdf#page=40) ·
+  [Independent readings](reviews/observations.md) ·
+  [Combined proof and paper checks](results/observations.json).
 
-- [C057](research/claims/C057.md) · Adaptive termination on all replies and on genuine inputs · TLCA-24-existence-bits · [Issue 74](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/74).
-
-- [A023](research/approaches/A023.md) · Reuse of one candidate as its own probe · TLCA-24-same-witness · [Issue 75](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/75).
-
-- [C058](research/claims/C058.md) · When the same closed X works in both equations · TLCA-24-same-witness · [Issue 75](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/75).
-
-- [A024](research/approaches/A024.md) · Semidecision in the syntax model · TLCA-24-semidecision · [Issue 76](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/76).
-
-- [C059](research/claims/C059.md) · Neither side of individual candidate recovery is semidecidable · TLCA-24-semidecision · [Issue 76](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/76).
-
-- [C060](research/claims/C060.md) · Semidecision of single-probe sufficiency at any closed candidate · TLCA-24-semidecision · [Issue 76](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/76).
-
-- [C061](research/claims/C061.md) · Finite certificates and quantifier bounds for recognition · TLCA-24-semidecision · [Issue 76](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/76).
-
-- [A025](research/approaches/A025.md) · Observation results and publication checks · TLCA-24-observations · [Issue 77](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/77).
+A022–A025 release their paths. [Issue 77](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/77)
+records the integrated main revision and hosted checks.
+[Issue 78](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/78) tracks the open case separately.
 
 ## Work after Q006
 
@@ -52,8 +58,8 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 [Independent readings](reviews/information-boundary.md) ·
 [Checks](results/information-boundary.json) · [Plan](research/PLAN.md#four-milestones-after-q006).
-The proof, publication and ledger paths are released. The exact
-complexity of the decision problems beyond undecidability remains open.
+The proof, publication and ledger paths are released. The later semidecision results above leave exact hierarchy
+completeness open.
 
 ## Deed probes at the identity
 

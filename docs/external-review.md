@@ -10,7 +10,7 @@ original problem invites several readings. The contribution here concerns
 information in solution sets. No claim of priority or definitive resolution
 of the koan is made.
 
-Four proof questions deserve particular attention.
+Five proof questions deserve particular attention.
 
 1. In Sections 2–4, do the changes of quantifiers and the single internal
    eta redex give exactly the advertised loss? Compare the independent
@@ -36,6 +36,12 @@ Four proof questions deserve particular attention.
    a promised input? The paper uses Scott's theorem for recursive
    undecidability. Lean separately rules out a closed decision program
    on the specified syntax codes.
+
+5. In [Appendices V–X](../output/pdf/tlca24.pdf#page=40), check the
+   two uses of finiteness, the distinct termination promises and the
+   two marker readings in the proof about reusing X. For recognition,
+   check reflection under marking, compilation with one fixed operator
+   and the transfer from the λ-program model to ordinary semidecision.
 
 ## Venue recommendation
 

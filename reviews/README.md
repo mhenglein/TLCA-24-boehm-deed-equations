@@ -1,5 +1,9 @@
 # Independent reviews
 
+[Existence, reuse and recognition](observations.md) covers Theorems
+14–16. It separates the paper-only reconstruction from the formal
+definition review and identifies the remaining adaptive question.
+
 [Information and decision boundaries](information-boundary.md)
 covers Theorems 10–13, the raw translator and the two deeds for
 rigid and constant cases. It records the Theorem 13 objection and repair.

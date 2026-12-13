@@ -206,6 +206,41 @@ closed-term corollary, and searches for deed equations, the TLCA
 number and undecidability. No priority inference follows from the
 absence of a matching result in this bounded search.
 
+## Finite observations, reuse and recognition, 13 December 2026
+
+Böhm's [problem sheet](https://tlca.di.unito.it/opltlca/problem24.pdf)
+uses X in both equations. [Barendregt's author version](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27)
+separates the two candidates. Theorem 15 formalizes one universal
+reading of the first notation. Neither source prescribes our query
+or recognition model. A fresh search for the problem title, number,
+deeds and λ-calculus results found the
+[OpenTCS entry](https://opentcs.cc/problems/the-equational-meaning-of-deeds/)
+pointing to the original, without a proof of these claims. No priority
+claim follows from this limited search.
+
+- T. Pitassi, M. Shirley and A. Shraibman, [The Strength of Equality
+  Oracles in Communication](https://morganfshirley.com/papers/equality-oracles.pdf#page=6),
+  ITCS 2023, 89:6–7, Definitions 9–11, [publisher](https://doi.org/10.4230/LIPIcs.ITCS.2023.89).
+  Equality of two independently computed labels is the same abstract
+  query model. Their decision trees allow labels to depend on history.
+  Theorem 14 supplies the specific clean λ-terms and an elementary
+  count. It does not use a lower bound as a black box.
+- H. Barendregt and E. Barendsen, [Introduction to Lambda Calculus](https://www.csc.kth.se/utbildning/kth/kurser/DD2471/moddb10/lankar/barendregt.94.pdf#page=22),
+  revised October 1994, §3, Theorems 3.13–3.14. We use definability
+  of a total bounded machine test on numerals. Definability on
+  terminating inputs alone would not ensure the divergence promise.
+- A. Lancelot, [Separating Terms by Means of Multi Types, Coinductively](https://drops.dagstuhl.de/storage/00lipics/lipics-vol336-types2024/html/LIPIcs.TYPES.2024.4/LIPIcs.TYPES.2024.4.html),
+  TYPES 2024, LIPIcs 336 (2025), article 4, §2 before Definition 1.
+  This states the standard weak head normalization fact used to
+  transfer negative runs. We do not use the paper's type equivalences.
+  Our rigid predicate concerns β-convertibility to a lambda. It does
+  not require a variable at the head.
+
+[C059](../research/claims/C059.md)–[C061](../research/claims/C061.md)
+give the syntax diagonal and the scope of the ordinary simulation.
+The application of Scott's theorem described above is a separate
+argument against total decision.
+
 ## Source fingerprints
 
 SHA-256 over the PDF responses fetched on the date above, without local archiving.

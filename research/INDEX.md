@@ -90,21 +90,21 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [A022: Finite information about solution existence](../research/approaches/A022.md) (active)
-  - Owner: TLCA-24-existence-bits
-  - Next: Check the combined proof and manuscript with independent readers
+- [A022: Finite information about solution existence](../research/approaches/A022.md) (completed)
+  - Owner: Unassigned
+  - Next: See Q007 for termination on genuine inputs alone
 
-- [A023: Reuse of one candidate as its own probe](../research/approaches/A023.md) (active)
-  - Owner: TLCA-24-same-witness
-  - Next: Check the combined proof and manuscript with independent readers
+- [A023: Reuse of one candidate as its own probe](../research/approaches/A023.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [A024: Semidecision in the syntax model](../research/approaches/A024.md) (active)
-  - Owner: TLCA-24-semidecision
-  - Next: Check the combined proof and manuscript with independent readers
+- [A024: Semidecision in the syntax model](../research/approaches/A024.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [A025: Observation results and publication checks](../research/approaches/A025.md) (active)
-  - Owner: TLCA-24-observations
-  - Next: Check the combined proof and manuscript with independent readers
+- [A025: Observation results and publication checks](../research/approaches/A025.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 ## Claims
 
@@ -328,29 +328,29 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C056: No finite observation decides existence, even with adaptive probes](../research/claims/C056.md) (supported)
-  - Owner: TLCA-24-existence-bits
-  - Next: Check the combined proof and manuscript with independent readers
+- [C056: No finite observation decides existence, even with adaptive probes](../research/claims/C056.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C057: Adaptive termination on all replies and on genuine inputs](../research/claims/C057.md) (supported)
-  - Owner: TLCA-24-existence-bits
-  - Next: Check the combined proof and manuscript with independent readers
+- [C057: Adaptive termination on all replies and on genuine inputs](../research/claims/C057.md) (established)
+  - Owner: Unassigned
+  - Next: See Q007 for termination on genuine inputs alone
 
-- [C058: When the same closed X works in both equations](../research/claims/C058.md) (supported)
-  - Owner: TLCA-24-same-witness
-  - Next: Check the combined proof and manuscript with independent readers
+- [C058: When the same closed X works in both equations](../research/claims/C058.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C059: Neither side of individual candidate recovery is semidecidable](../research/claims/C059.md) (supported)
-  - Owner: TLCA-24-semidecision
-  - Next: Check the combined proof and manuscript with independent readers
+- [C059: Neither side of individual candidate recovery is semidecidable](../research/claims/C059.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C060: Semidecision of single-probe sufficiency at any closed candidate](../research/claims/C060.md) (supported)
-  - Owner: TLCA-24-semidecision
-  - Next: Check the combined proof and manuscript with independent readers
+- [C060: Semidecision of single-probe sufficiency at any closed candidate](../research/claims/C060.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C061: Finite certificates and quantifier bounds for recognition](../research/claims/C061.md) (supported)
-  - Owner: TLCA-24-semidecision
-  - Next: Check the combined proof and manuscript with independent readers
+- [C061: Finite certificates and quantifier bounds for recognition](../research/claims/C061.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 ## Experiments
 
@@ -387,3 +387,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q006: Must a sufficient finite family of deed probes at I contain a sufficient member?](../research/questions/Q006.md) (resolved)
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
+
+- [Q007: Can adaptive tests decide existence when required to stop only on genuine equations?](../research/questions/Q007.md) (open)
+  - Owner: Unassigned
+  - Next: Find one fixed negative without a finite certificate or construct all negative certificates at arity two

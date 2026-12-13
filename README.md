@@ -8,11 +8,9 @@
 
 **What this work adds.** At equal arities one fixed translator turns each closed candidate into an exact closed test on the restricted class. At arity two and above, even one internal eta redex can hide the solutions of an arbitrary equation. [See the classification](research/claims/C018.md).
 
-**Where the boundary lies.** Restricting closed tests to η-free deeds loses no information at fixed markers. With one free occurrence, a normal test recovers every closed candidate at equal arities. Unequal arities still fail. [Theorem 10](output/pdf/tlca24.pdf#page=36) · [Lean classification](formal/FrontierResearch/Information.lean#L158).
+**What can a finite test tell us?** For a hidden equation at common arity ≥ 2, even wholly η-free inputs and a promise of at most one solution class do not make existence decidable by bounded adaptive queries. The proof also excludes strategies stopping on every possible reply function. [Theorem 14](output/pdf/tlca24.pdf#page=40) · [Lean](formal/FrontierResearch/Observations.lean#L19).
 
-**Which candidates survive?** On unrestricted inputs at common arity ≥ 2, any finite list of candidates with head normal forms can be hidden. A closed term that can never expose a lambda is recoverable. Even among terms that can expose arbitrarily many lambdas, both answers occur. [Exact criterion and proofs](output/pdf/tlca24.pdf#page=37) · [Lean criterion](formal/FrontierResearch/Candidates.lean#L60).
-
-**Can we decide?** At common arity ≥ 2, no algorithm decides whether a proposed η-free deed suffices on all clean equations, even at the identity. On unrestricted inputs at common arity ≥ 2, it is also undecidable which closed candidates are recoverable. [Theorem 13](output/pdf/tlca24.pdf#page=39) · [Lean diagonal](formal/FrontierResearch/Diagonal.lean#L67).
+**What remains open?** If a strategy needs to stop only on genuine equations, does every unsolvable input have a finite certificate? [Exact gap and failed construction](research/questions/Q007.md) · [Issue 78](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/78).
 
 **Scope and credit.** This AI-assisted working paper follows [Barendregt’s Coda, p. 27](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27). It builds on finite separation by Böhm and coauthors, Plotkin’s ω-incompleteness result, work of Statman and Barendregt and Scott’s undecidability theorem. [Sources and prior work](sources/README.md) give exact dependencies. The original question is open-ended. We make no claim of priority or of covering every interpretation. An open input gives an open code. At arity zero there is no closed beta-normal input. Human review remains open.
 
@@ -34,6 +32,24 @@ At a common arity, choose a closed term T before seeing F, G or X. For all such 
 | Both encoded terms and their lengths | A [left inverse](research/claims/C019.md) recovers both inputs. Missing lengths allow unused trailing binders. |
 
 [Fixed tests with normalization promises](output/pdf/tlca24.pdf#page=2) · [Limits on probes](output/pdf/tlca24.pdf#page=27) · [Family criterion](formal/FrontierResearch/ProbeFamily.lean#L31) · [Proof guide](formal/README.md) · [Original scope](research/problem.md)
+
+## Reuse and recognition
+
+At fixed markers, [η-free deeds preserve all closed answers](output/pdf/tlca24.pdf#page=36).
+One free occurrence restores recovery at equal arities. For a single X,
+[Theorems 11–12](output/pdf/tlca24.pdf#page=37) give the exact criterion
+and explain why divergence alone does not decide recovery.
+
+At a common arity ≥ 2 on all β-normal inputs, **X can serve as its own
+probe exactly when applying inputs to X keeps all distinct inputs apart**.
+Ω works. A rigid term W satisfying W =β W I fails.
+[Theorem 15](output/pdf/tlca24.pdf#page=41) · [Lean](formal/FrontierResearch/Reuse/Answer.lean#L74).
+
+A program cannot recognize even one side of individual recovery. On the
+clean classes, recognizing sufficient probes also fails. Recognizing
+insufficiency works exactly when X separates the allowed inputs.
+At I neither side works. [Theorem 16](output/pdf/tlca24.pdf#page=42) ·
+[Lean and executable example](formal/README.md#existence-reuse-and-recognition).
 
 ## Single probes and families on clean inputs
 
@@ -67,4 +83,4 @@ python3 scripts/standalone.py --check
 python3 scripts/check_paper.py --pinned --rebuild
 ```
 
-[Current receipt](results/information-boundary.json) · [Independent readings](reviews/information-boundary.md) · [Clean checkout and PDF checks](docs/reproduction.md) · [External review guide](docs/external-review.md) · [Claims](research/INDEX.md) · [State](STATE.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Cite](CITATION.cff)
+[Current receipt](results/observations.json) · [Independent readings](reviews/observations.md) · [Clean checkout and PDF checks](docs/reproduction.md) · [External review guide](docs/external-review.md) · [Claims](research/INDEX.md) · [State](STATE.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Cite](CITATION.cff)

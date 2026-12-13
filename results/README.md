@@ -1,5 +1,41 @@
 # Verification evidence
 
+## Existence, reuse and recognition
+
+[Receipt](observations.json) · [Readings](../reviews/observations.md) ·
+[Integrated revision and hosted checks](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/77) ·
+[Reproduction commands](../docs/reproduction.md)
+
+The checked proof checkpoints are [c7afce7](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/c7afce7a369e0c691447b2f8a65ae3ba69d68bd3) for finite observations,
+[390e272](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/390e272d11efa4e164284f156785112855956468) for reuse, [b3f2a25](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/b3f2a25ed37e6bc7b54f14b27ef8d9d4b687b89e) for semidecision and
+[5c1a8c3](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/5c1a8c373c13e5f6b131061cc10f1ed83555a856) for the [short Lean guide](../formal/FrontierResearch/Observations.lean).
+The last revision passed the clean modular check and a separate
+standalone replay of 15,140 lines with Lean 4.33.1. The tooling ran
+45 tests. Both fixture suites passed. E001 has 91 positive and
+165 negative cases. E002 has 116 joins, 37 distinct normal forms
+and one expected unknown. These fixtures do not prove a general result.
+
+The [full inventory](../formal/audit.json) covers 1,225 declarations
+in 111 modules including the aggregate. All 1,132 previous axiom
+sets are unchanged. Of 93 additions, three need no axioms, three
+use only `propext`, 34 also use `Quot.sound` and 53 use those two
+with `Classical.choice`. There are no project axioms. The receipt lists
+each new dependency set and the source hashes.
+
+A clean checkout of [5a673dd](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/5a673dda0baa1373ce7150b063cea3af2346fdba) rebuilt all three PDFs from the
+packaged LaTeX. Text, rendered pages and link sets matched. The
+main paper has 47 pages and 268 distinct links, including all 239
+previous targets. The 252 links to Lean declarations in 97 files
+match the lines and names at five revisions. The file objects agree
+with GitHub. The other 16 links responded to HTTP requests. Visual
+inspection covered the full paper and the revised pages. The two
+companion papers are unchanged.
+
+The [adaptive question](../research/questions/Q007.md) concerns
+termination only on genuine equations. The stronger stopping
+requirement on all replies is ruled out. The machine simulation
+and arithmetical hierarchy bounds are paper arguments.
+
 ## Information and decision boundaries
 
 [Receipt](information-boundary.json) · [Proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/cba14310bb0332a2fd3d3170bd05ae5618bf9477) · [Publication](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/d95702937d500b32a7b1116251b3c9c409cb9a2c) ·
