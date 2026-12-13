@@ -1,5 +1,8 @@
 # Independent reviews
 
+[Two probes at the identity](finite-member.md) covers the reading of
+Theorem 8 and the separate audit of the two closed probes in Lean.
+
 [Two variants](variants.md) covers the independent mathematical readings
 of the fixed-parameter β and closed βη proofs, including which corollaries
 are ordinary arguments and which theorem is conditional.

@@ -1,5 +1,33 @@
 # Verification evidence
 
+## Two probes at the identity
+
+[Receipt](finite-member.json) · [Proof and main commit](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) ·
+[Manuscript and hosted checks](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/67) ·
+[Internal review](../reviews/finite-member.md) · [How to repeat the checks](../docs/reproduction.md)
+
+A clean checkout of [2e994c8](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/2e994c8e27c0b61f9a5f376222bdd8df05e78546)
+passed both example suites, 43 tooling tests, the Lean 4.33.1 build,
+the exact axiom audit and fresh kernel replay. All 968 earlier axiom
+sets are unchanged. The seven new modules bring the total to 1,017
+declarations in 85 modules including the aggregate. The only foundations
+used are propositional extensionality, quotient soundness and classical
+choice. The standalone file has 12,175 lines and passed fresh replay.
+The receipt includes its SHA-256 digest and the full source tree ID.
+The examples verify separate variants. The proof of [Q005](../research/questions/Q005.md)
+uses unrestricted β-conversion and no search bound.
+
+At [a4e9a5d](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a4e9a5dcf5e4e729c76489217507f83a1b9048bd)
+the new test for independent proof links brings the tooling count to 44.
+The [final paper](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/52e527a7b0f576831e1a189d06a06f9a36d39adb)
+gives Theorem 8 and the construction in Lemma 10 in
+[Appendix S.2](../output/pdf/tlca24.pdf#page=31).
+The 36-page paper retains all 176 earlier
+targets and adds 17 Lean links. The 182 Lean targets now cite 71 modules.
+Both companion papers are unchanged. The three packaged sources rebuilt
+from a clean checkout. Text, links and rendered pages matched all
+published PDFs. All fonts were embedded. All 48 pages were inspected.
+
 ## Two variants
 
 [Joint receipt](variants.json) · [Public revision and hosted checks](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/66) ·
@@ -30,8 +58,7 @@ of Lean. Neither bounded check proves its corresponding theorem.
 [Edition hashes and checks](typesetting.json) · [Internal reading](../reviews/typesetting.md) · [Build instructions](../docs/reproduction.md#rebuild-the-paper) · [Public commit and hosted checks](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/63)
 
 The [source package](../output/latex/tlca24-source.zip) includes the current
-paper and both historical companions. Each article cites its own Lean
-revision. The receipts below describe earlier editions. Their page counts
+paper and both historical companions. The receipts below describe earlier editions. Their page counts
 and PDF hashes apply to the linked commits.
 
 A fresh clone of [140cb93](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/140cb937ee61981cc81872acf0dc697a07841fc8)
@@ -43,7 +70,7 @@ every page and rechecked the changed pages after corrections.
 
 | Manuscript | Pages | Distinct Lean targets | Other targets |
 | --- | ---: | ---: | ---: |
-| [Sharp recovery and loss](../output/pdf/tlca24.pdf) | 33 | 165 | 11 |
+| [Sharp recovery and loss](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/140cb937ee61981cc81872acf0dc697a07841fc8/output/pdf/tlca24.pdf) | 33 | 165 | 11 |
 | [Closed tests](../output/pdf/deeds.pdf) | 5 | 23 | 7 |
 | [Whole solution sets](../output/pdf/whole-relation.pdf) | 7 | 32 | 3 |
 

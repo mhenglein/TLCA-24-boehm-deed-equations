@@ -24,7 +24,7 @@ Use the full check above to detect missing modules or unlisted declarations.
 
 ## Review copy
 
-The [modular proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/01489fcff28e0498504b249b218a08f0d5cc3cc8) is the pin in the paper. Check the matching theorem names and source lines with the command below. The [current guide](../formal/README.md) maps the main results to declarations. For independent reading, start from [the problem](https://tlca.di.unito.it/opltlca/problem24.pdf) and the [manuscript](../output/pdf/tlca24.pdf) before consulting the formalization.
+The main article cites [the earlier proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/01489fcff28e0498504b249b218a08f0d5cc3cc8) and [the extension for Theorem 8](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/2e994c8e27c0b61f9a5f376222bdd8df05e78546). Check the matching theorem names and source lines with the command below. The [current guide](../formal/README.md) maps the main results to declarations. For independent reading, start from [the problem](https://tlca.di.unito.it/opltlca/problem24.pdf) and the [manuscript](../output/pdf/tlca24.pdf) before consulting the formalization.
 
 ## Rebuild the paper
 
@@ -42,7 +42,7 @@ python3 scripts/check_paper.py --pinned --rebuild
 ```
 
 This checks the ZIP against the three editable files, verifies declaration
-names and lines at the three cited commits, and compares the current
+names and lines at the four cited commits, and compares the current
 paper's cited Lean modules with the checkout. It builds the packaged
 sources in a temporary directory, checks the TeX logs and compares the
 text, link targets and rendered pages with the published PDFs. Both

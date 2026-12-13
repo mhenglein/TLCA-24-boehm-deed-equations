@@ -7,12 +7,20 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
-## Active investigation
+## Two probes at the identity
 
-[Issue 60](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) · TLCA-24-finite-member ·
-[A016](research/approaches/A016.md). Lean checks that two specified
-refinements would work together by OR and fail separately. Uniform
-realization by closed probes is still required.
+[Q005](research/questions/Q005.md) has a negative answer for every common
+arity ≥ 2 and admissible shared markers. [Theorem 8](output/pdf/tlca24.pdf#page=31)
+gives two closed probes. Either positive answer proves the original
+equality. Every true equality passes at least one test. Neither probe
+alone suffices, even on wholly η-free inputs. The
+[marked row](research/claims/C044.md) supplies actual terms. The
+[logical counterexample](research/claims/C045.md) allows any readout.
+
+[Issue 60](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) ·
+[Publication](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/67) ·
+[Review](reviews/finite-member.md) · [Checks](results/finite-member.json).
+The A016 proof, publication and ledger paths are released.
 
 ## Probe characterization
 
@@ -27,8 +35,7 @@ the membership bits. It works for empty and infinite families too.
 The [two internal readings](reviews/character.md) and
 [clean checks](results/README.md) cover C037–C041. The probe proof,
 ledger and publication paths for A013 are released. No decision
-procedure is claimed. [Q005](research/questions/Q005.md) asks whether
-a sufficient finite family must contain a sufficient member at I.
+procedure for arbitrary probes is claimed.
 
 ## Additional results under different assumptions
 
@@ -49,8 +56,9 @@ the existence of a closed ω-incompleteness pair.
 The [current article](output/pdf/tlca24.pdf) and two earlier papers
 share a [standalone LaTeX package](output/latex/tlca24-source.zip).
 See the [edition review](reviews/typesetting.md) and
-[rebuild checks](results/README.md#typeset-manuscripts). The typesetting
-update preserves the three proof revisions and the original question.
+[rebuild checks](results/README.md#two-probes-at-the-identity). Theorem 8
+adds a fourth proof revision. The earlier targets and original question
+are unchanged.
 
 [A012](research/approaches/A012.md) records the integration and branch audit.
 The [LaTeX](paper/tlca24.tex) and [reading copy](output/pdf/tlca24.pdf)

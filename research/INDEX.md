@@ -66,9 +66,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [A016: Can two insufficient probes suffice at the identity?](../research/approaches/A016.md) (active)
-  - Owner: TLCA-24-finite-member
-  - Next: Realize the two refined equality tests by closed terms
+- [A016: Can two insufficient probes suffice at the identity?](../research/approaches/A016.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 ## Claims
 
@@ -244,6 +244,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [C044: A closed substitution can also test for one bare variable](../research/claims/C044.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
+
+- [C045: Two insufficient closed probes can suffice at the identity](../research/claims/C045.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -272,6 +280,6 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [Q005: Must a sufficient finite family at I contain a sufficient member?](../research/questions/Q005.md) (open)
-  - Owner: TLCA-24-finite-member
-  - Next: Check the uniform realization in A016
+- [Q005: Must a sufficient finite family at I contain a sufficient member?](../research/questions/Q005.md) (resolved)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change

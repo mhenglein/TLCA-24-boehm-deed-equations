@@ -45,21 +45,23 @@ and submission are separate decisions. Keep external review open.
 [Integration](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/66) covers the joint audit,
 the [fixed-parameter fixtures](../experiments/records/E001.md) and
 the [βη fixtures](../experiments/records/E002.md). Keep the
-[approved problem](problem.md), paper scope and open family question unchanged.
+[approved problem](problem.md) and the scope of both variants distinct.
 
 ## Finite families at the identity
 
-[A016](approaches/A016.md) starts with two probes at arity two. Prove the
-logical reduction first. Then test realization of each extra bit, first
-on variables, then on every neutral application under substitution.
-Require actual closed probes before drawing a conclusion about [Q005](questions/Q005.md).
+[A016](approaches/A016.md) starts with two probes at arity two.
+[C044](claims/C044.md) implements a test for a single bare variable.
+[C045](claims/C045.md) combines two such tests at every arity above one.
+The [paper](../output/pdf/tlca24.pdf#page=31) gives the construction
+and the four possible answer vectors. Preserve both negative controls
+when changing the definition of sufficiency.
 
 ## Current result
 
 [A013](approaches/A013.md) gives necessary and sufficient conditions
 for fixed probes. [C040](claims/C040.md) covers arbitrary families.
-[Q005](questions/Q005.md) asks about a sufficient member within such
-a family, starting with two probes at the identity.
+[Q005](questions/Q005.md) is resolved. Even a sufficient pair at I
+can have no sufficient member.
 
 [A011](approaches/A011.md) constructs a closed lambda term sending each
 closed candidate to one exact probe, uniformly over all inputs with
@@ -96,3 +98,4 @@ The earlier finite construction allows the probe to depend on the bodies. A011 r
 | 2026-12-13 | Pair whole histories with their abstracted values. Use a fixed generator row to remove dependence on the assignment. | [A011](approaches/A011.md), [C035](claims/C035.md) | One injective closed translator suffices. Check presentation and simplify the proof for human review. |
 | 2026-12-13 | Share the application lemma, test the converse, and verify the editable paper against the proof. | [A012](approaches/A012.md), [C036](claims/C036.md) | The necessary probe conditions alone fail. See the [reading guide](../reviews/publication.md) for human review. |
 | 2026-12-13 | Classify the induced action at I, then characterize arbitrary families by two swaps per coordinate. | [A013](approaches/A013.md), [C040](claims/C040.md), [C041](claims/C041.md) | Separate sufficiency from finding a sufficient member inside a given list in [Q005](questions/Q005.md). |
+| 2026-12-13 | Preserve a mark on the bare first or last variable and clear it on a completed application. | [A016](approaches/A016.md), [C044](claims/C044.md), [C045](claims/C045.md) | Disjunction recovers the original bit while each singleton fails. |

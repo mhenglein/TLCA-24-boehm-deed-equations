@@ -21,10 +21,11 @@ Three proof questions deserve particular attention.
    reductions to arbitrary reductions, the use of weights for reflection
    and the final change from one row to every assignment.
 3. In Appendices Q–S, do the three flags admit exactly the desired bodies?
-   Does the second decoder law account for all Boolean readouts? The
-   existence of a decision algorithm for those certificates and
-   [extraction of a sufficient member](../research/questions/Q005.md)
-   are outside the result.
+   Does the second decoder law account for all Boolean readouts?
+   In [Theorem 8](../output/pdf/tlca24.pdf#page=31), does the extra mark
+   survive opening a state at a fresh local while disappearing at each
+   sampled application? This distinction is essential for the two
+   probes. There is no claim of an algorithm to decide sufficiency.
 
 ## Venue recommendation
 

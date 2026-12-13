@@ -8,7 +8,7 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 968 declarations across 78 modules, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+The audit covers 1,017 declarations across 85 modules, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
 
 ## Start with the change of argument
 
@@ -49,6 +49,19 @@ source marker is at index d.
 - [seenIff](FrontierResearch/ProbeStates.lean#L89) proves that the generated values are exact. Use [singleCriterion](FrontierResearch/ProbeFamily.lean#L104) for any candidate and positive arity.
 - [familyCriterion](FrontierResearch/ProbeFamily.lean#L31) treats indexed families, including infinite ones. Use [listCriterion](FrontierResearch/ProbeFamily.lean#L57) with `safeBodies` for whole inputs or `allBodies` for the body restriction. Both results use [covarianceIff](FrontierResearch/ProbeRelabel.lean#L98).
 - [valueInsufficient](FrontierResearch/ProbeValue.lean#L24) and [leftUnitInsufficient](FrontierResearch/ProbeValue.lean#L46) give closed controls. The certificates are mathematical and entail no decision procedure.
+
+### Two probes at the identity
+
+[The binary example](FrontierResearch/FiniteMember/Answer.lean#L45)
+uses the two projection markers. [twoProbes](FrontierResearch/FiniteMember/Answer.lean#L32)
+gives the same pair for both input classes at any fixed arity ≥ 2
+and admissible shared markers. [answer](FrontierResearch/FiniteMember/Answer.lean#L65)
+refutes the assertion about all finite lists. [Sufficient](FrontierResearch/ProbeLimits.lean#L455)
+allows an arbitrary function of the equality bits.
+
+- [markedRow](FrontierResearch/FiniteMember/Realization.lean#L55) adds one test for a bare variable to equality under any finite substitution.
+- [markedProbe](FrontierResearch/FiniteMember/Realization.lean#L67) closes each test with the marker decoder.
+- [either](FrontierResearch/FiniteMember/Pair.lean#L37) gives OR. [alone](FrontierResearch/FiniteMember/Pair.lean#L75) gives the individual failures on whole inputs.
 
 ## Run the inclusion test
 

@@ -127,6 +127,19 @@ This is a bounded source comparison, with no inference about priority.
 The [review note](../docs/external-review.md) links the journal's current
 author guidance separately from mathematical sources.
 
+## Two probes at the identity, 13 December 2026
+
+[Q005](../research/questions/Q005.md) concerns a chosen family of
+tests. [Böhm's sheet, p. 1](https://tlca.di.unito.it/opltlca/problem24.pdf)
+and [Barendregt's Coda, p. 27](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27)
+give the two equations. Neither asks this specific finite-family question.
+The [one-mark construction](../research/claims/C044.md) adapts the
+identifications of [Statman and Barendregt, §2, pp. 570–572](https://doi.org/10.1017/S0956796899003548)
+through Appendices K–O. The extra step here is to sample applications
+only and keep a second invariant for the bare parameters. The
+[earlier exact probe](../research/claims/C033.md) need not belong to a
+given family. The source check makes no claim about priority.
+
 ## Source fingerprints
 
 SHA-256 over the PDF responses fetched on the date above, without local archiving.

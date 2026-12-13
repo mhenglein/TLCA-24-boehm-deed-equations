@@ -1306,16 +1306,24 @@
     {
       "id": "Q005",
       "title": "Must a sufficient finite family at I contain a sufficient member?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q005.md",
-      "owner": "TLCA-24-finite-member",
-      "next_step": "Check the uniform realization in A016",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C040",
-        "C041"
+        "C041",
+        "C045"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/FrontierResearch/FiniteMember/Answer.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/finite-member.json"
+      ],
+      "reviews": [
+        "reviews/finite-member.md"
+      ]
     },
     {
       "id": "A014",
@@ -1451,10 +1459,10 @@
     {
       "id": "A016",
       "title": "Can two insufficient probes suffice at the identity?",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A016.md",
-      "owner": "TLCA-24-finite-member",
-      "next_step": "Realize the two refined equality tests by closed terms",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C033",
         "C037",
@@ -1462,9 +1470,64 @@
         "C041"
       ],
       "evidence": [
-        "formal/FrontierResearch/FiniteMember/Pair.lean"
+        "formal/FrontierResearch/FiniteMember/Pair.lean",
+        "formal/FrontierResearch/FiniteMember/Realization.lean",
+        "formal/FrontierResearch/FiniteMember/Answer.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/finite-member.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/finite-member.md"
+      ]
+    },
+    {
+      "id": "C044",
+      "title": "A closed substitution can also test for one bare variable",
+      "status": "established",
+      "path": "research/claims/C044.md",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
+      "depends_on": [
+        "A016",
+        "C033"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FiniteMember/Track.lean",
+        "formal/FrontierResearch/FiniteMember/Conserve.lean",
+        "formal/FrontierResearch/FiniteMember/Paint.lean",
+        "formal/FrontierResearch/FiniteMember/Schedule.lean",
+        "formal/FrontierResearch/FiniteMember/Realization.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/finite-member.json"
+      ],
+      "reviews": [
+        "reviews/finite-member.md"
+      ]
+    },
+    {
+      "id": "C045",
+      "title": "Two insufficient closed probes can suffice at the identity",
+      "status": "established",
+      "path": "research/claims/C045.md",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
+      "depends_on": [
+        "C044",
+        "C040"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FiniteMember/Pair.lean",
+        "formal/FrontierResearch/FiniteMember/Realization.lean",
+        "formal/FrontierResearch/FiniteMember/Answer.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/finite-member.json"
+      ],
+      "reviews": [
+        "reviews/finite-member.md"
+      ]
     }
   ]
 }
