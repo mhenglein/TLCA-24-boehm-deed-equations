@@ -4,40 +4,46 @@
     {
       "id": "A001",
       "title": "Read the first slot and vary the rest",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A001.md",
-      "owner": "Codex TLCA-24-generic",
-      "next_step": "Complete independent review and clean replay",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions or the proof change",
       "depends_on": [],
       "evidence": [
         "notes/2026-12-13-attempt.md",
-        "sources/README.md"
+        "sources/README.md",
+        "results/verification.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/README.md"
+      ]
     },
     {
       "id": "A002",
       "title": "Review and reproduction",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A002.md",
-      "owner": "Codex TLCA-24-generic",
-      "next_step": "Complete independent review and clean replay",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions or the proof change",
       "depends_on": [
         "A001"
       ],
       "evidence": [
         "formal/audit.json",
-        "docs/reproduction.md"
+        "docs/reproduction.md",
+        "results/verification.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/README.md"
+      ]
     },
     {
       "id": "C001",
       "title": "Generic test at common arity",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C001.md",
-      "owner": "Codex TLCA-24-generic",
-      "next_step": "Complete independent review and clean replay",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions or the proof change",
       "depends_on": [
         "A001"
       ],
@@ -45,34 +51,40 @@
         "formal/FrontierResearch.lean",
         "formal/FrontierResearch/Recovery.lean",
         "formal/FrontierResearch/Table.lean",
-        "output/pdf/deeds.pdf"
+        "output/pdf/deeds.pdf",
+        "results/verification.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/README.md"
+      ]
     },
     {
       "id": "C002",
       "title": "Normalization and arity loss",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C002.md",
-      "owner": "Codex TLCA-24-generic",
-      "next_step": "Complete independent review and clean replay",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions or the proof change",
       "depends_on": [
         "A001"
       ],
       "evidence": [
         "formal/FrontierResearch/Normal.lean",
         "formal/FrontierResearch/Limits.lean",
-        "output/pdf/deeds.pdf"
+        "output/pdf/deeds.pdf",
+        "results/verification.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/README.md"
+      ]
     },
     {
       "id": "C003",
       "title": "Uniform closed joins",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C003.md",
-      "owner": "Codex TLCA-24-generic",
-      "next_step": "Complete independent review and clean replay",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions or the proof change",
       "depends_on": [
         "C001"
       ],
@@ -80,17 +92,20 @@
         "formal/FrontierResearch/Beta.lean",
         "formal/FrontierResearch/Uniform.lean",
         "formal/FrontierResearch/Recovery.lean",
-        "output/pdf/deeds.pdf"
+        "output/pdf/deeds.pdf",
+        "results/verification.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/README.md"
+      ]
     },
     {
       "id": "C004",
       "title": "One closed certificate",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C004.md",
-      "owner": "Codex TLCA-24-generic",
-      "next_step": "Complete independent review and clean replay",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions or the proof change",
       "depends_on": [
         "C003",
         "C002"
@@ -98,16 +113,19 @@
       "evidence": [
         "formal/FrontierResearch.lean",
         "formal/FrontierResearch/Stable.lean",
-        "output/pdf/deeds.pdf"
+        "output/pdf/deeds.pdf",
+        "results/verification.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/README.md"
+      ]
     },
     {
       "id": "Q001",
       "title": "Closed tests without a bound",
       "status": "open",
       "path": "research/questions/Q001.md",
-      "owner": "Codex TLCA-24-generic",
+      "owner": "Unassigned",
       "next_step": "Compare the whole binary relation at common arity two",
       "depends_on": [
         "C001"
@@ -115,9 +133,12 @@
       "evidence": [
         "formal/FrontierResearch/Limits.lean",
         "notes/2026-12-13-attempt.md",
-        "sources/README.md"
+        "sources/README.md",
+        "results/verification.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/README.md"
+      ]
     }
   ]
 }
