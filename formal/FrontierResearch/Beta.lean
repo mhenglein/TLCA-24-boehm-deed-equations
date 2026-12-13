@@ -153,4 +153,13 @@ theorem beta_iff {p q} : EqBeta p q ↔ p ≈β q := by
     rintro ⟨_,_,_,h,j⟩
     exact .trans (run h) (.symm (run j))
 
+/-- Eta expansion of an actual abstraction is already a beta equality. -/
+theorem openLambda (t : T) : ap (ren Nat.succ (lam t)) (v 0) ≈β t := by
+  apply Conv.trans (Par.beta (idle _) (idle _)).conv
+  rw [subRen]
+  have e : (fun i => one (v 0) (up Nat.succ i)) = v := by
+    funext i; cases i <;> rfl
+  rw [e,subId]
+  exact .refl _
+
 end FrontierResearch

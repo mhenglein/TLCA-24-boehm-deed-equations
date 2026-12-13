@@ -195,4 +195,16 @@ theorem injective {m p q c} (hp : Input m p) (hq : Input m q) (hc : Markers m c)
   exact faithful hsafe hp.1 hq.1 (lam.inj (uniqueNF (p:=normalized c p) (q:=normalized c q)
     (nf dp) (nf dq) (ep.symm.trans (h.trans eq))))
 
+theorem taggedStill {p n u k} (np : Normal p) (h : Run n (sub (labels k) p) u) :
+    u = sub (labels k) p := by
+  obtain ⟨t,j,rfl⟩ := liftRun (labelsTagged k) h
+  have e : ∀ {r a b}, Normal a → Run r a b → b = a := by
+    intro r a b g l
+    induction l with
+    | nil => rfl
+    | step a _ ih =>
+      cases still g a
+      exact ih g
+  rw [e np j]
+
 end FrontierResearch

@@ -1,4 +1,4 @@
-import FrontierResearch.Compiler
+import FrontierResearch.Rows
 
 namespace FrontierResearch.Universal
 open T Plotkin Rows

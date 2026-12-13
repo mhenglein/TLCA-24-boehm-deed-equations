@@ -385,6 +385,23 @@
         "notes/2026-12-13-eta.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A007",
+      "title": "Independent review and a reproducible release",
+      "status": "active",
+      "path": "research/approaches/A007.md",
+      "owner": "Codex TLCA-24-release",
+      "next_step": "Verify coverage and standalone replay before fixing paper anchors",
+      "depends_on": [
+        "C008",
+        "C009",
+        "C010",
+        "C011",
+        "C012"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

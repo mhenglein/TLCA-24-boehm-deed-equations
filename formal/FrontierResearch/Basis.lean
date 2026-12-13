@@ -17,15 +17,8 @@ theorem constant (a) : konst ⬝ a ≈β lam (ren Nat.succ a) :=
   (Par.beta (idle _) (idle _)).conv
 
 theorem abstractApp (p q) : combS ⬝ lam p ⬝ lam q ≈β lam (p ⬝ q) := by
-  have e (t : T) : ren Nat.succ (lam t) ⬝ v 0 ≈β t := by
-    apply Conv.trans (Par.beta (idle _) (idle _)).conv
-    rw [subRen]
-    have eq : (fun i => one (v 0) (up Nat.succ i)) = v := by
-      funext i; cases i <;> rfl
-    rw [eq,subId]
-    exact .refl _
   have j := full 2 (lam (v 2 ⬝ v 0 ⬝ (v 1 ⬝ v 0))) (push (lam q) (one (lam p)))
-  exact j.trans ((e p).app (e q)).abs
+  exact j.trans ((openLambda p).app (openLambda q)).abs
 
 theorem abstractBuilt {n p} (h : Built (n+1) p) :
     ∃ q, Built n q ∧ q ≈β lam p := by

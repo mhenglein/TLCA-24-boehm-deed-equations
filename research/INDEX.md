@@ -30,6 +30,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-24-universal
   - Next: Recheck both results in independent review
 
+- [A007: Independent review and a reproducible release](../research/approaches/A007.md) (active)
+  - Owner: Codex TLCA-24-release
+  - Next: Verify coverage and standalone replay before fixing paper anchors
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)

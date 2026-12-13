@@ -1,17 +1,25 @@
-name: Optional formal checks
+name: Lean verification
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "formal/**"
+      - "formal/**/*.lean"
+      - "formal/lean-toolchain"
+      - "formal/lake*"
+      - "formal/audit.json"
+      - "scripts/standalone.py"
       - "scripts/check_formal.py"
       - "tests/test_formal.py"
       - ".github/workflows/formal.yml"
   pull_request:
     paths:
-      - "formal/**"
+      - "formal/**/*.lean"
+      - "formal/lean-toolchain"
+      - "formal/lake*"
+      - "formal/audit.json"
+      - "scripts/standalone.py"
       - "scripts/check_formal.py"
       - "tests/test_formal.py"
       - ".github/workflows/formal.yml"
@@ -44,3 +52,5 @@ jobs:
           "$ELAN_HOME/bin/elan" --version
       - name: Run formal checks
         run: python3 scripts/check_formal.py
+      - name: Verify single-file proof
+        run: python3 scripts/standalone.py --check

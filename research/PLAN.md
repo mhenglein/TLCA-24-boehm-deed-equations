@@ -30,3 +30,4 @@ For each route, record:
 | 2026-12-13 | Compress the test and remove height bounds, then test optimality. | [A005](approaches/A005.md) | Compare arbitrary original equations with the empty set. |
 | 2026-12-13 | Retain all prefix arguments and encode an arbitrary equation via a pair. | [A006](approaches/A006.md) | Test eta-free inputs separately. |
 | 2026-12-13 | Separate eta-free normal forms by one tuple of abstractions. | [C012](claims/C012.md) | Check what is left of Q002. |
+| 2026-12-13 | Consolidate and review all statements and pin a single checked version. | [A007](approaches/A007.md) | Verify clean reproduction and hosted release. |

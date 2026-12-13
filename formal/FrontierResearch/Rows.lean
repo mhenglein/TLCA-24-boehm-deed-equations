@@ -1,4 +1,4 @@
-import FrontierResearch.Plotkin
+import FrontierResearch.Compiler
 import FrontierResearch.Queue
 /-!
 Whole sets of closed solutions. The second argument either has a lambda
@@ -55,40 +55,19 @@ theorem cancel {b d x y} (r : Rigid b) (l : Rigid d)
   cases g
   exact ⟨f.trans k.symm, a.trans c.symm⟩
 
-theorem etaLam (p) : eta (lam p) ≈β lam p := by
-  apply Conv.abs
-  apply Conv.trans (Par.beta (idle _) (idle _)).conv
-  rw [subRen]
-  have e : (fun i => one (v 0) (up Nat.succ i)) = v := by
-    funext i; cases i <;> rfl
-  rw [e,subId]
-  exact .refl _
+theorem etaLam (p) : eta (lam p) ≈β lam p :=
+  (openLambda p).abs
 
-/-- d names the first slot, shifted beneath each new binder. -/
-def freeze (d : Nat) : T → T
-  | v i => v i
-  | lam p => lam (freeze (d+1) p)
-  | ap f x => v d ⬝ freeze d f ⬝ freeze d x
+/-- The simple guard is the compiler with a single variable as operator. -/
+def freeze (d : Nat) (t : T) := Universal.compile (v d) t
 
 theorem frozen {d k t} (h : Scope k t) (i : d < k) :
-    Scope k (freeze d t) ∧ Normal (freeze d t) := by
-  induction t generalizing d k with
-  | v => exact ⟨h,trivial⟩
-  | lam _ ih => exact ih h (Nat.succ_lt_succ i)
-  | ap _ _ f a =>
-    obtain ⟨e,g⟩ := f h.1 i
-    obtain ⟨j,l⟩ := a h.2 i
-    simp [freeze,Head,i,e,g,j,l]
-
-theorem identity (a) : ident ⬝ a ≈β a := (Par.beta (idle _) (idle _)).conv
+    Scope k (freeze d t) ∧ Normal (freeze d t) :=
+  Universal.compiled (d:=v d) ⟨i,by simp [Head],trivial⟩ h
 
 theorem thaw {d} {s : Env} (h : s d ≈β ident) (t) :
-    sub s (freeze d t) ≈β sub s t := by
-  induction t generalizing d s with
-  | v => exact .refl _
-  | lam _ ih => exact (ih (d:=d+1) (s:=ext s)
-      (h.map (ren Nat.succ) (fun j => j.rename _))).abs
-  | ap _ _ f a => exact ((h.app (f h)).trans (identity _)).app (a h)
+    sub s (freeze d t) ≈β sub s t :=
+  Universal.runCompile (d:=v d) h t
 
 def useAt (n : Nat) (h x : T) := v (n+1) ⬝ freeze (n+1) h ⬝ x
 def p (n h) := v n ⬝ v (n+1) ⬝ useAt n h (v n)

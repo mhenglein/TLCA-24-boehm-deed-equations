@@ -1,4 +1,11 @@
-import FrontierResearch.Rows
+import FrontierResearch.Plotkin
+
+namespace FrontierResearch
+open T
+
+theorem Rows.identity (a) : ap ident a ≈β a := (Par.beta (idle _) (idle _)).conv
+
+end FrontierResearch
 
 namespace FrontierResearch.Universal
 open T Plotkin Rows Trace

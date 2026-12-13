@@ -1,4 +1,5 @@
 import FrontierResearch.Table
+import FrontierResearch.Uniform
 namespace FrontierResearch
 open T
 

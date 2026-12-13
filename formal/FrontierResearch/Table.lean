@@ -1,4 +1,4 @@
-import FrontierResearch.Uniform
+import FrontierResearch.Beta
 namespace FrontierResearch
 open T
 

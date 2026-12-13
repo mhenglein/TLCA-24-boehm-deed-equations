@@ -32,15 +32,19 @@ if os.environ.get("FAKE_LAKE_MODE") == "fail-build" and args == ["build"]:
 if args == ["env", "lean", "--version"]:
     print("Lean (version " + os.environ.get("FAKE_LEAN_VERSION", "4.33.1") + ")")
 elif args == ["env", "lean", "AxiomAudit.lean"]:
-    if os.environ.get("FAKE_LAKE_MODE") == "unexpected-axiom":
-        print("'FrontierResearch.infrastructure_smoke' depends on axioms: [propext]")
-    elif os.environ.get("FAKE_LAKE_MODE") == "sorry-axiom":
-        print("'FrontierResearch.infrastructure_smoke' depends on axioms: [sorryAx]")
-    elif os.environ.get("FAKE_LAKE_MODE") == "second-module":
-        print("'FrontierResearch.infrastructure_smoke' does not depend on any axioms")
-        print("'ExtraModule.infrastructure_smoke' does not depend on any axioms")
+    mode = os.environ.get("FAKE_LAKE_MODE")
+    print("MODULE FrontierResearch")
+    if mode == "unexpected-axiom":
+        print("THEOREM FrontierResearch.infrastructure_smoke propext")
+    elif mode == "sorry-axiom":
+        print("THEOREM FrontierResearch.infrastructure_smoke sorryAx")
     else:
-        print("'FrontierResearch.infrastructure_smoke' does not depend on any axioms")
+        print("THEOREM FrontierResearch.infrastructure_smoke")
+    if mode == "second-module":
+        print("MODULE ExtraModule")
+        print("THEOREM ExtraModule.infrastructure_smoke")
+    if mode == "unlisted":
+        print("THEOREM FrontierResearch.omitted")
 elif args == ["env", "leanchecker", "--fresh", "FrontierResearch"]:
     pass
 elif len(args) == 4 and args[:3] == ["env", "leanchecker", "--fresh"]:
@@ -177,6 +181,32 @@ class FormalCheckTests(unittest.TestCase):
             self.assertIn("build +ExtraModule", commands)
             self.assertIn("env leanchecker --fresh FrontierResearch", commands)
             self.assertIn("env leanchecker --fresh ExtraModule", commands)
+
+    def test_rejects_theorem_found_only_in_lean_environment(self) -> None:
+        with self.fixture(lake_mode="unlisted") as (root, environment):
+            result = self.run_check(root, environment)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("theorem coverage failed", result.stdout)
+            self.assertIn("FrontierResearch.omitted", result.stdout)
+
+    def test_rejects_unimported_module(self) -> None:
+        with self.fixture() as (root, environment):
+            (root / "formal" / "Forgotten.lean").write_text("theorem gap : True := trivial")
+            result = self.run_check(root, environment)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("module coverage failed", result.stdout)
+
+    def test_standalone_import_graph(self) -> None:
+        from scripts.standalone import assemble
+        source = assemble()
+        self.assertNotIn("\nimport ", source)
+        self.assertLess(source.index("theorem subSub "), source.index("theorem betaSub "))
+        self.assertEqual(source.count("theorem oneFree "), 1)
+        with tempfile.TemporaryDirectory(prefix="TLCA-24-graph-") as tmp:
+            root = Path(tmp)
+            (root / "FrontierResearch.lean").write_text("import FrontierResearch.Missing")
+            with self.assertRaisesRegex(ValueError, "unknown import"):
+                assemble(root)
 
     def test_sorry_axiom_cannot_be_allowlisted(self) -> None:
         with self.fixture(lake_mode="sorry-axiom") as (root, environment):

@@ -27,3 +27,5 @@ Codex TLCA-24-sharp owns [A005](research/approaches/A005.md), [C008](research/cl
 [A005 milestone](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/ecc9c05b173f27bcede747073755038dd05a96f2) passed local audit and kernel replay. Codex TLCA-24-universal takes over integration on codex/TLCA-24-universal at that base and owns [A006](research/approaches/A006.md), [C011](research/claims/C011.md) and [Q002](research/questions/Q002.md). Combined review is pending.
 
 Codex TLCA-24-eta owns [C012](research/claims/C012.md) and [Q002](research/questions/Q002.md) on codex/TLCA-24-eta, base 4e9e910. A006 passed initial verification. The current test targets the lambda case of its construction.
+
+Codex TLCA-24-release takes over combined integration for [A007](research/approaches/A007.md), base 3200074. All five new claims await independent review and clean reproduction.

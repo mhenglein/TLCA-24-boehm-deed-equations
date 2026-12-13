@@ -1,6 +1,6 @@
 # TLCA 24 · What can a deed equation tell us?
 
-[Four-page proof and two appendices](output/pdf/whole-relation.pdf) · [Lean theorem](formal/FrontierResearch/Rows.lean#L227) · [Recovery criteria](output/pdf/deeds.pdf) · [Böhm's question](https://tlca.di.unito.it/opltlca/problem24.pdf)
+[Four-page proof and two appendices](output/pdf/whole-relation.pdf) · [Lean theorem](formal/FrontierResearch/Rows.lean#L206) · [Recovery criteria](output/pdf/deeds.pdf) · [Böhm's question](https://tlca.di.unito.it/opltlca/problem24.pdf)
 
 **With one argument, the closed solutions determine the original solutions. With two or more, they can hide even whether a solution exists.** This holds for every fixed positive arity. We use closed beta normal inputs, shared distinct closed beta-eta normal markers and pure beta conversion. Neither candidate has to normalize.
 
@@ -33,6 +33,6 @@ With Python 3.11+ and Lean 4.33.1 on PATH, run from the repository root
 python3 scripts/check_formal.py
 ```
 
-The [Lean guide](formal/README.md) explains the statements and the 258-declaration audit. The classification needs no outside existence theorem. A [standalone binary proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/ce9f693b375232e744b23e0a7f56dab3dd4eee2b/standalone/A003Guard.md) checks the guard separately and shares the closed stream and witness construction.
+The [Lean guide](formal/README.md) explains the statements and the 268-declaration audit. The classification needs no outside existence theorem. A [standalone binary proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/ce9f693b375232e744b23e0a7f56dab3dd4eee2b/standalone/A003Guard.md) checks the guard separately and shares the closed stream and witness construction.
 
 [State](STATE.md) · [Claim index](research/INDEX.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Reproduction](docs/reproduction.md) · [Paper sources](paper/)

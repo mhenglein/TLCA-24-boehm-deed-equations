@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Lean project and audit a named theorem's axioms.
-
-This is a proof-tool check, not a scientific completeness check. It fails when
-the pinned Lean toolchain is unavailable, when the project does not build, or
-when an audited theorem acquires an unexpected axiom.
-"""
+"""Build Lean, compare its source-located theorem inventory and replay the kernel."""
 from __future__ import annotations
 
 import argparse
@@ -102,24 +97,32 @@ def main() -> int:
         run(["lake", "build", f"+{module}"], cwd=FORMAL)
 
     audit = run(["lake", "env", "lean", "AxiomAudit.lean"], cwd=FORMAL)
+    reported: dict[str, set[str]] = {}
+    loaded: set[str] = set()
+    for line in audit.splitlines():
+        if line.startswith("MODULE "):
+            loaded.add(line[7:])
+        elif line.startswith("THEOREM "):
+            _, name, *rest = line.split()
+            if name in reported or len(rest) > 1:
+                raise SystemExit(f"duplicate or malformed theorem report: {line}")
+            reported[name] = set(rest[0].split(",")) if rest else set()
+
+    sources = {'.'.join(p.relative_to(FORMAL).with_suffix('').parts)
+               for p in FORMAL.rglob("*.lean")
+               if not any(s.startswith(".") for s in p.relative_to(FORMAL).parts)
+               and p != FORMAL / "AxiomAudit.lean"}
+    if loaded != sources:
+        raise SystemExit(f"module coverage failed: {sorted(loaded ^ sources)}")
+    if set(names) != reported.keys():
+        raise SystemExit(f"theorem coverage failed: {sorted(set(names) ^ reported.keys())}")
     for entry in declarations:
         name = entry["name"]
+        actual = reported[name]
         allowed = set(entry["allowed_axioms"])
-        no_axioms = f"'{name}' does not depend on any axioms" in audit
-        listed = re.search(rf"'{re.escape(name)}' depends on axioms: \[([^]]*)\]", audit)
-        actual = set() if no_axioms else (
-            {item.strip() for item in listed.group(1).split(",") if item.strip()}
-            if listed else None
-        )
-        if actual is not None and "sorryAx" in actual:
-            print(audit, end="")
-            raise SystemExit(f"axiom audit failed for {name}; sorryAx is never permitted")
-        if actual is None or actual != allowed:
-            print(audit, end="")
-            raise SystemExit(
-                f"axiom audit failed for {name}; expected {sorted(allowed)}, "
-                f"found {sorted(actual) if actual is not None else 'unreported'}"
-            )
+        if actual != allowed or not actual <= {"propext", "Quot.sound", "Classical.choice"}:
+            raise SystemExit(f"axiom audit failed for {name}, expected {sorted(allowed)}, "
+                             f"found {sorted(actual)}")
 
     # Recheck each compiled module with Lean's kernel checker. This consumes the
     # .olean emitted by `lake build`; it does not re-elaborate source files.
