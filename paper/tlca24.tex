@@ -10,7 +10,7 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
 \newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par}
-\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/c145d601c0db5b4702e45159c323823ad340a9aa/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/fb037a3a1ba7a237eb3a3967cfcce7542a8290d0/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\bn}{\ne_{\beta}}
 \newcommand{\cl}{\mathcal{C}}
@@ -79,21 +79,25 @@ free, choose $F,G,R$ using every binder and just one eta redex in total, in $R$,
 Here $\pair X=\la p.p\,I\,X$, $I=\la x.x$, and $(\pair X)J\beq X$.
 The inputs work for all marker lists. The common set may depend on the equation.
 
-\textbf{Theorem 3 (eta-free bodies).} Let $F,G,U,W$ be closed beta normal
-forms of the same exact arity $m\ge1$, with no eta redex in any body after stripping
-the prefix. Use the same markers throughout. With beta
-conversion alone, $\enc(F,G)\subseteq\enc(U,W)$ implies
-$\orig(F,G)\subseteq\orig(U,W)$. In particular equality suffices. An eta
-redex is $\la z.P z$ where $z$ is not free in $P$. Appendix J decides inclusion.
+\textbf{Theorem 3 (one change of argument).} Call a body \emph{clean} if
+it has no eta redex $\la z.Rz$ with $z$ absent from $R$. For each $m$
+and marker list there is a closed $T$, injective on closed beta classes,
+such that for \emph{all} closed $X$ and inputs with clean bodies
+\[
+ X\in\orig(F,G)\quad\Longleftrightarrow\quad TX\in\enc(F,G).
+\]
+Thus inclusion of encoded sets implies inclusion of original sets.
+Appendix J decides the former from syntax. Appendices K--P prove the
+uniform result and its limits.
 
 These are precise readings of
 \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
 using \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{Barendregt's Coda, p.~27}.
-The common-length results concern closed inputs. Appendix I treats unequal lengths, open wrappers and Church numerals.
+Appendix I treats unequal lengths, open wrappers and Church numerals.
 \note{Lean \quad \lean{Limits}{opposite}{42}, \lean{Limits}{noProjectionSolution}{48},
 \lean{Rows}{classification}{206},\\
 \lean{Universal}{equation}{195}, \lean{Universal}{packInj}{215},
-\lean{Finite}{codes}{107}, \lean{Finite}{bodyInclusion}{113}.}
+\lean{Finite}{codes}{107}, \lean{Translator}{translation}{38}.}
 
 \newpage
 \normalsize
@@ -263,19 +267,23 @@ In the original equation, every reduct of $b\,T$ still has form
 $b\,T'$ with $T$ reducing to $T'$. A common reduct would therefore give
 $H b\beq H(b^+)$, contradicting (1).
 
-\textbf{Why the whole set suffices.} The eta redex $b^+=\la w.bw$
-on page 3 is crucial. One can already distinguish any two distinct
-eta-free normal bodies on a fixed tuple of closed abstractions. Expand
-each free $y$ to $y^+$, reducing at its first argument where applied,
-then tag as on page 2. Undo surviving expansions from the leaves out.
-Once its body is restored, no original lambda can have the shape
-$\la w.yw$ with $y\ne w$. This gives a left inverse. But merely
-distinguishing terms can make \emph{both} equations false.
-
-Instead, keep all four bodies together and record which open instances
-agree. Appendices F--H reproduce exactly those agreements at a closed
-tuple. In the example above, a probe reproducing the failure must
-change the first entry. Appendix J decides inclusion from syntax.
+\textbf{Why one test suffices.} Put $n=m-1$. The key lemma of
+Appendix K supplies a closed $U$ such that $e(t)=U(\la y_2\ldots y_m.t)$
+reflects beta equality on terms in these variables and commutes with
+every clean variable-headed normal body. Take the decoder $d$ from page 2.
+Define
+\[
+ T=\la x z.(d z)\,e(x)\,e(y_2)\cdots e(y_m).
+\]
+Each $e(y_i)$ binds its own variables. For closed $X$ the first reading
+of $TX$ is $e(X)$ and the others are $e(y_i)$. Consequently
+\[
+ D(F)(T X)\beq P[e(X),e(y_2),\ldots,e(y_m)]
+       \beq e(P_X)\beq U(F X).
+\]
+Comparing with $G$ and reflecting gives Theorem 3. The first reading
+alone proves injectivity of $T$. In the example above that reading
+must change $X$. Appendix P shows how severe the restriction is even at $I$.
 \note{Lean \quad \lean{Optimal}{oneBit}{19}, \lean{Optimal}{optimal}{77}, \lean{Slice}{failure}{22},
 \lean{Eta}{expand}{48}, \lean{Eta}{separate}{79}, \lean{Eta}{obstruction}{96}, \lean{Eta}{collision}{104}.}
 
@@ -626,7 +634,7 @@ Given the resulting closed tuple $A_1,\ldots,A_m$, use
 $S=\la z.(\la p.p\,A_1\cdots A_m)(d\,z)$ with $d c_i\beq\pi_i$.
 For $m=1$ there is no residual binder.
 The one-slot probe $S=\la z.X$ already reproduces the two answers for
-closed $X$, whatever the marker. This proves Theorem 3 by contraposition.
+closed $X$, whatever the marker. This proves the inclusion consequence of Theorem 3.
 
 The lemma and table work for any finite list of bodies, even at an open
 $X$, using a closed replacement also in the unary case. The probe may
@@ -989,4 +997,388 @@ together. In reverse no merge forces the earlier results together.
 \lean{Realize}{model}{63}, \lean{Decision}{includes\_iff}{70},
 \lean{Decision}{equivalent\_iff}{76}, \lean{Decision}{transfer}{86}.}
 
+
+
+\newpage
+\normalsize
+\sect{Appendix K. One operator on all open values}
+
+Fix $n\ge0$. Write $\bar t=\la y_1\ldots y_n.t$ using a fixed list of
+distinct variables. A term is \emph{in scope} if only these variables can
+occur free. In this appendix a body is a clean, variable-headed beta
+normal form. We always rename its internal binders away from the scope.
+
+\textbf{Embedding lemma.} There is a closed $U$ such that $e(t)=U\bar t$
+preserves and reflects beta equality in scope. For every assignment
+$\tau$ in scope and every body $P$,
+\[
+ P[e\circ\tau]\beq e(P[\tau]). \tag{2}
+\]
+In particular $e(s)e(t)\beq e(s\,t)$. The argument of $U$ is an
+ordinary abstraction. There is no quotation of its input.
+
+\textbf{First fix a finite row.} Extend a finite assignment $\sigma$
+in scope by $I$ elsewhere. We will build a closed $U_\sigma$ with
+the same reflection property for \emph{all} terms in scope and (2)
+for $\tau=\sigma$, simultaneously for every body. This already gives
+one closed test even for open $X$. Take a row with $X$ and the remaining
+fresh variables and a scope containing all their free names. Decode the
+tuple of images as on page 4. Comparing the two images is equivalent
+to comparing the original residuals, since fresh binders cancel.
+
+\textbf{All assignments.} Take the row
+$I,K,\mathsf S,y_1,\ldots,y_n$, where $\mathsf S=\la abc.ac(bc)$.
+Every term in scope equals an application tree over this row up to beta.
+Indeed abstract a variable from itself by $I$, from another variable or
+a combinator by $K$, and from an application by applying $\mathsf S$
+to the two abstractions. Each rule gives the actual lambda by beta.
+This works also when $n=0$ and for divergent terms.
+
+Write $b_i$ for such a tree for $\tau_i$, with leaves now variables
+for the corresponding entries, so $b_i[\sigma]\beq\tau_i$.
+Each $b_i$ and also $P[b]$ is a body. Variable heads stay variable
+heads. A replacement cannot supply a fresh bound variable as a last
+argument. If the last argument is that variable, its occurrence in
+the operator survives. Thus no new eta redex appears. Apply the
+fixed-row law first to the $b_i$, then to $P[b]$. With $U=U_\sigma$,
+\[
+ P[e\circ\tau]\beq P[b][e\circ\sigma]\beq e(P[b][\sigma])
+ \beq e(P[\tau]).
+\]
+It remains to prove the fixed-row law. We record a computation as
+syntax, then use a single recursive program to identify each complete
+record with its value. The hard direction is to prevent extra equalities.
+\note{Lean \quad \lean{Basis}{complete}{44}, \lean{Embedding}{etaSub}{18},
+\lean{Embedding}{action}{100}, \lean{Embedding}{embedding}{121}, \lean{Singleton}{singleton}{20}.}
+
+\newpage
+\sect{Appendix L. How to delay a recursive call}
+
+We need to finish a program once it starts without allowing it to
+start further recursive calls during that completion. Ordinary reduction
+length gives no such guarantee. Use two kinds of parallel beta step.
+A \emph{broad} step is unrestricted. In a \emph{narrow} step each
+contracted redex must have at least one operand of shape
+\[
+ I,\qquad \la x y.R,\qquad \la k.k\,R .
+\]
+Here the operands are the function and argument before the step.
+Both relations allow doing nothing and going under binders.
+All three shapes survive substitution and parallel reduction. In the
+last case the bound head cannot contract.
+
+\textbf{Commutation.} Steps from a common source join in one step each,
+with opposite edges of the same kind, including two narrow steps.
+First, simultaneous substitution of steps into a step of the same kind
+gives another such step. Induct on the latter derivation. For a contraction
+use the substitution identity and stability of its permission. Now induct
+on the first step of the fork. Structural pairs use the component joins.
+For two contractions at the root substitute the joined argument into
+the joined body. For just one contraction use simultaneous substitution
+on the contracted side. On the other, contract with the component joins.
+The permission persists by stability under reduction. This exhausts
+the cases. Pasting squares commutes finite paths with their original
+numbers of rounds, regardless of duplication.
+
+\textbf{Projection lemma.} Suppose two predicates on raw terms are each
+preserved by narrow steps. From every broad successor of a term satisfying
+either predicate, require a narrow path restoring that predicate.
+If beta-equal terms satisfy the respective predicates, some term satisfies
+both. Indeed any broad path admits such a restoration. Complete its first
+step, commute this completion past the remaining steps, then induct on
+the remaining number of broad rounds. Now restore both predicates from
+a common beta reduct. Join the two narrow paths by narrow paths.
+Preservation gives the conclusion. There is no termination assumption.
+
+\textbf{A delayed head.} For any program $R(d)$ with just parameter $d$,
+compile its applications as $f\,a\mapsto i\,f'\,(i\,a')$ recursively,
+retaining variables and lambdas. Put
+\[
+ M=\la p q i d k.k\,R'(d),\qquad D_*=\la z.z\,M\,z\,I,\qquad Z=D_*D_* .
+\]
+Both $M,D_*$ are closed normal forms. Neither operand of $Z$ permits
+a narrow contraction. Its only change in a parallel round is the broad
+step to $D_* M D_* I$. This goes narrowly to $M M M I D_* I$, then to
+$R(D_*)$. The successive functions have multiple binders or a final
+sender $\la k.k\,R'$. Erase inserted identities under all binders.
+In particular a new $D_*D_*$ can be delivered intact.
+\note{Lean \quad \lean{Budget}{diamond}{99}, \lean{Budget}{commute}{162},
+\lean{Budget}{projectEqual}{270}, \lean{Gate}{finish}{94}, \lean{Gate}{opened}{134}.}
+
+\newpage
+\sect{Appendix M. Identifications without extra equalities}
+
+We adapt the two routes in the
+\href{https://doi.org/10.1017/S0956796899003548}{Statman--Barendregt}
+construction of Appendix B. Use three passive symbols $A,B,J$ with
+respectively one, two and two arguments. Their heads are $\Omega$
+applied to $I,\la xy.y,\la xyz.z$ respectively. In this appendix $J$
+denotes the tagged pair. Let $i$ range over distinct normal numeral
+codes. A call has form $Z\,c\,i\,x\,z\,I$, with $c$ one of the first
+three projections of arity four. Use them in order for $W(h)$ with slots
+$(0,h,I)$, $G_i$ with $(i,I,I)$, and $F_i(x,z)$ with $(i,x,z)$.
+Write $H_i(x)=F_i(x,G_i)$ and $S(p)=W(H_0(A(p)))$.
+
+For a list of data pairs $a_i,b_i$ require the following paths.
+Each opens the head once, then uses only narrow steps, for arbitrary
+arguments. We supply that program in Appendix O.
+\[
+\begin{aligned}
+ F_i(x,z)&\longrightarrow^* F_i(a_i,J(H_{i+1}(x),z)),\\
+ G_i&\longrightarrow^* J(H_{i+1}(b_i),G_i),\\
+ W(h)&\longrightarrow^* \la v.W(H_0(B(h,v))) \quad(v\text{ fresh}).
+\end{aligned} \tag{3}
+\]
+Then $H_i(a_i)$ by $G_i$ and $H_i(b_i)$ by $F_i$ both reach
+$F_i(a_i,J(H_{i+1}(b_i),G_i))$. Equality at $i+1$ for any pair
+propagates to $i$ by expanding both $F_i$'s. Thus $H_0(a_i)\beq H_0(b_i)$.
+
+\textbf{Reading the records.} Use values as in Appendix H, syntax over
+local variables and labels naming beta classes. Write $x*y$ for literal
+application except when $x$ is a label and $y$ uses no local. Then
+use the label of their application interpreted by representatives.
+Write $[x](f)=f(x)$ for arbitrary integer tests on values. Such weights
+add pointwise, and $[x]=[y]$ implies $x=y$ by an indicator test.
+Fix labels $\ell_i$. The following inductive rules are predicates on
+all raw terms. A missing parse means the predicate is false.
+
+\emph{Data.} $A(q)$ has the label of $p\,y_1\cdots y_n$ when $q\beq p$
+and $p$ is closed. $B(h,t)$ has value $x*y$ when the history $h$
+weighs $[x]$ and the term $t$ has value $y$.
+
+\emph{Histories.} $F_i(a,z)$ adds the point weight of the datum $a$
+to the weight of $z$. $J$ adds the two weights. $G_0$ has weight zero
+and $G_{i+1}$ weighs $-[\ell_i]$. So $H_0$ gives a datum its point weight.
+
+\emph{Terms.} A local has itself as value. A variable-headed application
+combines its two term values literally. $W(h)$ has value $x$ when $h$
+weighs $[x]$. At a lambda retain the binder over the body value if the
+result is eta-free. If the body value is $x\,v$ for the new variable $v$
+absent from $x$, give the lambda value $x$. This last rule reads a
+record. It never contracts eta in the object calculus.
+\note{Lean \quad \lean{Commands}{Rules.identify}{108}, \lean{History}{Apply.unique}{37},
+\lean{History}{Has.unique}{183}.}
+
+\newpage
+\sect{Appendix N. Preservation and the samples}
+\small
+\textbf{Uniqueness and weakening.} At fixed sort and local scope each
+parse gives a unique value or weight. Induct on the first parse.
+The tags, selectors, numeral codes and variable heads distinguish the
+constructors. The two lambda rules are disjoint by eta freedom and
+removing an unused variable is unique. For $A$, congruence gives the
+same name for either closed representative. For $W,B$, equality of
+point weights gives equality of values. These facts settle all overlaps.
+
+A fresh local leaves the judgments valid. More generally rename locals
+into locals and keep labels fixed, transporting weights by precomposing
+tests with the renaming. Induct on the parse, lifting the renaming under
+a binder. Local occurrences persist, so both cases of $*$ are preserved.
+A fresh last bound variable cannot come from an outer local. Thus eta
+freedom persists too. Closed representatives are fixed and the same
+conversions hold after renaming. In particular a closed sample valid at
+depth zero keeps its label at every depth.
+
+\textbf{Conservation.} Suppose $a_i,b_i$ both carry $\ell_i$.
+For a parallel step from a parsed term, induct on its original parse.
+Restore children narrowly by induction. Variable heads stay fixed.
+Passive heads only reproduce themselves. In $A$ a reduct of the
+payload still converts to its representative. A command's selector,
+numeral and final $I$ are normal. Its only possible head change is to
+open $Z$, necessarily a broad step. Finish (3) narrowly on the restored
+arguments. In $F_i$ the new point $[\ell_i]$ cancels the contribution
+of $G_{i+1}$, leaving the old point and tail. In $G_i$ the same
+cancellation leaves its old weight. For $W$ use weakening. The new
+argument $v$ is local, so the body value is $x\,v$. The second lambda
+rule restores $x$. If the step was narrow no opening occurred and no
+child requires restoration. This proves both hypotheses of Appendix L.
+Projection and uniqueness now show that $S(p)\beq S(q)$ for closed
+$p,q$ implies $p\,y_1\cdots y_n\beq q\,y_1\cdots y_n$.
+
+\textbf{The actual list.} Enumerate every body $P$. Take $b_i=A(\overline{P[\sigma]})$
+and let $\ell_i$ name $P[\sigma]$. To make $a_i$, traverse $P$, flagging
+each piece as literal or datum. Expose a datum $a$ as $W(H_0(a))$ and a
+literal as itself. Keep locals literal. For each parameter $j$ return the
+datum $A(\overline{\sigma_j})$. Retain lambdas over exposed bodies.
+For application to an exposed $t$, append $t$ to a literal operator or
+turn a datum $a$ into $B(H_0(a),t)$.
+
+Each piece and its exposure carry the value from Appendix H. Induct on
+syntax. At a parameter reopen its abstraction. A literal neutral has
+local head, so its application remains literal. A datum uses $*$ exactly.
+The occurrence invariant in H ensures the literal lambda rule applies.
+At the root no local is available, so we have a datum with label $\ell_i$,
+as required. Substituting $S(\overline{\sigma_j})$ for each parameter
+gives the exposure up to beta by induction, using the $W$ rule at each
+datum application. Now $H_0(a_i)\beq H_0(b_i)$ proves the fixed-row
+law for $U_\sigma=\la z.S(z)$. Reflection follows by reopening as above.
+\note{Lean \quad \lean{History}{Has.rename}{133}, \lean{Conservation}{restore}{80},
+\lean{Conservation}{reflect}{161}, \lean{Interpret}{history}{161},
+\lean{Samples}{valid}{30}, \lean{Samples}{replay}{49}, \lean{Samples}{transfer}{61}.}
+
+\newpage
+\normalsize
+\sect{Appendix O. One finite program for the list}
+
+It remains to implement (3). All paths on these two pages are narrow.
+The program computes syntax. The labels, representatives and weights
+of Appendices M and N occur only in the proof.
+
+\textbf{Codes.} Write $f\cdot x=f\,x\,I$, associating dots left.
+Use $\Lambda x.t=\la x k.k\,t$ with fresh $k$. Then
+$(\Lambda x.t)\cdot u$ reduces to $t[x:=u]$ even for open $u$.
+Take Scott codes with a last sender. Write $N_i$ for a numeral and
+$C_t$ for a tree code, using de Bruijn indices starting at zero.
+\[
+\begin{aligned}
+ N_0&=\la z s k.k\,z,& N_{i+1}&=\la z s k.k\,(s\cdot N_i),\\
+ C_i&=\la v a l k.k\,(v\cdot N_i),&
+ C_{p q}&=\la v a l k.k\,(a\cdot C_p\cdot C_q),\\
+ C_{\la.p}&=\la v a l k.k\,(l\cdot C_p).
+\end{aligned}
+\]
+These are closed distinct normal forms within each type by inspection
+and induction. Applying the case handlers and $I$ gives exactly the
+selected branch. Each step uses multiple binders, a sender or $I$.
+
+\textbf{Programs.} A number or tree is represented by any term reducing
+narrowly to its code. Represent a pair by its two observations, using
+$\la p.p\,u\,v\,I$ for pairing and applying it to $\la x y k.k\,x$
+or $\la x y k.k\,y$ for projections. These steps are narrow too.
+A representative of a function sends every representative of an input
+by dotted application to one of the output. Each relation is closed
+backwards along narrow paths, by induction on type. Thus products,
+application and abstraction by $\Lambda$ implement the simply typed
+operations. More explicitly, substitute representatives for free
+variables. At abstraction extend this substitution by the supplied
+argument and use the displayed $\Lambda$ law. For constructors build
+the code around the arguments. Reduce those under the new binders by
+weakening their paths. The final subcodes are closed.
+
+For primitive recursion take $D_b=\Lambda x.b\cdot(x\cdot x)$ and
+$R_b=D_b\cdot D_b$. Then $R_b$ reduces to $b\cdot R_b$. Let $b$ take
+the callback and the input by $\Lambda$ and split the input by cases.
+For zero return the initial value. For successor pass the predecessor
+and its recursive result to the step function. For a tree use the index
+at a variable, both recursive results at application and one at a lambda.
+Induction on the actual number or tree proves the representation
+property, also at function result types. After the case split the
+callback is needed only on smaller inputs.
+\note{Lean \quad \lean{Recursors}{appCase}{77}, \lean{Computable}{supply}{12},
+\lean{Computable}{Maps.lam}{108}, \lean{Computable}{roll}{142},
+\lean{Folds}{foldNat}{119}, \lean{Folds}{foldTree}{124}.}
+
+\newpage
+\sect{Appendix O (continued). From codes to calls}
+\small
+\textbf{Coverage.} Enumerate pairs from $(0,0)$ by
+$(0,j)\mapsto(j+1,0)$ and $(i+1,j)\mapsto(i,j+1)$. Starting at
+$(r,0)$ at index $r(r+1)/2$, the next $r$ steps finish that diagonal.
+At index $k$ both coordinates are at most $k$. Decode $3k$ as variable
+$k$, $3k+1$ as application at the two addresses in pair $k$, and
+$3k+2$ as lambda at address $k$. Hence each child address is smaller.
+Iterate the decoding step starting with the constant variable zero
+function. At address $i$, $i+1$ iterations suffice by induction.
+Every tree has an address by induction using the diagonal formula.
+Splitting into quotient and remainder only needs a three-state counter.
+
+Check normality by excluding lambda operators and checking children.
+At a binder ending in application to index zero, require zero to occur
+in the operator. Occurrence is a tree fold returning a function of the
+index, incremented under a binder. Exclude a lambda root. Replace any
+failed check by variable zero. This gives exactly the required list,
+including valid samples at unused indices.
+
+\textbf{Generation.} A fixed finite row padded by $I$ is a finite case
+split on an index. To compute $P[\sigma]$ on codes, fold into a function
+of the environment. Look up variables, combine children and under a
+binder extend the environment with zero and shift the previous entries.
+Shifting is itself a fold with a renaming lifted under binders.
+Add $n$ abstractions and the $A$ tag. For the left sample fold as in N
+into a function of depth producing a flag and a tree. At depth $r$ write
+the protected head as index $r$ applied to itself. It denotes $d\,d$
+with $d$ just outside the locals. Thus closed programs $L,R$ on input
+$N_i$ by dotted application produce codes for the two samples. Replacing
+$d$ by any closed $D_*$ gives the required heads, by induction through
+the traversal. All other inserted terms are closed.
+
+\textbf{Extraction.} Use the tree recursion on a code with raw handlers
+returning functions of an environment. At a variable call the environment
+by dotted application. At application invoke both recursive results and
+juxtapose the answers, leaving redexes intact. At a lambda introduce
+a real binder and invoke the weakened result on the extended environment.
+It returns the new variable at zero and calls the weakened old environment
+on a predecessor otherwise. The weakened lookup path gives the shifted
+entry. Induction on the code now gives the literal substituted term,
+including under binders, without evaluating the entries. Write $E(C,d)$
+for this operation with constant environment $d$.
+
+\textbf{Dispatch.} Use as the program of Appendix L
+$\la c i x z k.k\,(c\,w\,g\,f\,I)$, with parameter $d$.
+For $w,g,f$ take the right sides of (3) in reverse order, using $x$
+for $h$, $d\,d$ for every call head, and the literal successor constructor
+on $i$. In place of $a_i,b_i$ use $E(L\cdot i,d), E(R\cdot i,d)$.
+After delivery $d=D_*$. Applying the five slots and selecting the branch
+uses multiple binders and final $I$ arguments. Finish extraction in that
+branch. This proves all three narrow completions on arbitrary payloads
+without opening newly generated calls. This finishes the embedding lemma.
+\note{Lean \quad \lean{Enumerate}{covers}{212}, \lean{Programs}{enumerationMaps}{63},
+\lean{Filter}{accepted}{158}, \lean{Stream}{generate}{86},
+\lean{Extract}{materialize}{93}, \lean{Dispatch}{implemented}{143}.}
+
+\newpage
+\normalsize
+\sect{Appendix P. What an exact probe must do}
+For $m\ge2$, zero tests cannot distinguish the equations on bodies
+$y=y$ and $y=y\,y$ with $y$ the last parameter. Their original answers
+differ at every candidate by uniqueness of normal forms. Both inputs
+are eta-free including the prefix. Thus one test is optimal.
+
+\textbf{A stronger necessity at $I$.} Allow any finite list of closed
+tests and any function of their answers. If this recovers the original
+answer at $I$ on all fully eta-free inputs, some test $S$ must have
+\[
+ S c_1\bn I,\qquad S c_2\text{ of infinite order},\qquad
+ (S c_2)t\bn S c_2\text{ for some possibly open }t .
+\]
+Infinite order means convertible to abstractions of arbitrarily large
+length. In particular (2) cannot be replaced by merely giving fresh
+variables distinct closed normal names.
+
+\textbf{A common list of arguments.} Call a term rigid if it cannot
+convert to a lambda. For each finite-order second entry strip a maximal
+prefix of $d$ binders. Its rigid body either has a variable-headed reduct
+or stays rigid under all substitutions. To see this, mask any subterm
+headed by a free variable, including its arguments, by arbitrary syntax.
+An instance is such a masking. Simulate a parallel step of the masked
+term on the original, keeping the masking relation. Under a mask do
+nothing. At a lambda keep the new variable local. At a root contraction
+with masked operator the entire application can be masked. Otherwise
+both functions are lambdas. Substitute the related arguments in the
+related bodies. This preserves masking by induction, since a free head
+stays free and the bound variable receives related terms. Structural
+steps use induction on the children. Thus a lambda reduct of an instance
+lifts to a lambda or a free head. Confluence excludes the former.
+
+Choose one $k$ at least every $d$ and every $d+r$ for the chosen head
+reducts with $r$ arguments. Feed $k$ copies of $\la^{2k}.\Delta$ with
+unused binders, then $2k+1$ copies of $\Delta=\la z.zz$. A bound head
+gets $r+k-d\le2k$ arguments after replacement by that constant function.
+The last block therefore produces $\Delta\Delta$ with possible further
+arguments, rigid. A free head or a body rigid after substitution stays
+rigid. All arguments are closed, normal and eta-free.
+
+\textbf{Collision.} Write $L$ for slot $b$ applied to that list.
+Compile $H b,H(b^+)$ from (1) as in Appendix L using first slot $a$
+for $i$, then apply $a$ to each result, giving $C,D'$. The guarded
+applications prevent internal eta redexes and the final arguments are
+applications. Under the common prefix compare
+\[
+ L\,a\,C=L\,I\,C,\qquad L\,a\,C=L\,I\,D'.
+\]
+For $a\beq I$ and closed $b$ both pass by (1). For $a\bn I$ and rigid
+$L$ both fail. An absorbing $b$ makes both true. At fresh $b$, cancellation
+forces $a\beq I$, then (1) separates the equations. This proves necessity.
+\note{Lean \quad \lean{Singleton}{minimal}{78}, \lean{ProbeLimits}{infiniteIff}{271},
+\lean{ProbeLimits}{collision}{428}, \lean{ProbeLimits}{necessary}{461}, \lean{Singleton}{forced}{46}.}
 \end{document}
