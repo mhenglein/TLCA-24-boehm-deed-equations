@@ -1,5 +1,9 @@
 # Independent reviews
 
+[Typeset manuscripts](typesetting.md) records the editorial review of
+all three articles and points to their reproducibility checks. Page
+numbers in earlier reviews refer to the editions reviewed there.
+
 [Which probes suffice?](character.md) records the paper-only and formal
 readings of C037–C041, the changes to the main proof and the limits of
 these internal checks. See the [external review guide](../docs/external-review.md).

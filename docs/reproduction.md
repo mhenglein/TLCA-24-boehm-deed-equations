@@ -48,7 +48,10 @@ For a paper edit, run `python3 scripts/check_paper.py --pinned --build`
 to regenerate all three PDFs and the ZIP after checking them. Render
 each PDF with Poppler and inspect every page before integrating. For example,
 `pdftoppm -scale-to 1200 -png output/pdf/tlca24.pdf "$out/page"` renders
-the main article. These checks used Tectonic 0.17.0 and Poppler 26.06.0.
+the main article. This edition used Tectonic 0.17.0 with Poppler
+26.11.0 for `pdftoppm` and `pdfinfo`, and 26.06.0 for `pdftotext` and
+`pdffonts`. The [edition receipt](../results/typesetting.json) lists the
+exact source revision, file digests and checks.
 
 The [unified paper](../output/pdf/tlca24.pdf) supersedes two historical
 companions. Their updated typography keeps the earlier results, dependencies

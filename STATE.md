@@ -28,6 +28,12 @@ investigations are separate from this result.
 
 ## Working paper for human review
 
+The [current article](output/pdf/tlca24.pdf) and two earlier papers
+share a [standalone LaTeX package](output/latex/tlca24-source.zip).
+See the [edition review](reviews/typesetting.md) and
+[rebuild checks](results/README.md#typeset-manuscripts). The typesetting
+update preserves the three proof revisions and the original question.
+
 [A012](research/approaches/A012.md) records the integration and branch audit.
 The [LaTeX](paper/tlca24.tex) and [reading copy](output/pdf/tlca24.pdf)
 match. [Independent readings](reviews/publication.md) and

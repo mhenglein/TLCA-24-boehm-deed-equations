@@ -1,13 +1,41 @@
 # Verification evidence
 
+## Typeset manuscripts
+
+[Edition hashes and checks](typesetting.json) · [Internal reading](../reviews/typesetting.md) · [Build instructions](../docs/reproduction.md#rebuild-the-paper) · [Public commit and hosted checks](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/63)
+
+The [source package](../output/latex/tlca24-source.zip) includes the current
+paper and both historical companions. Each article cites its own Lean
+revision. The receipts below describe earlier editions. Their page counts
+and PDF hashes apply to the linked commits.
+
+A fresh clone of [140cb93](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/140cb937ee61981cc81872acf0dc697a07841fc8)
+passed all 43 tooling tests and the full paper check. The ZIP built
+without typesetting warnings. Text, URL sets and rendered pages matched
+the committed PDFs. Each original link target remains available in the
+corresponding article. All fonts are embedded. The editor inspected
+every page and rechecked the changed pages after corrections.
+
+| Manuscript | Pages | Distinct Lean targets | Other targets |
+| --- | ---: | ---: | ---: |
+| [Sharp recovery and loss](../output/pdf/tlca24.pdf) | 33 | 165 | 11 |
+| [Closed tests](../output/pdf/deeds.pdf) | 5 | 23 | 7 |
+| [Whole solution sets](../output/pdf/whole-relation.pdf) | 7 | 32 | 3 |
+
+The formal sources, audit files, proof checker and approved problem are
+unchanged from [5f3685c](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/5f3685caf0eafdeeb69acc7a7ad3b2d7fcbc46e7).
+This check verified the cited declarations at the three proof revisions.
+It did not run a new Lean build or any experiments. See the recorded
+kernel replays below.
+
 ## A013 · Exact probe criteria
 
 [Clean checkout receipt](character.json) · [Standalone and paper receipt](character-portable.json) · [Internal readings](../reviews/character.md) · [Public revision and hosted checks](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/52)
 
 The [proof pin](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/01489fcff28e0498504b249b218a08f0d5cc3cc8) passed 41 tooling
 tests and the modular check in a clean source checkout with the installed
-Lean 4.33.1 toolchain and Python 3.12.5. The final proof, scripts and tests
-match that receipt. The empty experiment suite reports NOT_RUN. Read the
+Lean 4.33.1 toolchain and Python 3.12.5. The proof and its verification scripts
+match that receipt. The later typesetting work updated the paper checks. The empty experiment suite reports NOT_RUN. Read the
 separate formal, infrastructure and gate results, all PASS.
 
 | Check | Outcome |

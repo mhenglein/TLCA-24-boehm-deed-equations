@@ -1,0 +1,63 @@
+{
+  "edition": "140cb937ee61981cc81872acf0dc697a07841fc8",
+  "compared_to": "5f3685caf0eafdeeb69acc7a7ad3b2d7fcbc46e7",
+  "versions": {
+    "python": "3.12.5",
+    "tectonic": "Tectonic 0.17.0",
+    "pdftoppm": "26.11.0",
+    "pdfinfo": "26.11.0",
+    "pdftotext": "26.06.0",
+    "pdffonts": "26.06.0"
+  },
+  "source_zip": "output/latex/tlca24-source.zip",
+  "zip_sha256": "1011c57ecc66208b8d870ea11d9959528aef507235d06d5e2a6496c4b10e91ad",
+  "command": "python3 scripts/check_paper.py --pinned --rebuild",
+  "papers": {
+    "tlca24.tex": {
+      "tex_sha256": "f65eb19a1adda5244fc5b99cb8bedac7c4eca73afb75e6f2c5fcbc97320d0a7c",
+      "pdf_sha256": "b623d57384980a9483cd369b44f2b0e6de2f314cc95a45b1d3153ca9035dd7b0",
+      "render_sha256_900px_ppm": "c6506dc3037ac36a25b996d673f2bb6a62e087cf370a6e2d48fbe753a35a3c36",
+      "pages": 33,
+      "proof_revision": "01489fcff28e0498504b249b218a08f0d5cc3cc8",
+      "distinct_lean_targets": 165,
+      "distinct_external_targets_including_lean": 176,
+      "lost_targets": 0,
+      "embedded_fonts": 22
+    },
+    "deeds.tex": {
+      "tex_sha256": "bab3e5aec6ca3622cc36d2bc524aa8a3b66d0cc2141a3b1591c2f8b90344bde3",
+      "pdf_sha256": "91d14526a2d89764f1b58ba581d1b92e1cb61f9f1f771a69f718db24ad35514e",
+      "render_sha256_900px_ppm": "580585f0a77ddffc7a7f63501c885901c234b141ab315be87b42ad617cf96340",
+      "pages": 5,
+      "proof_revision": "cde8b2776b641c4f3be86b4c99d736b962d37470",
+      "distinct_lean_targets": 23,
+      "distinct_external_targets_including_lean": 30,
+      "lost_targets": 0,
+      "embedded_fonts": 13
+    },
+    "whole-relation.tex": {
+      "tex_sha256": "b00543655291938e9542d6eb925b39044da967bc297ac3d7f2fc60ba15e8422c",
+      "pdf_sha256": "6e837f86713f7fadae9450562ae2269204788c8f7504a18d3178dec84b9317c9",
+      "render_sha256_900px_ppm": "c8ea669fd562eb304f3f9c33e474c6fe141d42443b0097c0edaa1414980ab3c3",
+      "pages": 7,
+      "proof_revision": "a54a69e6c98a06e9f63e63c650e50d146048124f",
+      "distinct_lean_targets": 32,
+      "distinct_external_targets_including_lean": 35,
+      "lost_targets": 0,
+      "embedded_fonts": 18
+    }
+  },
+  "checks": {
+    "clean_clone": "PASS",
+    "source_package": "PASS",
+    "proof_pins": "PASS",
+    "tex_logs": "PASS",
+    "text_and_url_sets": "PASS",
+    "rendered_pages": "PASS",
+    "visual_review_pages": 45,
+    "infrastructure": "PASS",
+    "tests_passed": 43,
+    "formal": "NOT_RUN",
+    "experiments": "NOT_RUN"
+  }
+}
