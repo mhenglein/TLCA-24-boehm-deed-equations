@@ -11,7 +11,9 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 [Issue 70](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/70) · [A018](research/approaches/A018.md) ·
 TLCA-24-information. The [ordered plan](research/PLAN.md#four-milestones-after-q006)
-begins with the exact information boundary.
+begins with the [exact information boundary](research/claims/C049.md).
+[Issue 71](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/71) · [A019](research/approaches/A019.md) ·
+TLCA-24-candidates now covers recovery at one candidate.
 
 ## Deed probes at the identity
 

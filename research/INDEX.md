@@ -78,6 +78,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-information
   - Next: Review the checked milestones together before integration
 
+- [A019: Recovery at one closed candidate](../research/approaches/A019.md) (active)
+  - Owner: TLCA-24-candidates
+  - Next: Review the checked milestones together before integration
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -274,6 +278,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C049: The exact zero or one free occurrence boundary](../research/claims/C049.md) (supported)
   - Owner: TLCA-24-information
+  - Next: Finish independent review and combined clean verification
+
+- [C050: A marker-independent criterion for recovery at one candidate](../research/claims/C050.md) (supported)
+  - Owner: TLCA-24-candidates
+  - Next: Finish independent review and combined clean verification
+
+- [C051: One pair hides every member of a prescribed finite family with head normal forms](../research/claims/C051.md) (supported)
+  - Owner: TLCA-24-candidates
+  - Next: Finish independent review and combined clean verification
+
+- [C052: Divergent candidates separate at every positive finite order and at infinity](../research/claims/C052.md) (supported)
+  - Owner: TLCA-24-candidates
   - Next: Finish independent review and combined clean verification
 
 ## Experiments

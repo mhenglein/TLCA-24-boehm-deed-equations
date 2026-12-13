@@ -1670,6 +1670,78 @@
         "formal/FrontierResearch/Information.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "A019",
+      "title": "Recovery at one closed candidate",
+      "status": "active",
+      "path": "research/approaches/A019.md",
+      "owner": "TLCA-24-candidates",
+      "next_step": "Review the checked milestones together before integration",
+      "depends_on": [
+        "C005",
+        "C006",
+        "C040",
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Candidates.lean",
+        "formal/FrontierResearch/Divergence.lean",
+        "formal/FrontierResearch/Residuals.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C050",
+      "title": "A marker-independent criterion for recovery at one candidate",
+      "status": "supported",
+      "path": "research/claims/C050.md",
+      "owner": "TLCA-24-candidates",
+      "next_step": "Finish independent review and combined clean verification",
+      "depends_on": [
+        "A019",
+        "C040",
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Candidates.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C051",
+      "title": "One pair hides every member of a prescribed finite family with head normal forms",
+      "status": "supported",
+      "path": "research/claims/C051.md",
+      "owner": "TLCA-24-candidates",
+      "next_step": "Finish independent review and combined clean verification",
+      "depends_on": [
+        "A019",
+        "C005",
+        "C046"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Candidates.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C052",
+      "title": "Divergent candidates separate at every positive finite order and at infinity",
+      "status": "supported",
+      "path": "research/claims/C052.md",
+      "owner": "TLCA-24-candidates",
+      "next_step": "Finish independent review and combined clean verification",
+      "depends_on": [
+        "A019",
+        "C006",
+        "C050"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Residuals.lean",
+        "formal/FrontierResearch/Divergence.lean"
+      ],
+      "reviews": []
     }
   ]
 }
