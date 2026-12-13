@@ -3,6 +3,16 @@
 This plan records priorities, not assignments. Current ownership belongs in
 `STATE.md` and `research/registry.json`.
 
+## Four milestones after Q006
+
+Work in order. Start with [A018](approaches/A018.md) on the exact
+boundary for deeds and open tests with one free occurrence. Then
+classify recovery at individual candidates, determine whether probe
+sufficiency is decidable and consolidate the Lean statements and
+publication. Check each milestone before pushing. Keep ordinary
+arguments, verified claims and remaining cases distinct. The final
+publication includes the editable LaTeX, matching PDFs and source ZIP.
+
 ## Publication requirement
 
 For this and every subsequent paper revision, keep the editable

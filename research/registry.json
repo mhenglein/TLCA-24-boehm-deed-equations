@@ -1618,6 +1618,58 @@
       "reviews": [
         "reviews/deed-probes.md"
       ]
+    },
+    {
+      "id": "A018",
+      "title": "Classify observations by free occurrences",
+      "status": "active",
+      "path": "research/approaches/A018.md",
+      "owner": "TLCA-24-information",
+      "next_step": "Review the checked milestones together before integration",
+      "depends_on": [
+        "C008",
+        "C018",
+        "C046"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Information.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C048",
+      "title": "η-free deeds retain all closed observations at fixed markers",
+      "status": "supported",
+      "path": "research/claims/C048.md",
+      "owner": "TLCA-24-information",
+      "next_step": "Finish independent review and combined clean verification",
+      "depends_on": [
+        "A018",
+        "C046"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Information.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C049",
+      "title": "The exact zero or one free occurrence boundary",
+      "status": "supported",
+      "path": "research/claims/C049.md",
+      "owner": "TLCA-24-information",
+      "next_step": "Finish independent review and combined clean verification",
+      "depends_on": [
+        "A018",
+        "C008",
+        "C018",
+        "C033",
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Information.lean"
+      ],
+      "reviews": []
     }
   ]
 }

@@ -74,6 +74,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [A018: Classify observations by free occurrences](../research/approaches/A018.md) (active)
+  - Owner: TLCA-24-information
+  - Next: Review the checked milestones together before integration
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -263,6 +267,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C047: Two η-free deeds suffice together at I while neither suffices alone](../research/claims/C047.md) (established)
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
+
+- [C048: η-free deeds retain all closed observations at fixed markers](../research/claims/C048.md) (supported)
+  - Owner: TLCA-24-information
+  - Next: Finish independent review and combined clean verification
+
+- [C049: The exact zero or one free occurrence boundary](../research/claims/C049.md) (supported)
+  - Owner: TLCA-24-information
+  - Next: Finish independent review and combined clean verification
 
 ## Experiments
 

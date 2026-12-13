@@ -7,6 +7,12 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
+## Work after Q006
+
+[Issue 70](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/70) · [A018](research/approaches/A018.md) ·
+TLCA-24-information. The [ordered plan](research/PLAN.md#four-milestones-after-q006)
+begins with the exact information boundary.
+
 ## Deed probes at the identity
 
 [Q006](research/questions/Q006.md) has a negative answer. At every common
