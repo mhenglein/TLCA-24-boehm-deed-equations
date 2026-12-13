@@ -13,3 +13,5 @@ import FrontierResearch.ProbeLimits
 import FrontierResearch.Gate
 import FrontierResearch.Conservation
 import FrontierResearch.Transfer
+import FrontierResearch.Enumerate
+import FrontierResearch.Programs

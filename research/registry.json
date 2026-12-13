@@ -892,6 +892,38 @@
       "reviews": []
     },
     {
+      "id": "C027",
+      "title": "Narrow case reduction on closed Scott codes",
+      "status": "supported",
+      "path": "research/claims/C027.md",
+      "owner": "TLCA-24-programs",
+      "next_step": "Check narrow code extraction and the dispatcher",
+      "depends_on": [
+        "C025"
+      ],
+      "evidence": [
+        "notes/2026-12-13-realizers.md",
+        "formal/FrontierResearch/Recursors.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C028",
+      "title": "Structural enumeration reaches every raw term",
+      "status": "supported",
+      "path": "research/claims/C028.md",
+      "owner": "TLCA-24-enumerate",
+      "next_step": "Realize the decoding functions using C030",
+      "depends_on": [
+        "Q004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Enumerate.lean",
+        "notes/2026-12-13-enumerate.md"
+      ],
+      "reviews": []
+    },
+    {
       "id": "C029",
       "title": "Whole histories support a uniform closed assignment",
       "status": "supported",
@@ -907,6 +939,25 @@
         "formal/FrontierResearch/Interpret.lean",
         "formal/FrontierResearch/Samples.lean",
         "formal/FrontierResearch/Transfer.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C030",
+      "title": "Structural programs computing by narrow paths",
+      "status": "supported",
+      "path": "research/claims/C030.md",
+      "owner": "TLCA-24-programs",
+      "next_step": "Check narrow code extraction and the dispatcher",
+      "depends_on": [
+        "C027",
+        "C028"
+      ],
+      "evidence": [
+        "notes/2026-12-13-programs.md",
+        "formal/FrontierResearch/Computable.lean",
+        "formal/FrontierResearch/Folds.lean",
+        "formal/FrontierResearch/Programs.lean"
       ],
       "reviews": []
     }

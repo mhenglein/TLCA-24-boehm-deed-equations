@@ -156,9 +156,21 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-commands
   - Next: Realize Rules and Samples for all clean bodies
 
+- [C027: Narrow case reduction on closed Scott codes](../research/claims/C027.md) (supported)
+  - Owner: TLCA-24-programs
+  - Next: Check narrow code extraction and the dispatcher
+
+- [C028: Structural enumeration reaches every raw term](../research/claims/C028.md) (supported)
+  - Owner: TLCA-24-enumerate
+  - Next: Realize the decoding functions using C030
+
 - [C029: Whole histories support a uniform closed assignment](../research/claims/C029.md) (supported)
   - Owner: TLCA-24-samples
   - Next: Generate both streams by narrow-path programs
+
+- [C030: Structural programs computing by narrow paths](../research/claims/C030.md) (supported)
+  - Owner: TLCA-24-programs
+  - Next: Check narrow code extraction and the dispatcher
 
 ## Experiments
 

@@ -19,9 +19,10 @@ checkout holds [C025](research/claims/C025.md) on commuting reductions
 through an administrative calculation. [C026](research/claims/C026.md)
 proves a conditional invariant for all finite reducts.
 [C029](research/claims/C029.md) checks whole histories and reduces a
-uniform probe to building the dispatcher for one listing. Issues [40](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/40)
-and [41](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/41)
-cover free program evaluation and syntax enumeration in separate worktrees.
+uniform probe to building the dispatcher for one listing. [C027](research/claims/C027.md) supplies Scott
+codes. [C028](research/claims/C028.md) covers all syntax trees.
+[C030](research/claims/C030.md) realizes this enumeration on narrow
+paths. Filtering, paired code generation, extraction and dispatch remain.
 
 ## Effective comparison
 
