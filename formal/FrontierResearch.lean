@@ -15,3 +15,4 @@ import FrontierResearch.Conservation
 import FrontierResearch.Transfer
 import FrontierResearch.Enumerate
 import FrontierResearch.Programs
+import FrontierResearch.Stream

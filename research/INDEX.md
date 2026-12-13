@@ -172,6 +172,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-programs
   - Next: Check narrow code extraction and the dispatcher
 
+- [C031: Exact code generation for every paired sample](../research/claims/C031.md) (supported)
+  - Owner: TLCA-24-stream
+  - Next: Implement the interpreter and dispatcher
+
 ## Experiments
 
 No records yet.

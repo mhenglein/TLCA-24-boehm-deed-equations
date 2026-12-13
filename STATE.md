@@ -22,7 +22,8 @@ proves a conditional invariant for all finite reducts.
 uniform probe to building the dispatcher for one listing. [C027](research/claims/C027.md) supplies Scott
 codes. [C028](research/claims/C028.md) covers all syntax trees.
 [C030](research/claims/C030.md) realizes this enumeration on narrow
-paths. Filtering, paired code generation, extraction and dispatch remain.
+paths. [C031](research/claims/C031.md) filters the enumeration and generates
+the two exact sample codes. Extraction and dispatch remain.
 
 ## Effective comparison
 

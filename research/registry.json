@@ -960,6 +960,25 @@
         "formal/FrontierResearch/Programs.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C031",
+      "title": "Exact code generation for every paired sample",
+      "status": "supported",
+      "path": "research/claims/C031.md",
+      "owner": "TLCA-24-stream",
+      "next_step": "Implement the interpreter and dispatcher",
+      "depends_on": [
+        "C029",
+        "C030"
+      ],
+      "evidence": [
+        "notes/2026-12-13-stream.md",
+        "formal/FrontierResearch/Filter.lean",
+        "formal/FrontierResearch/Emit.lean",
+        "formal/FrontierResearch/Stream.lean"
+      ],
+      "reviews": []
     }
   ]
 }
