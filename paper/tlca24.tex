@@ -668,64 +668,111 @@ precisely let $\pi_i$ select $i$ among all labels, including $u,v$, and put
  L_0(s)=\la c.c\,s,\qquad L_{j+1}(s)=\la x.L_j(\sh{s,x}),
  \qquad D_i=L_{k+1}(\pi_i),\quad \sh{s,x}=\la p.p\,s\,x.
 \]
-Binders are fresh. Call these terms passive. A term can \emph{present}
-syntax as follows, allowing beta conversion of the presenting terms.
+Binders are fresh. Call the $D_i$ passive. We distinguish syntax, with
+labels as free variables, from the terms used to \emph{present} it.
+Define the relation by these rules, allowing beta conversion of the
+presenting terms.
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
 \item $X$ presents label $i$ if $X D_j\beq D_i D_j$ for $j=u,v$.
-\item $X Y$ presents an application if the parts present its parts. When
-the operator is a label $i$, require $X Y\beq D_i Y$ as well.
+\item $X Y$ presents $P Q$ if $X$ presents $P$ and $Y$ presents $Q$.
+When $P$ is a label $i$, require $X Y\beq D_i Y$ as well.
 \item $X$ presents $\la z.P$ if $X D_j$ presents $P[z:=j]$ for both names.
 \end{itemize}
-\textbf{Claim.} On beta normal, eta-free syntax of bounded depth with
-free names in this alphabet, a closed classifier can return any prescribed
-closed output for each syntax, on \emph{all} its presentations. Take
-$k$ sufficiently large as below. We use only the equations above. A
-presentation of a neutral term can itself reduce to a lambda.
+\textbf{Two openings recover syntax.} For $j=u,v$ let $O_j$ replace a
+leading $\la z.P$ by $P[z:=j]$ and append $j$ as an extra argument in
+the neutral case. If $X$ presents $P$, then $X D_j$ presents $O_j(P)$.
+For a bare label this uses its defining law. Each $D_j$ presents $j$.
 
-\textbf{Opening.} Applying to $D_j$ opens a lambda or appends $j$ to
-a neutral term. This preserves presentations by definition. The two
-resulting syntaxes determine the original. For two lambdas the two
-renamings are jointly injective, including under binders. The removed
-index gets the pair $(u,v)$, every old free name $i$ gets $(i,i)$, and
-inner binders stay fixed. For two neutral terms strip the last argument.
-In the mixed case joint injectivity would force the lambda to be exactly
-$\la z.P z$ for the other term $P$, with $z$ fresh. This is excluded.
-Renaming free names preserves eta-freeness because inner bound occurrences
-are unchanged.
+The pair $(O_u(P),O_v(P))$ determines the eta-free normal syntax $P$.
+For two lambdas the renamings are jointly injective, including under
+binders. The removed index gets the pair $(u,v)$, every old free name
+$i$ gets $(i,i)$, and inner binders stay fixed. For two neutral terms
+strip the last argument. A neutral $Q$ gives the same pair as
+$\la z.Q z$ with fresh $z$. By the two-lambda case this is the only
+possible lambda collision. Eta-freeness excludes it. Each opening preserves
+eta-freeness, since renaming free names preserves all bound occurrences.
 
-\textbf{Reading a neutral term.} Let the head have $p\le k$ arguments.
-Append $D_u$. For $p=0$ the label law makes the head passive. For $p>0$
-the first application already did so. Thus the result is $L_{k-p}(s)$
-with the head tag, $p$ presented children and $D_u$ on the stack.
-No continuation has run. Give $k+1$ controls indexed $k,k-1,\ldots,0$.
-The first $k-p$ are stored. Control $p$ receives the stack. It takes
-$k-p+1$ first projections to discard padding and $D_u$, processes the
-remaining stack, and ignores the last $p$ controls by constant functions.
+\textbf{Reading a neutral term.} Suppose $X$ presents $i\,P_1\cdots P_p$
+with $p\le k$. Write $Y_r$ for the presenting arguments, $s_0=\pi_i$ and
+$s_r=\sh{s_{r-1},Y_r}$. Append $D_u$. For $p=0$ the label law makes the
+head passive. For $p>0$ the first application already did so. Hence
+\[
+ X D_u\beq L_{k-p}(\sh{s_p,D_u}).
+\]
+Even if $p=k$ the continuation still awaits its argument. Let $A(s)=sK$
+take a first projection and $A^d$ denote $d$ iterations. For arbitrary
+closed handlers $f_0,\ldots,f_k$ set
+\[
+ C_r=\la s\,z_1\ldots z_r.f_r(A^{k-r+1}(s)),\qquad
+ X D_u C_k\cdots C_0\beq f_p\,s_p. \tag{2}
+\]
+Indeed the first $k-p$ controls go onto the stack. Control $p$ receives
+the stack and ignores the remaining $p$ controls. Its first projections
+discard the $k-p$ padding cells and $D_u$. For example, at $k=2,p=1$,
+$C_2$ is stored, $C_1$ drops that cell and $D_u$, and $C_0$ is ignored.
+Nothing here tests whether $X$ reduces to a lambda.
 
-To classify pairs of observations, let the first classifier return, for
-each first syntax, the classifier for the corresponding row of outputs on
-the second. Apply that result to the second observation. This works on
-the stack by its two projections, starting with the head tag, and on
-pairs of openings by the inverse above. Unused pairs can return $I$.
+\note{Lean \quad \lean{Observer}{inspect}{98}, \lean{Opening}{recoverProbes}{123}.}
 
-\textbf{Induction.} Depth counts applications and lambdas on a longest
-path. Rank is the maximum, over all paths, of the number of lambdas plus
-descents into arguments. At rank zero read a bare label. For positive rank bound $h$ and depth bound $b$,
-open $b$ times. This gives neutral terms of depth at most $2b$ and rank
-at most $h$. Each child has rank at most $h-1$. Recurse, then combine
-the outputs as above. Thus $k\ge b\,2^h$ suffices, since the depth bound
-at most doubles at each decrease of the rank bound.
+\newpage
+\sect{Appendix G (continued). Uniqueness and classification}
 
-\textbf{Uniqueness follows.} If beta equal terms presented different
-syntaxes within the bounds, prescribe $K$ on one and $J$ on the other.
-Congruence would give $K\beq J$, impossible. Closed markers present
-themselves by induction under openings, since all opened variables act
-passively. Prescribing their projections gives the decoder.
+Fix depth bound $b$ and rank bound $h$ for beta normal, eta-free syntax
+over the label alphabet. Bounds concern the syntax, with no size or
+normalization promise on presentations. Depth counts applications and lambdas on a
+longest path. Rank is the maximum, over all paths, of the number of
+lambdas plus descents into arguments. Take $k\ge b\,2^h$.
 
-\note{Lean \quad \lean{Observer}{inspect}{98}, \lean{Inspect}{combine}{24},
-\lean{Inspect}{neutralSort}{171}, \lean{Opening}{recoverProbes}{123},
-\lean{Discriminate}{discriminate}{85},\\
-\lean{Discriminate}{presentationUnique}{98}, \lean{Decoder}{decoder}{144}.}
+\textbf{Claim.} Beta equal presentations within these bounds present
+the same syntax. Moreover, given any closed output $f(P)$ for each
+allowed syntax $P$, there is a closed term $C$ with $C X\beq f(P)$
+whenever $X$ presents $P$.
+
+\textbf{Bounds for both proofs.} Induct on $h$. At $h=0$ there are
+only bare labels. For $h>0$, make the two openings at each level for
+$b$ levels. Each path now ends at a neutral term, since at most $b$
+leading lambdas were present. Renaming preserves rank. Appending a
+name raises rank to at most the larger of its old value and one.
+The depth is at most $2b$, since each opening adds at most one.
+At a leaf the head thus has $p\le 2b\le k$ arguments. Each has rank
+at most $h-1$ and depth at most $2b$. The same capacity works since
+$(2b)2^{h-1}=b\,2^h$.
+
+\textbf{Direct proof of uniqueness.} Suppose $X\beq X'$ present $P,P'$.
+Along matching paths the presentations stay beta equal by congruence.
+At each leaf use (2) with $f_r$ constant at the $r$th of $k+1$
+distinct projections, numbered from zero. Uniqueness of normal forms
+forces the same $p$ on both sides. Next use $f_r=I$ for all $r$.
+The resulting stacks are beta equal. Repeated first projections recover
+the same tag. Second projections after the appropriate first projections
+give beta equal presentations of each corresponding child. By induction
+the children have identical syntax. At rank zero the same test with
+$p=0$ recovers just the tag. Hence the leaf syntaxes agree. Invert
+each pair of openings back to the root. This proves uniqueness without
+any classifier.
+
+\textbf{Construction of the classifier.} The bounded syntax set is finite
+up to alpha. A tag selects any desired closed output from a fixed list.
+For two classifiable observations $Y,Z$ of syntaxes $U,V$, choose for
+each $U$ a classifier $B_U$ sending $Z$ to the prescribed output for
+$(U,V)$. Choose $A$ sending $Y$ to $B_U$. Then $(A Y)Z$ gives that
+output. Fill unused pairs by $I$.
+
+At a leaf, construct $f_p$ in (2) by this pairing rule on $s_p$.
+Start with the tag. Each pair gives its preceding stack and a child by
+$K,J$. The child classifier exists by induction. Thus (2) realizes any
+output on neutral leaves, including the base case. Now combine the
+two observations $X D_u,X D_v$ at each fork by the same rule, using
+the inverse of the syntax pair to prescribe the output. Abstract $X$.
+The resulting classifier uses only closed constants and works on every
+presentation. Closed markers present themselves by induction under
+openings, since all opened variables act passively. Prescribing their
+projections supplies the decoder.
+
+\note{Lean \quad \lean{Inspect}{combine}{24}, \lean{Inspect}{neutralSort}{171},
+\lean{Discriminate}{discriminate}{85}, \lean{Decoder}{decoder}{144}.\\
+\lean{Discriminate}{presentationUnique}{98} also follows by prescribing
+$K,J$ to distinct syntaxes.}
 
 \newpage
 \small
@@ -797,9 +844,10 @@ Thus $S_i(t[S])\beq S_j$ for every recorded key. Keep the labels fixed.
 Let $\tau$ replace each free parameter by its state. Read the translation
 with states in place of representatives. Each replacement still preserves
 beta equality by the table equations and congruence. Hence
-$P_i[\tau]\beq S_j$ whenever $j$ labels $P_i[\sigma]$. A classifier
-sending bare labels to distinct projections separates these states.
-This proves both directions of the lemma.
+$P_i[\tau]\beq S_j$ whenever $j$ labels $P_i[\sigma]$. Distinct states
+are beta unequal. Indeed (2) with $p=0$ and all handlers $I$ reads
+the tag of $j$ among the $n+2$ labels from $S_j$. This proves both
+directions of the lemma.
 
 \note{Lean \quad \lean{Labels}{names}{51}, \lean{Collapse}{translate}{155},
 \lean{Collapse}{collapse}{177}, \lean{Decoder}{display}{59}, \lean{Machine}{jump}{56},
