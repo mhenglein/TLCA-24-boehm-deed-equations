@@ -38,6 +38,20 @@
       ]
     },
     {
+      "id": "A003",
+      "title": "Compare the complete binary relation",
+      "status": "active",
+      "path": "research/approaches/A003.md",
+      "owner": "Codex TLCA-24-rows",
+      "next_step": "Prove a lift or separate two equations",
+      "depends_on": [
+        "C001",
+        "Q001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
       "id": "C001",
       "title": "Generic test at common arity",
       "status": "established",
@@ -125,8 +139,8 @@
       "title": "Closed tests without a bound",
       "status": "open",
       "path": "research/questions/Q001.md",
-      "owner": "Unassigned",
-      "next_step": "Compare the whole binary relation at common arity two",
+      "owner": "Codex TLCA-24-rows",
+      "next_step": "Test the whole relation at arity two",
       "depends_on": [
         "C001"
       ],
@@ -139,6 +153,59 @@
       "reviews": [
         "reviews/README.md"
       ]
+    },
+    {
+      "id": "C005",
+      "title": "Equal closed solution sets can conceal different originals",
+      "status": "conjectured",
+      "owner": "Codex TLCA-24-rows",
+      "path": "research/claims/C005.md",
+      "next_step": "Prove both implications on all closed tuples",
+      "depends_on": [
+        "C006",
+        "C001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C006",
+      "title": "Detect eta expansion of a free variable",
+      "status": "conjectured",
+      "owner": "Codex TLCA-24-rows",
+      "path": "research/claims/C006.md",
+      "next_step": "Check the payload under reductions",
+      "depends_on": [
+        "C007"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C007",
+      "title": "Enumerate closed terms",
+      "status": "conjectured",
+      "owner": "Codex TLCA-24-rows",
+      "path": "research/claims/C007.md",
+      "next_step": "Show the queue reaches every basis term",
+      "depends_on": [
+        "A003"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "A004",
+      "title": "Review the complete relation result",
+      "status": "active",
+      "owner": "Codex TLCA-24-rows",
+      "path": "research/approaches/A004.md",
+      "next_step": "Check proof scope and replay",
+      "depends_on": [
+        "C005"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

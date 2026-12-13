@@ -18,3 +18,7 @@ A generic table can be open. The closed criterion uses proof length information.
 ## Integration
 
 Codex TLCA-24-generic, base c8c518f, branch codex/TLCA-24-generic. The Lean code at cde8b27 passed [clean replay at 9a76852](results/verification.json). The [paper revision](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/ccbfe48c679667782b0d8a371a9a27e67ed4df6c) clarifies Plotkin's theorem. Final integration SHA and path releases are recorded in [issue 5](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/5). No ongoing write claims after integration.
+
+## Current investigation
+
+[A003](research/approaches/A003.md) and Q001, owner Codex TLCA-24-rows, base 3e4098c, branch codex/TLCA-24-rows. Test the whole relation starting at arity two.
