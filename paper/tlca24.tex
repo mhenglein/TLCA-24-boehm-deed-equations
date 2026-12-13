@@ -89,7 +89,7 @@ redex is $\la z.P z$ where $z$ is not free in $P$. See Appendices F--H.
 These are precise readings of
 \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
 using \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{Barendregt's Coda, p.~27}.
-Appendix I treats the Church numerals, unequal arities and direct decoding.
+The common-length results concern closed inputs. Appendix I treats unequal lengths, open wrappers and Church numerals.
 \note{Lean \quad \lean{Limits}{opposite}{42}, \lean{Limits}{noProjectionSolution}{48},
 \lean{Rows}{classification}{206},\\
 \lean{Universal}{equation}{195}, \lean{Universal}{packInj}{215},
@@ -865,7 +865,7 @@ directions of the lemma.
 \small
 \sect{Appendix I. What is given to the observer?}
 
-\textbf{The markers.} The sheet separately permits Church numerals.
+\textbf{The markers.} Use the first $m$ positive Church numerals, as allowed by the sheet.
 The usual numeral $1=\la fx.f x$ has an eta redex under its first binder.
 We keep it unchanged. For $m>0$, put
 \[
@@ -886,8 +886,7 @@ Choose fresh names and put
 Each slot receives its own variable, so $R_m(D(F))\beq
 \la x_1\ldots x_m.F x_1\cdots x_m\beq F$. The last equality uses the
 $m$ actual binders of $F$ by beta alone. Decode the two sides independently,
-even at different lengths. This works on open terms too. At $m=0$ the
-wrapper ignores its argument. On normal inputs every free variable survives
+even at different lengths. This works on open terms too. At $m=0$, $D(F)=\la s.F$ ignores its argument. On normal inputs every free variable survives
 the prefix contractions of Appendix A. The resulting normal form is a
 deed exactly for closed inputs, which excludes $m=0$.
 

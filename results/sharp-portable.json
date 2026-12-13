@@ -1,0 +1,25 @@
+{
+  "revision": "7d1a2294dc96d3a6f9cba53bedd99a8a16160ab2",
+  "proof_revision": "6dff66a24c051317dcaaa03da93ca78e4d0355d9",
+  "lean": "4.33.1",
+  "audited_declarations": 432,
+  "modules": 38,
+  "checks": [
+    {
+      "command": "python3 scripts/standalone.py --check",
+      "result": "PASS",
+      "standalone_sha256": "803628be7feaa067bb88334756fe699dda34090b4843bbab063c020dc5e55e32",
+      "lines": 5065,
+      "fresh_kernel_replay": true
+    },
+    {
+      "command": "python3 scripts/check_paper.py --pinned --rebuild",
+      "result": "PASS",
+      "pages": 14,
+      "lean_targets": 83,
+      "distinct_links": 91,
+      "pdf_sha256": "9117bded3e1522c9715fad3cf1df04473a7c4cb407bbd8786d61c6869dd33b50",
+      "paper_revision": "35bcb8a3b29213c1ab3a4e8427aad736034f929c"
+    }
+  ]
+}

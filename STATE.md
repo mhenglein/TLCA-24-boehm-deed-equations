@@ -9,8 +9,10 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Sharp boundary and decoding
 
-[A009](research/approaches/A009.md) is under review. The integrator has
-taken over the combined tree from both implementation workers.
+[A009](research/approaches/A009.md) passed [independent readings](reviews/sharp-boundary.md) and
+[clean replay](results/sharp-boundary.json). The first milestone releases
+all implementation paths. [Issue 30](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/30)
+asks whether inclusion can be decided from the four clean bodies.
 
 - [C017](research/claims/C017.md) weakens eta freedom to the bodies and
   counts a solitary redex in the whole universal loss example.

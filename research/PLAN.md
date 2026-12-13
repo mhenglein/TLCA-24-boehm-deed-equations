@@ -24,3 +24,4 @@ The result uses the entire closed solution set. It gives no algorithm for findin
 | 2026-12-13 | Put both programs in the candidate instead of a controller in the input. | [C013](claims/C013.md) | Separate fixed first-entry failure from Q002. |
 | 2026-12-13 | Preserve all comparisons of a finite list by a closed assignment. | [C014](claims/C014.md), [C015](claims/C015.md), [C016](claims/C016.md) | Recover inclusion for eta-free inputs at every positive arity. |
 | 2026-12-13 | Count internal eta redexes and vary the two arities. Distinguish decoding from recovery. | [A009](approaches/A009.md) | Check direct Church markers and both sides of the sharp boundary. |
+| 2026-12-13 | Establish the zero versus one threshold, classify both length orders and prove the decoding boundary. | [C017](claims/C017.md), [C018](claims/C018.md), [C019](claims/C019.md), [C020](claims/C020.md) | Test whether inclusion is decidable on the clean fragment. |
