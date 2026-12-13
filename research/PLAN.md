@@ -31,3 +31,4 @@ The result uses the entire closed solution set. It gives no algorithm for findin
 | 2026-12-13 | Count internal eta redexes and vary the two arities. Distinguish decoding from recovery. | [A009](approaches/A009.md) | Check direct Church markers and both sides of the sharp boundary. |
 | 2026-12-13 | Establish the zero versus one threshold, classify both length orders and prove the decoding boundary. | [C017](claims/C017.md), [C018](claims/C018.md), [C019](claims/C019.md), [C020](claims/C020.md) | Test whether inclusion is decidable on the clean fragment. |
 | 2026-12-13 | Label syntax before beta substitution, then merge equal keys and realize the remaining colours. | [A010](approaches/A010.md) | Verify both directions and termination of the executable test. |
+| 2026-12-13 | Prove an executable decision for closed inclusion and equality on clean bodies. | [C023](claims/C023.md) | Test finite probes chosen before seeing the inputs. |

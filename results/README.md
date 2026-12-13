@@ -1,5 +1,15 @@
 # Verification evidence
 
+## A010 · Deciding inclusion and equality
+
+[Clean checkout](decision.json) · [Additional checks](decision-portable.json) · [Issue 33](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/33)
+
+The proof at 5ddcb4b passed the audit and both kernel replays. The clean
+clone at 3aaf2d5 includes its 43 modules and 488 audited declarations.
+The [paper](../output/pdf/tlca24.pdf) at a3199a6 adds the requested
+realization lemma. The paper check compared all 100 distinct links and
+the text after rebuilding. See the [review](../reviews/decision.md).
+
 ## A009 · Sharp boundary, arities and decoding
 
 [Clean checkout](sharp-boundary.json) · [Additional checks](sharp-portable.json) · [Issue 29](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/29)

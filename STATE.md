@@ -15,7 +15,9 @@ and shared markers. [C021](research/claims/C021.md) records the syntax.
 [C022](research/claims/C022.md) merges forced equalities and realizes a
 separating model. [C023](research/claims/C023.md) proves that the Boolean
 answers decide inclusion and equality of the closed encoded solution sets.
-The integrator holds A010 through independent review and clean replay.
+The [readings](reviews/decision.md) and [checks](results/decision-portable.json)
+are complete. A010 releases its paths. The next question is uniform
+recovery from a finite list of candidate-dependent probes.
 
 ## Sharp boundary and decoding
 

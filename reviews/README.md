@@ -1,5 +1,8 @@
 # Independent reviews
 
+[Decision theorem](decision.md) covers the two readings, proof corrections
+and verification of C021–C023.
+
 [Sharp boundary, arities and exact decoding](sharp-boundary.md) records the separate mathematical and formal readings for A009.
 
 [Eta-free inputs, version 1.1.0](eta-free.md) covers C014-C016, the proof of Q002 and the two boundary examples.
