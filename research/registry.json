@@ -1988,6 +1988,85 @@
         "formal/FrontierResearch/Reuse/Controls.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "A024",
+      "title": "Semidecision in the syntax model",
+      "status": "active",
+      "path": "research/approaches/A024.md",
+      "owner": "TLCA-24-semidecision",
+      "next_step": "Check the combined proof and manuscript with independent readers",
+      "depends_on": [
+        "C033",
+        "C035",
+        "C046",
+        "C051",
+        "C052",
+        "C053",
+        "C054",
+        "C058"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C059",
+      "title": "Neither side of individual candidate recovery is semidecidable",
+      "status": "supported",
+      "path": "research/claims/C059.md",
+      "owner": "TLCA-24-semidecision",
+      "next_step": "Check the combined proof and manuscript with independent readers",
+      "depends_on": [
+        "A024",
+        "C050",
+        "C051",
+        "C052",
+        "C054"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Semidecision/Diagonal.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C060",
+      "title": "Semidecision of single-probe sufficiency at any closed candidate",
+      "status": "supported",
+      "path": "research/claims/C060.md",
+      "owner": "TLCA-24-semidecision",
+      "next_step": "Check the combined proof and manuscript with independent readers",
+      "depends_on": [
+        "A024",
+        "C033",
+        "C035",
+        "C046",
+        "C058",
+        "C059"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Semidecision/Mark.lean",
+        "formal/FrontierResearch/Semidecision/Compile.lean",
+        "formal/FrontierResearch/Semidecision/Probes.lean",
+        "formal/FrontierResearch/Semidecision/Answer.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C061",
+      "title": "Finite certificates and quantifier bounds for recognition",
+      "status": "supported",
+      "path": "research/claims/C061.md",
+      "owner": "TLCA-24-semidecision",
+      "next_step": "Check the combined proof and manuscript with independent readers",
+      "depends_on": [
+        "A024",
+        "C059",
+        "C060"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Semidecision/Verify.lean"
+      ],
+      "reviews": []
     }
   ]
 }

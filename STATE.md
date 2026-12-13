@@ -19,6 +19,14 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 - [C058](research/claims/C058.md) · When the same closed X works in both equations · TLCA-24-same-witness · [Issue 75](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/75).
 
+- [A024](research/approaches/A024.md) · Semidecision in the syntax model · TLCA-24-semidecision · [Issue 76](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/76).
+
+- [C059](research/claims/C059.md) · Neither side of individual candidate recovery is semidecidable · TLCA-24-semidecision · [Issue 76](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/76).
+
+- [C060](research/claims/C060.md) · Semidecision of single-probe sufficiency at any closed candidate · TLCA-24-semidecision · [Issue 76](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/76).
+
+- [C061](research/claims/C061.md) · Finite certificates and quantifier bounds for recognition · TLCA-24-semidecision · [Issue 76](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/76).
+
 ## Work after Q006
 
 1. [A018](research/approaches/A018.md) · [Issue 70](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/70).

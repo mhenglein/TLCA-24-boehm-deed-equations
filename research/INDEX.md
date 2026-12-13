@@ -98,6 +98,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-same-witness
   - Next: Check the combined proof and manuscript with independent readers
 
+- [A024: Semidecision in the syntax model](../research/approaches/A024.md) (active)
+  - Owner: TLCA-24-semidecision
+  - Next: Check the combined proof and manuscript with independent readers
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -330,6 +334,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C058: When the same closed X works in both equations](../research/claims/C058.md) (supported)
   - Owner: TLCA-24-same-witness
+  - Next: Check the combined proof and manuscript with independent readers
+
+- [C059: Neither side of individual candidate recovery is semidecidable](../research/claims/C059.md) (supported)
+  - Owner: TLCA-24-semidecision
+  - Next: Check the combined proof and manuscript with independent readers
+
+- [C060: Semidecision of single-probe sufficiency at any closed candidate](../research/claims/C060.md) (supported)
+  - Owner: TLCA-24-semidecision
+  - Next: Check the combined proof and manuscript with independent readers
+
+- [C061: Finite certificates and quantifier bounds for recognition](../research/claims/C061.md) (supported)
+  - Owner: TLCA-24-semidecision
   - Next: Check the combined proof and manuscript with independent readers
 
 ## Experiments

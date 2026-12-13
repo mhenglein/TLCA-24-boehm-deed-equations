@@ -8,7 +8,7 @@ This plan records priorities, not assignments. Current ownership belongs in
 1. [A022](approaches/A022.md) separates checking a candidate from
    finding whether any solution exists. Treat adaptive queries explicitly.
 2. [A023](approaches/A023.md) classifies reuse of one closed term in both equations, starting at two.
-3. Test both semidecision directions for the candidate and probe problems.
+3. [A024](approaches/A024.md) tests both semidecision directions for the candidate and probe problems.
 4. Consolidate the Lean interfaces, focus the LaTeX manuscript, rebuild
    the reading copies and source ZIP, and review and replay clean sources.
 
@@ -25,10 +25,7 @@ The four steps are complete within the scope of the
    [independent readings](../reviews/information-boundary.md) and the
    [proof and publication checks](../results/information-boundary.json).
 
-A further question is whether either side of the negative decision
-results can be recognized by a procedure that may run forever on
-other inputs. The present proofs rule out total decisions on the
-stated promises.
+A024 takes up the semidecision question left by these four steps.
 
 ## Publication requirement
 
