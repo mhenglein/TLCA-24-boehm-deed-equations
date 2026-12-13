@@ -1,0 +1,19 @@
+{
+    "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+    ],
+    "extracted_sha256": "8e1dbbd53dfbef8ceaaedc64d058fd2800a308ce60a2693d95195ecb6eac1bb4",
+    "imports": [
+        "FrontierResearch.Decision",
+        "FrontierResearch.Classification",
+        "FrontierResearch.Inverse",
+        "FrontierResearch.Slice"
+    ],
+    "lean": "4.33.1",
+    "source_theorems": 61,
+    "status": "PASS",
+    "summary": "Variant compiled, audited and replayed",
+    "threads": 2
+}
