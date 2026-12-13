@@ -1131,6 +1131,19 @@
       "reviews": [
         "reviews/probes.md"
       ]
+    },
+    {
+      "id": "A012",
+      "title": "Publication and independent review",
+      "status": "active",
+      "path": "research/approaches/A012.md",
+      "owner": "TLCA-24-polish",
+      "next_step": "Check the probe counterexample, simplify Lean and publish the reviewed paper",
+      "depends_on": [
+        "A011"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

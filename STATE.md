@@ -7,6 +7,10 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
+## Publication pass
+
+[A012](research/approaches/A012.md) is active. TLCA-24-polish owns the combined proof, evidence and paper. TLCA-24-controls owns the new converse test under [issue 51](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/51).
+
 ## Uniform finite probes
 
 [A011](research/approaches/A011.md) gives an exact change of argument.

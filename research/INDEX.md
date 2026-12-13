@@ -50,6 +50,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [A012: Publication and independent review](../research/approaches/A012.md) (active)
+  - Owner: TLCA-24-polish
+  - Next: Check the probe counterexample, simplify Lean and publish the reviewed paper
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
