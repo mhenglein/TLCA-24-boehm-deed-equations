@@ -1,0 +1,259 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{134D65}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={What all closed solutions can miss}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} TLCA 24 \quad The equational meaning of deeds}
+\fancyhead[R]{\small 13 December 2026}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/a54a69e6c98a06e9f63e63c650e50d146048124f/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\beq}{=_{\beta}}
+\newcommand{\bn}{\ne_{\beta}}
+\newcommand{\cl}{\mathcal{C}}
+\newcommand{\orig}{\mathcal{O}}
+\newcommand{\enc}{\mathcal{E}}
+\newcommand{\la}{\lambda}
+\newcommand{\et}[1]{#1^{+}}
+\newcommand{\sh}[1]{\langle #1\rangle}
+\newcommand{\note}[1]{\par\smallskip{\small\color{ink}#1}\par}
+\begin{document}
+{\LARGE\bfseries What all closed solutions can miss}\par
+Two equations can have exactly the same closed solutions after B\"ohm's
+encoding, even when only one of the original equations has a closed
+solution. Two arguments suffice. With one argument recovery always works.
+
+\sect{1. Which information do we keep?}
+Take finite untyped lambda terms up to renaming bound variables. Equality
+$\beq$ means beta conversion, including under lambdas. Let $\cl$ denote
+all closed terms, whether or not they normalize. Fix $m\ge1$ and distinct
+closed beta-eta normal markers $c_1,\ldots,c_m$. Use the same markers
+throughout. Each input $F$ is a closed beta normal form with \emph{exactly}
+$m$ initial lambdas. Put
+\[
+ D(F)=\la s.F(s\,c_1)\cdots(s\,c_m),\qquad
+ \begin{aligned}
+ \orig(F,G)&=\{X\in\cl\mid FX\beq GX\},\\
+ \enc(F,G)&=\{S\in\cl\mid D(F)S\beq D(G)S\}.
+ \end{aligned}
+\]
+Here $s$ is fresh. Contracting the prefix substitutes variable-headed
+terms for the parameters, so no new redex appears in the body. Its head
+becomes $s$. Thus the resulting code is a deed, a closed normal form with
+just one initial lambda. A closed normal form cannot have zero initial lambdas.
+
+\textbf{Theorem.} For every fixed $m$ and marker list as above, the implication
+\[
+ \enc(F,G)=\enc(F',G')\quad\Longrightarrow\quad
+ \orig(F,G)=\orig(F',G')
+\]
+holds for all four inputs if and only if $m=1$. For each $m\ge2$ there
+are three inputs $F,G,J$, independent of the markers, with
+\[
+ \enc(F,G)=\enc(F,J),\qquad
+ \orig(F,G)=\{X\in\cl\mid X\beq I\},\qquad \orig(F,J)=\varnothing ,
+\]
+where $I=\la x.x$. The common encoded set is nonempty and proper.
+
+\textbf{One argument.} For each closed $X$ take $S=\la z.X$. Then
+$S c_1\beq X$, so membership of $S$ in either encoded set tests
+membership of $X$ in the corresponding original set.
+
+\textbf{Two arguments.} A closed $S$ supplies two closed terms
+$A=S c_1$ and $B=S c_2$. For the projections $c_1=\la uv.u$ and
+$c_2=\la uv.v$, every closed pair occurs up to beta equality, via
+$\la z.z A B$. The original test $F A\beq G A$ leaves the second
+argument bound. Opening that binder exposes a fresh variable. We will
+arrange agreement for \emph{all} closed $A,B$ and disagreement at $I$
+with this free variable.
+
+This answers one reading of \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
+under the \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf\#page=27}{Coda's closed convention}.
+The data here consist solely of set membership. The terms defining the
+codes, open solutions and bounds on conversion proofs give different information.
+\note{Lean \quad \lean{Rows}{classification}{227}, \lean{Rows}{counterexample}{193},
+\lean{Rows}{oneSlot}{216}, \lean{Normal}{normalize}{105}, \lean{Beta}{beta\_iff}{131}.}
+
+\newpage
+\sect{2. How to control every first argument}
+Write $\et{M}=\la z.Mz$ for fresh $z$. We need a particular failure of
+the omega rule, which would infer an open equation from all its closed instances.
+
+\textbf{Lemma.} There is a closed term $H$ such that, for a free variable $y$,
+\[
+ H B\beq H(\et{B})\ \text{for every closed }B,\qquad
+ H y\bn H(\et{y}). \tag{1}
+\]
+Pages 3 and 4 construct $H$. No eta rule is used.
+
+\textbf{Normal bodies.} With $a$ fresh, transform $H$ to $C_a(H)$ by
+keeping variables and lambdas and replacing each application $UV$
+recursively by $a\,C_a(U)\,C_a(V)$. Rename binders to avoid capture.
+Induction shows the result is beta normal and substituting any $A\beq I$
+for $a$ recovers $H$ up to beta. Set
+\[
+ U=a\,C_a(H)\,b,\quad V=a\,C_a(H)\,(\et{b}),\qquad
+ \begin{aligned}
+ F&=\la ab.b\,a\,U,\\
+ G&=\la ab.b\,I\,U,\\
+ J&=\la ab.b\,I\,V .
+ \end{aligned}
+\]
+Each displayed body is normal with head $b$. In particular the extra $a$
+in $U,V$ prevents $C_a(H)$ from forming a redex with its argument.
+
+\textbf{At a closed second argument $B$.} Substitute $A,B$ for $a,b$
+throughout. If $B$ is beta equal to an abstraction, then $\et{B}\beq B$.
+Indeed $\la z.(\la t.M)z$ reduces to a renaming of $\la t.M$.
+Thus $U\beq V$ and both comparisons give the same answer.
+
+Otherwise $B$ has no abstraction reduct. Every reduct of $B P$ still
+has the form $B'P'$ with the two parts reducts of $B,P$. A first root
+contraction would require an abstraction reduct of $B$. The same applies
+to $B P$ as a head. By Church--Rosser, equality of $B P Q$ and
+$B P' Q'$ therefore forces $P\beq P'$ and $Q\beq Q'$.
+Either comparison forces $A\beq I$. At $A\beq I$, (1) gives
+$U\beq H B\beq H(\et{B})\beq V$, so both comparisons hold.
+This proves equivalence for every $A$ and closed $B$.
+
+\textbf{At a free second argument $y$.} Equality of abstractions forces
+equality of their bodies by Church--Rosser. Now $y$ also allows cancellation.
+The first comparison holds exactly at $A\beq I$. The second would require
+both $A\beq I$ and $H y\beq H(\et{y})$, contrary to (1). \par
+\textbf{Larger arity.} For $m>2$ insert $m-2$ unused binders after $b$ in each prefix. They cancel in
+the original comparison and their arguments disappear in the encoded one.
+
+\textbf{Example.} With the projections of page 1, try $S=\la z.z\,K\,B$
+where $K=\la uv.u$. If $B=\la uv.I$, both comparisons reduce to
+$I\beq I$ because $B$ discards both arguments. If $B=\Omega$, both fail
+because $K\bn I$. Here $\Omega=(\la t.tt)(\la t.tt)$. The constant
+$\la z.I$ passes both encoded tests. The constant $\la z.\Omega$ fails
+both, since $\Omega$ reduces only to itself and cannot equal $I$.
+\note{Lean \quad \lean{Rows}{inputs}{98}, \lean{Rows}{thaw}{85},
+\lean{Rows}{cancel}{50}, \lean{Rows}{agreeAt}{116}, \lean{Rows}{originals}{138},
+\lean{Rows}{controls}{173}, \lean{Recovery}{readBody}{77}.}
+
+\newpage
+\sect{3. Building the term $H$}
+We adapt the two recursive equations of
+\href{https://doi.org/10.1017/S0956796899003548}{Statman and Barendregt (1999)},
+\S2, especially Definition 2.3 and Proposition 2.4. We pair each closed
+sample with its own expansion. The position of the self argument below
+will let us prove open inequality directly.
+
+\textbf{A stream.} We require closed $s_0,N,E$ such that every closed
+term is beta equal to some $B_s=E s$ along $s_0,Ns_0,N(Ns_0),\ldots$.
+Here is a finite implementation. Use $I$, $K=\la xy.x$ and
+$\mathsf{S}=\la xyz.xz(yz)$. Every closed term is beta equal to an
+application tree over these three leaves. Translate inner lambdas first.
+For abstraction over $x$, replace $x$ by $I$, any other leaf $u$ by
+$K u$, and an application $P Q$ by $\mathsf{S}([x]P)([x]Q)$, where
+$[x]$ is this operation. Induction gives $[x]P\beq\la x.P$ by beta
+reduction under the last binder of $\mathsf{S}$, since $(\la x.P)x$ reduces to $P$.
+
+Represent nil by $K$ and a cell with entries $u,v$ by $\la nc.c\,u\,v$.
+Thus $l\,d\,f$ gives $d$ or $f\,u\,v$. The projections of a cell are
+$l\,I\,K$ and $l\,I\,(\la xy.y)$. A state is a cell containing front
+and back lists of stacks. Start with the empty stack alone in front,
+nothing in back. $N$ removes the first stack and prepends four children
+to the back list. Three push a basis element. The fourth replaces the
+top two entries $f,x$ by $f x$, using the projections even on short
+stacks. With empty front, move back to front and clear back. $E$ reads
+the top of the first front stack. These formulas use only cells, projections
+and case analysis, so define closed lambda terms. Every finite front is
+drained, hence each child is eventually first. To push $P Q$, push $Q$,
+then $P$, then combine. Induction reaches every tree. Extra outputs are
+harmless. No stack entry must normalize.
+
+\textbf{The recursion.} Write $\sh{u_1,\ldots,u_k}=\la c.c\,u_1\cdots u_k$
+with projections $\pi_i$ selecting entry $i$ at the indicated length. Put
+\[
+ L=\la xztf.f(t\pi_1)\big(f\,x\,(t\pi_2)\,(t\pi_3)\,f\,z\big)\,t\,f,
+ \qquad \Phi(x,z,t)=L\,x\,z\,t\,L .
+\]
+For $s'=Ns$ define $T_s,G_s$, closed at closed states, by
+\[
+ T_s\beq\sh{\Omega B_s,G_{s'},T_{s'}},\qquad
+ G_s\beq \Phi\big(\Omega(\et{B_s}),G_{s'},T_{s'}\big)\,G_s .
+\]
+For precision let $R(r,s)$ pair the two right sides, reading $T_u,G_u$
+as the first and second projections of $r\,u$. Taking
+$W=\la w s.R(w w,s)$ and projecting $W W s$ gives the equations.
+
+Put $H_s(p)=\Phi(\Omega p,G_s,T_s)$ and $H=\la p.H_{s_0}(p)$.
+Unfolding $L$ and using the projections of $T_s$ gives
+\[
+ H_s(p)\beq \Phi\big(\Omega B_s, H_{s'}(p)\,G_s,T_s\big).
+\]
+For $p=\et{B_s}$ the middle argument equals $G_s$, giving $H_s(B_s)$.
+Equality at a later state propagates back by the same display and congruence.
+The stream thus proves the closed half of (1).
+\note{Lean \quad \lean{Basis}{complete}{51}, \lean{Queue}{enumeration}{139},
+\lean{Plotkin}{advance}{117}, \lean{Plotkin}{sample}{124}, \lean{Plotkin}{propagate}{133}.}
+
+\newpage
+\sect{4. A free variable survives every reduction}
+The two terms in the open half of (1) reduce to
+\[
+ \Phi(\Omega y,G_{s_0},T_{s_0})\qquad\text{and}\qquad
+ \Phi(\Omega(\et{y}),G_{s_0},T_{s_0}).
+\]
+Call a free occurrence of $y$ \emph{visible} if it is the entire right
+child of some application, as in $\Omega y$. We prove every reduct on
+the left has such an occurrence and no reduct on the right does.
+Church--Rosser then gives the inequality.
+
+\textbf{Right.} Initially every free $y$ occurs inside a block
+$\Omega(\la w.yw)$, with $w$ fresh. Contraction inside this block
+reproduces it. The block cannot turn into an abstraction or expose its
+argument to an enclosing application. Contraction outside may copy or
+discard whole blocks. Capture-avoiding substitution leaves them intact,
+since $y$ is free and bound names can be chosen fresh. By induction all
+free occurrences remain inside such blocks, in function position only.
+
+\textbf{Left.} The danger is erasure. Even a proof that head reduction
+keeps $\Omega y$ would not rule out erasure under a lambda. We track a
+distinguished occurrence through partial calls of $L$.
+
+Write $P(x,z,t,f)=f(t\pi_1)(f\,x\,(t\pi_2)\,(t\pi_3)\,f\,z)\,t\,f$.
+A call can be at any of the four stages below, with any number of extra
+arguments on the right. Use fresh binders and arbitrary terms for the
+lower-case parameters outside their scope.
+\[
+\begin{array}{ll}
+0 & L\,x\,z\,t\,L\\
+1 & (\la b t f.P(x,b,t,f))\,z\,t\,L\\
+2 & (\la t f.P(x,z,t,f))\,t\,L\\
+3 & (\la f.f\,u\,(f\,x\,r\,n\,f\,z)\,v\,f)\,L
+\end{array}
+\]
+In stage 3, $u,r,n,v$ are arbitrary, even with occurrences of the bound
+$f$. Initially they arise from $t\pi_1,t\pi_2,t\pi_3,t$. Allowing
+them to reduce independently is essential.
+
+Mark a call when $x$ is $\Omega y$, or $z$ is a marked call, or one of
+its extra arguments is a marked call. This inductive definition guarantees
+visibility. The left term starts marked. To see preservation, induct on
+the marking. No stage is an abstraction, so extra arguments cannot be
+consumed. Internal steps in a marked subcall preserve its mark by induction.
+The token $\Omega y$ only reduces to itself. Before stage 3 the projections
+under the binders have variable head, and $L$ is normal. In stage 3 the
+two heads $f$ prevent any application from consuming $x$ or $z$.
+Thus internal contractions stay within the displayed patterns.
+
+The first three spine contractions advance one stage each. The last gives
+\[
+ \Phi(u',\,\Phi(x,r',n')\,z,\,v'),
+\]
+where primes substitute $L$ for $f$. If the mark was in $x$ it is now
+in the inner call. If in $z$ it is in that call's extra argument. In both
+cases the outer call is marked. Any outer extra arguments remain.
+This proves preservation under every single step and finishes (1).
+\hfill$\square$
+\note{Lean checks parallel steps, including single steps. See
+\lean{Trace}{Flight.step}{145}, \lean{Trace}{Protected.step}{354},
+\lean{Trace}{separate}{382} and \lean{Plotkin}{witness}{149}.}
+\end{document}
