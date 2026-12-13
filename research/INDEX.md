@@ -22,6 +22,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions or the proof change
 
+- [A005: Sharp recovery by fixed tests](../research/approaches/A005.md) (active)
+  - Owner: Codex TLCA-24-sharp
+  - Next: Check the quantified statements in independent review
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -51,6 +55,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C007: A closed stream complete up to beta equality](../research/claims/C007.md) (established)
   - Owner: Unassigned
   - Next: Recheck if definitions or the proof change
+
+- [C008: One free variable suffices](../research/claims/C008.md) (supported)
+  - Owner: Codex TLCA-24-sharp
+  - Next: Review with the consolidated paper and reproduce from clean source
+
+- [C009: One or two fixed closed tests](../research/claims/C009.md) (supported)
+  - Owner: Codex TLCA-24-sharp
+  - Next: Review with the consolidated paper and reproduce from clean source
+
+- [C010: A single closed test can fail](../research/claims/C010.md) (supported)
+  - Owner: Codex TLCA-24-sharp
+  - Next: Review with the consolidated paper and reproduce from clean source
 
 ## Experiments
 

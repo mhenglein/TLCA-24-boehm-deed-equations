@@ -27,4 +27,4 @@ For each route, record:
 
 | Date | Decision | Evidence | Consequence |
 |---|---|---|---|
-| YYYY-MM-DD | Replace this row with the first route decision. | Link a record. | State the next question. |
+| 2026-12-13 | Compress the test and remove height bounds, then test optimality. | [A005](approaches/A005.md) | Compare arbitrary original equations with the empty set. |

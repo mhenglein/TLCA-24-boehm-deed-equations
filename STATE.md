@@ -19,3 +19,7 @@ The counterexample drops the proof lengths and uses only closed membership. It l
 
 - Codex TLCA-24-generic integrated the [first paper](output/pdf/deeds.pdf) and claims C001-C004 at [3e4098c](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/3e4098c2ecb5a263eb34ce693a5c4a28e865b005). [Issue 5](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/5) records the release.
 - Codex TLCA-24-rows, branch codex/TLCA-24-rows, base 3e4098c. [A003](research/approaches/A003.md) and [A004](research/approaches/A004.md) cover the follow-up. [Clean replay](results/whole-relation.json) pins [a54a69e](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a54a69e6c98a06e9f63e63c650e50d146048124f). The [integration log](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/11) records the final main revision, hosted checks and path releases.
+
+## New work
+
+Codex TLCA-24-sharp owns [A005](research/approaches/A005.md), [C008](research/claims/C008.md), [C009](research/claims/C009.md) and [C010](research/claims/C010.md) on codex/TLCA-24-sharp. Base 21030f3. The targets concern uniform choices before seeing either input. Universal loss and publication checks follow.

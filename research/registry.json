@@ -246,6 +246,75 @@
       "reviews": [
         "reviews/whole-relation.md"
       ]
+    },
+    {
+      "id": "A005",
+      "title": "Sharp recovery by fixed tests",
+      "status": "active",
+      "path": "research/approaches/A005.md",
+      "owner": "Codex TLCA-24-sharp",
+      "next_step": "Check the quantified statements in independent review",
+      "depends_on": [
+        "C001",
+        "C004",
+        "C005"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sharp.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C008",
+      "title": "One free variable suffices",
+      "status": "supported",
+      "path": "research/claims/C008.md",
+      "owner": "Codex TLCA-24-sharp",
+      "next_step": "Review with the consolidated paper and reproduce from clean source",
+      "depends_on": [
+        "A005",
+        "C001",
+        "C005"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Sharp.lean",
+        "notes/2026-12-13-sharp.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C009",
+      "title": "One or two fixed closed tests",
+      "status": "supported",
+      "path": "research/claims/C009.md",
+      "owner": "Codex TLCA-24-sharp",
+      "next_step": "Review with the consolidated paper and reproduce from clean source",
+      "depends_on": [
+        "A005",
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Fixed.lean",
+        "notes/2026-12-13-sharp.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C010",
+      "title": "A single closed test can fail",
+      "status": "supported",
+      "path": "research/claims/C010.md",
+      "owner": "Codex TLCA-24-sharp",
+      "next_step": "Review with the consolidated paper and reproduce from clean source",
+      "depends_on": [
+        "A005",
+        "C009"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Optimal.lean",
+        "notes/2026-12-13-sharp.md"
+      ],
+      "reviews": []
     }
   ]
 }
