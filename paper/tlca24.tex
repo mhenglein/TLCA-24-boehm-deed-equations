@@ -48,7 +48,8 @@ one internal $\eta$-redex can hide the packed solutions of any equation.
 Restricting tests to $\eta$-free deeds preserves all closed observations.
 One free occurrence restores recovery at equal arities. We classify
 recoverable candidates and prove that deciding whether a proposed deed
-suffices is impossible even at the identity. Lean checks the main results.
+suffices is impossible even at the identity. Lean checks the recovery
+theorems and a direct diagonal argument on syntax codes.
 \end{abstract}
 
 \section{What information determines a solution?}\label{sec:results}
@@ -2510,7 +2511,8 @@ of the closed candidates.
 \item Let $X=\la u_1\ldots u_d.R$, with $d\ge0$ and $R$ closed,
 either rigid or absorbing ($R t\beq R$ for all $t$). Choose two
 $\eta$-free deeds $S,T$ from $X$ and the markers alone. They can
-be chosen so that for all unrestricted inputs of this arity,
+be chosen so that for all closed $\beta$-normal inputs of arity $m$,
+without a cleanliness restriction,
 \[
                  X\in\orig(F,G)\iff S,T\in\enc(F,G).
 \]
@@ -2563,7 +2565,9 @@ For a variable the result is $X$ or a variable. Every unchanged
 variable is stable, since a tag and a local variable are both
 rigid. Under abstraction, freshen the binder, keep the local
 variable fixed and apply induction to the body. In an application
-the source operator is neutral. Convert both children by induction.
+the source operator is neutral, since a lambda there would give a
+$\beta$-redex. Its induction hypothesis therefore excludes arbitrary
+closed functions in operator position. Convert both children by induction.
 If the resulting operator is stable, retain the application. It is
 stable by \Cref{lem:rigid}. If a constant function has $j>0$ binders
 left, consume one argument, leaving $j-1$ binders around $R$.
