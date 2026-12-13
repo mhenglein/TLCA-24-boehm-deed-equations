@@ -512,6 +512,45 @@
         "formal/FrontierResearch/Decoder.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C015",
+      "title": "Finite patterns of beta equality survive closing",
+      "status": "supported",
+      "path": "research/claims/C015.md",
+      "owner": "Codex TLCA-24-eta-all",
+      "next_step": "Complete independent review and clean reproduction",
+      "depends_on": [
+        "C014"
+      ],
+      "evidence": [
+        "notes/2026-12-13-diagram.md",
+        "formal/FrontierResearch/Machine.lean",
+        "formal/FrontierResearch/Labels.lean",
+        "formal/FrontierResearch/Collapse.lean",
+        "formal/FrontierResearch/Finite.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C016",
+      "title": "Eta-free inputs restore recovery at every positive arity",
+      "status": "supported",
+      "path": "research/claims/C016.md",
+      "owner": "Codex TLCA-24-eta-all",
+      "next_step": "Complete independent review and clean reproduction",
+      "depends_on": [
+        "C014",
+        "C015",
+        "C013",
+        "C011"
+      ],
+      "evidence": [
+        "notes/2026-12-13-diagram.md",
+        "formal/FrontierResearch/Finite.lean",
+        "formal/FrontierResearch/Boundary.lean"
+      ],
+      "reviews": []
     }
   ]
 }

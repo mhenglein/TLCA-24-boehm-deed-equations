@@ -3,4 +3,4 @@ import FrontierResearch.Optimal
 import FrontierResearch.Universal
 import FrontierResearch.Eta
 import FrontierResearch.Slice
-import FrontierResearch.Decoder
+import FrontierResearch.Boundary

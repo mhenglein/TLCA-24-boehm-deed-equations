@@ -96,6 +96,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-24-eta-all
   - Next: Review the classifier and its use in finite application tables
 
+- [C015: Finite patterns of beta equality survive closing](../research/claims/C015.md) (supported)
+  - Owner: Codex TLCA-24-eta-all
+  - Next: Complete independent review and clean reproduction
+
+- [C016: Eta-free inputs restore recovery at every positive arity](../research/claims/C016.md) (supported)
+  - Owner: Codex TLCA-24-eta-all
+  - Next: Complete independent review and clean reproduction
+
 ## Experiments
 
 No records yet.
