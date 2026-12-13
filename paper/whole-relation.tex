@@ -87,7 +87,7 @@ the omega rule, which would infer an open equation from all its closed instances
  H B\beq H(\et{B})\ \text{for every closed }B,\qquad
  H y\bn H(\et{y}). \tag{1}
 \]
-Pages 3 and 4 construct $H$. No eta rule is used.
+Pages 3 and 4 construct $H$. The appendices give the full terms and inductions. No eta rule is used.
 
 \textbf{Normal bodies.} With $a$ fresh, transform $H$ to $C_a(H)$ by
 keeping variables and lambdas and replacing each application $UV$
@@ -256,4 +256,131 @@ This proves preservation under every single step and finishes (1).
 \note{Lean checks parallel steps, including single steps. See
 \lean{Trace}{Flight.step}{145}, \lean{Trace}{Protected.step}{354},
 \lean{Trace}{separate}{382} and \lean{Plotkin}{witness}{149}.}
+\newpage
+\small
+\sect{Appendix A. Explicit terms and coverage}
+All definitions below are finite abbreviations in pure lambda syntax.
+Application associates to the left. Choose each newly introduced binder
+fresh for the parameters. Use $K_2=\la uv.v$, $0_L=K$ and
+\[
+ [u\mid v]=\la dc.c\,u\,v,\qquad h(l)=l\,I\,K,\qquad t(l)=l\,I\,K_2.
+\]
+The two selectors read $u,v$ on a cell. They are defined as terms even
+on $0_L$. Let $[u_1,\ldots,u_j\mid v]$ denote repeated cells, with $u_1$
+outermost and tail $v$. For stacks $x$ and back lists $b$ put
+\[
+ \begin{aligned}
+ M(x)&=[h(x)\,h(t(x))\mid t(t(x))],\\
+ C(x,b)&=[[I\mid x],[K\mid x],[\mathsf S\mid x],M(x)\mid b],\\
+ s_0&=[[0_L\mid 0_L]\mid 0_L],\\
+ N&=\la q.h(q)\,[t(q)\mid 0_L]\,(\la x r.[r\mid C(x,t(q))]),\\
+ E&=\la q.h(h(h(q))).
+ \end{aligned}
+\]
+These are the terms of page 3. In particular, $N$ and $E$ contain no
+implicit recursion. Write $Q(f,b)=[f\mid b]$. Reducing the selectors
+of $Q$ and then the case distinction on $f$ gives
+\[
+\begin{aligned}
+ N\,Q(0_L,b)&\beq Q(b,0_L),\\
+ N\,Q([x\mid r],b)&\beq Q(r,C(x,b)),\\
+ E\,Q([x\mid r],b)&\beq h(x).
+\end{aligned}
+\]
+Indeed $0_L\,d\,g\to_\beta^*d$ and $[x\mid r]\,d\,g\to_\beta^*g\,x\,r$.
+The second rule looks only at the outer list, never at the value of $x$.
+
+\textbf{Fairness.} Call a state reached if it is beta equal to $N^k s_0$
+for some finite $k$, with $N^0s_0=s_0$. Congruence propagates reachability
+through the two transition rules. A stack is visited if it heads a reached
+front, up to beta. The entry at position $i$ starting at zero in a reached
+front is visited after $i$ removals. An entry already in back stays there
+during the finitely many front removals, since each change to back is
+prepending. One swap now puts it in a finite front. Thus a visit to $x$
+entails a visit to each of its four children. This proof allows different
+stack representations up to conversion, since the four operations respect it.
+
+\textbf{Coverage.} For each basis tree $P$ and visited stack $x$, the stack
+$[P\mid x]$ is visited. Leaves are immediate children. For $P=U V$,
+the two induction hypotheses give $[V\mid x]$, then $[U,V\mid x]$.
+The fourth child is beta equal to $[U V\mid x]$. Start with the visited
+$0_L$ and apply the output rule.
+
+Finally, bracket abstraction on trees with variables gives
+$[x]x=I$, $[x]u=K u$ for other leaves, and
+$[x](U V)=\mathsf S([x]U)([x]V)$. The leaf equations implement
+$\la x.x$ and $\la x.u$. By induction the application case equals
+$\mathsf S(\la x.U)(\la x.V)\beq\la z.U[x:=z]\,V[x:=z]$
+for fresh $z$. Translating a term bottom up therefore preserves beta
+equality and removes each bound variable from the tree. A closed input
+leaves only basis leaves. This proves the required coverage.
+\note{Lean \quad \lean{Queue}{swap}{62}, \lean{Queue}{process}{76},
+\lean{Queue}{later}{98}, \lean{Queue}{generate}{122},
+\lean{Queue}{emit}{129}, \lean{Basis}{abstractBuilt}{30}.}
+
+\newpage
+\sect{Appendix B. Unfolding and preservation}
+\textbf{Simultaneous definitions.} In this paragraph let $A(r,u)=r\,u\,K$
+and $B(r,u)=r\,u\,K_2$ be pair selectors, distinct from the sample
+$B_s=E s$. With $s'=Ns$ the right side from page 3 is explicitly
+\[
+ R(r,s)=\Big\langle\sh{\Omega(E s),B(r,s'),A(r,s')},
+   \Phi\big(\Omega((E s)^+),B(r,s'),A(r,s')\big)\,B(r,s)\Big\rangle .
+\]
+Define $W=\la w s.R(w w,s)$, $T_s=A(W W,s)$ and $G_s=B(W W,s)$.
+No name on the right depends on $T$ or $G$. Two beta steps, first in
+function position and then at the root, give $W W s\to_\beta^*R(W W,s)$. Pair selection
+gives both equations on page 3, including the trailing $G_s$.
+
+Four contractions of $L\,x\,z\,t\,L$ give
+$\Phi(t\pi_1,\Phi(x,t\pi_2,t\pi_3)\,z,t)$.
+Apply this with $x=\Omega p,z=G_s,t=T_s$. Triple selection gives
+$H_s(p)\beq K_s[H_{s'}(p)]$ for
+$K_s[q]=\Phi(\Omega B_s,q\,G_s,T_s)$.
+At $p=B_s^+$ we have $H_{s'}(p)\,G_s\beq G_s$ by the second equation.
+Hence $H_s(B_s^+)\beq\Phi(\Omega B_s,G_s,T_s)=H_s(B_s)$.
+If $E(N^k s_0)\beq X$, congruence also gives $(E(N^k s_0))^+\beq X^+$.
+Apply the $k$ earlier contexts in reverse order to get $H X\beq H(X^+)$.
+
+\textbf{All reductions.} To make the induction on page 4 precise, a
+configuration is a stage $i$ in its table followed by a finite list of
+arbitrary extra arguments. Its distinguished slots are $x,z$ and the
+extra arguments. Configurations are applications, never abstractions.
+The possible one-step changes of their base stages are exhausted by
+\[
+\begin{array}{c|l|l}
+i&\text{internal step in one slot}&\text{spine contraction}\\ \hline
+0& x,z,t&1\\
+1& x,z,t&2\\
+2& x,z,t&3\ \text{with }(u,r,n,v)=(t\pi_1,t\pi_2,t\pi_3,t)\\
+3& x,z,u,r,n,v&0\ \text{with }(x,z,t)=(u',\Phi(x,r',n')\,z,v').
+\end{array}
+\]
+Here slots are the actual parameters, renamed beneath any binders.
+In stages 1 and 2 the actual $t$ is still an external argument.
+The body uses a bound variable in the projections. In stage 3 each
+prime means substitution $[f:=L]$. Both $x,z$ are outside the scope of
+$f$ before insertion, so this substitution fixes them. The displayed
+heads in the body are variables, and the spare $L$ is normal. Thus
+there is no step across a slot boundary except the listed contractions.
+Extra arguments admit internal steps only. In particular the new base
+always remains a configuration.
+
+Induct on the derivation of a mark, whose rules are the three alternatives
+on page 4. An internal step in the selected slot either reproduces
+$\Omega y$ or takes place in a marked subcall. That subcall had a shorter
+marking derivation before the step, so induction gives a mark afterwards.
+Other internal steps leave the selected slot intact. The first three spine steps retain both slots. In the last spine step
+a selected $x$ marks $\Phi(x,r',n')$ and a selected $z$ marks its extension
+by $z$. Either way this extension marks the new outer call. Extra marks
+persist unchanged. This proves the step and hence all finite runs.
+
+On the right treat each protected block as a single atom. Any outside
+redex is still a redex with the blocks replaced by atoms, since a block
+is never a lambda. Substitution on this syntax commutes with putting
+the blocks back by freshness. Inside a block only the self-loop can step.
+Thus no step exposes a bare free $y$ in argument position.
+\note{Lean \quad \lean{Plotkin}{unroll}{91}, \lean{Trace}{unfoldFire}{27},
+\lean{Trace}{coreStep}{63}, \lean{Trace}{Flight.hit}{269},
+\lean{Trace}{Protected.inst}{337}.}
 \end{document}
