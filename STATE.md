@@ -7,6 +7,12 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
+## Uniform finite probes
+
+[A011](research/approaches/A011.md) asks [Q003](research/questions/Q003.md).
+The probes integrator owns these paths. Two independent readers explore
+positive and negative routes without edits. The first case is binary.
+
 ## Effective comparison
 
 [A010](research/approaches/A010.md) has an executable comparison for

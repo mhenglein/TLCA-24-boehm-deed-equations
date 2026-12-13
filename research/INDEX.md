@@ -46,6 +46,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [A011: Finite probes chosen before the equation](../research/approaches/A011.md) (active)
+  - Owner: TLCA-24-probes
+  - Next: Test finite arbitrary lists at arity two
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -153,3 +157,7 @@ No records yet.
 - [Q002: Does requiring eta-free inputs restore recovery?](../research/questions/Q002.md) (resolved)
   - Owner: Unassigned
   - Next: Recheck if the hypotheses, proof or tooling change
+
+- [Q003: Do finitely many candidate-dependent probes suffice?](../research/questions/Q003.md) (open)
+  - Owner: TLCA-24-probes
+  - Next: Test finite arbitrary lists at arity two

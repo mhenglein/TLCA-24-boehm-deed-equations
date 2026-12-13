@@ -793,6 +793,35 @@
       "reviews": [
         "reviews/decision.md"
       ]
+    },
+    {
+      "id": "A011",
+      "title": "Finite probes chosen before the equation",
+      "status": "active",
+      "path": "research/approaches/A011.md",
+      "owner": "TLCA-24-probes",
+      "next_step": "Test finite arbitrary lists at arity two",
+      "depends_on": [
+        "C013",
+        "C016",
+        "C017",
+        "C023"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q003",
+      "title": "Do finitely many candidate-dependent probes suffice?",
+      "status": "open",
+      "path": "research/questions/Q003.md",
+      "owner": "TLCA-24-probes",
+      "next_step": "Test finite arbitrary lists at arity two",
+      "depends_on": [
+        "A011"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
