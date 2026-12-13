@@ -90,6 +90,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [A022: Finite information about solution existence](../research/approaches/A022.md) (active)
+  - Owner: TLCA-24-existence-bits
+  - Next: Check the combined proof and manuscript with independent readers
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -311,6 +315,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C055: Two fixed η-free deeds for the constant and rigid cases](../research/claims/C055.md) (established)
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
+
+- [C056: No finite observation decides existence, even with adaptive probes](../research/claims/C056.md) (supported)
+  - Owner: TLCA-24-existence-bits
+  - Next: Check the combined proof and manuscript with independent readers
+
+- [C057: Adaptive termination on all replies and on genuine inputs](../research/claims/C057.md) (supported)
+  - Owner: TLCA-24-existence-bits
+  - Next: Check the combined proof and manuscript with independent readers
 
 ## Experiments
 

@@ -3,6 +3,15 @@
 This plan records priorities, not assignments. Current ownership belongs in
 `STATE.md` and `research/registry.json`.
 
+## Existence and reuse
+
+1. [A022](approaches/A022.md) separates checking a candidate from
+   finding whether any solution exists. Treat adaptive queries explicitly.
+2. Classify reuse of one closed term in both equations, starting at two.
+3. Test both semidecision directions for the candidate and probe problems.
+4. Consolidate the Lean interfaces, focus the LaTeX manuscript, rebuild
+   the reading copies and source ZIP, and review and replay clean sources.
+
 ## Four milestones after Q006
 
 The four steps are complete within the scope of the

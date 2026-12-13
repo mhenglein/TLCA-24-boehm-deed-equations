@@ -7,6 +7,14 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
+## Existence, witnesses and decision problems
+
+- [A022](research/approaches/A022.md) · Finite information about solution existence · TLCA-24-existence-bits · [Issue 74](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/74).
+
+- [C056](research/claims/C056.md) · No finite observation decides existence, even with adaptive probes · TLCA-24-existence-bits · [Issue 74](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/74).
+
+- [C057](research/claims/C057.md) · Adaptive termination on all replies and on genuine inputs · TLCA-24-existence-bits · [Issue 74](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/74).
+
 ## Work after Q006
 
 1. [A018](research/approaches/A018.md) · [Issue 70](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/70).

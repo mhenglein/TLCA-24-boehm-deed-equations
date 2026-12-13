@@ -1899,6 +1899,60 @@
       "reviews": [
         "reviews/information-boundary.md"
       ]
+    },
+    {
+      "id": "A022",
+      "title": "Finite information about solution existence",
+      "status": "active",
+      "path": "research/approaches/A022.md",
+      "owner": "TLCA-24-existence-bits",
+      "next_step": "Check the combined proof and manuscript with independent readers",
+      "depends_on": [
+        "C001",
+        "C033",
+        "C040"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C056",
+      "title": "No finite observation decides existence, even with adaptive probes",
+      "status": "supported",
+      "path": "research/claims/C056.md",
+      "owner": "TLCA-24-existence-bits",
+      "next_step": "Check the combined proof and manuscript with independent readers",
+      "depends_on": [
+        "A022",
+        "C001",
+        "C033",
+        "C040"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Existence/Count.lean",
+        "formal/FrontierResearch/Existence/Matrix.lean",
+        "formal/FrontierResearch/Existence/Adaptive.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C057",
+      "title": "Adaptive termination on all replies and on genuine inputs",
+      "status": "supported",
+      "path": "research/claims/C057.md",
+      "owner": "TLCA-24-existence-bits",
+      "next_step": "Check the combined proof and manuscript with independent readers",
+      "depends_on": [
+        "A022",
+        "C056",
+        "C033",
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Existence/Limit.lean",
+        "formal/FrontierResearch/Existence/Certificates.lean"
+      ],
+      "reviews": []
     }
   ]
 }
