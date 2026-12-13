@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the optional Lean project and audit a named theorem's axioms.
+"""Build the Lean project and audit a named theorem's axioms.
 
 This is a proof-tool check, not a scientific completeness check. It fails when
 the pinned Lean toolchain is unavailable, when the project does not build, or
-when the smoke theorem acquires an unexpected axiom.
+when an audited theorem acquires an unexpected axiom.
 """
 from __future__ import annotations
 
@@ -124,8 +124,8 @@ def main() -> int:
     # Recheck each compiled module with Lean's kernel checker. This consumes the
     # .olean emitted by `lake build`; it does not re-elaborate source files.
     for module in sorted(modules):
-        run(["lake", "env", "leanchecker", module], cwd=FORMAL)
-    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); kernel replay)")
+        run(["lake", "env", "leanchecker", "--fresh", module], cwd=FORMAL)
+    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); fresh kernel replay)")
     return 0
 
 

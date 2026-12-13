@@ -41,9 +41,9 @@ elif args == ["env", "lean", "AxiomAudit.lean"]:
         print("'ExtraModule.infrastructure_smoke' does not depend on any axioms")
     else:
         print("'FrontierResearch.infrastructure_smoke' does not depend on any axioms")
-elif args == ["env", "leanchecker", "FrontierResearch"]:
+elif args == ["env", "leanchecker", "--fresh", "FrontierResearch"]:
     pass
-elif len(args) == 3 and args[:2] == ["env", "leanchecker"]:
+elif len(args) == 4 and args[:3] == ["env", "leanchecker", "--fresh"]:
     pass
 elif args == ["build"]:
     pass
@@ -72,6 +72,9 @@ class FormalCheckTests(unittest.TestCase):
             "lean-toolchain",
         ):
             shutil.copy2(ROOT / "formal" / name, root / "formal" / name)
+        (root / "formal/audit.json").write_text(json.dumps({"version": 1, "declarations": [
+            {"name": "FrontierResearch.infrastructure_smoke", "module": "FrontierResearch",
+             "allowed_axioms": []}]}))
         fake_bin = root / "fake-bin"
         fake_bin.mkdir()
         lake = fake_bin / "lake"
@@ -107,7 +110,7 @@ class FormalCheckTests(unittest.TestCase):
             result = self.run_check(root, environment)
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertIn("kernel replay", result.stdout)
-            self.assertIn("env leanchecker FrontierResearch", log.read_text(encoding="utf-8"))
+            self.assertIn("env leanchecker --fresh FrontierResearch", log.read_text(encoding="utf-8"))
 
     def test_rejects_an_unpinned_toolchain_without_touching_checkout(self) -> None:
         with self.fixture() as (root, environment):
@@ -172,8 +175,8 @@ class FormalCheckTests(unittest.TestCase):
             commands = log.read_text(encoding="utf-8")
             self.assertIn("build +FrontierResearch", commands)
             self.assertIn("build +ExtraModule", commands)
-            self.assertIn("env leanchecker FrontierResearch", commands)
-            self.assertIn("env leanchecker ExtraModule", commands)
+            self.assertIn("env leanchecker --fresh FrontierResearch", commands)
+            self.assertIn("env leanchecker --fresh ExtraModule", commands)
 
     def test_sorry_axiom_cannot_be_allowlisted(self) -> None:
         with self.fixture(lake_mode="sorry-axiom") as (root, environment):
