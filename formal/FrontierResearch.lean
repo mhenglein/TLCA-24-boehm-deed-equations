@@ -5,3 +5,4 @@ import FrontierResearch.Eta
 import FrontierResearch.Slice
 import FrontierResearch.Boundary
 import FrontierResearch.Church
+import FrontierResearch.Inverse
