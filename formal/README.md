@@ -21,7 +21,7 @@ For [Theorem 10](FrontierResearch/Information.lean#L158), m,n are the actual pos
 | Which divergent examples work? | [Two actual deeds](FrontierResearch/Reading.lean#L37), [both answers at every positive order](FrontierResearch/Reading.lean#L53) |
 | Can sufficiency be decided? | [Decision program](FrontierResearch/Diagonal.lean#L50), [dichotomy](FrontierResearch/Diagonal.lean#L152), [η-free deeds at I](FrontierResearch/Diagonal.lean#L181), [candidate problem](FrontierResearch/Diagonal.lean#L195) |
 
-The graph criterion is semantic. The decision proof uses the [syntax code](FrontierResearch/Recursors.lean#L13), its [injectivity](FrontierResearch/Recursors.lean#L45) and a [computable wrapper](FrontierResearch/Diagonal.lean#L44). Lean proves that no such λ-program exists. The paper separately uses Scott's theorem for ordinary recursive undecidability.
+The graph criterion is semantic. The decision dichotomy compares all ordered pairs of terms in the chosen class, including the diagonal. The decision proof uses the [syntax code](FrontierResearch/Recursors.lean#L13), its [injectivity](FrontierResearch/Recursors.lean#L45) and a [computable wrapper](FrontierResearch/Diagonal.lean#L44). Lean proves that no such λ-program exists. The paper separately uses Scott's theorem for ordinary recursive undecidability.
 
 ## Start with the change of argument
 

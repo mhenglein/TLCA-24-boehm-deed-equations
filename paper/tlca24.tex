@@ -40,8 +40,8 @@
 \maketitle
 
 \begin{abstract}
-For closed $\beta$-normal forms of fixed positive arities with shared admissible
-markers, the closed solutions of the encoded equation determine the original closed solutions
+We study B\"ohm's question for closed $\beta$-normal inputs of fixed positive arities
+and shared admissible markers. Encoded closed solutions determine the original closed solutions
 exactly when both arities are one. With $\eta$-free bodies, recovery holds exactly at equal arities,
 where one translator works for all closed candidates. At equal arities above one,
 one internal $\eta$-redex can hide the packed solutions of any equation.
@@ -2381,6 +2381,12 @@ readings, without identifying the programs as $\beta$-classes.
 
 \subsection{The cost of one free occurrence}
 
+For a class $\mathcal D$ of tests write
+$\enc_{\mathcal D}(F,G)=\{S\in\mathcal D\mid D(F)S\beq D(G)S\}$.
+Replace $\enc$ by $\enc_{\mathcal D}$ in \Cref{def:recovery}.
+Only the tests change. Original candidates remain closed. In
+particular the open tests below are outside $\enc(F,G)$.
+
 \begin{theorem}[Information boundary]\label{th:10}
 For each fixed ordered pair of positive arities, use the shared
 marker prefixes of \Cref{def:recovery}. The following entries are
@@ -2391,7 +2397,7 @@ necessary and sufficient conditions for recovery.
 \text{Available tests}&\text{All bodies}&\text{Clean bodies}\\
 \midrule
 \text{All $\eta$-free deeds}&m=n=1&m=n\\
-\text{One free occurrence allowed}&m=n&m=n\\
+\text{Exactly one free occurrence}&m=n&m=n\\
 \bottomrule
 \end{array}
 \]
@@ -2437,17 +2443,26 @@ of the full closed observations forces agreement at $X$ on all
 closed $\beta$-normal inputs of this arity. There is no cleanliness
 restriction in this subsection. For $m=1$ every $X$ works.
 
-For a single neutral normal body $P$ in the $m$ parameters form the
-vector $v_P$ of $\beta$-classes of $P[\sigma]$ indexed by all closed
-assignments $\sigma$. The vector of equalities between $v_P$ and
+The vertices are exactly the neutral normal bodies in $m$ parameters.
+Indeed, stripping exactly the maximal prefix leaves no outer lambda.
+Normality forces a variable head and closedness forces that variable
+to be a parameter. Conversely restoring the prefix gives an allowed
+input. For each such body $P$ put $v_P(\sigma)=[P[\sigma]]$, where
+$\sigma$ ranges over all closed assignments and brackets denote
+$\beta$-classes. The vector of equalities between $v_P$ and
 $v_Q$ gives precisely the information in the full observations.
 Indeed a probe supplies a closed assignment by its readings.
 Conversely $\la z.(d\,z)\,\sigma_1\cdots\sigma_m$ realizes any
 such assignment. Use \Cref{lem:deedprogram} if a deed is required.
 
-In each coordinate independently, compose two arbitrary swaps
-of class labels. Either may be trivial. For every such relabeling $\pi$, draw an arrow
-$P\to U$ when $\pi v_P=v_U$. These graphs depend on $m$ alone.
+For every assignment $\sigma$, choose two transpositions of class
+labels, either possibly trivial, and let $\pi_\sigma$ be their
+composition. There is no finite support condition across assignments.
+Each family $\pi$ defines a graph, independent of $X$, by
+\[
+  P\longrightarrow_\pi U \quad\Longleftrightarrow\quad
+  \forall\sigma,\quad \pi_\sigma(v_P(\sigma))=v_U(\sigma).
+\]
 Write $[P_X]$ for the $\beta$-class with the first argument set to
 $X$ and the remaining parameters fresh.
 
@@ -2462,25 +2477,28 @@ The map may depend on the graph and on $X$.
 \begin{proof}
 Suppose $X$ works. For two arrows $P\to U$ and $Q\to V$, injectivity
 in each coordinate preserves every equality bit. Thus $[P_X]=[Q_X]$
-implies $[U_X]=[V_X]$. The prescribed values define a function.
-Give it an arbitrary constant value elsewhere.
+implies $[U_X]=[V_X]$. This includes the case of two different
+representatives of one source class. Thus the prescribed values
+are single-valued on classes. Extend by a constant elsewhere.
 
-Conversely, if the two pairs give the same bits, align their vectors
-by the two swaps of \Cref{th:7}. First move the first label to its
-target, then move the current second label to its target. The second
-swap fixes the first target because the equality bits agree.
-Apply $g$ and repeat with the pairs reversed. This proves both
+Conversely, suppose the pairs $(P,Q)$ and $(U,V)$ give the same
+bits. At $\sigma$ call their labels $(a,b)$ and $(c,d)$.
+Swap $a,c$, then swap the new image of $b$ with $d$. Since
+$a=b\iff c=d$, the second swap fixes $c$. These choices at all
+$\sigma$ give one graph with both required arrows, as in
+\Cref{th:7}. Apply its $g$ and repeat with the pairs reversed. This proves both
 directions of agreement at $X$. Lean uses maps on terms respecting
 one parallel step up to conversion. By confluence these induce maps
 on classes, and choosing representatives gives the converse.
 \end{proof}
 
-This semantic criterion makes no effectiveness claim. Here are explicit
-regions of the classification. A head normal form is
-$\la x_1\ldots x_d.x_i\,U_1\cdots U_l$ for a closed term, with
-arbitrary $U_j$. A term has order $d$ if it converts to $d$ lambdas
-around a rigid body. It has infinite order if it exposes arbitrarily
-many lambdas. Rigidity means that no lambda can be exposed.
+The criterion is semantic. A closed term admits a head normal form
+if it is $\beta$-convertible to $\la x_1\ldots x_d.x_i\,U_1\cdots U_l$
+with $1\le i\le d$. The $U_j$ may use all prefix parameters and need
+not normalize. A term is rigid if it is not convertible to a lambda.
+Its order is $d$ if it converts to $d$ lambdas around a rigid body.
+The depth is unique by lambda cancellation. Infinite order means
+convertibility to at least $d$ lambdas for every $d$.
 
 \begin{theorem}[Head forms and divergence]\label{th:12}
 At each common arity $m\ge2$ the following hold.
@@ -2489,10 +2507,14 @@ At each common arity $m\ge2$ the following hold.
 hide any prescribed finite list of closed candidates admitting head
 normal forms. One original accepts the whole list, the other none
 of the closed candidates.
-\item Every closed rigid candidate works. More generally, two fixed
-$\eta$-free deeds suffice by conjunction at $\la u_1\ldots u_d.R$
-for closed $R$ rigid or absorbing, that is, $R t\beq R$ for all $t$
-in the absorbing case.
+\item Let $X=\la u_1\ldots u_d.R$, with $d\ge0$ and $R$ closed,
+either rigid or absorbing ($R t\beq R$ for all $t$). Choose two
+$\eta$-free deeds $S,T$ from $X$ and the markers alone. They can
+be chosen so that for all unrestricted inputs of this arity,
+\[
+                 X\in\orig(F,G)\iff S,T\in\enc(F,G).
+\]
+In particular every closed rigid $X$ works. No minimality is claimed.
 \item At every positive finite order and at infinite order there are
 closed candidates without head normal forms on both sides of the
 recovery criterion.
@@ -2524,15 +2546,29 @@ and then $H b\beq H(b^+)$, impossible.
 
 \emph{Positive cases.} Use the two closed rows obtained by tagging
 the fresh tail in $P_X$ with $\sigma_0,\sigma_1$ from
-\Cref{sec:tests}. Realize both by deeds as above. After insertion
-of the constant function, discard the arguments it consumes and
-any further arguments consumed by an absorber. The resulting term
-is built from variables, closed constants, abstractions and
-applications whose operators stay rigid under both taggings.
-Indeed in a head position the remaining operator is either a
-variable, an application with rigid head, or the constant function
-with some binders left, possibly zero. This is an induction on
-the normal body, under fresh binders as well.
+\Cref{sec:tests}. Realize both by deeds as above. Call an operator stable here
+if it is rigid after each tagging, which leaves local bound
+variables alone. Consider the grammar of residuals
+\[
+  E ::= y \mid C \mid \la z.E \mid E_1 E_2
+  \quad (C\text{ closed},\ E_1\text{ stable in the last clause}).
+\]
+Stability is only a condition on operators of retained applications.
+
+\emph{Residual lemma.} Insert $X$ in a normal term. The result
+converts to a residual. If the source is neutral, the residual is
+stable or has the form $\la u_1\ldots u_j.R$ for $j\ge0$.
+
+For a variable the result is $X$ or a variable. Every unchanged
+variable is stable, since a tag and a local variable are both
+rigid. Under abstraction, freshen the binder, keep the local
+variable fixed and apply induction to the body. In an application
+the source operator is neutral. Convert both children by induction.
+If the resulting operator is stable, retain the application. It is
+stable by \Cref{lem:rigid}. If a constant function has $j>0$ binders
+left, consume one argument, leaving $j-1$ binders around $R$.
+At $j=0$ a rigid $R$ is stable. An absorbing $R$ returns itself.
+In each consuming case the result is closed. This proves the lemma.
 
 We prove that equalities under both taggings imply the open equality.
 Against a variable, lift the two reductions to the tagged variable,
@@ -2583,19 +2619,34 @@ so no head normal form exists. Compare $X$ with the positive
 constant returning $\Omega$ after $d+1$ arguments.
 
 For infinite order use $B=D D$ with $D=\la t h z.t t h$.
-Then $B x\beq\la z.B x$ for fresh $z$. To prove injectivity,
-say $B x$ carries $x$, $(\la h.M)x$ carries $x$ when $M$ carries
-$h$, and $\la z.M$ carries $x$ when $M$ carries $x$ and $z$ is
-fresh for $x$. These inductive clauses commute with capture-avoiding
-substitution. A parallel reduction preserves the relation while
-reducing the carried term in parallel. In the first clause $D$ is
-normal, so $B$ stays put or unfolds to $\la h z.B h$. In the second
-clause a contraction substitutes the new argument for $h$.
-Otherwise the induction hypotheses apply inside the abstraction
-and argument. In the third clause reduce beneath the binder.
-The carried argument is unique up to renaming, by stripping
-abstractions and taking the right child of the first application.
-Thus a common reduct of $B t$ and $B s$ implies $t\beq s$.
+Then $B x\beq\la z.B x$ for fresh $z$, so $B x$ and hence the
+candidate have infinite order. Define $M\triangleright x$ by
+the following inductive rules, with all binders freshened.
+\[
+ \frac{}{B x\triangleright x}\qquad
+ \frac{M\triangleright h}{(\la h.M)x\triangleright x}\qquad
+ \frac{M\triangleright x\quad z\notin\mathrm{FV}(x)}
+      {\la z.M\triangleright x}.
+\]
+Capture-avoiding substitution preserves the relation by induction.
+In the middle rule it leaves the local $h$ fixed. The outer
+application in the first two clauses determines its right argument.
+The last clause strips one lambda and the freshness condition makes
+the result independent of its bound name. Thus $x$ is unique up to
+bound renaming.
+
+If $M\triangleright x$ and $M$ reduces in parallel to $M'$, then
+$M'\triangleright x'$ for a parallel reduct $x'$ of $x$. Induct
+on the rule. In the first clause $D$ is normal, so $B$ can only
+stay or unfold to $\la h z.B h$. In the latter case use the first
+and third clauses inside the second. In the middle rule, induction
+gives a new body still carrying $h$, since $h$ has no proper
+reduct. If the root is preserved, use the second clause again.
+If it contracts, substitute the new argument for $h$ and use
+substitution preservation. In the last rule, induction beneath
+the binder suffices, since reduction cannot add a free variable.
+Thus a common reduct of $B t$ and $B s$ carries a reduct of each
+argument. Uniqueness implies $t\beq s$.
 Compare this $X$ with the absorber
 $(\la t z.t t)(\la t z.t t)$. Neither has a head normal form,
 since a variable head would bound the order.
@@ -2603,34 +2654,42 @@ since a variable head would bound the order.
 
 \section{Deciding whether a proposed probe suffices}\label{app:algorithm}
 
-Fix a positive common arity, the markers and $X$. A single probe
-suffices on a class of inputs if its bit determines the original
-bit at $X$ across that class. We ask for a decision from the
-syntax of the proposed probe, even under a promise of normality.
+Fix a positive common arity, admissible markers and a closed $X$.
+Choose a class $\mathcal C$ of individual inputs with clean bodies.
+Compare \emph{every ordered pair} in $\mathcal C\times\mathcal C$,
+including all reflexive pairs. A probe suffices if its equality bit
+determines the original bit at $X$ throughout this square. We ask
+for a recursive procedure on finite syntax that halts with the correct
+answer on every promised input. It need not test the promise or
+halt outside it. The parameters and the class are fixed.
 
 \begin{theorem}[Decision boundary]\label{th:13}
-For any subclass of the inputs with clean bodies and any promise
-domain containing all $\eta$-free deeds, sufficiency is decidable
-iff every original comparison in that class holds at $X$.
-At $m\ge2$ this is undecidable for every $X$ on either full clean
-fragment, even for $\eta$-free deeds at $I$. Separately, for arbitrary
-closed normal inputs at $m\ge2$, recoverability of a given closed
-candidate is undecidable.
+For any such $\mathcal C$ and any promise domain containing all
+$\eta$-free deeds, sufficiency is decidable iff every original
+comparison on $\mathcal C\times\mathcal C$ holds at $X$.
+At $m\ge2$ the problem is undecidable for every $X$ on either
+full clean fragment, even for $\eta$-free deeds at $I$. Separately,
+for unrestricted closed normal inputs at $m\ge2$, recoverability
+of a given closed candidate is undecidable.
 \end{theorem}
 
 \begin{proof}
 If all comparisons hold, every probe suffices. Otherwise the exact
 probe of \Cref{th:3} suffices, whereas the constant probe returning
 an absorber makes all encoded bits true. Indeed every normal body
-has a parameter at the head. Compare a false original equation
-with a reflexive one. On closed programs sufficiency is therefore
-nonconstant and invariant under $\beta$-conversion. Scott's theorem
-rules out a recursive decision~\cite[Theorem~6.6.2 and
-Corollary~6.6.4]{scott}. To reach the promised inputs, compute
-$N_{\vec A}(S)$ from arbitrary closed syntax $S$. By
-\Cref{lem:deedprogram} this always produces an $\eta$-free deed
-with the same bits. This step is necessary since the promise
-itself is syntactic.
+has a parameter at the head. A false comparison and its left
+side compared with itself now have different original bits.
+
+Scott's theorem says that a nonempty proper subset of the closed
+terms invariant under $\beta$-conversion is not recursive
+\cite[Theorem~6.6.2 and Corollary~6.6.4]{scott}.
+The sufficient closed programs form just such a set, by the two
+examples and congruence. A promised decision would decide this
+set. On arbitrary closed syntax $S$, compute $N_{\vec A}(S)$ and
+ask the procedure about that deed. The fixed list $\vec A$ is
+finite and the guard compiler is structural. By \Cref{lem:deedprogram}
+the result always belongs to the promise and has the same bits.
+No effective presentation of $\mathcal C$ is used.
 
 For $m\ge2$ take the last parameter alone and applied to itself.
 Both inputs are wholly $\eta$-free and their residuals differ at
@@ -2640,6 +2699,12 @@ For the separate question with varying candidate, recoverability
 is invariant under conversion. By \Cref{th:12} it holds at $\Omega$
 and fails at $I$. Apply Scott's theorem directly.
 \end{proof}
+
+If instead one chooses an arbitrary collection of \emph{equations},
+the same argument gives decidability exactly for a constant original
+bit. All-false collections are then possible. For example one false
+comparison alone admits the constant false readout. This observation
+about nonsquare collections is on paper only.
 
 \paragraph{Direct diagonal in Lean.}
 Use the injective closed normal syntax codes $\ulcorner t\urcorner$

@@ -29,7 +29,7 @@ Four proof questions deserve particular attention.
    the same argument list works for every program at the fixed markers.
    Verify that the probe itself stays in βη-normal form even when its
    readings diverge.
-4. In [Appendices T and U](../output/pdf/tlca24.pdf#page=36), check the
+4. In [Appendices T and U](../output/pdf/tlca24.pdf#page=35), check the
    change from ordered arities to a single candidate, lifting through
    the two tags, and preservation of a stored argument under parallel
    reduction. Does the diagonal always ask the decision program about
