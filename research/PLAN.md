@@ -22,6 +22,16 @@ LaTeX as its editable source. Preserve the two earlier papers and their
 own proof pins. Follow the repository checks and the [review record](../reviews/README.md)
 when revising theorem statements or proof links.
 
+## Review and publication
+
+For [A013](approaches/A013.md), lead with the recovery classification,
+the sharp internal eta obstruction and the uniform translator. Explain
+the exact probe criterion separately from the existence theorem. Recheck
+the primary sources, proof coverage, references and rendered paper.
+Obtain independent paper-only and formal readings. Record any dissent,
+reproduction evidence and a venue assessment. Human authorship, disclosure
+and submission are separate decisions. Keep external review open.
+
 ## Current result
 
 [A011](approaches/A011.md) constructs a closed lambda term sending each

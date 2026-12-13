@@ -56,7 +56,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A013: Which probes suffice?](../research/approaches/A013.md) (active)
   - Owner: TLCA-24-character
-  - Next: Prove the binary identity criterion and test its generality
+  - Next: Read the mathematics and Lean independently, replay and publish the verified manuscript
 
 ## Claims
 
@@ -203,6 +203,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C036: The three necessary probe conditions do not suffice](../research/claims/C036.md) (established)
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
+
+- [C037: The identity probe is an embedding with a right action](../research/claims/C037.md) (supported)
+  - Owner: TLCA-24-character
+  - Next: Read the mathematics and Lean independently, replay and publish the verified manuscript
+
+- [C038: Local certificates for singletons at the identity](../research/claims/C038.md) (supported)
+  - Owner: TLCA-24-character
+  - Next: Read the mathematics and Lean independently, replay and publish the verified manuscript
+
+- [C039: A generated relation for visible values](../research/claims/C039.md) (supported)
+  - Owner: TLCA-24-character
+  - Next: Read the mathematics and Lean independently, replay and publish the verified manuscript
+
+- [C040: Which probes suffice at any candidate?](../research/claims/C040.md) (supported)
+  - Owner: TLCA-24-character
+  - Next: Read the mathematics and Lean independently, replay and publish the verified manuscript
+
+- [C041: Decoding individual values is insufficient](../research/claims/C041.md) (supported)
+  - Owner: TLCA-24-character
+  - Next: Read the mathematics and Lean independently, replay and publish the verified manuscript
 
 ## Experiments
 

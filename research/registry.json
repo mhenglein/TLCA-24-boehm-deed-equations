@@ -1179,12 +1179,91 @@
       "status": "active",
       "path": "research/approaches/A013.md",
       "owner": "TLCA-24-character",
-      "next_step": "Prove the binary identity criterion and test its generality",
+      "next_step": "Read the mathematics and Lean independently, replay and publish the verified manuscript",
       "depends_on": [
         "C033",
         "C036"
       ],
       "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C037",
+      "title": "The identity probe is an embedding with a right action",
+      "status": "supported",
+      "path": "research/claims/C037.md",
+      "owner": "TLCA-24-character",
+      "next_step": "Read the mathematics and Lean independently, replay and publish the verified manuscript",
+      "depends_on": [
+        "C033",
+        "C036"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProbeBinary.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C038",
+      "title": "Local certificates for singletons at the identity",
+      "status": "supported",
+      "path": "research/claims/C038.md",
+      "owner": "TLCA-24-character",
+      "next_step": "Read the mathematics and Lean independently, replay and publish the verified manuscript",
+      "depends_on": [
+        "C037"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProbeLocal.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C039",
+      "title": "A generated relation for visible values",
+      "status": "supported",
+      "path": "research/claims/C039.md",
+      "owner": "TLCA-24-character",
+      "next_step": "Read the mathematics and Lean independently, replay and publish the verified manuscript",
+      "depends_on": [
+        "C037"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProbeStates.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C040",
+      "title": "Which probes suffice at any candidate?",
+      "status": "supported",
+      "path": "research/claims/C040.md",
+      "owner": "TLCA-24-character",
+      "next_step": "Read the mathematics and Lean independently, replay and publish the verified manuscript",
+      "depends_on": [
+        "C038",
+        "C039"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProbeRelabel.lean",
+        "formal/FrontierResearch/ProbeFamily.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C041",
+      "title": "Decoding individual values is insufficient",
+      "status": "supported",
+      "path": "research/claims/C041.md",
+      "owner": "TLCA-24-character",
+      "next_step": "Read the mathematics and Lean independently, replay and publish the verified manuscript",
+      "depends_on": [
+        "C033",
+        "C040"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProbeValue.lean"
+      ],
       "reviews": []
     }
   ]

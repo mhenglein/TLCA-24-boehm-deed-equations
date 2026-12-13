@@ -9,9 +9,10 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Probe characterization
 
-[A013](research/approaches/A013.md) is active. TLCA-24-character owns
-the combined ledgers, verification and publication. TLCA-24-binary owns
-the identity case under [issue 53](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/53).
+[A013](research/approaches/A013.md) is under review. TLCA-24-character
+owns the combined check, manuscript and evidence. The [identity test](research/claims/C037.md)
+and [family criterion](research/claims/C040.md) have passed the incremental
+Lean build. Independent readings and clean verification are pending.
 
 ## Working paper for human review
 

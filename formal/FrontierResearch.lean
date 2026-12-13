@@ -5,4 +5,4 @@ import FrontierResearch.Church
 import FrontierResearch.Classification
 import FrontierResearch.Decision
 import FrontierResearch.Translator
-import FrontierResearch.Control
+import FrontierResearch.ProbeValue

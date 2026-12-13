@@ -8,7 +8,7 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 821 declarations, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [source review](../reviews/probes.md) checks the mathematical meaning of the definitions separately.
+The audit covers 877 declarations, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [source review](../reviews/probes.md) checks the mathematical meaning of the definitions separately.
 
 ## Start with the change of argument
 
@@ -22,6 +22,13 @@ D(F)(T X) =β U(F X) and the exact two-sided test for all clean bodies.
 - [Samples](FrontierResearch/Samples.lean#L49) reduces the main lemma to three exact program rules. [Conservation](FrontierResearch/Conservation.lean) and [Budget](FrontierResearch/Budget.lean#L270) prove reflection under unrestricted beta reduction.
 - [Dispatch](FrontierResearch/Dispatch.lean#L125) supplies the rules by literal generation and extraction. The programs use Scott codes for syntax, including terms with no normal form. Lean proves existence and the exact reduction laws. The repository does not extract a runnable translator.
 - [conditionsInsufficient](FrontierResearch/Control.lean#L28) shows why those necessary conditions on readings cannot characterize sufficient probes. A constant table meeting all three gives the same bit on a reflexive equation and a pair of distinct projections.
+
+## Which probes suffice?
+
+- [binaryCriterion](FrontierResearch/ProbeBinary.lean#L219) starts with two slots at I. [localCriterion](FrontierResearch/ProbeLocal.lean#L69) tests the unique induced action by positive laws at all larger arities too.
+- [seenIff](FrontierResearch/ProbeStates.lean#L89) proves that the generated values are exact. Use [singleCriterion](FrontierResearch/ProbeFamily.lean#L104) for any candidate and positive arity.
+- [familyCriterion](FrontierResearch/ProbeFamily.lean#L31) treats indexed families, including infinite ones. Use [listCriterion](FrontierResearch/ProbeFamily.lean#L57) with `safeBodies` for whole inputs or `allBodies` for the body restriction. Both results use [covarianceIff](FrontierResearch/ProbeRelabel.lean#L98).
+- [valueInsufficient](FrontierResearch/ProbeValue.lean#L24) and [leftUnitInsufficient](FrontierResearch/ProbeValue.lean#L46) give closed controls. The certificates are mathematical and entail no decision procedure.
 
 ## Run the inclusion test
 
