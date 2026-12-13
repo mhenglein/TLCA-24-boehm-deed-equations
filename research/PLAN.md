@@ -59,17 +59,18 @@ when changing the definition of sufficiency.
 ## Restrict the probes to deeds
 
 [A017](approaches/A017.md) starts with the two projections at arity two.
-Construct η-free deeds that reproduce the two closed probes on the
-markers. Test the common argument list at arbitrary marker widths
-before extending the result to all admissible lists. Update the article,
-PDF, ZIP and independent review together.
+[C046](claims/C046.md) gives one normal argument list for any finite
+list of closed normal markers. [C047](claims/C047.md) transfers the pair
+and both collisions to η-free deeds. Preserve the distinction between
+a fixed marker list and all normal arguments in future changes to
+the [article](../paper/tlca24.tex), PDF, ZIP and verification.
 
 ## Current result
 
 [A013](approaches/A013.md) gives necessary and sufficient conditions
 for fixed probes. [C040](claims/C040.md) covers arbitrary families.
-[Q005](questions/Q005.md) is resolved. Even a sufficient pair at I
-can have no sufficient member.
+[Q005](questions/Q005.md) and [Q006](questions/Q006.md) are resolved.
+Even a sufficient pair of η-free deeds at I can have no sufficient member.
 
 [A011](approaches/A011.md) constructs a closed lambda term sending each
 closed candidate to one exact probe, uniformly over all inputs with
@@ -107,3 +108,4 @@ The earlier finite construction allows the probe to depend on the bodies. A011 r
 | 2026-12-13 | Share the application lemma, test the converse, and verify the editable paper against the proof. | [A012](approaches/A012.md), [C036](claims/C036.md) | The necessary probe conditions alone fail. See the [reading guide](../reviews/publication.md) for human review. |
 | 2026-12-13 | Classify the induced action at I, then characterize arbitrary families by two swaps per coordinate. | [A013](approaches/A013.md), [C040](claims/C040.md), [C041](claims/C041.md) | Separate sufficiency from finding a sufficient member inside a given list in [Q005](questions/Q005.md). |
 | 2026-12-13 | Preserve a mark on the bare first or last variable and clear it on a completed application. | [A016](approaches/A016.md), [C044](claims/C044.md), [C045](claims/C045.md) | Disjunction recovers the original bit while each singleton fails. |
+| 2026-12-13 | Match all readings of each closed probe by an η-free deed. | [A017](approaches/A017.md), [C046](claims/C046.md), [C047](claims/C047.md) | The negative answer survives. The list of arguments depends on the fixed markers. |

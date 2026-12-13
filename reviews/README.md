@@ -1,5 +1,8 @@
 # Independent reviews
 
+[Deeds as probes](deed-probes.md) covers Theorem 9, the finite
+simulation, its limit and the separate definition and source checks.
+
 [Two probes at the identity](finite-member.md) covers the reading of
 Theorem 8 and the separate audit of the two closed probes in Lean.
 

@@ -1,5 +1,29 @@
 # Verification evidence
 
+## Deed probes at the identity
+
+[Receipt](deed-probes.json) · [Main commit and proof checks](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/68) ·
+[Publication and readback](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/69) ·
+[Independent readings](../reviews/deed-probes.md) · [Reproduce](../docs/reproduction.md)
+
+At [7002256](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/7002256eebedf77916dcdc6ef37d0d2828de2d23) the clean
+source check passed both registered example suites, 44 tooling tests,
+the Lean 4.33.1 build, exact audit and fresh kernel replay. The four
+new modules add 24 entries. The 1,017 earlier axiom sets are unchanged.
+Of the new entries, 12 use propositional extensionality and quotient
+soundness and 12 also use classical choice. The inventory covers
+1,041 declarations in 89 modules including the aggregate. The separate
+12,474-line standalone file passed fresh kernel replay too.
+
+At [a2ad192](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a2ad1926b7095bbad909a40246752b2fd90794af) the clean
+source ZIP rebuilt the 38, 5 and 7 pages of the three PDFs with
+matching text, links and rendered pages. All 193 earlier main-paper
+targets remain. The article now has 201 Lean links to declarations
+in 75 files plus 12 other targets. The companions retain their
+original bytes. All three were inspected visually. The new test
+rejects a wrong or malformed deed citation. The linked issues record
+the final ledger check and hosted runs separately.
+
 ## Two probes at the identity
 
 [Receipt](finite-member.json) · [Proof and main commit](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) ·

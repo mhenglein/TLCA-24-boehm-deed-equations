@@ -25,7 +25,10 @@ Three proof questions deserve particular attention.
    In [Theorem 8](../output/pdf/tlca24.pdf#page=31), does the extra mark
    survive opening a state at a fresh local while disappearing at each
    sampled application? This distinction is essential for the two
-   probes. There is no claim of an algorithm to decide sufficiency.
+   probes. In [Theorem 9](../output/pdf/tlca24.pdf#page=34), check that
+   the same argument list works for every program at the fixed markers.
+   Verify that the probe itself stays in βη-normal form even when its
+   readings diverge. There is no claim of an algorithm to decide sufficiency.
 
 ## Venue recommendation
 

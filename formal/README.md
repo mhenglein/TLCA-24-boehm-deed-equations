@@ -8,7 +8,7 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 1,017 declarations across 85 modules, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+The audit covers 1,041 declarations across 89 modules, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
 
 ## Start with the change of argument
 
@@ -62,6 +62,18 @@ allows an arbitrary function of the equality bits.
 - [markedRow](FrontierResearch/FiniteMember/Realization.lean#L55) adds one test for a bare variable to equality under any finite substitution.
 - [markedProbe](FrontierResearch/FiniteMember/Realization.lean#L67) closes each test with the marker decoder.
 - [either](FrontierResearch/FiniteMember/Pair.lean#L37) gives OR. [alone](FrontierResearch/FiniteMember/Pair.lean#L75) gives the individual failures on whole inputs.
+
+### When each probe must be a deed
+
+[Theorem 9](../output/pdf/tlca24.pdf#page=34) keeps both probes in
+βη-normal form with exactly one leading lambda. Their applications
+can still diverge.
+
+- [binary](FrontierResearch/DeedProbe/Pair.lean#L43) starts with two projections. Both give I on I,I.
+- [common](FrontierResearch/DeedProbe/Reset.lean#L104) gives a list of βη-normal arguments for any finite list of closed β-normal markers.
+- [simulation](FrontierResearch/DeedProbe/Answer.lean#L12) matches all the marker readings of any closed probe. [sameBit](FrontierResearch/DeedProbe/Wrap.lean#L66) transfers each test.
+- [twoDeeds](FrontierResearch/DeedProbe/Answer.lean#L19) retains both refinements and both singleton failures. [answer](FrontierResearch/DeedProbe/Answer.lean#L38) refutes the universal statement on each domain.
+- [mixed](FrontierResearch/DeedProbe/Answer.lean#L45) tests different shapes. [noUniformDeed](FrontierResearch/DeedProbe/Answer.lean#L55) rules out matching the constant-Ω program on all closed βη-normal arguments at once.
 
 ## Run the inclusion test
 

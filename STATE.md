@@ -9,11 +9,19 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Deed probes at the identity
 
-[Issue 68](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/68) · TLCA-24-deed-probes ·
-[A017](research/approaches/A017.md) · [Q006](research/questions/Q006.md).
-The two binary projections admit a pair of η-free deeds with sufficient
-joint answers and insufficient singletons. The general marker case
-requires a common list of arguments returning I.
+[Q006](research/questions/Q006.md) has a negative answer. At every common
+arity ≥ 2 and every admissible shared marker list, two η-free deeds
+suffice by OR. Neither suffices alone, even for wholly η-free inputs.
+[Theorem 9](output/pdf/tlca24.pdf#page=34) transfers the two probes
+below. [C046](research/claims/C046.md) reproduces any closed probe on
+the fixed markers. A single deed cannot in general match the program
+on all closed βη-normal arguments. [C047](research/claims/C047.md)
+gives the pair and its separating examples.
+
+[Issue 68](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/68) ·
+[Publication](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/69) ·
+[Review](reviews/deed-probes.md) · [Checks](results/deed-probes.json).
+The [A017](research/approaches/A017.md) proof, publication and ledger paths are released.
 
 ## Two probes at the identity
 
@@ -64,9 +72,9 @@ the existence of a closed ω-incompleteness pair.
 The [current article](output/pdf/tlca24.pdf) and two earlier papers
 share a [standalone LaTeX package](output/latex/tlca24-source.zip).
 See the [edition review](reviews/typesetting.md) and
-[rebuild checks](results/README.md#two-probes-at-the-identity). Theorem 8
-adds a fourth proof revision. The earlier targets and original question
-are unchanged.
+[rebuild checks](results/README.md#deed-probes-at-the-identity).
+The article cites three proof revisions. The two companions each retain
+their own revision. The original question is unchanged.
 
 [A012](research/approaches/A012.md) records the integration and branch audit.
 The [LaTeX](paper/tlca24.tex) and [reading copy](output/pdf/tlca24.pdf)

@@ -70,9 +70,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [A017: Reproduce closed probe readings with deeds](../research/approaches/A017.md) (active)
-  - Owner: TLCA-24-deed-probes
-  - Next: Prove the common argument list works at arbitrary marker shapes
+- [A017: Reproduce closed probe readings with deeds](../research/approaches/A017.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 ## Claims
 
@@ -256,6 +256,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [C046: An η-free deed can match every reading of a closed probe on a fixed finite list](../research/claims/C046.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
+
+- [C047: Two η-free deeds suffice together at I while neither suffices alone](../research/claims/C047.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -288,6 +296,6 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [Q006: Must a sufficient finite family of deed probes at I contain a sufficient member?](../research/questions/Q006.md) (open)
-  - Owner: TLCA-24-deed-probes
-  - Next: Prove the common argument list works at arbitrary marker shapes
+- [Q006: Must a sufficient finite family of deed probes at I contain a sufficient member?](../research/questions/Q006.md) (resolved)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change

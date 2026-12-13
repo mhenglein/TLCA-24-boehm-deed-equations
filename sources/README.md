@@ -140,6 +140,33 @@ only and keep a second invariant for the bare parameters. The
 [earlier exact probe](../research/claims/C033.md) need not belong to a
 given family. The source check makes no claim about priority.
 
+## Deeds as probes, 13 December 2026
+
+[Q006](../research/questions/Q006.md) restricts the test itself to
+the definition on [Böhm's sheet, p. 1](https://tlca.di.unito.it/opltlca/problem24.pdf).
+The sheet asks what solutions reveal and does not require such tests.
+
+Henk Barendregt, [A characterization of terms of the λI-calculus having a normal form](https://doi.org/10.2307/2273041),
+Journal of Symbolic Logic 38(3), September 1973, pp. 441–445.
+[Corollary 2.14, pp. 444–445](https://scispace.com/pdf/a-characterization-of-terms-of-the-lambda-i-calculus-having-497t2c06sm.pdf#page=6),
+gives a shared argument list sending a finite family of closed terms
+having normal forms to I. The proof covers the λK setting too.
+Corollary 2.15 on p. 445 uses that fact to simulate K with a finite
+restriction on the second argument in the λI-calculus. The shared
+reduction to I is prior work.
+
+In [Lemma 11](../output/pdf/tlca24.pdf#page=35), the markers are
+already β-normal. A length bound as in Appendix P.2 gives explicit
+βη-normal arguments, this time returning I. The guarded compilation
+from Appendix A.5 delays an arbitrary closed program. Reusing the
+input variable supplies the original marker to that program and
+prevents η-contraction at the head binder. This preserves readings,
+including divergent ones. It does not require arbitrary interpolation
+on indistinguishable markers. The pair uses [C045](../research/claims/C045.md)
+and its separate decoding hypothesis. The bounded source review
+covered simultaneous solvability, separation of finite sets and the
+original equations. We make no claim of priority.
+
 ## Source fingerprints
 
 SHA-256 over the PDF responses fetched on the date above, without local archiving.
