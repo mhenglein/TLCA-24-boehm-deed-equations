@@ -2054,6 +2054,31 @@
       "name": "FrontierResearch.Sharp.Pair.left",
       "module": "FrontierResearch",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Slice.valid",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Slice.evaluate",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Slice.failure",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

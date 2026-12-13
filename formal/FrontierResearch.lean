@@ -2,3 +2,4 @@ import FrontierResearch.Stable
 import FrontierResearch.Optimal
 import FrontierResearch.Universal
 import FrontierResearch.Eta
+import FrontierResearch.Slice

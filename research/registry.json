@@ -360,12 +360,13 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "Codex TLCA-24-universal",
-      "next_step": "Analyze when a closed tuple can make exactly one equation true",
+      "next_step": "Match two nontrivial predicates across every first entry, or show that this forces recovery",
       "depends_on": [
         "C005"
       ],
       "evidence": [
-        "notes/2026-12-13-eta.md"
+        "notes/2026-12-13-eta.md",
+        "notes/2026-12-13-slice.md"
       ],
       "reviews": []
     },
@@ -401,6 +402,23 @@
         "C012"
       ],
       "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C013",
+      "title": "One first entry can mislead even for eta-free inputs",
+      "status": "supported",
+      "path": "research/claims/C013.md",
+      "owner": "Codex TLCA-24-slice",
+      "next_step": "Verify the fixed-entry quantifier in independent review",
+      "depends_on": [
+        "C006",
+        "C012"
+      ],
+      "evidence": [
+        "notes/2026-12-13-slice.md",
+        "formal/FrontierResearch/Slice.lean"
+      ],
       "reviews": []
     }
   ]

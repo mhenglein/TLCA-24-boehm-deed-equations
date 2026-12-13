@@ -29,3 +29,5 @@ Codex TLCA-24-sharp owns [A005](research/approaches/A005.md), [C008](research/cl
 Codex TLCA-24-eta owns [C012](research/claims/C012.md) and [Q002](research/questions/Q002.md) on codex/TLCA-24-eta, base 4e9e910. A006 passed initial verification. The current test targets the lambda case of its construction.
 
 Codex TLCA-24-release takes over combined integration for [A007](research/approaches/A007.md), base 3200074. All five new claims await independent review and clean reproduction.
+
+C013 on codex/TLCA-24-slice, base 86c1d49. Codex TLCA-24-slice checks the single first-entry variant of Q002 before the publication freeze.

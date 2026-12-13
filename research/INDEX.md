@@ -84,6 +84,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-24-eta
   - Next: Review the distinction between term equality and predicate equivalence
 
+- [C013: One first entry can mislead even for eta-free inputs](../research/claims/C013.md) (supported)
+  - Owner: Codex TLCA-24-slice
+  - Next: Verify the fixed-entry quantifier in independent review
+
 ## Experiments
 
 No records yet.
@@ -96,4 +100,4 @@ No records yet.
 
 - [Q002: Does requiring eta-free inputs restore recovery?](../research/questions/Q002.md) (open)
   - Owner: Codex TLCA-24-universal
-  - Next: Analyze when a closed tuple can make exactly one equation true
+  - Next: Match two nontrivial predicates across every first entry, or show that this forces recovery

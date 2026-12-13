@@ -31,3 +31,4 @@ For each route, record:
 | 2026-12-13 | Retain all prefix arguments and encode an arbitrary equation via a pair. | [A006](approaches/A006.md) | Test eta-free inputs separately. |
 | 2026-12-13 | Separate eta-free normal forms by one tuple of abstractions. | [C012](claims/C012.md) | Check what is left of Q002. |
 | 2026-12-13 | Consolidate and review all statements and pin a single checked version. | [A007](approaches/A007.md) | Verify clean reproduction and hosted release. |
+| 2026-12-13 | Put both programs in the candidate instead of a controller in the input. | [C013](claims/C013.md) | Separate fixed first-entry failure from Q002. |
