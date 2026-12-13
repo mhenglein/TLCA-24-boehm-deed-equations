@@ -1141,8 +1141,9 @@ expanding $F_j$ on each side gives $H_j(u)\beq H_j(v)$ by congruence.
 Apply this implication $i$ times with $u=a_i,v=b_i$, from $j=i-1$
 down to zero. For $i=0$ the direct join suffices. Thus $H_0(a_i)\beq H_0(b_i)$.
 
-\textbf{Reading the records.} Use values as in Appendix H, syntax over
-local variables and labels naming beta classes. Write $x*y$ for literal
+\textbf{Reading the records.} A value is a syntax tree over local
+variables and labels, up to alpha. Each label names one beta class
+as in Appendix H. The tree itself is compared syntactically. Write $x*y$ for literal
 application except when $x$ is a label and $y$ uses no local. Then
 use the label of their application interpreted by representatives.
 Write $[x](f)=f(x)$ for arbitrary integer tests on values. Such weights
@@ -1190,42 +1191,49 @@ freedom persists too. Closed representatives are fixed and the same
 conversions hold after renaming. In particular a closed sample valid at
 depth zero keeps its label at every depth.
 
-\textbf{Conservation.} Suppose $a_i,b_i$ both carry $\ell_i$.
-For a parallel step from a parsed term, induct on its original parse.
-Restore children narrowly by induction. Variable heads stay fixed.
-Passive heads only reproduce themselves. In $A$ a reduct of the
-payload still converts to its representative. A command's selector,
-numeral and final $I$ are normal. Its only possible head change is to
-open $Z$, necessarily a broad step. Finish (4) narrowly on the restored
-arguments. In $F_i$ the new point $[\ell_i]$ cancels the contribution
-of $G_{i+1}$, leaving the old point and tail. In $G_i$ the same
-cancellation leaves its old weight. For $W$ use weakening. The new
-argument $v$ is local, so the body value is $x\,v$. The second lambda
-rule restores $x$. If the step was narrow no opening occurred and no
-child requires restoration. This proves both hypotheses of Appendix L.
-For any closed $p$, the atom rule gives $A(p)$ the label of
-$p\,y_1\cdots y_n$. Thus $H_0(A(p))$ has its point weight and
-$S(p)$ has that label, with no listing hypothesis on $p$.
-Projection and uniqueness now show that $S(p)\beq S(q)$ for closed
-$p,q$ implies $p\,y_1\cdots y_n\beq q\,y_1\cdots y_n$.
+\textbf{Assign the samples before using reduction.} Enumerate the bodies
+$P$. For entry $i$, let $\ell_i$ be the label of $P[\sigma]$ and take
+$b_i=A(\overline{P[\sigma]})$. Reopening the abstraction gives this
+label. For $a_i$ traverse $P$, marking each piece as literal or datum.
+Expose a datum $a$ as $W(H_0(a))$ and a literal as itself. Keep locals
+literal. For each parameter $j$ return the datum $A(\overline{\sigma_j})$.
+Retain lambdas over exposed bodies. For application to an exposed $t$,
+append $t$ to a literal operator or turn a datum $a$ into $B(H_0(a),t)$.
 
-\textbf{The actual list.} Enumerate every body $P$. Take $b_i=A(\overline{P[\sigma]})$
-and let $\ell_i$ name $P[\sigma]$. To make $a_i$, traverse $P$, flagging
-each piece as literal or datum. Expose a datum $a$ as $W(H_0(a))$ and a
-literal as itself. Keep locals literal. For each parameter $j$ return the
-datum $A(\overline{\sigma_j})$. Retain lambdas over exposed bodies.
-For application to an exposed $t$, append $t$ to a literal operator or
-turn a datum $a$ into $B(H_0(a),t)$.
+\emph{Claim.} Each literal has a term parse and each datum a data parse
+with the value of its subterm in the traversal of H. Each exposure has
+a term parse with that same value. This is structural induction alone.
+Indeed $G_0$ weighs zero, so $H_0(a)$ has the point weight of $a$
+and $W$ reads it back by the grammar. A parameter's atom has its label
+by reopening. A literal neutral has local head, so application stays
+literal. For a datum the $B$ rule performs exactly $*$. At a lambda
+the occurrence invariant of H ensures the literal lambda rule applies.
+At the root there is no local head. We therefore have a datum $a_i$.
+Its value must be a single label, since H collapses each application
+at the external head when there are no locals. Reading representatives
+in H gives $P[\sigma]$ up to beta. Thus both data have label $\ell_i$
+at every depth by weakening. We used neither (4) nor any equality of states.
 
-Each piece and its exposure carry the value from Appendix H. Induct on
-syntax. At a parameter reopen its abstraction. A literal neutral has
-local head, so its application remains literal. A datum uses $*$ exactly.
-The occurrence invariant in H ensures the literal lambda rule applies.
-At the root no local is available, so we have a datum with label $\ell_i$,
-as required. Substituting $S(\overline{\sigma_j})$ for each parameter
-gives the exposure up to beta by induction, using the $W$ rule at each
-datum application. Now $H_0(a_i)\beq H_0(b_i)$ proves the fixed-row
-law for $U_\sigma=\la z.S(z)$. Reflection follows by reopening as above.
+\textbf{Conservation.} Narrow steps preserve each judgment. Broad
+steps admit narrow restoration. For both assertions induct on the
+original parse. Restore children by induction. Variable heads stay fixed.
+Passive heads only reproduce themselves. In $A$ a reduct of the payload
+still converts to its representative. Selectors, numerals and $I$ are
+normal. Only a broad step can open $Z$. Finish (4) narrowly on restored
+arguments. In $F_i$ with old point $[x]$ and tail weight $u$, the
+result weighs $[\ell_i]+([x]-[\ell_i]+u)=[x]+u$. In $G_i$ the inserted
+weight is $[\ell_i]-[\ell_i]$. For $W$ use weakening. The fresh $v$ is
+local, so the body value is $x\,v$. The second lambda rule restores $x$.
+For a narrow step there is no opening and child restorations are empty.
+
+\textbf{Reflection and action.} For \emph{any} closed $p$, $A(p)$
+carries the label of $p\,y_1\cdots y_n$, hence $S(p)$ has this label.
+Projection from L and uniqueness now imply that $S(p)\beq S(q)$ for
+closed $p,q$ forces $p\,y_1\cdots y_n\beq q\,y_1\cdots y_n$.
+In particular $U_\sigma=\la z.S(z)$ reflects on abstractions. Substituting
+$S(\overline{\sigma_j})$ in $P$ gives the exposure of $a_i$ up to beta
+by induction, using (4) for $W$ at datum applications. Only now use
+$H_0(a_i)\beq H_0(b_i)$ to obtain $S(\overline{P[\sigma]})$, proving (3).
 \note{Lean \quad \lean{History}{Has.rename}{133}, \lean{Conservation}{restore}{80},
 \lean{Conservation}{reflect}{161}, \lean{Interpret}{history}{161},
 \lean{Samples}{valid}{30}, \lean{Samples}{replay}{49}, \lean{Samples}{transfer}{61}.}
