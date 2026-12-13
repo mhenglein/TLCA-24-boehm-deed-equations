@@ -195,6 +195,17 @@ def cases():
     for tail in ((K, J), (K, K)):
         probe = app(lam("bs", app("s", I, *(app("b", i) for i in tail))), "u")
         yield "tail projections", app(code(triple), probe), app(code(swapped), probe), tail[0] == tail[1]
+    # The reduction to membership at a single constant probe.
+    programs = [(I, True), (K, False), (app(I, I), True),
+                (app(lam("u", I), app(a, K)), True), (app(a, K), False)]
+    for left in ("", "x", "xy", "xyz"):
+        for right in ("x", "xy", "xyz"):
+            f = lam(left, app(a, I, I))
+            for program, is_identity in programs:
+                g = lam(right, app(a, "x", app("x", freeze(program))))
+                for x in (I, K):
+                    probe = lam("z", x)
+                    yield "fixed probe", app(code(f), probe), app(code(g), probe), is_identity and x == I
 
 
 def main():

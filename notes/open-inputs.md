@@ -133,7 +133,10 @@ side F X remains an application with a free head. Confluence forbids
 equality even for divergent X. Reversing sides changes no answer.
 
 At (1,1), read X by S = λz.X with fresh z. More generally the encoded
-predicate at S is exactly the original predicate at S c₁.
+predicate at S is exactly the original predicate at S c₁. Reusing the
+same witness can fail. Take F = λx.a x I, G = λx.a I I, c₁ = K.
+The original accepts I while the encoded equation at I compares
+a K I with a I I.
 
 At unequal positive lengths use [C018](../research/claims/C018.md).
 For each length i take Lᵢ = λx₁…xᵢ.x₁ and Mᵢ = λx₁…xᵢ.x₁ x₁.
@@ -153,10 +156,11 @@ unchanged, descending under fresh binders, and using
 
     [u v]ₓ = x [u]ₓ (x [v]ₓ)         C(t,y) = x [t]ₓ y.
 
-This is the guarded application of [C017](../research/claims/C017.md).
-Every translated application has a variable head and an application as
-last argument. An abstraction therefore acquires no eta redex, even
-when the program had one. At x = I all guards disappear by beta
+This uses the guarded application of [C017](../research/claims/C017.md).
+Inside [t]ₓ each translated application has a variable head and an
+application as last argument. No translated abstraction can have an
+eta redex at its root. The outer call C(t,y) ends in y, with no
+lambda around the call. At x = I all guards disappear by beta
 conversion. Form three bodies
 
     P = a x C(H,y)       Q = a I C(H,y)       R = a I C(J,y).
@@ -188,7 +192,8 @@ program's inputs. They do not supply an embedding fixing a.
 
 Even one variable to be closed suffices for this failure. In these
 three bodies replace x,y simultaneously by t K and t K₂, where
-K₂ = λuv.v. Both replacements are neutral and clean. Under a local
+K₂ = λuv.v and t is a new free variable. Before assigning t both
+replacements are neutral and clean. Under a local
 binder they contain no local name and cannot become a bare local
 variable, so the replacements preserve beta normality and eta freedom.
 The choice t := λp.p I b gives back the failing pattern. Every closed
@@ -259,8 +264,8 @@ names of X. It is not an assertion about closed probes.
 
 ## Hidden lengths
 
-Suppose the admissible ordered lengths come from a set L. An equation
-may use **any** member of L, independently of the other equation.
+Let L be a set of ordered pairs (m,n) of allowed lengths. An equation
+may use **any** pair in L, independently of the other equation.
 Keep Γ, the markers and the observation domain common. Discard pairs
 with no instances. Define
 
@@ -272,21 +277,22 @@ in D or L is contained in Z**. This allows unbounded lengths. If both
 comparisons are instead promised to have the same ordered pair, the
 fixed-pair table alone applies, whether or not the pair is disclosed.
 
-Here is a direct length-independent rule on the diagonal. On the
-fresh-probe domain, for every closed X,
+Here is a length-independent rule on the diagonal with fresh probes.
+At (0,0), test any one S. To cover hidden lengths by a single formula,
+use c₁ from the shared sequence, or any dummy marker if only zero is
+allowed. For every closed X,
 
     X in O    iff    every observed S with S c₁ = X belongs to E_T.
 
-For necessity apply the same tail to F X and G X. For sufficiency
+At positive lengths, for necessity apply the same tail to F X and G X. For sufficiency
 the exact test just constructed is one of these S. At zero use the
 constant probe to avoid a vacuous universal and the (0,0) calculation.
-Use any common dummy first marker if zero is the only length.
 The rule works on closed probes too for lengths 0 and 1. It proves
 inclusion across these lengths. The formula needs the first marker.
 The proof of transfer only needs the two equations to share it and
 have suitable decoders at their actual lengths.
 
-For **closed clean inputs with closed probes**, D includes every
+For **empty Γ, clean bodies and closed probes**, D includes every
 positive diagonal. To compare two such lengths, pad the shorter pair
 to the larger with unused trailing prefix binders. Codes do not change
 by C019. In the originals, after applying X and opening the old common
@@ -324,8 +330,11 @@ exact additional classifications.
 | Intersection | (0,0) and Z | (0,0) and Z |
 
 At (0,0) true fixed equality survives every substitution. Conversely
-distinct normal forms have different closed instances by the rigid
-tags of [C009](../research/claims/C009.md). Thus inclusion transfers.
+distinct normal forms have different closed instances by
+[Sharp.oneTag](../formal/FrontierResearch/Fixed.lean#L46), the
+tagged-instance lemma of [C009](../research/claims/C009.md). It
+replaces each name by Ω applied to a distinct closed lambda tower.
+Thus inclusion transfers.
 Z is automatic. Unequal positive lengths still fail by the closed
 examples. At (0,1) compare (a, λx.a I) with (a I, λx.a).
 Their encoded equations are reversals after every σ. The originals
@@ -365,10 +374,39 @@ are identical. With a fixed, H a ≠ J a and the originals again give
 [I] versus empty. This also shows directly why universally quantifying
 the free name in a membership test changes that test.
 
-These variants do not silently change the target to an intersection of
-original sets, or to the solution set at one chosen closed instance.
-For example, with a := I, the pair (a, λxy.a) admits X = λy.I after
-substitution, although its fixed-parameter original has no solution.
+### If the target itself quantifies over substitutions
+
+Write O∀ for the closed X that solve the original equation **after
+every closing substitution**. A solution with the names fixed always
+lies in O∀ by substitution. The unary intersection example shows the
+strict difference at X = I. A single chosen instance is different again.
+With a := I, the pair (a, λxy.a) admits X = λy.I, although the original
+with a fixed has no solution.
+
+For completeness, at fixed lengths with nonempty Γ, both inclusion and
+equality transfer to O∀ exactly in the following cases.
+
+| Data | Unrestricted normal inputs | Clean bodies or wholly eta-free |
+| --- | --- | --- |
+| Indexed | (0,0), (1,1) and Z | every diagonal and Z |
+| Intersection | (0,0), (1,1) and Z | (0,0), (1,1) and Z |
+
+At zero on both sides, substitute the C009 rigid tags. Applied neutral
+heads stay rigid, so equality at X forces equality of the tagged forms,
+hence equality before tagging. For Z even mapping every name to Ω
+gives an impossible comparison of a rigid application with a lambda.
+For (0,1) the reversal example above still separates the originals
+by taking a := Ω. At (1,1) use the constant-X probe under every σ.
+The unequal positive and unrestricted higher diagonal counterexamples
+are closed. For indexed clean data the argument with C015 already
+allows an arbitrary starting assignment.
+
+For intersection data at equal length at least two use P,Q,R with
+the **closed** H,J and the actual second slot y. Their intersections
+again agree exactly at S c₁ = I. Sufficiency uses H B = J B for the
+closed second reading B, and necessity uses a := Ω. But at X = I
+the first comparison holds under every closing substitution, whereas
+the other fails for a := Ω since the residual y is fresh.
 
 ## A stronger loss with all slots used
 
@@ -405,3 +443,74 @@ loss of [C011](../research/claims/C011.md) with zero eta redexes and
 one fixed free head for closed probes. The common observed set can
 depend on f,g. No decidability or uniform hiding of every equation
 behind one fixed observed set is claimed.
+
+## Computing the observed sets is a different question
+
+Here is a short ordinary consequence of the fixed head. Even with just
+one allowed name a and wholly eta-free inputs, equality, inclusion and
+nonemptiness of E are undecidable at **every** ordered pair except (0,0).
+At (0,0) compare normal forms syntactically modulo alpha.
+
+Take an arbitrary term T. Deciding T = I is impossible by the
+[Scott-Curry theorem, §6](https://cspages.ucalgary.ca/~robin/class/521/lectures_lambda/intro-lambda.pdf#page=30).
+Replace the free names bᵢ of T simultaneously by a πᵢ using projections
+for their list. Call the result T′. Then T = I iff T′ = I, by
+substitution forward and by replacing a with λp.p b₁ … bₖ in reverse.
+The empty list requires no replacement.
+
+Swap sides if needed so n ≥ 1. Put the following bodies under prefixes
+of lengths m and n, with x the first slot of the right side.
+
+    a I I                  a x (x [T′]ₓ)
+
+Every operation here is effective on syntax. Even if T has redexes,
+both inputs are wholly eta-free beta normal forms. The extra slots
+are unused. Cancel the rigid a. The encoded equation forces S c₁ = I,
+then the final field asks I = T′. Thus E is either empty or exactly the
+set of probes reading I first, which contains λz.I. Using T = I as the
+reference equation, inclusion from the reference, equality with it,
+nonemptiness and even membership at λz.I each decide the same test.
+This explains why [C023](../research/claims/C023.md) cannot extend to
+clean inputs with fixed parameters. It does not change the logical
+implications in the main table.
+
+## Evidence and limits
+
+The five new modules use the existing finite syntax, parallel beta
+conversion and raw `code`. The finite context has indices below k,
+with the prefix occupying the low indices inside the body. In a
+length n+2 body, x,y have indices n+1,n, and the first parameter has
+index n+2. This matters because the closed-body helper `normalized`
+would treat parameters as additional slots.
+
+- [classification](../formal/FrontierResearch/OpenInputs/Classification.lean#L201)
+  proves the two fixed-pair biconditionals. The extra flag adds probes
+  U z. The hypothesis on the class is inclusion between `Clean 1`
+  (whole-input eta freedom with one allowed name) and `Input (m+k)`
+  (arbitrary neutral normal bodies with k allowed names). Each stated
+  class for k ≥ 1 fits by weakening scope and stripping eta-free prefixes.
+  Only the left marker hypothesis is needed by this theorem. The
+  application here always takes admissible markers at both lengths.
+- [relativePrograms](../formal/FrontierResearch/OpenInputs/Relative.lean#L53)
+  and [guardedLoss](../formal/FrontierResearch/OpenInputs/Guard.lean#L76)
+  give the stronger failure on old names. The scope condition is on
+  the second reading alone. Taking k = 0 uses one parameter and closed
+  readings. Taking k > 0 handles the middle column. The positive cases
+  there already use only closed probes.
+- [oneFresh](../formal/FrontierResearch/OpenInputs/Fresh.lean#L41)
+  puts the closed factor before the input context and both bodies.
+  [hiddenDiagonal](../formal/FrontierResearch/OpenInputs/Hidden.lean#L10)
+  and [hiddenClash](../formal/FrontierResearch/OpenInputs/Hidden.lean#L56)
+  check the uniform diagonal rule and the diagonal versus gap loss.
+- The hidden-family combination, the one-variable packing observation,
+  the closing-substitution tables, the stronger all-slots construction
+  and the undecidability reduction are ordinary proofs here.
+  The empty-context row uses the existing C018.
+  The [finite controls and validation record](../results/open-inputs/README.md)
+  distinguish the checked statements from examples and integration checks.
+
+These results answer the specified recovery questions about predicates
+on solutions. They leave the sheet's choice of observation unspecified.
+There is no claim of an official solution. One next question is whether
+inclusion at (1,1) with one parameter is already as hard as inclusion of
+arbitrary computably enumerable sets under computable many-one reductions.
