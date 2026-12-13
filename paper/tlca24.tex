@@ -10,7 +10,7 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
 \newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par}
-\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/27c1b5c6c1685e0a78273d72af9b17590d51ed2c/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/c324982a6374c3d7a452564c0117bb84e23b93ec/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\bn}{\ne_{\beta}}
 \newcommand{\cl}{\mathcal{C}}
@@ -79,11 +79,12 @@ free, there are $F,G,R$ using all $m$ prefix variables such that
 Here $\pair X=\la p.p\,I\,X$, $I=\la x.x$, and $(\pair X)J\beq X$.
 The inputs work for all marker lists. The common set may depend on the equation.
 
-\textbf{Theorem 3 (eta-free inputs).} Take $F,G,U,W$ as above at the
-same arity with the same markers. If all four terms have no eta redexes, then $\enc(F,G)\subseteq\enc(U,W)$ implies
-$\orig(F,G)\subseteq\orig(U,W)$ at \emph{every} common arity $m\ge1$.
-In particular equality suffices. An eta redex is $\la z.P z$
-where $z$ is not free in $P$. See Appendices F--H.
+\textbf{Theorem 3 (eta-free inputs).} Let $F,G,U,W$ be closed beta normal
+forms of the same exact arity $m\ge1$, without eta redexes. Use the same
+distinct closed beta-eta normal markers for both equations. With beta
+conversion alone, $\enc(F,G)\subseteq\enc(U,W)$ implies
+$\orig(F,G)\subseteq\orig(U,W)$. In particular equality suffices. An eta
+redex is $\la z.P z$ where $z$ is not free in $P$. See Appendices F--H.
 
 These are precise readings of
 \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
@@ -256,7 +257,9 @@ Use the following closed beta normal, eta-free inputs and closed candidate.
 \]
 $X K\beq H$ and $X J\beq \la z.H(z^+)$. For any test returning $X$ at slot one, closed $B$ in slot two gives
 $B(H B)\beq B(H(B^+))$ by (1). For instance $\la z.X$ passes.
-But the fresh variable in the original equation cancels, contradicting (1).
+In the original equation, every reduct of $b\,T$ still has form
+$b\,T'$ with $T$ reducing to $T'$. A common reduct would therefore give
+$H b\beq H(b^+)$, contradicting (1).
 
 \textbf{Why the whole set suffices.} The eta redex $b^+=\la w.bw$
 on page 3 is crucial. One can already distinguish any two distinct
@@ -598,9 +601,10 @@ Thus no step exposes a bare free $y$ in argument position.
 \sect{Appendix F. A finite list of answers}
 
 \textbf{Lemma (closing a finite family).} Let $P_1,\ldots,P_r$ be beta
-normal forms of shape $y\,T_1\cdots T_s$ ($s\ge0$, $y$ a variable)
-with no eta redexes. Given any simultaneous substitution $\sigma$, there is a
-substitution $\tau$ of closed terms for all their free variables such that
+normal forms without eta redexes. Require each to have a variable head,
+$P_i=y_i\,T_{i,1}\cdots T_{i,s_i}$ with $s_i\ge0$. For any simultaneous
+substitution $\sigma$ there is a substitution $\tau$ of closed terms
+for all their free variables such that
 \[
  P_i[\sigma]\beq P_j[\sigma]\quad\Longleftrightarrow\quad
  P_i[\tau]\beq P_j[\tau]\qquad(1\le i,j\le r).
@@ -615,10 +619,14 @@ two differ. The lemma gives a closed pair $A,B$ with exactly that pattern.
 Use $S=\la z.(\la p.p\,A\,B)(d\,z)$ from page 2. This closed $S$ belongs
 to $\enc(F,G)$ and lies outside $\enc(U,W)$.
 
-For any $m\ge1$ use $m-1$ distinct fresh variables in the remaining
-slots and the corresponding table. This proves Theorem 3 by contraposition. The same
-probe reproduces all pairwise answers for any given finite list. It may
-depend on that list and on $X$. Nothing requires $A\beq X$.
+For $m>2$ use $m-1$ distinct fresh variables in the remaining slots
+and the corresponding table. For $m=1$ there is no residual binder.
+The one-slot probe $S=\la z.X$ already reproduces the two answers for
+closed $X$. This proves Theorem 3 by contraposition.
+
+The lemma and table work for any finite list of bodies, even at an open
+$X$, using a closed replacement also in the unary case. The probe may
+depend on the list and on $X$. Nothing requires $A\beq X$.
 
 \textbf{Example.} Compare $b\,a=b\,I$ and $b\,a\,I=b\,I\,I$ under
 $\la ab$. The first encoded set lies in the second by congruence. The
@@ -671,7 +679,8 @@ the operator is a label $i$, require $X Y\beq D_i Y$ as well.
 \textbf{Claim.} On beta normal, eta-free syntax of bounded depth with
 free names in this alphabet, a closed classifier can return any prescribed
 closed output for each syntax, on \emph{all} its presentations. Take
-$k$ sufficiently large as below.
+$k$ sufficiently large as below. We use only the equations above. A
+presentation of a neutral term can itself reduce to a lambda.
 
 \textbf{Opening.} Applying to $D_j$ opens a lambda or appends $j$ to
 a neutral term. This preserves presentations by definition. The two
@@ -685,27 +694,38 @@ Renaming free names preserves eta-freeness because inner bound occurrences
 are unchanged.
 
 \textbf{Reading a neutral term.} Let the head have $p\le k$ arguments.
-Append $D_u$ so even a bare label acts passively. Give $k+1$ more
-arguments, controls indexed $k,k-1,\ldots,0$. The first $k-p$ are stored.
-Control $p$ receives the stack. It drops the $k-p$ padding cells and
-the extra name by first projections, processes the stack of tag and
-$p$ children, and ignores the last $p$ controls. Each operation uses
-only projections and constant functions. To combine two classifiers let
-the first output a classifier for the second. This realizes arbitrary
-outputs on pairs, hence on the stack and on the two openings.
+Append $D_u$. For $p=0$ the label law makes the head passive. For $p>0$
+the first application already did so. Thus the result is $L_{k-p}(s)$
+with the head tag, $p$ presented children and $D_u$ on the stack.
+No continuation has run. Give $k+1$ controls indexed $k,k-1,\ldots,0$.
+The first $k-p$ are stored. Control $p$ receives the stack. It takes
+$k-p+1$ first projections to discard padding and $D_u$, processes the
+remaining stack, and ignores the last $p$ controls by constant functions.
+
+To classify pairs of observations, let the first classifier return, for
+each first syntax, the classifier for the corresponding row of outputs on
+the second. Apply that result to the second observation. This works on
+the stack by its two projections, starting with the head tag, and on
+pairs of openings by the inverse above. Unused pairs can return $I$.
 
 \textbf{Induction.} Depth counts applications and lambdas on a longest
 path. Rank is the maximum, over all paths, of the number of lambdas plus
 descents into arguments. At rank zero read a bare label. For positive rank bound $h$ and depth bound $b$,
 open $b$ times. This gives neutral terms of depth at most $2b$ and rank
 at most $h$. Each child has rank at most $h-1$. Recurse, then combine
-the outputs as above. Thus $k=b\,2^h$ suffices. Closed markers present
-themselves, since under successive openings only passive names occur.
-Assigning the corresponding projections proves the decoder law.
+the outputs as above. Thus $k\ge b\,2^h$ suffices, since the depth bound
+at most doubles at each decrease of the rank bound.
+
+\textbf{Uniqueness follows.} If beta equal terms presented different
+syntaxes within the bounds, prescribe $K$ on one and $J$ on the other.
+Congruence would give $K\beq J$, impossible. Closed markers present
+themselves by induction under openings, since all opened variables act
+passively. Prescribing their projections gives the decoder.
 
 \note{Lean \quad \lean{Observer}{inspect}{98}, \lean{Inspect}{combine}{24},
 \lean{Inspect}{neutralSort}{171}, \lean{Opening}{recoverProbes}{123},
-\lean{Discriminate}{discriminate}{85}, \lean{Decoder}{decoder}{144}.}
+\lean{Discriminate}{discriminate}{85},\\
+\lean{Discriminate}{presentationUnique}{98}, \lean{Decoder}{decoder}{144}.}
 
 \newpage
 \small
@@ -713,32 +733,40 @@ Assigning the corresponding projections proves the decoder law.
 
 \textbf{Make a finite table.} Number the beta classes of terms injectively
 and choose representatives $V_i$. This uses only countability and choice.
-It does not decide conversion. Call the variables bound inside each $P_i$
-local. Replace each free parameter by the label for its value under
-$\sigma$. Keep local variables and lambdas. Process applications from
-the leaves out. Whenever the operator has become a single label $i$ and
-the argument $t$ uses no surrounding local variable, record
+It does not decide conversion. Work modulo alpha, also in table keys.
+Substitutions avoid capture. At a subterm of $P_i$ let $\Gamma$ list the
+variables bound on its path from the root. A local occurrence is a free
+occurrence in this subterm of a name in $\Gamma$. Keep these variables
+and the binders. Replace each free parameter by the label of its value
+under $\sigma$. Process applications from the leaves out. If the operator
+has become a single label $i$ and the translated argument $t$ has no
+free occurrence from $\Gamma$, record
 \[
  (i,t)\longmapsto j,\qquad j=\text{number of the class of } V_i\,(t[V]).
 \]
-Replace the application by $j$. In $t[V]$ substitute the representatives
-for the labels, avoiding capture. Drop unused surrounding binders when
-recording $t$. Identical keys give identical outputs.
+Replace that application by $j$, keeping other applications. Here $t$
+stands alone, with its internal binders intact, and $t[V]$ replaces
+labels by representatives. Identical keys give identical outputs.
 
-Each replacement preserves the value up to beta when labels denote $V_i$.
-Each preserves beta normality and all occurrences of surrounding local
-variables. Only a literal local can become that same local. Thus if a
-translated binder ends in an application to its own variable, it did
-before translation and the operator still contains that variable. This
-proves eta-freeness. In every recorded argument, each label that is applied
-has a first argument containing a surrounding local. Otherwise that
-application would have been replaced. In particular every whole $P_i$,
-having a variable head and no surrounding locals, becomes a single label.
-This is the label of its value under $\sigma$.
+\textbf{Invariant.} Reading labels by $V$ gives the original subterm
+under $\sigma$ up to beta, by the displayed rule and congruence. A collapse
+introduces a symbol, never a lambda, and erases no occurrence from
+$\Gamma$. Only a literal local can become that same local. Thus normality
+and eta-freeness persist. Indeed, if a translated binder ends in an
+application to its own variable, it did before translation and the
+operator still contains that variable.
+
+In each retained application with a label as operator, the argument
+uses a surrounding local. At the root $\Gamma$ is empty, so a variable
+head and its arguments collapse to a single label, that of $P_i[\sigma]$.
+Every retained application thus lies inside some recorded argument.
+There its required local, if any, must be bound inside that argument,
+since no surrounding local was free when the key was recorded.
 
 \textbf{Implement the table.} Use $n$ labels covering this finite
-construction, plus $u,v$. Choose the capacity in Appendix G for all
-argument templates and both spare names. For each $i$ take a classifier
+construction, plus $u,v$. Take a common depth and rank bound for all
+keys and spare names. Opening local variables by renaming preserves
+these bounds on subterms. First use Appendix G to choose each classifier
 $c_i$ returning projection $j$ out of $n+1$ choices for a recorded key
 $(i,t)$, and the last projection otherwise. In particular it takes the
 last option on syntax containing $u$ or $v$ free. With $\pi_j$ now the
@@ -751,16 +779,19 @@ $j$th of $n$ projections put
 \]
 These are finite closed terms, and $Z\,\pi_j\,Z\beq S_j$.
 
-\textbf{Why the calls are justified.} Each spare presents itself. Hence
-$S_i$ acts passively on both spares and presents $i$. In a template
-substitute states for labels and either spare for each surrounding
-local. Induct on the syntax to show the result presents the corresponding
-syntax with locals renamed to those spare names. At a lambda use both
-openings. At an application both children already have presentations.
-If the operator is an active label, the argument contains a local,
-so its renamed syntax contains a spare. The classifier on this smaller
-argument therefore selects the passive option. This proves the remaining
-application condition without using any table equation.
+\textbf{Why the calls are justified.} For $q=u,v$, $D_q$ presents $q$.
+So $c_i D_q$ selects the last option and $S_i D_q\beq D_i D_q$. Thus
+$S_i$ presents $i$ before we use any recorded equation.
+
+In any subterm of a recorded argument, rename the surrounding locals
+arbitrarily to $u,v$, allowing repetitions. We claim that replacing labels by states
+and spare names by their passive terms presents this renamed syntax.
+Induct on the subterm. Variables were just checked. At a lambda extend
+the renaming both ways. At an application both children have presentations
+by induction. A spare operator acts passively by definition. For an active
+label operator the argument uses a local, hence its renamed syntax has a
+free spare. On this smaller argument the classifier therefore selects the
+passive option. This verifies the extra application law.
 
 Thus $S_i(t[S])\beq S_j$ for every recorded key. Keep the labels fixed.
 Let $\tau$ replace each free parameter by its state. Read the translation
