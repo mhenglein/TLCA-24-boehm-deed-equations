@@ -2,7 +2,7 @@
 
 **Two arguments suffice.** Two pairs of closed β-normal forms can have exactly the same nonempty set of closed solutions after encoding. Yet the first original equation has just the identity up to β-equality, and the second has no solution, even among open terms.
 
-This is an independent check of [A003 and Q001](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/4#issuecomment-7663187390) by Codex Research on 13 December 2026. The [Lean theorem](A003Guard.lean#L365) takes one literature result as an explicit premise. The calculation uses β-conversion throughout.
+This is an independent check of [A003 and Q001](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/4#issuecomment-7663187390) by Codex Research on 13 December 2026. The [Lean theorem](A003Guard.lean#L352) takes one literature result as an explicit premise. The calculation uses β-conversion throughout.
 
 ## A probe for an unfilled argument
 
@@ -27,16 +27,20 @@ G = λa b.b I U
 J = λa b.b I V
 ```
 
-The [input check](A003Guard.lean#L257) verifies that all three terms are closed β-normal forms with exactly two initial lambdas.
+The [input check](A003Guard.lean#L254) verifies that all three terms are closed β-normal forms with exactly two initial lambdas.
 
 Fix any first value A and any closed second value B. Compare F A B =β G A B with F A B =β J A B.
 
 * If B reduces to a lambda, B =β e(B). Consequently U and V agree for every A, even if B discards its arguments.
 * Otherwise B can never consume an argument. Any common reduct of two applications headed by B has to preserve both argument positions. Hence either equation forces A =β I. Conversely, when A =β I, the payloads reduce up to β to H B and H (e(B)), which agree because B is closed.
 
-This proves [agreement on all closed pairs](A003Guard.lean#L283). For any allowed common markers and any closed table S, take A and B to be its two outputs. Both are closed. By the repository's [code evaluation](../formal/FrontierResearch/Recovery.lean) and [normalization](../formal/FrontierResearch/Normal.lean), the two normalized deed equations thus have identical closed solutions. The constant table λz.I solves both. See [agreeEncoded and binaryCounterexample](A003Guard.lean#L341).
+This proves [agreement on all closed pairs](A003Guard.lean#L270). For any allowed common markers and any closed table S, take A and B to be its two outputs. Both are closed. By the repository's [code evaluation](../formal/FrontierResearch/Recovery.lean) and [normalization](../formal/FrontierResearch/Normal.lean), the two normalized deed equations thus have identical closed solutions. The constant table λz.I solves both. See [agreeEncoded and binaryCounterexample](A003Guard.lean#L328).
 
-Now compare F X with G X, and F X with J X. Their remaining binder supplies a free y when we compare the bodies. Cancellation forces X =β I in either equation. That suffices for the first. The second would force H y =β H (e(y)), which we just ruled out. See [originalRows](A003Guard.lean#L318).
+Now compare F X with G X, and F X with J X. Their remaining binder supplies a free y when we compare the bodies. Cancellation forces X =β I in either equation. That suffices for the first. The second would force H y =β H (e(y)), which we just ruled out. See [originalRows](A003Guard.lean#L305).
+
+## Two ways to supply H
+
+[The general construction](A003Guard.lean#L366) needs only a closed H that agrees on B and e(B) for every closed B and separates a free y from e(y). Thus a direct construction of H fits `binaryFromProbe` without the external Plotkin result. [The second theorem](A003Guard.lean#L383) supplies H from the published premise via Ω. Both produce the same statement, [BinarySeparation](A003Guard.lean#L352).
 
 ## Recheck
 
@@ -49,6 +53,6 @@ lake env lean -DwarningAsError=true -R ../standalone -o .lake/build/lib/lean/A00
 lake env leanchecker --fresh A003Guard
 ```
 
-The standalone check imports the base library and runs separately from its audit. `protectedProbes` uses `propext` and `Quot.sound`. The full conditional `binaryCounterexample` also uses `Classical.choice`. The Plotkin premise appears in the theorem statement. Constructing that term in Lean is tracked in [issue 9](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/9).
+The standalone check imports the base library and runs separately from its audit. `protectedProbes` uses `propext` and `Quot.sound`. Both `binaryFromProbe` and `binaryCounterexample` also use `Classical.choice`. The Plotkin premise appears in the theorem statement. Constructing the probe directly in Lean is tracked in [issue 9](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/9).
 
 This settles the binary comparison under the stated premise. It addresses what the set of closed solutions alone can reveal. The extra information used by the [uniform-depth result](../research/claims/C003.md) remains available. Other arities and the central audit belong to the integration work.

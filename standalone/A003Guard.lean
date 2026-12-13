@@ -245,10 +245,7 @@ theorem restore {s : Env} {d} (p) (e : s d ≈β ident) :
     have r := (e.app (f e)).trans (Par.beta (idle (v 0)) (idle _)).conv
     exact r.app (a e)
 
-/-- The term z ↦ p (Ω z), represented as a closed abstraction. -/
-def probe (p : T) := lam (ap p (ap loop (v 0)))
-
-def payload (p z : T) := ap (ap (v 1) (prefixI 1 (probe p))) z
+def payload (p z : T) := ap (ap (v 1) (prefixI 1 p)) z
 def guard (a u : T) := ap (ap (v 0) a) u
 def lhs (p : T) := guard (v 1) (payload p (v 0))
 def rhs (p : T) := guard ident (payload p (v 0))
@@ -256,38 +253,28 @@ def alt (p : T) := guard ident (payload p (eta (v 0)))
 
 theorem valid {p} (cp : Closed p) :
     Input 2 (lhs p) ∧ Input 2 (rhs p) ∧ Input 2 (alt p) := by
-  have sc : Scope 2 p := by
-    simpa [fixedRen cp] using (scopeRen (r:=id) cp (m:=2) (by intros; omega))
-  have h : Scope 1 (probe p) :=
-    ⟨sc, by simp [loop,delta], Nat.zero_lt_succ _⟩
-  have a := prefixScope h
-  have b := prefixNormal (probe p) 1
+  have sc : Scope 1 p := by
+    simpa [fixedRen cp] using (scopeRen (r:=id) cp (m:=1) (by intros; omega))
+  have a := prefixScope sc
+  have b := prefixNormal p 1
   simp [lhs,rhs,alt,guard,payload,Input,Neutral,Head,eta,ident,a,b]
 
 theorem evalPayload {p} {s : Env} (cp : Closed p) (e : s 1 ≈β ident) (z) :
-    sub s (payload p z) ≈β ap p (ap loop (sub s z)) := by
-  have cl : Closed loop := by simp [Closed,loop,delta]
-  have ch : Closed (probe p) := by
-    have g : Scope 1 p := by
-      simpa [fixedRen cp] using (scopeRen (r:=id) cp (m:=1) (by intros; omega))
-    exact ⟨g, (by simp [loop,delta]), Nat.zero_lt_one⟩
-  have r := (e.app (restore (probe p) e)).trans (Par.beta (idle (v 0)) (idle _)).conv
-  rw [sub, one, fixed ch] at r
-  apply (r.app (Conv.refl (sub s z))).trans
-  have j := (Par.beta (idle (ap p (ap loop (v 0)))) (idle (sub s z))).conv
-  rw [sub, fixed cp, sub, fixed cl, sub, one] at j
-  exact j
+    sub s (payload p z) ≈β ap p (sub s z) := by
+  have r := (e.app (restore p e)).trans (Par.beta (idle (v 0)) (idle _)).conv
+  rw [sub, one, fixed cp] at r
+  exact r.app (.refl _)
 
 /-- Once the second slot is closed, the two predicates agree for every
     first slot. The first slot is not even required to be closed. -/
 theorem agreeAll {p} (cp : Closed p)
-    (same : ∀ z, Closed z → ap p z ≈β ap p ident) {s : Env} (cb : Closed (s 0)) :
+    (same : ∀ z, Closed z → ap p z ≈β ap p (eta z)) {s : Env} (cb : Closed (s 0)) :
     sub s (lhs p) ≈β sub s (rhs p) ↔ sub s (lhs p) ≈β sub s (alt p) := by
   rcases splitHead (s 0) with h|h
   · have eq (e : s 1 ≈β ident) :
         sub s (payload p (v 0)) ≈β sub s (payload p (eta (v 0))) := by
       exact (evalPayload cp e (v 0)).trans
-        ((closedProbe same cb).trans (evalPayload cp e (eta (v 0))).symm)
+        ((same (s 0) cb).trans (evalPayload cp e (eta (v 0))).symm)
     constructor
     · intro k
       have e : s 1 ≈β ident := (cancelTwo h k).1
@@ -315,7 +302,7 @@ theorem blockedVariable (i) : Blocked (v i) := by
 /-- In the original equations b is free after stripping the one shared
     lambda. Cancellation forces x to be I. The second equation then fails
     the protected probe. The argument even allows open x. -/
-theorem originalRows {p} (cp : Closed p) (diff : ¬ ap p (v 0) ≈β ap p ident) (x) :
+theorem originalRows {p} (cp : Closed p) (diff : ¬ ap p (v 0) ≈β ap p (eta (v 0))) (x) :
     (Solves (wrap 2 (lhs p)) (wrap 2 (rhs p)) x ↔ x ≈β ident) ∧
     ¬ Solves (wrap 2 (lhs p)) (wrap 2 (alt p)) x := by
   have reg (q : T) : Solves (wrap 2 (lhs p)) (wrap 2 q) x ↔
@@ -333,13 +320,13 @@ theorem originalRows {p} (cp : Closed p) (diff : ¬ ap p (v 0) ≈β ap p ident)
     exact ((Conv.refl (v 0)).app (renConv e Nat.succ)).app (.refl _)
   · intro h
     obtain ⟨e,j⟩ := cancelTwo hb h
-    exact separate cp diff ((evalPayload cp (s:=row 1 x) e (v 0)).symm.trans
+    exact diff ((evalPayload cp (s:=row 1 x) e (v 0)).symm.trans
       (j.trans (evalPayload cp e (eta (v 0)))))
 
 /-- All marker families of arity two work. No decoding assumption is needed.
     Apply both equations to the same S and inspect its second output. -/
 theorem agreeEncoded {p} (cp : Closed p)
-    (same : ∀ z, Closed z → ap p z ≈β ap p ident)
+    (same : ∀ z, Closed z → ap p z ≈β ap p (eta z))
     {c : Env} (hc : Markers 2 c) {s} (cs : Closed s) :
     Solves (code 2 c (wrap 2 (lhs p))) (code 2 c (wrap 2 (rhs p))) s ↔
     Solves (code 2 c (wrap 2 (lhs p))) (code 2 c (wrap 2 (alt p))) s := by
@@ -362,9 +349,7 @@ theorem normalizedIff {t u c} (ht : Input 2 t) (hu : Input 2 u)
     The closed solutions of the two deed equations coincide and contain
     λz.I. One original equation has exactly the β-class of I as solutions.
     The other has none, even allowing open terms. -/
-theorem binaryCounterexample {p} (cp : Closed p)
-    (same : ∀ z, Closed z → ap p z ≈β ap p ident)
-    (diff : ¬ ap p (v 0) ≈β ap p ident) :
+def BinarySeparation : Prop :=
     ∃ l r t, Input 2 l ∧ Input 2 r ∧ Input 2 t ∧
       (∀ c, Markers 2 c →
         Deed (normalized c l) ∧ Deed (normalized c r) ∧ Deed (normalized c t) ∧
@@ -374,7 +359,13 @@ theorem binaryCounterexample {p} (cp : Closed p)
            Solves (normalized c l) (normalized c t) s)) ∧
       Closed ident ∧ Solves (wrap 2 l) (wrap 2 r) ident ∧
       (∀ x, Solves (wrap 2 l) (wrap 2 r) x ↔ x ≈β ident) ∧
-      (∀ x, ¬ Solves (wrap 2 l) (wrap 2 t) x) := by
+      (∀ x, ¬ Solves (wrap 2 l) (wrap 2 t) x)
+
+/-- This is exactly the interface provided by an eta-sensitive probe.
+    The probe itself can be constructed independently. -/
+theorem binaryFromProbe {p} (cp : Closed p)
+    (same : ∀ z, Closed z → ap p z ≈β ap p (eta z))
+    (diff : ¬ ap p (v 0) ≈β ap p (eta (v 0))) : BinarySeparation := by
   obtain ⟨a,b,d⟩ := valid cp
   have h := originalRows cp diff
   have hit := (h ident).1.mpr (.refl _)
@@ -388,9 +379,31 @@ theorem binaryCounterexample {p} (cp : Closed p)
     exact (normalizedIff a b hc s).trans
       ((agreeEncoded cp same hc cs).trans (normalizedIff a d hc s).symm)
 
+/-- Convert the published Plotkin premise into the required probe. -/
+theorem binaryCounterexample {p} (cp : Closed p)
+    (same : ∀ z, Closed z → ap p z ≈β ap p ident)
+    (diff : ¬ ap p (v 0) ≈β ap p ident) : BinarySeparation := by
+  let h := lam (ap p (ap loop (v 0)))
+  have cl : Closed loop := by simp [Closed,loop,delta]
+  have ch : Closed h := by
+    have g : Scope 1 p := by
+      simpa [fixedRen cp] using (scopeRen (r:=id) cp (m:=1) (by intros; omega))
+    exact ⟨g, (by simp [loop,delta]), Nat.zero_lt_one⟩
+  have eval (z) : ap h z ≈β ap p (ap loop z) := by
+    have j := (Par.beta (idle (ap p (ap loop (v 0)))) (idle z)).conv
+    rw [sub, fixed cp, sub, fixed cl, sub, one] at j
+    exact j
+  obtain ⟨hit, miss⟩ := protectedProbes cp same diff
+  apply binaryFromProbe ch
+  · intro z cz
+    exact (changeSides (eval z) (eval (eta z))).mpr (hit z cz)
+  · exact fun j => miss ((changeSides (eval _) (eval _)).mp j)
+
 end ProtectedArgument
 
 #print axioms ProtectedArgument.protectedProbes
-#print axioms ProtectedArgument.agreeEncoded
+#print axioms ProtectedArgument.binaryFromProbe
 #print axioms ProtectedArgument.binaryCounterexample
+#print ProtectedArgument.BinarySeparation
+#check ProtectedArgument.binaryFromProbe
 #check ProtectedArgument.binaryCounterexample
