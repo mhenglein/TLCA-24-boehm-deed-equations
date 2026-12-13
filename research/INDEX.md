@@ -112,6 +112,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-boundary
   - Next: Independent review and combined clean replay
 
+- [C018: Classify all ordered positive arity pairs](../research/claims/C018.md) (supported)
+  - Owner: TLCA-24-boundary
+  - Next: Independent review and combined clean replay
+
+- [C019: Decode known lengths and classify all arity collisions](../research/claims/C019.md) (supported)
+  - Owner: TLCA-24-boundary
+  - Next: Independent review and combined clean replay
+
+- [C020: Decode the conventional Church numerals without eta conversion](../research/claims/C020.md) (supported)
+  - Owner: TLCA-24-boundary
+  - Next: Independent review and combined clean replay
+
 ## Experiments
 
 No records yet.

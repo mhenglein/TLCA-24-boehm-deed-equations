@@ -8,15 +8,34 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 361 named theorems and 18 proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [source review](../reviews/eta-free.md) checks the mathematical meaning of the definitions separately.
+The audit covers 414 named theorems and 18 proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [source review](../reviews/eta-free.md) checks the mathematical meaning of the definitions separately.
+
+## Start with the classification
+
+[Classification](FrontierResearch/Classification.lean) uses m,n **tail**
+binders. The source lengths are m+1 and n+1. The first physical marker
+has index zero in the source sequence and indices m,n in the bodies.
+The proof only needs admissibility for the left length. When the lengths
+differ, the encoded equalities in the counterexample are reflexive for
+any markers. Require admissibility at both lengths when calling them deeds.
+
+- [cleanBodies, cleanInputs, general](FrontierResearch/Classification.lean#L43)
+  compare all answers for two pairs with the same ordered lengths.
+- [relation](FrontierResearch/Relation.lean) identifies the information in the closed answers.
+- [bodyInclusion](FrontierResearch/Finite.lean#L113) and [the count](FrontierResearch/OneEta.lean)
+  state the positive condition and measure the counterexample in [equation](FrontierResearch/Universal.lean#L195).
+- [Inverse](FrontierResearch/Inverse.lean) includes open wrappers and the exact arity ambiguity.
+- [Church](FrontierResearch/Church.lean) supplies closed decoders for the standard positive numerals.
+  The marker separation field accepts eta freedom or a closed decoder.
+  Distinctness and closed beta normality are still checked.
 
 ## Read the statements
 
 | Question | Declaration and scope |
 | --- | --- |
 | What is equality? | [beta_iff](FrontierResearch/Beta.lean#L131) relates parallel joins to the least beta congruence, including under lambdas. |
-| What is an input? | [Input, Deed and Markers](FrontierResearch/Normal.lean#L13) use de Bruijn syntax. Index 0 denotes the innermost binder. [normalize](FrontierResearch/Normal.lean#L105) gives the actual deed. [injective](FrontierResearch/Normal.lean#L186) fixes arity and marker list. |
-| Which test reads the slots? | [generic](FrontierResearch/Recovery.lean), [viaReads and identityDecoder](FrontierResearch/Criteria.lean) and [selectors](FrontierResearch/Normal.lean#L32). [decoder](FrontierResearch/Decoder.lean#L144) now proves existence for every admissible marker family. |
+| What is an input? | [Input, Deed and Markers](FrontierResearch/Normal.lean#L13) use de Bruijn syntax. Index 0 denotes the innermost binder. [normalize](FrontierResearch/Normal.lean#L106) gives the actual deed. [injective](FrontierResearch/Normal.lean#L187) fixes arity and marker list. |
+| Which test reads the slots? | [generic](FrontierResearch/Recovery.lean), [viaReads and identityDecoder](FrontierResearch/Criteria.lean) and [selectors](FrontierResearch/Normal.lean#L33). [decoder](FrontierResearch/Decoder.lean#L144) now proves existence for every admissible marker family. |
 | Is one occurrence enough? | [oneFree](FrontierResearch/Sharp.lean#L63) applies a closed term to one free variable. |
 | How many closed tests? | [fixedTests](FrontierResearch/Fixed.lean#L139) quantifies over inputs after defining both closed tests. [optimal](FrontierResearch/Optimal.lean#L77) defeats any single test at the identity even if one reverses its bit. |
 | Do all answers suffice? | [Determines](FrontierResearch/Rows.lean#L190) compares four inputs. [classification](FrontierResearch/Rows.lean#L206) gives the exact arity boundary. [counterexample](FrontierResearch/Rows.lean#L172) hides the identity class versus none. |

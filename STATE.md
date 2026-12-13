@@ -2,11 +2,23 @@
 
 [Paper](output/pdf/tlca24.pdf) · [Lean](formal/README.md) · [Original problem](research/problem.md) · [Index](research/INDEX.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md)
 
-Use closed beta normal inputs of a fixed common positive arity, a shared list of distinct closed beta-eta normal markers and beta conversion. A closed probe solves a deed equation if applying both encoded terms to that probe gives beta equal results.
+[The ordered classification](research/claims/C018.md) concerns closed
+beta-normal inputs with fixed positive lengths and a common source marker
+sequence. Use beta conversion, including under lambdas. Distinguish the
+closed solutions of the encoded equation from the terms on its two sides.
 
-## Active investigation
+## Sharp boundary and decoding
 
-[A009](research/approaches/A009.md) tests the single internal eta redex, unequal arities, exact decoding and Church numerals. The integrator owns the ledger, marker interface, compiler and review. Separate workers own Arities and Inverse.
+[A009](research/approaches/A009.md) is under review. The integrator has
+taken over the combined tree from both implementation workers.
+
+- [C017](research/claims/C017.md) weakens eta freedom to the bodies and
+  counts a solitary redex in the whole universal loss example.
+- [C018](research/claims/C018.md) classifies both orders of every positive
+  arity pair. Unequal lengths lose recovery even on eta-free inputs.
+- [C019](research/claims/C019.md) decodes terms at known lengths and
+  proves that only unused trailing binders explain collisions.
+- [C020](research/claims/C020.md) covers the standard positive Church numerals.
 
 ## Eta-free inputs
 

@@ -2,16 +2,31 @@
 
 [Read the paper](output/pdf/tlca24.pdf) · [Check the Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem24.pdf) · [Sources](sources/README.md)
 
-**Zero internal eta redexes guarantee recovery. One can hide the solutions of any equation at arity two or higher.** [Sharp boundary and proof](research/claims/C017.md).
+**Recovery holds for eta-free bodies exactly when the two arities match.**
+At any common arity above one, allowing a single internal eta redex in
+one of the four inputs can already hide the packed solutions of any equation.
 
-At arity two, write each input as λab.P. The entire closed solution set of the encoded equation determines the original solutions, even when a proposed solution diverges. An eta redex is a subterm λz.M z where z is absent from the free variables of M.
+Compare two equations with the same ordered positive arities m,n, using
+the same marker sequence in argument order. Recovery means that identical
+closed solution sets after encoding force identical original closed solution
+sets. Equality of terms is always beta conversion.
 
-| Closed inputs of the same arity | One argument | Two or more arguments |
-| --- | --- | --- |
-| Beta normal | Recovery | [Loss is possible](research/claims/C011.md) |
-| Beta normal with eta-free bodies | Recovery | [Recovery](research/questions/Q002.md) |
+| Closed beta-normal inputs | Exactly when recovery holds |
+| --- | --- |
+| Unrestricted | m = n = 1 |
+| Eta-free after removing all initial lambdas | m = n |
+| Eta-free throughout | m = n |
 
-Recovery here means that two equations with the same closed encoded solutions have the same original solutions. In the eta-free case even inclusion transfers. All equations use beta equality.
+An eta redex is λz.M z where z is absent from the free variables of M.
+For example, λab.a b is admitted by the second row. At equal lengths and
+with eta-free bodies, even inclusion transfers, for open or divergent
+original candidates too. See [the boundary](research/claims/C017.md) and
+[the classification](research/claims/C018.md).
+
+**Seeing both encoded terms gives more information.** When each length is
+known, a [beta left inverse](research/claims/C019.md) recovers the inputs.
+If lengths are missing, codes coincide exactly up to unused trailing
+prefix binders. [Appendix I](output/pdf/tlca24.pdf#page=14) explains the difference.
 
 Take K = λab.a and J = λab.b. No closed X solves K X =β J X. That would make a constant function equal to the identity. But with K and J as markers, the encoded equation just asks whether S K =β S J. Every table S = λz.z X X passes. Replacing the second X by a fresh variable exposes the failure.
 
@@ -48,7 +63,7 @@ Here I = λz.z. Applying the pair to J recovers X. For example, submit x =β Ω,
 
 ## Scope
 
-Use closed beta normal inputs of known common positive arity and the same distinct closed beta-eta normal markers for both equations. Lean now proves the [finite separation consequence](research/claims/C014.md) for every admissible marker family. The earlier fixed-test theorems take the decoder as an explicit parameter.
+Use a common sequence of distinct closed beta-eta normal markers or [the usual Church numerals](research/claims/C020.md). The fixed-test results assume equal positive lengths. Lean now proves the [finite separation consequence](research/claims/C014.md) for every admissible marker family. The earlier fixed-test theorems take the decoder as an explicit parameter.
 
 The results address precise readings of [Böhm’s open-ended question](research/problem.md). The finite pattern argument uses classical choice and gives no decision procedure for beta equality. We make no priority claim.
 
