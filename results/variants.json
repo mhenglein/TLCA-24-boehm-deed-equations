@@ -1,0 +1,197 @@
+{
+  "revision": "ece531d848452a7bb0500fd6c7ebb2fb0b5ab660",
+  "created_utc": "2026-12-13T18:32:20.726201+00:00",
+  "python": "3.12.5",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "infrastructure": "PASS",
+  "research_experiments": {
+    "status": "PASS",
+    "registered": 2,
+    "scheduled": 2,
+    "not_scheduled": [],
+    "rows": [
+      {
+        "id": "E001",
+        "command": [
+          "{python}",
+          "experiments/open-inputs/check.py"
+        ],
+        "mode": "acceptance",
+        "timeout_seconds": 60,
+        "status": "PASS",
+        "exit_code": 0,
+        "result": {
+          "status": "PASS",
+          "summary": "Named beta reduction on small fixtures",
+          "limit_per_side": 80,
+          "positive": 91,
+          "negative": 165,
+          "unknown": 0,
+          "failed": [],
+          "source_sha256": "6eb53ce1df966854e403d0b46f54ee7e888d9c0b67cde4218a04628fc5d56623"
+        },
+        "elapsed_seconds": 0.239
+      },
+      {
+        "id": "E002",
+        "command": [
+          "{python}",
+          "experiments/beta-eta/check.py"
+        ],
+        "mode": "acceptance",
+        "timeout_seconds": 60,
+        "status": "PASS",
+        "exit_code": 0,
+        "result": {
+          "controls": {
+            "arity-sensitive-code": "DISTINCT_NORMAL_FORMS",
+            "different-programs": "DISTINCT_NORMAL_FORMS",
+            "divergent-code": "JOIN",
+            "divergent-erased": "JOIN",
+            "divergent-eta": "JOIN",
+            "divergent-first": "JOIN",
+            "divergent-second": "JOIN",
+            "divergent-self": "JOIN",
+            "driver-fails": "DISTINCT_NORMAL_FORMS",
+            "guard-erased": "JOIN",
+            "no-termination-inference": "UNKNOWN",
+            "one-redex-beta-identity": "DISTINCT_NORMAL_FORMS",
+            "one-redex-beta-self-application": "DISTINCT_NORMAL_FORMS",
+            "one-redex-code-identity": "JOIN",
+            "one-redex-code-self-application": "JOIN",
+            "one-redex-eta-identity": "JOIN",
+            "one-redex-eta-self-application": "JOIN"
+          },
+          "counts": {
+            "DISTINCT_NORMAL_FORMS": 37,
+            "JOIN": 116,
+            "UNKNOWN": 1
+          },
+          "fuel": 40,
+          "max_length": 5,
+          "python": "3.12.5",
+          "status": "PASS",
+          "summary": "All expected outcomes including UNKNOWN matched"
+        },
+        "elapsed_seconds": 0.079
+      }
+    ],
+    "meaning": "Reports experiment verdicts and limits; does not establish a general scientific claim."
+  },
+  "formal": "PASS",
+  "gate": "PASS",
+  "commands": [
+    {
+      "command": [
+        "{python}",
+        "scripts/check.py",
+        "--receipt",
+        "checks.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/experiments.py",
+        "--output",
+        "experiments"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/check_formal.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test.",
+  "status": "PASS",
+  "base": "f2aa8e2d773027eae3189fb690f87fa40ef38bbe",
+  "handoffs": {
+    "61": "0fe6d04a5cbff9a0e1f5475a7840f6cd6981783c",
+    "62": "a6ecfd2ce1c41fedb5e1ee1c3bec4f2b38306f81"
+  },
+  "source_count": 269,
+  "source_tree": "e373362165a267833058a6e0d1aea05cb1f1c8ef",
+  "lean_threads": 2,
+  "tooling_tests": 43,
+  "modules": 78,
+  "audited_declarations": 968,
+  "preserved_axiom_entries": 877,
+  "new_entries": {
+    "OpenInputs": 29,
+    "BetaEta": 62
+  },
+  "formal_log": "formal checks: PASS (v4.33.1; 968 audited declaration(s); fresh kernel replay)",
+  "standalone": {
+    "command": "python3 scripts/standalone.py --check",
+    "result": "Standalone TLCA24.lean: PASS (Lean 4.33.1, fresh kernel replay)",
+    "lines": 11411,
+    "sha256": "695f40c379195a6e510988f9741c9a688ab8ddf1b4a886feedbb3e4055148a46"
+  },
+  "isolated_beta_eta": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "imports": [
+      "FrontierResearch.Decision",
+      "FrontierResearch.Classification",
+      "FrontierResearch.Inverse",
+      "FrontierResearch.Slice"
+    ],
+    "lean": "4.33.1",
+    "source_sha256": "8e1dbbd53dfbef8ceaaedc64d058fd2800a308ce60a2693d95195ecb6eac1bb4",
+    "source_theorems": 62,
+    "status": "PASS",
+    "summary": "Variant compiled, audited and replayed",
+    "threads": 2
+  },
+  "zero_limit_control": {
+    "status": "UNKNOWN",
+    "summary": "Named beta reduction on small fixtures",
+    "limit_per_side": 0,
+    "positive": 12,
+    "negative": 4,
+    "unknown": 240,
+    "failed": [],
+    "source_sha256": "6eb53ce1df966854e403d0b46f54ee7e888d9c0b67cde4218a04628fc5d56623"
+  },
+  "pinned_paper_links": [
+    "tlca24.tex: 165 distinct Lean links (lines verified)",
+    "deeds.tex: 23 distinct Lean links (lines verified)",
+    "whole-relation.tex: 32 distinct Lean links (lines verified)"
+  ],
+  "edition": "All three TeX and PDF pairs and the source ZIP match results/typesetting.json. No manuscript changed.",
+  "source_sha256": {
+    "experiments/README.md": "0af3f023839ae62b6913f2c8c8ce625f83f844a55b9e3683e27f342db97626b4",
+    "experiments/beta-eta/check.py": "fd029e40c46b732267d96fbcc1f8bbccfc28f670246059203cf3408b74048304",
+    "experiments/beta-eta/verify.py": "5eba4a572fc73e7729919c4036040c168ac589fc5f067b3ec2fd3d127a86b50a",
+    "experiments/manifest.json": "3f27a5c75846d90d71b716d41959e874b81c3040c6fb5b2eff63b0225cde9dea",
+    "experiments/open-inputs/check.py": "6eb53ce1df966854e403d0b46f54ee7e888d9c0b67cde4218a04628fc5d56623",
+    "experiments/records/E001.md": "f1bdfedf831e46b2ba715285393b16ce7ce423b00f1613690acdf3b6eb7c1921",
+    "experiments/records/E002.md": "1761c0d260c5795cc81dad9f2d115ec25079602acbae4464266b8a44ae78306b",
+    "formal/AxiomAudit.lean": "418c3a35267dc3233522af4836afb96d58eecafa5f08f864fa493ac67e02a025",
+    "formal/FrontierResearch.lean": "9d2bdf410081e29d37e24f00e9175357aa81c980c2caeaeeafb01954131cd5b9",
+    "formal/FrontierResearch/BetaEta/Variant.lean": "8e1dbbd53dfbef8ceaaedc64d058fd2800a308ce60a2693d95195ecb6eac1bb4",
+    "formal/FrontierResearch/BetaEta/Variant.lean.md": "e7b2de7bc689a05f9307f0f7628481afc6abad0b3de2165120ef04984683aaf9",
+    "formal/FrontierResearch/OpenInputs/Classification.lean": "312934ba5354b26ceda0a1cd778defd8cbc2607a2ec3e22a83bf09dcc0b13b86",
+    "formal/FrontierResearch/OpenInputs/Fresh.lean": "76901300594479c10b8db1c88aba549cba1bd173c8f6d8505606a5aac0f1270e",
+    "formal/FrontierResearch/OpenInputs/Guard.lean": "b6afb59024c8e32e694c36b6bc64c6da87084f815962b0a51e13d1ee82b02faa",
+    "formal/FrontierResearch/OpenInputs/Hidden.lean": "234b74aa177aaa4aa51d956a43adbaf332bff884da0e7504f51b41404bb34ecf",
+    "formal/FrontierResearch/OpenInputs/Relative.lean": "57c496e0573fa2b08c2bd4ecf8372a7b5ff56ee142cbb653e8cf285320445625",
+    "formal/audit.json": "512a2fe055066e07b59a907b11a1e0c143e5a014ae3816072e5cc3b8796f544a",
+    "formal/lean-toolchain": "52e96a84e7ba88b3f9f74c1c621b8aa56a41de57c95c8e5a027d1366990dc5cb",
+    "notes/beta-eta.md": "1cfbd3824d1729957c5f4c49ed5703c594c3fa31b6c3a6e3854d1201ddf29b45",
+    "notes/open-inputs.md": "9b283978ad541b062e4a43606a3048e80bac55d847ddbc55fd5335bf2e541f2d",
+    "reviews/variants.md": "9ed1194ff6c4b4cf60fe0b19012aab249d776979a98857a86ac6767cf3a311ec",
+    "scripts/check_formal.py": "103dd24513e852ed8fb3ab70d33e81e1d14af676f535495e00a27c84b231b08c",
+    "scripts/reproduce.py": "fb396059c56fe9d1b2075943a39c39668e09debf28eb60dbbe7328edc908ed05",
+    "scripts/standalone.py": "229757a31ddde11e1f7d533039c6a11a527a482bba45183d60fb12bc032cd7b7",
+    "tests/test_formal.py": "6f0fa146fd05b714e7b9184aaeb8f407ce4255010459f1aa6e39fcf5d6765d51"
+  }
+}

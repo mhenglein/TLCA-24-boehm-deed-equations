@@ -2,8 +2,22 @@
 
 ## Two variants
 
-[Joint verification and public revision](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/66) ·
+[Joint receipt](variants.json) · [Public revision and hosted checks](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/66) ·
 [Internal review](../reviews/variants.md) · [Run from a clean clone](../docs/reproduction.md)
+
+At [ece531d](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/ece531d848452a7bb0500fd6c7ebb2fb0b5ab660)
+a clean reproduction passed the 43 tooling tests, both registered
+example suites, the modular build, exact axiom check and fresh kernel
+replay. The 78 modules include the aggregate. All 877 earlier axiom
+sets were preserved. The 29 fixed-parameter and 62 βη entries bring
+the total to 968. There are no project axioms. The isolated 11,411-line
+file also compiled with warnings as errors and passed fresh replay.
+The receipt includes its SHA-256 digest, the source tree ID and hashes
+for the relevant proof and verification files.
+
+The approved question, three manuscripts, source package and PDFs match
+the preceding edition. The check verified the 165, 23 and 32 distinct
+Lean links in the respective manuscripts at their pinned revisions.
 
 The [fixed-parameter](open-inputs/README.md) and [βη](beta-eta/README.md)
 directories preserve the earlier, separate handoff checks. The combined

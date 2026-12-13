@@ -1333,7 +1333,8 @@
       ],
       "evidence": [
         "notes/open-inputs.md",
-        "formal/FrontierResearch/OpenInputs/Classification.lean"
+        "formal/FrontierResearch/OpenInputs/Classification.lean",
+        "results/variants.json"
       ],
       "reviews": [
         "reviews/variants.md"
@@ -1356,7 +1357,8 @@
       ],
       "evidence": [
         "notes/beta-eta.md",
-        "formal/FrontierResearch/BetaEta/Variant.lean"
+        "formal/FrontierResearch/BetaEta/Variant.lean",
+        "results/variants.json"
       ],
       "reviews": [
         "reviews/variants.md"
@@ -1380,7 +1382,8 @@
         "formal/FrontierResearch/OpenInputs/Fresh.lean",
         "formal/FrontierResearch/OpenInputs/Classification.lean",
         "formal/FrontierResearch/OpenInputs/Hidden.lean",
-        "results/open-inputs/lean.json"
+        "results/open-inputs/lean.json",
+        "results/variants.json"
       ],
       "reviews": [
         "reviews/variants.md"
@@ -1400,7 +1403,8 @@
       "evidence": [
         "notes/beta-eta.md",
         "formal/FrontierResearch/BetaEta/Variant.lean",
-        "results/beta-eta/lean.json"
+        "results/beta-eta/lean.json",
+        "results/variants.json"
       ],
       "reviews": [
         "reviews/variants.md"
@@ -1418,7 +1422,8 @@
       ],
       "evidence": [
         "experiments/open-inputs/check.py",
-        "results/open-inputs/fixtures.json"
+        "results/open-inputs/fixtures.json",
+        "results/variants.json"
       ],
       "reviews": [
         "reviews/variants.md"
@@ -1436,7 +1441,8 @@
       ],
       "evidence": [
         "experiments/beta-eta/check.py",
-        "results/beta-eta/controls.json"
+        "results/beta-eta/controls.json",
+        "results/variants.json"
       ],
       "reviews": [
         "reviews/variants.md"
