@@ -7,7 +7,7 @@
 The [frozen checkout](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/db8a3fe5a7d3166539d1186009c8fed2bd1820c3)
 includes the proof at fb037a3. It passed 40 infrastructure tests, the
 819-declaration audit across 65 modules, and both fresh kernel replays.
-The standalone file has 9,245 lines. After review, the [updated paper](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a72ccffec1e407e77f54d8320708c3e6f85f0284)
+The standalone file has 9,245 lines. After review, the [updated paper](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/d53bb46dd6023d25b19f5d64f2cd96f093aa4619)
 passed a clean rebuild matching all 23 pages of text and 138 distinct
 links, including 129 Lean declarations. The experiment registry was
 empty, so the aggregate status is INFRASTRUCTURE_ONLY. The independent

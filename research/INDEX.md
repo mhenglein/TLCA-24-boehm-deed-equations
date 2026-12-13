@@ -46,9 +46,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [A011: Finite probes chosen before the equation](../research/approaches/A011.md) (active)
-  - Owner: TLCA-24-probes
-  - Next: Review the uniform construction and verify its dependencies
+- [A011: Finite probes chosen before the equation](../research/approaches/A011.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 ## Claims
 
@@ -144,53 +144,53 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C024: A finite sufficient list needs a changed slot and an infinite-order reading](../research/claims/C024.md) (supported)
-  - Owner: TLCA-24-probes
-  - Next: Review the uniform construction and verify its dependencies
+- [C024: A finite sufficient list needs a changed slot and an infinite-order reading](../research/claims/C024.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C025: Commuting parallel reductions with a protected self-application](../research/claims/C025.md) (supported)
-  - Owner: TLCA-24-gated
-  - Next: Review the uniform construction and verify its dependencies
+- [C025: Commuting parallel reductions with a protected self-application](../research/claims/C025.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C026: Reflection for recursive commands with a valid stream](../research/claims/C026.md) (supported)
-  - Owner: TLCA-24-commands
-  - Next: Review the uniform construction and verify its dependencies
+- [C026: Reflection for recursive commands with a valid stream](../research/claims/C026.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C027: Narrow case reduction on closed Scott codes](../research/claims/C027.md) (supported)
-  - Owner: TLCA-24-programs
-  - Next: Review the uniform construction and verify its dependencies
+- [C027: Narrow case reduction on closed Scott codes](../research/claims/C027.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C028: Structural enumeration reaches every raw term](../research/claims/C028.md) (supported)
-  - Owner: TLCA-24-enumerate
-  - Next: Review the uniform construction and verify its dependencies
+- [C028: Structural enumeration reaches every raw term](../research/claims/C028.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C029: Whole histories support a uniform closed assignment](../research/claims/C029.md) (supported)
-  - Owner: TLCA-24-samples
-  - Next: Review the uniform construction and verify its dependencies
+- [C029: Whole histories support a uniform closed assignment](../research/claims/C029.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C030: Structural programs computing by narrow paths](../research/claims/C030.md) (supported)
-  - Owner: TLCA-24-programs
-  - Next: Review the uniform construction and verify its dependencies
+- [C030: Structural programs computing by narrow paths](../research/claims/C030.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C031: Exact code generation for every paired sample](../research/claims/C031.md) (supported)
-  - Owner: TLCA-24-stream
-  - Next: Review the uniform construction and verify its dependencies
+- [C031: Exact code generation for every paired sample](../research/claims/C031.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C032: Narrow extraction of the literal instantiated tree](../research/claims/C032.md) (supported)
-  - Owner: TLCA-24-extract
-  - Next: Read independently and replay from a clean checkout
+- [C032: Narrow extraction of the literal instantiated tree](../research/claims/C032.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C033: A single closed probe for every clean equation at a candidate](../research/claims/C033.md) (supported)
-  - Owner: TLCA-24-dispatch
-  - Next: Read independently and replay from a clean checkout
+- [C033: A single closed probe for every clean equation at a candidate](../research/claims/C033.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C034: One closed operator preserves every clean neutral operation](../research/claims/C034.md) (supported)
-  - Owner: TLCA-24-embedding
-  - Next: Check the independent assignment quantifier and replay from clean source
+- [C034: One closed operator preserves every clean neutral operation](../research/claims/C034.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C035: An injective closed map from candidates to probes](../research/claims/C035.md) (supported)
-  - Owner: TLCA-24-translator
-  - Next: Review both maps and the exact quantifiers before integration
+- [C035: An injective closed map from candidates to probes](../research/claims/C035.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 ## Experiments
 
@@ -206,10 +206,10 @@ No records yet.
   - Owner: Unassigned
   - Next: Recheck if the hypotheses, proof or tooling change
 
-- [Q003: Do finitely many candidate-dependent probes suffice?](../research/questions/Q003.md) (open)
-  - Owner: TLCA-24-probes
-  - Next: Review the uniform construction and verify its dependencies
+- [Q003: Do finitely many candidate-dependent probes suffice?](../research/questions/Q003.md) (resolved)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [Q004: Can recursive states realize all clean transitions at once?](../research/questions/Q004.md) (open)
-  - Owner: TLCA-24-probes
-  - Next: Review the uniform construction and verify its dependencies
+- [Q004: Can recursive states realize all clean transitions at once?](../research/questions/Q004.md) (resolved)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change

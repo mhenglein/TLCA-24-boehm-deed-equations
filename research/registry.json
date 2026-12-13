@@ -797,10 +797,10 @@
     {
       "id": "A011",
       "title": "Finite probes chosen before the equation",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A011.md",
-      "owner": "TLCA-24-probes",
-      "next_step": "Review the uniform construction and verify its dependencies",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C013",
         "C016",
@@ -819,10 +819,10 @@
     {
       "id": "Q003",
       "title": "Do finitely many candidate-dependent probes suffice?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q003.md",
-      "owner": "TLCA-24-probes",
-      "next_step": "Review the uniform construction and verify its dependencies",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A011",
         "C033",
@@ -840,10 +840,10 @@
     {
       "id": "C024",
       "title": "A finite sufficient list needs a changed slot and an infinite-order reading",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C024.md",
-      "owner": "TLCA-24-probes",
-      "next_step": "Review the uniform construction and verify its dependencies",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C006",
         "C013",
@@ -864,10 +864,10 @@
     {
       "id": "Q004",
       "title": "Can recursive states realize all clean transitions at once?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q004.md",
-      "owner": "TLCA-24-probes",
-      "next_step": "Review the uniform construction and verify its dependencies",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A011",
         "C034"
@@ -884,10 +884,10 @@
     {
       "id": "C025",
       "title": "Commuting parallel reductions with a protected self-application",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C025.md",
-      "owner": "TLCA-24-gated",
-      "next_step": "Review the uniform construction and verify its dependencies",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A011",
         "C011"
@@ -907,10 +907,10 @@
     {
       "id": "C026",
       "title": "Reflection for recursive commands with a valid stream",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C026.md",
-      "owner": "TLCA-24-commands",
-      "next_step": "Review the uniform construction and verify its dependencies",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C025",
         "C015"
@@ -931,10 +931,10 @@
     {
       "id": "C027",
       "title": "Narrow case reduction on closed Scott codes",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C027.md",
-      "owner": "TLCA-24-programs",
-      "next_step": "Review the uniform construction and verify its dependencies",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C025"
       ],
@@ -952,10 +952,10 @@
     {
       "id": "C028",
       "title": "Structural enumeration reaches every raw term",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C028.md",
-      "owner": "TLCA-24-enumerate",
-      "next_step": "Review the uniform construction and verify its dependencies",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "A011"
       ],
@@ -973,10 +973,10 @@
     {
       "id": "C029",
       "title": "Whole histories support a uniform closed assignment",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C029.md",
-      "owner": "TLCA-24-samples",
-      "next_step": "Review the uniform construction and verify its dependencies",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C026",
         "C015"
@@ -997,10 +997,10 @@
     {
       "id": "C030",
       "title": "Structural programs computing by narrow paths",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C030.md",
-      "owner": "TLCA-24-programs",
-      "next_step": "Review the uniform construction and verify its dependencies",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C027",
         "C028"
@@ -1021,10 +1021,10 @@
     {
       "id": "C031",
       "title": "Exact code generation for every paired sample",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C031.md",
-      "owner": "TLCA-24-stream",
-      "next_step": "Review the uniform construction and verify its dependencies",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C029",
         "C030"
@@ -1045,10 +1045,10 @@
     {
       "id": "C032",
       "title": "Narrow extraction of the literal instantiated tree",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C032.md",
-      "owner": "TLCA-24-extract",
-      "next_step": "Read independently and replay from a clean checkout",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C030"
       ],
@@ -1066,10 +1066,10 @@
     {
       "id": "C033",
       "title": "A single closed probe for every clean equation at a candidate",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C033.md",
-      "owner": "TLCA-24-dispatch",
-      "next_step": "Read independently and replay from a clean checkout",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C024",
         "C029",
@@ -1091,10 +1091,10 @@
     {
       "id": "C034",
       "title": "One closed operator preserves every clean neutral operation",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C034.md",
-      "owner": "TLCA-24-embedding",
-      "next_step": "Check the independent assignment quantifier and replay from clean source",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C033"
       ],
@@ -1112,10 +1112,10 @@
     {
       "id": "C035",
       "title": "An injective closed map from candidates to probes",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C035.md",
-      "owner": "TLCA-24-translator",
-      "next_step": "Review both maps and the exact quantifiers before integration",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C014",
         "C034"

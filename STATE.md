@@ -22,6 +22,8 @@ every open candidate, chosen before either body. One bit is optimal
 from arity two. [C024](research/claims/C024.md) explains why a finite
 list at I needs a nonabsorbing second reading of infinite order.
 
+The [independent readings](reviews/probes.md) and [clean replay](results/probes.json) cover A011. The integrator releases the proof, paper and record paths. The next task is a publication and simplification pass for human review.
+
 ## Effective comparison
 
 [A010](research/approaches/A010.md) has an executable comparison for

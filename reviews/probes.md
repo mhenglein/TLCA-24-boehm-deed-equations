@@ -158,3 +158,25 @@ act are syntax trees over local variables and labels, up to alpha.
 Confusing all these trees with beta classes would lose the syntactic
 lambda cases. The proof uses the direct equality of histories only
 when deriving the final action law.
+
+On rereading d53bb46 the second reader accepted the ordering. Parsing
+the sample and assigning weights use syntax alone. In particular a leaf
+can represent a divergent candidate. The reader suggested spelling out
+the class of enumerated inputs once more and expanding the induction
+that transfers the root label from Appendix H.
+
+## First reader's follow-up
+
+The first reader rechecked a72ccff and withdrew the enumeration objection.
+They accepted the opaque leaves, the generator substitution, the induction
+down the histories and the zero-test example. They retained a conditional
+reading of the embedding and challenged the last collision in Appendix P.
+Their example takes a constant function a with a C =β I C but a ≠β I.
+
+That example applies to L (a C). The proof uses (L a) C. If L is rigid,
+so are L a and L I. Cancel the outer arguments to obtain L a =β L I,
+then compare the arguments of L to get a =β I. No separating choice of
+C is required. This is precisely [forces](../formal/FrontierResearch/Rows.lean#L90)
+used by [bits](../formal/FrontierResearch/ProbeLimits.lean#L380).
+The publication pass should show both cancellations and explicitly bind
+the numeral handlers z and f at the point where the fold is built.
