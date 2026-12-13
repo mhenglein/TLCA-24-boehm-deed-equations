@@ -20,6 +20,7 @@
 \newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/01489fcff28e0498504b249b218a08f0d5cc3cc8/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\markedlean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/2e994c8e27c0b61f9a5f376222bdd8df05e78546/formal/FrontierResearch/FiniteMember/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\deedlean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/7002256eebedf77916dcdc6ef37d0d2828de2d23/formal/FrontierResearch/DeedProbe/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\resultlean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/cba14310bb0332a2fd3d3170bd05ae5618bf9477/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\bn}{\ne_{\beta}}
 \newcommand{\orig}{\mathcal{O}}
@@ -44,10 +45,10 @@ markers, the closed solutions of the encoded equation determine the original clo
 exactly when both arities are one. With $\eta$-free bodies, recovery holds exactly at equal arities,
 where one translator works for all closed candidates. At equal arities above one,
 one internal $\eta$-redex can hide the packed solutions of any equation.
-We also characterize the individual tests and families of tests that
-suffice for recovery. On $\eta$-free bodies at equal arities above one,
-two $\eta$-free deeds can suffice together at the identity while neither
-suffices alone. Lean checks the main results.
+Restricting tests to $\eta$-free deeds preserves all closed observations.
+One free occurrence restores recovery at equal arities. We classify
+recoverable candidates and prove that deciding whether a proposed deed
+suffices is impossible even at the identity. Lean checks the main results.
 \end{abstract}
 
 \section{What information determines a solution?}\label{sec:results}
@@ -149,11 +150,11 @@ and a direct construction of the witness. The finite substitution
 argument in Appendices~\ref{app:F}--\ref{app:H} also yields the
 inclusion algorithm of Appendix~\ref{app:J}. Appendices~\ref{app:K}--\ref{app:O}
 prove the embedding behind the translator.
-Appendices~\ref{app:P}--\ref{app:S} characterize sufficient probes
-(Theorems~\ref{th:5}--\ref{th:7}). In \Cref{th:8,th:9} two tests recover
-the answer at $I$ by disjunction, yet each fails separately. The
-tests can themselves be deeds. Appendix~\ref{app:T} gives the
-verification details.
+Appendices~\ref{app:P}--\ref{app:S} characterize sufficient probes.
+Two deeds can suffice together at $I$ while neither suffices alone.
+Appendices~\ref{app:information} and~\ref{app:algorithm} classify
+individual candidates and prove the decision boundary.
+Appendix~\ref{app:T} gives the verification details.
 
 \section{Fixed tests and the role of normalization}\label{sec:tests}
 \begin{example}[Projection markers]\label{ex:project}
@@ -2376,10 +2377,299 @@ including when $q=0$. But $S\,T_q\beq\Omega\bn I$, since $\Omega$
 reduces only to itself. Thus the simulation concerns the specified
 readings, without identifying the programs as $\beta$-classes.
 
+\section{What changes with the observer?}\label{app:information}
+
+\subsection{The cost of one free occurrence}
+
+\begin{theorem}[Information boundary]\label{th:10}
+For each fixed ordered pair of positive arities, use the shared
+marker prefixes of \Cref{def:recovery}. The following entries are
+necessary and sufficient conditions for recovery.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{Available tests}&\text{All bodies}&\text{Clean bodies}\\
+\midrule
+\text{All $\eta$-free deeds}&m=n=1&m=n\\
+\text{One free occurrence allowed}&m=n&m=n\\
+\bottomrule
+\end{array}
+\]
+The second row uses $\beta\eta$-normal tests with exactly one
+initial binder and one free occurrence. The clean column also holds
+for wholly $\eta$-free inputs. Each positive entry admits one exact
+test per closed candidate, chosen before the equation.
+\end{theorem}
+
+\begin{proof}
+Take the union of the two marker lists in \Cref{lem:deedprogram}.
+Each closed probe has a deed with the same readings on this union.
+Congruence gives the same result on \emph{each side} of every
+equation with these markers. Consequently the equality and inclusion
+relations between solution sets are unchanged by restriction to
+$\eta$-free deeds. Apply \Cref{prop:class}. For the exact tests,
+use the unary constant or the translator in \Cref{th:3}, then
+apply the simulation.
+
+At equal lengths the open test of \Cref{sec:tests} has form $U v$
+with $U$ closed. In the unary case one may take
+$U=\la u z.X$. With $\vec A$ from the simulation use
+\[
+                     \la z.z\,\vec A\,L_U\,I\,v\,z .
+\]
+It has the asserted shape and $v$ occurs freely just once. The
+head occurrence of $z$ prevents an $\eta$-redex. At a marker $c$
+this gives $I\,L_U\,I\,v\,c\beq U v c$. For unequal lengths the
+two equations of Appendix~\ref{app:I} agree at every open test,
+even with wholly $\eta$-free inputs, and differ at a closed candidate.
+\end{proof}
+
+The quantifier on markers matters even for equality bits. Take
+the unary bodies $a$ and $a I$. The probe $\la z.\Omega$ fails at
+every marker because $\Omega\bn\Omega I$. Both terms reduce only
+to themselves. For a proposed deed with $q$ arguments choose $T_q$
+as the marker. Its reading is $I$, and the bit is now true.
+
+\subsection{Which individual candidates survive?}
+
+Fix $m=n$ and a closed $X$. Call $X$ \emph{recoverable} when equality
+of the full closed observations forces agreement at $X$ on all
+closed $\beta$-normal inputs of this arity. There is no cleanliness
+restriction in this subsection. For $m=1$ every $X$ works.
+
+For a single neutral normal body $P$ in the $m$ parameters form the
+vector $v_P$ of $\beta$-classes of $P[\sigma]$ indexed by all closed
+assignments $\sigma$. The vector of equalities between $v_P$ and
+$v_Q$ gives precisely the information in the full observations.
+Indeed a probe supplies a closed assignment by its readings.
+Conversely $\la z.(d\,z)\,\sigma_1\cdots\sigma_m$ realizes any
+such assignment. Use \Cref{lem:deedprogram} if a deed is required.
+
+In each coordinate independently, compose two arbitrary swaps
+of class labels. Either may be trivial. For every such relabeling $\pi$, draw an arrow
+$P\to U$ when $\pi v_P=v_U$. These graphs depend on $m$ alone.
+Write $[P_X]$ for the $\beta$-class with the first argument set to
+$X$ and the remaining parameters fresh.
+
+\begin{theorem}[Individual recovery]\label{th:11}
+A candidate $X$ is recoverable iff for each graph there is a map
+$g$ of $\beta$-classes satisfying
+\[
+              g([P_X])=[U_X] \qquad\text{on every arrow }P\to U .
+\]
+The map may depend on the graph and on $X$.
+\end{theorem}
+\begin{proof}
+Suppose $X$ works. For two arrows $P\to U$ and $Q\to V$, injectivity
+in each coordinate preserves every equality bit. Thus $[P_X]=[Q_X]$
+implies $[U_X]=[V_X]$. The prescribed values define a function.
+Give it an arbitrary constant value elsewhere.
+
+Conversely, if the two pairs give the same bits, align their vectors
+by the two swaps of \Cref{th:7}. First move the first label to its
+target, then move the current second label to its target. The second
+swap fixes the first target because the equality bits agree.
+Apply $g$ and repeat with the pairs reversed. This proves both
+directions of agreement at $X$. Lean uses maps on terms respecting
+one parallel step up to conversion. By confluence these induce maps
+on classes, and choosing representatives gives the converse.
+\end{proof}
+
+This semantic criterion makes no effectiveness claim. Here are explicit
+regions of the classification. A head normal form is
+$\la x_1\ldots x_d.x_i\,U_1\cdots U_l$ for a closed term, with
+arbitrary $U_j$. A term has order $d$ if it converts to $d$ lambdas
+around a rigid body. It has infinite order if it exposes arbitrarily
+many lambdas. Rigidity means that no lambda can be exposed.
+
+\begin{theorem}[Head forms and divergence]\label{th:12}
+At each common arity $m\ge2$ the following hold.
+\begin{enumerate}
+\item One pair of equations with identical closed observations can
+hide any prescribed finite list of closed candidates admitting head
+normal forms. One original accepts the whole list, the other none
+of the closed candidates.
+\item Every closed rigid candidate works. More generally, two fixed
+$\eta$-free deeds suffice by conjunction at $\la u_1\ldots u_d.R$
+for closed $R$ rigid or absorbing, that is, $R t\beq R$ for all $t$
+in the absorbing case.
+\item At every positive finite order and at infinite order there are
+closed candidates without head normal forms on both sides of the
+recovery criterion.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Head forms.} Bound all $d,l$ in the list by $k$. The argument
+list $\vec A$ of \Cref{lem:deedprogram}, $k$ copies of $T_{2k}$
+then $2k$ copies of $I$, works also for these head forms. The head
+receives $l+k-d\le2k$ arguments before the identities. None need
+normalize. Thus $X\vec A\beq I$ on the list.
+
+Use first parameters $a,b$, ignoring any others. Put $C=a\vec A$
+and let $[H]_C$ guard both children of each application as in
+Appendix~\ref{sub:deedtests}, with neutral guard $C$. Take
+\[
+ P=b\,C\,(C[H]_C\,b),\qquad
+ Q=b\,I\,(C[H]_C\,b),\qquad
+ V=b\,I\,(C[H]_C\,b^+).
+\]
+These bodies are neutral and normal. At a closed row, if $b$ exposes
+a lambda then $b\beq b^+$, so $Q\beq V$. Otherwise cancelling the
+rigid head twice in either comparison with $P$ forces $C\beq I$.
+The guarded program then yields $H$, and \eqref{eq:witness} gives
+$Q\beq V$. At the original candidate with $b$ fresh, $P\beq Q$
+iff $X\vec A\beq I$. Equality with $V$ would force the same condition
+and then $H b\beq H(b^+)$, impossible.
+
+\emph{Positive cases.} Use the two closed rows obtained by tagging
+the fresh tail in $P_X$ with $\sigma_0,\sigma_1$ from
+\Cref{sec:tests}. Realize both by deeds as above. After insertion
+of the constant function, discard the arguments it consumes and
+any further arguments consumed by an absorber. The resulting term
+is built from variables, closed constants, abstractions and
+applications whose operators stay rigid under both taggings.
+Indeed in a head position the remaining operator is either a
+variable, an application with rigid head, or the constant function
+with some binders left, possibly zero. This is an induction on
+the normal body, under fresh binders as well.
+
+We prove that equalities under both taggings imply the open equality.
+Against a variable, lift the two reductions to the tagged variable,
+which has no proper reduct. Join the two lifts by confluence. Their
+common reduct still gives that variable under both substitutions.
+Apply \Cref{lem:joint}. Against a closed term, the other side has
+convertible values under the two taggings. Any term of the displayed
+grammar with this property is convertible to its first tagged value.
+Indeed a free variable gets distinct tags, bound variables and
+closed terms stay fixed, and abstractions and rigid applications
+cancel recursively by \Cref{lem:rigid}. This proves the closed case.
+For the remaining comparisons cancel two abstractions or two rigid
+applications and proceed on their children. A rigid application
+cannot equal an abstraction. The reverse direction is substitution.
+
+\emph{Negative cases.} Let $B$ be closed with $B t\beq B s$ implying
+$t\beq s$ even for open arguments. Define
+\[
+ \begin{aligned}
+ X&=\la h.B(h I), & W(a)&=\la h.a(\la k.h I),\\
+ U(b)&=\la d.d\,L_H\,d\,b, & V(b)&=U(b^+).
+ \end{aligned}
+\]
+Thus $X\beq W(X)$ and $U(b) I\beq H b$. At arity two, again
+ignoring extra parameters, compare the first of the following
+bodies with each of the other two.
+\[
+ b\,a\,(a\,U(b)),\qquad b\,W(a)\,(a\,U(b)),\qquad
+ b\,W(a)\,(a\,V(b)).
+\]
+If the closed entry for $b$ exposes a lambda the last two agree.
+Otherwise cancellation in either equality forces $a\beq W(a)$.
+We then have
+\[
+ a\,U(b)\beq a(\la k.U(b)I)\beq a(\la k.V(b)I)\beq a\,V(b)
+\]
+by \eqref{eq:witness}. Thus the two equations agree on every
+closed row. At $X$ the first comparison holds. For fresh $b$ the
+second would imply $B(U(b)I)\beq B(V(b)I)$, contradicting
+\eqref{eq:witness} by the hypothesis on $B$.
+
+For order $d+1$ use $B=\la x z_1\ldots z_d.\Omega x$. Cancel the
+lambdas and then $\Omega$ to obtain the required injectivity.
+The body after $d+1$ lambdas of $X$ stays rigid under every
+substitution. A variable head could be sent to $I$ by supplying
+a constant of the correct length. Cancellation fixes the depth,
+so no head normal form exists. Compare $X$ with the positive
+constant returning $\Omega$ after $d+1$ arguments.
+
+For infinite order use $B=D D$ with $D=\la t h z.t t h$.
+Then $B x\beq\la z.B x$ for fresh $z$. To prove injectivity,
+say $B x$ carries $x$, $(\la h.M)x$ carries $x$ when $M$ carries
+$h$, and $\la z.M$ carries $x$ when $M$ carries $x$ and $z$ is
+fresh for $x$. These inductive clauses commute with capture-avoiding
+substitution. A parallel reduction preserves the relation while
+reducing the carried term in parallel. In the first clause $D$ is
+normal, so $B$ stays put or unfolds to $\la h z.B h$. In the second
+clause a contraction substitutes the new argument for $h$.
+Otherwise the induction hypotheses apply inside the abstraction
+and argument. In the third clause reduce beneath the binder.
+The carried argument is unique up to renaming, by stripping
+abstractions and taking the right child of the first application.
+Thus a common reduct of $B t$ and $B s$ implies $t\beq s$.
+Compare this $X$ with the absorber
+$(\la t z.t t)(\la t z.t t)$. Neither has a head normal form,
+since a variable head would bound the order.
+\end{proof}
+
+\section{Deciding whether a proposed probe suffices}\label{app:algorithm}
+
+Fix a positive common arity, the markers and $X$. A single probe
+suffices on a class of inputs if its bit determines the original
+bit at $X$ across that class. We ask for a decision from the
+syntax of the proposed probe, even under a promise of normality.
+
+\begin{theorem}[Decision boundary]\label{th:13}
+For any subclass of the inputs with clean bodies and any promise
+domain containing all $\eta$-free deeds, sufficiency is decidable
+iff every original comparison in that class holds at $X$.
+At $m\ge2$ this is undecidable for every $X$ on either full clean
+fragment, even for $\eta$-free deeds at $I$. Separately, for arbitrary
+closed normal inputs at $m\ge2$, recoverability of a given closed
+candidate is undecidable.
+\end{theorem}
+
+\begin{proof}
+If all comparisons hold, every probe suffices. Otherwise the exact
+probe of \Cref{th:3} suffices, whereas the constant probe returning
+an absorber makes all encoded bits true. Indeed every normal body
+has a parameter at the head. Compare a false original equation
+with a reflexive one. On closed programs sufficiency is therefore
+nonconstant and invariant under $\beta$-conversion. Scott's theorem
+rules out a recursive decision~\cite[Theorem~6.6.2 and
+Corollary~6.6.4]{scott}. To reach the promised inputs, compute
+$N_{\vec A}(S)$ from arbitrary closed syntax $S$. By
+\Cref{lem:deedprogram} this always produces an $\eta$-free deed
+with the same bits. This step is necessary since the promise
+itself is syntactic.
+
+For $m\ge2$ take the last parameter alone and applied to itself.
+Both inputs are wholly $\eta$-free and their residuals differ at
+every $X$. At arity one an absorbing candidate gives the constant
+case, whereas $\la a.a$ and $\la a.a K$ disagree at $I$.
+For the separate question with varying candidate, recoverability
+is invariant under conversion. By \Cref{th:12} it holds at $\Omega$
+and fails at $I$. Apply Scott's theorem directly.
+\end{proof}
+
+\paragraph{Direct diagonal in Lean.}
+Use the injective closed normal syntax codes $\ulcorner t\urcorner$
+of Appendix~\ref{app:O}. A decision program is a closed term
+returning $K$ or $J$ up to $\beta$ on each promised code. No
+condition is imposed on other inputs. Let $A$ be the wrapper above
+or the identity for the candidate question. The folds of
+Appendix~\ref{sub:fold} compute
+$\ulcorner A(t\ulcorner t\urcorner)\urcorner$ from
+$\ulcorner t\urcorner$. One fold rebuilds the code itself,
+including the numerical indices. Another computes the guard
+compiler as a function of binder depth, incremented under lambdas.
+The fixed list of arguments is constant syntax.
+
+Given a purported decider, let $G$ on $\ulcorner t\urcorner$ run
+it on the computed code and select the bad program on true and the
+good program on false. Now $Z=G\ulcorner G\urcorner$ is closed,
+$A(Z)$ is promised, and $Z$ converts to a program with truth value
+opposite to that of $A(Z)$. This contradicts invariance and the
+preservation property of $A$. This formal argument uses no
+equivalence theorem between models of computation. The ordinary
+recursive undecidability above uses Scott's theorem. For lists
+of any prescribed positive length allowing repetitions, the same
+ordinary conclusion follows by repeating a single probe.
+
 \section{Formal verification and reproducibility}\label{app:T}
 
 Lean checks the ordered classification,
-Theorems~\ref{th:1}--\ref{th:9}, their controls and the embedding lemma. The appendices
+Theorems~\ref{th:1}--\ref{th:12}, the direct decision theorem on syntax codes
+in Appendix~\ref{app:algorithm}, their controls and the embedding lemma. The appendices
 give mathematical proofs. The Lean links identify the corresponding
 results, including existence statements proved using choice. Lean terms use
 de Bruijn indices. In the ordered classification the two natural-number
@@ -2652,6 +2942,23 @@ The links below pin each declaration to its checked proof revision.
 \deedlean{Answer}{simulation}{12}, \deedlean{Answer}{twoDeeds}{19},
 \deedlean{Answer}{answer}{38}, \deedlean{Answer}{mixed}{45},
 \deedlean{Answer}{noUniformDeed}{55}.\par
+
+\noindent\textit{Information and candidates} (\ref{app:information}).\enspace
+\resultlean{Information}{oneOccurrence}{52}, \resultlean{Information}{sameViews}{85},
+\resultlean{Information}{boundary}{158}, \resultlean{Information}{varyingMarkers}{202},
+\resultlean{Candidates}{deeds}{17}, \resultlean{Candidates}{criterion}{60},
+\resultlean{Candidates}{finiteLoss}{165}, \resultlean{Candidates}{headLoss}{173},
+\resultlean{Residuals}{reflect}{79}, \resultlean{Residuals}{twoRows}{163},
+\resultlean{Divergence}{readerLoss}{90}, \resultlean{Divergence}{splitFinite}{173},
+\resultlean{Divergence}{foreverFaithful}{260}, \resultlean{Divergence}{splitInfinite}{276},
+\resultlean{Reading}{translator}{11}, \resultlean{Reading}{twoDeeds}{37},
+\resultlean{Reading}{divergence}{53}.\par
+
+\noindent\textit{Decision boundary} (\ref{app:algorithm}).\enspace
+\resultlean{Diagonal}{quotation}{20}, \resultlean{Diagonal}{wrapper}{44},
+\resultlean{Diagonal}{impossible}{67}, \resultlean{Diagonal}{dichotomy}{152},
+\resultlean{Diagonal}{undecidable}{174}, \resultlean{Diagonal}{atIdentity}{181},
+\resultlean{Diagonal}{point}{195}, \resultlean{Diagonal}{unaryControls}{219}.\par
 \endgroup
 
 \paragraph{Disclosure.} AI tools contributed to the research, formalization,
@@ -2671,6 +2978,12 @@ H.~Barendregt.
 Logical Methods in Computer Science 16(3), article 15, 2020.
 See Koan~6.9, the \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{Coda in the author version, p.~27},
 and \href{https://www.cs.ru.nl/~henk/HB.Boehm.pdf#page=18}{Theorem~4.6}.
+
+\bibitem{scott}
+H.~Barendregt.
+\href{https://shop.elsevier.com/books/the-lambda-calculus/barendregt/978-0-444-87508-2}{\emph{The Lambda Calculus. Its Syntax and Semantics}}.
+Revised edition, North-Holland, 1984. Section~6.6,
+Theorem~6.6.2 and Corollary~6.6.4, crediting D.~Scott.
 
 \bibitem{bohm}
 C.~B\"ohm.

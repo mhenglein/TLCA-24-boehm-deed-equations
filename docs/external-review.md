@@ -10,7 +10,7 @@ original problem invites several readings. The contribution here concerns
 information in solution sets. No claim of priority or definitive resolution
 of the koan is made.
 
-Three proof questions deserve particular attention.
+Four proof questions deserve particular attention.
 
 1. In Sections 2–4, do the changes of quantifiers and the single internal
    eta redex give exactly the advertised loss? Compare the independent
@@ -28,7 +28,14 @@ Three proof questions deserve particular attention.
    probes. In [Theorem 9](../output/pdf/tlca24.pdf#page=34), check that
    the same argument list works for every program at the fixed markers.
    Verify that the probe itself stays in βη-normal form even when its
-   readings diverge. There is no claim of an algorithm to decide sufficiency.
+   readings diverge.
+4. In [Appendices T and U](../output/pdf/tlca24.pdf#page=36), check the
+   change from ordered arities to a single candidate, lifting through
+   the two tags, and preservation of a stored argument under parallel
+   reduction. Does the diagonal always ask the decision program about
+   a promised input? The paper uses Scott's theorem for recursive
+   undecidability. Lean separately rules out a closed decision program
+   on the specified syntax codes.
 
 ## Venue recommendation
 

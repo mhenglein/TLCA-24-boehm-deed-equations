@@ -167,6 +167,45 @@ and its separate decoding hypothesis. The bounded source review
 covered simultaneous solvability, separation of finite sets and the
 original equations. We make no claim of priority.
 
+## Information, individual candidates and decidability, 13 December 2026
+
+The [TLCA sheet](https://tlca.di.unito.it/opltlca/problem24.pdf#page=1)
+specifies a closed normal form with one initial abstraction as a deed.
+Its final question gives no effectiveness criterion and does not require
+the test itself to be a deed. [Barendregt's Coda](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27)
+motivates the comparison of solution sets. The closed-input, fixed-arity
+interpretation and the decision questions are stated separately.
+The [OpenTCS listing](https://www.opentcs.cc/problems/the-equational-meaning-of-deeds/)
+is marked unverified, follows the 2014 snapshot and writes βη equality.
+The original sheet leaves equality unqualified. Here the main results
+use β. See the [separate variant](../notes/beta-eta.md) for the other rule.
+
+[C051](../research/claims/C051.md) applies the shared argument list
+of C046 to head forms with arbitrary arguments. The explicit length
+bound discards those arguments without reducing them. The older
+Barendregt corollary above concerns terms with normal forms. The
+extension to paired equations uses the closed versus fresh witness
+[C006](../research/claims/C006.md). [C052](../research/claims/C052.md)
+uses the same witness with a new guard and the tagging argument.
+
+H. Barendregt, [The Lambda Calculus, Its Syntax and Semantics](https://shop.elsevier.com/books/the-lambda-calculus/barendregt/978-0-444-87508-2),
+revised edition, Studies in Logic 103, North-Holland, 1984,
+§6.6, Theorem 6.6.2, Definition 6.6.3 and Corollary 6.6.4.
+The text credits Scott (1963). The corollary for closed combinators is
+essential. A nontrivial subset of the closed terms invariant under
+β-conversion cannot be recursive. Apply this to unrestricted closed
+programs, then reduce to the promised normal inputs by the effective
+wrapper. The syntactic promise alone is not invariant.
+[The formal diagonal](../formal/FrontierResearch/Diagonal.lean#L67)
+uses the existing syntax codes and a λ-program model directly. The
+formalization contains no appeal to Scott as an axiom. The original
+1963 item was not used as a primary text.
+
+The update checked the original wording, the Coda, the book's
+closed-term corollary, and searches for deed equations, the TLCA
+number and undecidability. No priority inference follows from the
+absence of a matching result in this bounded search.
+
 ## Source fingerprints
 
 SHA-256 over the PDF responses fetched on the date above, without local archiving.

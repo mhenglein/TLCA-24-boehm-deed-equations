@@ -8,11 +8,13 @@
 
 **What this work adds.** At equal arities one fixed translator turns each closed candidate into an exact closed test on the restricted class. At arity two and above, even one internal eta redex can hide the solutions of an arbitrary equation. [See the classification](research/claims/C018.md).
 
-**Which tests work?** [Theorems 5–7](output/pdf/tlca24.pdf#page=28) characterize every single probe and every indexed family at a fixed candidate and common positive arity. At the identity and arity two or more, one probe works exactly when its readings give a faithful map on terms that respects slots, application and abstraction arguments. Distinguishing every clean body can still give the wrong equality bit. The bodies `y` and `a(a y)` differ as syntax but agree when `a` is the identity.
+**Where the boundary lies.** Restricting closed tests to η-free deeds loses no information at fixed markers. With one free occurrence, a normal test recovers every closed candidate at equal arities. Unequal arities still fail. [Theorem 10](output/pdf/tlca24.pdf#page=36) · [Lean classification](formal/FrontierResearch/Information.lean#L158).
 
-**Must one member work alone?** No. At the identity and every common arity above one, two eta-free deeds can recover the answer by OR. Neither alone suffices, even on wholly eta-free inputs. The [four examples](output/pdf/tlca24.pdf#page=31) for [closed probes](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) still work because a deed can [match any closed probe on the fixed markers](research/claims/C046.md). [Theorem 9](output/pdf/tlca24.pdf#page=34) · [Lean proof](formal/FrontierResearch/DeedProbe/Answer.lean#L38) · [Issue 68](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/68). We have no decision procedure for arbitrary probes.
+**Which candidates survive?** On unrestricted inputs at common arity ≥ 2, any finite list of candidates with head normal forms can be hidden. A closed term that can never expose a lambda is recoverable. Even among terms that can expose arbitrarily many lambdas, both answers occur. [Exact criterion and proofs](output/pdf/tlca24.pdf#page=37) · [Lean criterion](formal/FrontierResearch/Candidates.lean#L60).
 
-**Scope and credit.** This AI-assisted working paper follows [Barendregt’s Coda, p. 27](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27). It builds on finite separation by Böhm and coauthors, Plotkin’s ω-incompleteness result and work of Statman and Barendregt. [Sources and prior work](sources/README.md) give exact dependencies. The original question is open-ended. We make no claim of priority or of covering every interpretation. An open input gives an open code. At arity zero there is no closed beta-normal input. Human review remains open.
+**Can we decide?** Even at the identity, no algorithm decides whether a proposed η-free deed suffices on all clean equations. On unrestricted inputs at common arity ≥ 2, it is also undecidable which closed candidates are recoverable. [Theorem 13](output/pdf/tlca24.pdf#page=39) · [Lean diagonal](formal/FrontierResearch/Diagonal.lean#L67).
+
+**Scope and credit.** This AI-assisted working paper follows [Barendregt’s Coda, p. 27](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27). It builds on finite separation by Böhm and coauthors, Plotkin’s ω-incompleteness result, work of Statman and Barendregt and Scott’s undecidability theorem. [Sources and prior work](sources/README.md) give exact dependencies. The original question is open-ended. We make no claim of priority or of covering every interpretation. An open input gives an open code. At arity zero there is no closed beta-normal input. Human review remains open.
 
 ## How to read the result
 
@@ -32,6 +34,12 @@ At a common arity, choose a closed term T before seeing F, G or X. For all such 
 | Both encoded terms and their lengths | A [left inverse](research/claims/C019.md) recovers both inputs. Missing lengths allow unused trailing binders. |
 
 [Fixed tests with normalization promises](output/pdf/tlca24.pdf#page=2) · [Limits on probes](output/pdf/tlca24.pdf#page=27) · [Family criterion](formal/FrontierResearch/ProbeFamily.lean#L31) · [Proof guide](formal/README.md) · [Original scope](research/problem.md)
+
+## Single probes and families on clean inputs
+
+**Which tests work?** [Theorems 5–7](output/pdf/tlca24.pdf#page=28) characterize every single probe and every indexed family on the clean fragments at a fixed candidate and common positive arity. At the identity and arity two or more, one probe works exactly when its readings give a faithful map on terms that respects slots, application and abstraction arguments. Distinguishing every clean body can still give the wrong equality bit. The bodies `y` and `a(a y)` differ as syntax but agree when `a` is the identity.
+
+**Must one member work alone?** No. At the identity and every common arity above one, two eta-free deeds can recover the answer by OR. Neither alone suffices, even on wholly eta-free inputs. The [four examples](output/pdf/tlca24.pdf#page=31) for [closed probes](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) still work because a deed can [match any closed probe on the fixed markers](research/claims/C046.md). [Theorem 9](output/pdf/tlca24.pdf#page=34) · [Lean proof](formal/FrontierResearch/DeedProbe/Answer.lean#L38) · [Issue 68](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/68).
 
 ## Two separate variants
 

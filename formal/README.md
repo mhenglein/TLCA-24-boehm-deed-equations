@@ -8,7 +8,20 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 1,041 declarations across 89 modules, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+The audit covers 1,132 declarations across 95 modules, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+
+## Read the new statements
+
+For [Theorem 10](FrontierResearch/Information.lean#L158), m,n are the actual positive arities. The `slots` function reverses each prefix for de Bruijn indices. For the fixed-arity results below, n+1 or n+2 is the actual arity. The marker assumption includes distinctness, closedness, normality and either η-freedom or a decoder. All equality judgments use β-conversion.
+
+| Question | Entry points |
+| --- | --- |
+| How much information does a test need? | [Same bits](FrontierResearch/Information.lean#L85), [one free occurrence](FrontierResearch/Information.lean#L52), [raw translator](FrontierResearch/Reading.lean#L11) |
+| Does the full set determine membership at X? | [Point](FrontierResearch/Candidates.lean#L11), [criterion](FrontierResearch/Candidates.lean#L60), [finite loss](FrontierResearch/Candidates.lean#L165) |
+| Which divergent examples work? | [Two actual deeds](FrontierResearch/Reading.lean#L37), [both answers at every positive order](FrontierResearch/Reading.lean#L53) |
+| Can sufficiency be decided? | [Decision program](FrontierResearch/Diagonal.lean#L50), [dichotomy](FrontierResearch/Diagonal.lean#L152), [η-free deeds at I](FrontierResearch/Diagonal.lean#L181), [candidate problem](FrontierResearch/Diagonal.lean#L195) |
+
+The graph criterion is semantic. The decision proof uses the [syntax code](FrontierResearch/Recursors.lean#L13), its [injectivity](FrontierResearch/Recursors.lean#L45) and a [computable wrapper](FrontierResearch/Diagonal.lean#L44). Lean proves that no such λ-program exists. The paper separately uses Scott's theorem for ordinary recursive undecidability.
 
 ## Start with the change of argument
 
