@@ -619,10 +619,12 @@ two differ. The lemma gives a closed pair $A,B$ with exactly that pattern.
 Use $S=\la z.(\la p.p\,A\,B)(d\,z)$ from page 2. This closed $S$ belongs
 to $\enc(F,G)$ and lies outside $\enc(U,W)$.
 
-For $m>2$ use $m-1$ distinct fresh variables in the remaining slots
-and the corresponding table. For $m=1$ there is no residual binder.
+For $m>2$ use $m-1$ distinct fresh variables in the remaining slots.
+Given the resulting closed tuple $A_1,\ldots,A_m$, use
+$S=\la z.(\la p.p\,A_1\cdots A_m)(d\,z)$ with $d c_i\beq\pi_i$.
+For $m=1$ there is no residual binder.
 The one-slot probe $S=\la z.X$ already reproduces the two answers for
-closed $X$. This proves Theorem 3 by contraposition.
+closed $X$, whatever the marker. This proves Theorem 3 by contraposition.
 
 The lemma and table work for any finite list of bodies, even at an open
 $X$, using a closed replacement also in the unary case. The probe may
@@ -781,7 +783,9 @@ $K,J$ to distinct syntaxes.}
 \textbf{Make a finite table.} Number the beta classes of terms injectively
 and choose representatives $V_i$. This uses only countability and choice.
 It does not decide conversion. Work modulo alpha, also in table keys.
-Substitutions avoid capture. At a subterm of $P_i$ let $\Gamma$ list the
+Substitutions avoid capture. Choose binders fresh. Labels and spares are
+new symbols, disjoint from each other and all source variables. No spare
+occurs in a key. At a subterm of $P_i$ let $\Gamma$ list the
 variables bound on its path from the root. A local occurrence is a free
 occurrence in this subterm of a name in $\Gamma$. Keep these variables
 and the binders. Replace each free parameter by the label of its value
@@ -842,8 +846,9 @@ passive option. This verifies the extra application law.
 
 Thus $S_i(t[S])\beq S_j$ for every recorded key. Keep the labels fixed.
 Let $\tau$ replace each free parameter by its state. Read the translation
-with states in place of representatives. Each replacement still preserves
-beta equality by the table equations and congruence. Hence
+with states in place of representatives. Induct from the leaves up.
+Parameter labels denote their assigned states. Retained applications
+and binders use congruence. A collapse uses the table equation. Hence
 $P_i[\tau]\beq S_j$ whenever $j$ labels $P_i[\sigma]$. Distinct states
 are beta unequal. Indeed (2) with $p=0$ and all handlers $I$ reads
 the tag of $j$ among the $n+2$ labels from $S_j$. This proves both
