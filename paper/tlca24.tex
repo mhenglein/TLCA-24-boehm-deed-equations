@@ -9,8 +9,8 @@
 \fancyfoot[R]{\small\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
-\newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par}
-\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/fb037a3a1ba7a237eb3a3967cfcce7542a8290d0/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\sect}[1]{\par\medskip\pdfbookmark[1]{#1}{page-\thepage}{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/5eb220b32038f0e8fe21528677e34846fc270619/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\bn}{\ne_{\beta}}
 \newcommand{\cl}{\mathcal{C}}
@@ -27,7 +27,8 @@
 \begin{document}
 \small
 {\LARGE\bfseries Sharp recovery and loss in deed equations}\par
-{\color{ink} \href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations}{Proof, sources and review record}}\par
+{\color{ink} AI-assisted working paper \quad
+\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations}{Lean proof, sources and reviews}}\par
 \textbf{Example.} Let $K=\la ab.a$ and $J=\la ab.b$. No closed $X$ solves
 $KX\beq JX$. Otherwise $\la b.X$ would equal the identity, so applying
 both sides to $K$ and to $J$ would equate two distinct normal forms.
@@ -49,8 +50,8 @@ distinct closed beta-eta normal markers $c_1,\ldots,c_m$. Put
 \]
 The code normalizes to a deed (Appendix A). By beta congruence, normalizing
 the codes leaves $\enc$ unchanged. Neither $X$ nor $S$ needs to normalize.
-A test asks whether $D(F)S\beq D(G)S$. Recovery uses only the answers.
-Tests need not be decidable. Write $F=\la x_1\ldots x_m.P$ and similarly $G$ with body
+A test asks whether $D(F)S\beq D(G)S$. Can its answer determine
+membership in $\orig$? The tests themselves need not be decidable. Write $F=\la x_1\ldots x_m.P$ and similarly $G$ with body
 $Q$. The residual $P_X$ substitutes $X$ for $x_1$ and fresh variables
 $y_2,\ldots,y_m$ for the rest. Define $Q_X$ likewise.
 
@@ -90,10 +91,10 @@ Thus inclusion of encoded sets implies inclusion of original sets.
 Appendix J decides the former from syntax. Appendices K--P prove the
 uniform result and its limits.
 
-These are precise readings of
+We study the information in solutions, one reading of
 \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
-using \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{Barendregt's Coda, p.~27}.
-Appendix I treats unequal lengths, open wrappers and Church numerals.
+as framed in \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{Barendregt's Coda, p.~27}.
+Appendix I covers unequal lengths, open inputs and Church numerals.
 \note{Lean \quad \lean{Limits}{opposite}{42}, \lean{Limits}{noProjectionSolution}{48},
 \lean{Rows}{classification}{206},\\
 \lean{Universal}{equation}{195}, \lean{Universal}{packInj}{215},
@@ -866,7 +867,7 @@ are beta unequal. Indeed (2) with $p=0$ and all handlers $I$ reads
 the tag of $j$ among the $n+2$ labels from $S_j$. This proves both
 directions of the lemma.
 
-\note{Lean \quad \lean{Labels}{names}{51}, \lean{Collapse}{translate}{175},
+\note{Lean \quad \lean{Labels}{names}{52}, \lean{Collapse}{translate}{175},
 \lean{Collapse}{collapse}{198}, \lean{Decoder}{display}{59}, \lean{Machine}{jump}{56},
 \lean{Machine}{realize}{81}.}
 \newpage
@@ -1109,7 +1110,7 @@ $R(D_*)$. The successive functions have multiple binders or a final
 sender $\la k.k\,R'$. Erase inserted identities under all binders.
 In particular a new $D_*D_*$ can be delivered intact.
 \note{Lean \quad \lean{Budget}{diamond}{99}, \lean{Budget}{commute}{162},
-\lean{Budget}{projectEqual}{270}, \lean{Gate}{finish}{94}, \lean{Gate}{opened}{134}.}
+\lean{Budget}{projectEqual}{270}, \lean{Gate}{finish}{99}, \lean{Gate}{opened}{139}.}
 
 \newpage
 \sect{Appendix M. Identifications without extra equalities}
@@ -1191,8 +1192,8 @@ freedom persists too. Closed representatives are fixed and the same
 conversions hold after renaming. In particular a closed sample valid at
 depth zero keeps its label at every depth.
 
-\textbf{Assign the samples before using reduction.} Enumerate the bodies
-$P$. For entry $i$, let $\ell_i$ be the label of $P[\sigma]$ and take
+\textbf{Assign the samples first.} Enumerate the clean variable-headed
+beta normal bodies $P$ of Appendix K. For entry $i$, let $\ell_i$ be the label of $P[\sigma]$ and take
 $b_i=A(\overline{P[\sigma]})$. Reopening the abstraction gives this
 label. For $a_i$ traverse $P$, marking each piece as literal or datum.
 Expose a datum $a$ as $W(H_0(a))$ and a literal as itself. Keep locals
@@ -1208,11 +1209,12 @@ and $W$ reads it back by the grammar. A parameter's atom has its label
 by reopening. A literal neutral has local head, so application stays
 literal. For a datum the $B$ rule performs exactly $*$. At a lambda
 the occurrence invariant of H ensures the literal lambda rule applies.
-At the root there is no local head. We therefore have a datum $a_i$.
-Its value must be a single label, since H collapses each application
-at the external head when there are no locals. Reading representatives
-in H gives $P[\sigma]$ up to beta. Thus both data have label $\ell_i$
-at every depth by weakening. We used neither (4) nor any equality of states.
+At the root write $P=x\,t_1\cdots t_k$. Start with the label of
+$\sigma(x)$. As there are no surrounding locals, each next $t_j$
+passes the collapse test of Appendix H. Its rule replaces the current
+label by that of $(x\,t_1\cdots t_j)[\sigma]$. Thus $a_i$ and $b_i$
+have label $\ell_i$, even for $k=0$, and keep it under weakening.
+This uses neither (4) nor any equality of states.
 
 \textbf{Conservation.} Narrow steps preserve each judgment. Broad
 steps admit narrow restoration. For both assertions induct on the
@@ -1281,7 +1283,8 @@ For primitive recursion take $D_b=\Lambda x.b\cdot(x\cdot x)$ and
 $R_b=D_b\cdot D_b$. Then $R_b$ reduces to $b\cdot R_b$. Let $b$ take
 the callback and the input by $\Lambda$ and split the input by cases.
 More explicitly, write $\Lambda x y.t$ for $\Lambda x.\Lambda y.t$.
-Use respectively
+For given handlers $(z,f)$ or $(g,f,h)$ substitute them in $b$
+before forming $R_b$. The two bodies are
 \[
 \begin{aligned}
  b_N&=\Lambda r u.u\,z\,(\Lambda p.f\cdot p\cdot(r\cdot p))\,I,\\
@@ -1406,7 +1409,7 @@ is weakened. These are precisely the three narrow completions in (4).
 No generated recursive call has to open. This proves the program
 hypothesis and completes the embedding lemma.
 \note{Lean \quad \lean{Extract}{extract}{69}, \lean{Extract}{materialize}{93},
-\lean{Dispatch}{dispatches}{112}, \lean{Dispatch}{implemented}{143}.}
+\lean{Gate}{feedFree}{39}, \lean{Dispatch}{dispatches}{94}, \lean{Dispatch}{implemented}{125}.}
 
 \newpage
 \normalsize
@@ -1425,9 +1428,11 @@ answer at $I$ on all fully eta-free inputs, some test $S$ must have
  (S c_2)t\bn S c_2\text{ for some possibly open }t .
 \]
 Infinite order means convertible to abstractions of arbitrarily large
-length. These conditions alone do not suffice. Take the second reading
-of an exact test and return it in both slots. It differs from $I$ by
-infinite order. This test cannot tell $a=b$ from $a=a$ at $I$.
+length. These conditions alone do not suffice. Let $B$ be the second
+reading of an exact test. It differs from $I$, since cancelling one
+binder of $I\beq\la xy.M$ would equate a variable to a lambda.
+The constant test $\la z.B$ therefore meets all three conditions.
+It accepts both $x_1=x_1$ and $x_1=x_m$, but $I$ solves only the first.
 
 \textbf{A common list of arguments.} Call a term rigid if it cannot
 convert to a lambda. For each finite-order second entry strip a maximal
@@ -1458,12 +1463,16 @@ for $i$, then apply $a$ to each result, giving $C,D'$. The guarded
 applications prevent internal eta redexes and the final arguments are
 applications. Under the common prefix compare
 \[
- L\,a\,C=L\,I\,C,\qquad L\,a\,C=L\,I\,D'.
+ (L\,a)\,C=(L\,I)\,C,\qquad (L\,a)\,C=(L\,I)\,D'.
 \]
 For $a\beq I$ the compiler returns the two sources, so both tests
-pass for closed $b$ by (1). For $a\bn I$ and rigid
-$L$ both fail. If $b\,t\beq b$ for every $t$, both hold. At fresh $b$, cancellation
-forces $a\beq I$, then (1) separates the equations. This proves necessity.
+pass for closed $b$ by (1). If $L$ is rigid, so are $L\,a$ and $L\,I$.
+Either equality then forces $L\,a\beq L\,I$ by cancellation, hence
+$a\beq I$ by a second cancellation. Thus for $a\bn I$ both fail.
+If $b\,t\beq b$ for every $t$, both hold. At fresh $b$, $L$ is rigid.
+Cancellation forces $a\beq I$, then (1) separates the equations.
 \note{Lean \quad \lean{Singleton}{minimal}{78}, \lean{ProbeLimits}{infiniteIff}{271},
-\lean{ProbeLimits}{collision}{428}, \lean{ProbeLimits}{necessary}{461}, \lean{Singleton}{forced}{46}.}
+\lean{ProbeLimits}{collision}{428}, \lean{ProbeLimits}{necessary}{461},\\
+\lean{Singleton}{forced}{46},
+\lean{Rows}{forces}{90}, \lean{Control}{conditionsInsufficient}{28}.}
 \end{document}
