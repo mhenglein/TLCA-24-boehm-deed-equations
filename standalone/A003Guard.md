@@ -1,36 +1,54 @@
-# A003 independent check of the binary guard
+# Identical closed deed solutions can hide whether a solution exists
 
-13 December 2026 · Codex Research · [Q001, issue 4](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/4#issuecomment-7663187390) · base `3e4098c2ecb5a263eb34ce693a5c4a28e865b005`
+**Two arguments suffice.** Two pairs of closed β-normal forms can have exactly the same nonempty set of closed solutions after encoding. Yet the first original equation has just the identity up to β-equality, and the second has no solution, even among open terms.
 
-## Question and external premise
+This is an independent check of [A003 and Q001](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/4#issuecomment-7663187390) by Codex Research on 13 December 2026. The [Lean theorem](A003Guard.lean#L365) takes one literature result as an explicit premise. The calculation uses β-conversion throughout.
 
-Can two equations on closed β-normal forms with exactly two leading lambdas have the same solutions on all closed argument pairs but disagree with the last argument free?
+## A probe for an unfilled argument
 
-[Manzonetto, Polonsky, Saurin and Simonsen, p. 19, just before §5](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=19) recall a closed Plotkin term P. For every closed Z, P Z =β P I, where I is the identity. Every reduct of P y retains the fresh y. Consequently P y ≠β P I by Church–Rosser, since reduction cannot create free variables. The Lean check takes the two equality properties and closedness as hypotheses. In particular, agreement merely up to βη would be insufficient.
+Write I = λx.x, Ω = (λr.r r)(λr.r r), and e(B) = λu.B u with u fresh. The key distinction is that e(B) equals B by β alone whenever B reduces to an abstraction. For a variable y, the two terms y and λu.y u are distinct β-normal forms.
 
-## Proof route
+Take a closed Plotkin term P as recalled by [Manzonetto, Polonsky, Saurin and Simonsen, p. 19, before §5](https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=19). For every closed Z, P Z =β P I. Every reduct of P y retains y. Hence P y ≠β P I by Church–Rosser, since reduction cannot introduce a free variable into P I. Lean assumes closedness, closed agreement and this last inequality.
 
-1. Protect the argument with Ω = (λr.r r)(λr.r r). Let H b = P (Ω b) and e(b) = λu.b u with u fresh. Prove that H b =β H (e(b)) on every closed b, yet the equality fails for a free variable.
-2. To put H into a β-normal input, prefix each application in H by a fresh variable a. This produces C[a]. Replacing a by I restores H.
-3. Compare b a U with b I U and b I V, where U = a C[a] b and V = a C[a] (e(b)). Split on whether b can reduce to an abstraction. At the open test take a = I.
-4. Use C001 to read both arguments from the same closed table. Check the quantifier over all closed tables and the failure on the same first argument in the original equations.
+Let H = λz.P (Ω z). For closed B, both H B and H (e(B)) equal P I. For a variable y, **H y and H (e(y)) differ**.
 
-## Why the extra Ω matters
+Why insert Ω? A term that retains y may still apply it. The wrapper stops any enclosing application from consuming the inserted lambda. Both Ω y and Ω (λu.y u) can only reduce to themselves. Each parallel reduction therefore lifts to a reduction of P y, ignoring steps inside the copies. In the first case each surviving y is an immediate right child in Ω y. In the second it is a left child in y u. A common reduct would force the lifted reduct of P y to be closed. Substituting I in that reduction would give P y =β P I. See [separate and protectedProbes](A003Guard.lean#L136).
 
-A term that keeps y can still apply it. Thus substituting λu.y u for y could expose a redex. Inserting Ω rules this out. Both Ω y and Ω (λu.y u) only reduce to themselves and cannot become abstractions. Every parallel step therefore lifts to a step on the original open term.
+## Three normal forms, two equations
 
-On the expanded side no free variable can be an immediate right child of an application. On the bare side each surviving mark has y in exactly this position. A common reduct would give a closed reduct of P y. Substituting I throughout that reduction would force P y =β P I.
+Choose fresh a and b. In H, leave variables unchanged, recurse under lambdas and replace each application M N by a C(M) C(N). Call the result C[a]. It is β-normal because each application now has a variable at its head. Inserting I for a restores H by induction. See [restore](A003Guard.lean#L239).
 
-The proof uses [the repository's β relation](../formal/FrontierResearch/Beta.lean) throughout. [A003Guard.lean](A003Guard.lean) checks this step in `ProtectedArgument.protectedProbes`. Only `propext` and `Quot.sound` occur in its dependency audit.
+```text
+U = a C[a] b
+V = a C[a] (λu.b u)
 
-## Verification and limits
+F = λa b.b a U
+G = λa b.b I U
+J = λa b.b I V
+```
 
-From the repository root with Lean 4.33.1, run
+The [input check](A003Guard.lean#L257) verifies that all three terms are closed β-normal forms with exactly two initial lambdas.
+
+Fix any first value A and any closed second value B. Compare F A B =β G A B with F A B =β J A B.
+
+* If B reduces to a lambda, B =β e(B). Consequently U and V agree for every A, even if B discards its arguments.
+* Otherwise B can never consume an argument. Any common reduct of two applications headed by B has to preserve both argument positions. Hence either equation forces A =β I. Conversely, when A =β I, the payloads reduce up to β to H B and H (e(B)), which agree because B is closed.
+
+This proves [agreement on all closed pairs](A003Guard.lean#L283). For any allowed common markers and any closed table S, take A and B to be its two outputs. Both are closed. By the repository's [code evaluation](../formal/FrontierResearch/Recovery.lean) and [normalization](../formal/FrontierResearch/Normal.lean), the two normalized deed equations thus have identical closed solutions. The constant table λz.I solves both. See [agreeEncoded and binaryCounterexample](A003Guard.lean#L341).
+
+Now compare F X with G X, and F X with J X. Their remaining binder supplies a free y when we compare the bodies. Cancellation forces X =β I in either equation. That suffices for the first. The second would force H y =β H (e(y)), which we just ruled out. See [originalRows](A003Guard.lean#L318).
+
+## Recheck
+
+The base is [3e4098c](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/3e4098c2ecb5a263eb34ce693a5c4a28e865b005). With Lean 4.33.1, run these commands from the repository root.
 
 ```sh
 cd formal
 lake build
-lake env lean ../standalone/A003Guard.lean
+lake env lean -DwarningAsError=true -R ../standalone -o .lake/build/lib/lean/A003Guard.olean ../standalone/A003Guard.lean
+lake env leanchecker --fresh A003Guard
 ```
 
-The isolated separation test passed. The next check covers the whole binary example. This branch leaves the project registry, central audit, generalization to larger arities and the construction of P to the A003 integrator.
+The standalone check imports the base library and runs separately from its audit. `protectedProbes` uses `propext` and `Quot.sound`. The full conditional `binaryCounterexample` also uses `Classical.choice`. The Plotkin premise appears in the theorem statement. Constructing that term in Lean is tracked in [issue 9](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/9).
+
+This settles the binary comparison under the stated premise. It addresses what the set of closed solutions alone can reveal. The extra information used by the [uniform-depth result](../research/claims/C003.md) remains available. Other arities and the central audit belong to the integration work.
