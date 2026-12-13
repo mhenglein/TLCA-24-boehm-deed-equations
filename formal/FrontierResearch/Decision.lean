@@ -1,3 +1,4 @@
+import FrontierResearch.Partition
 import FrontierResearch.CompileGraph
 import FrontierResearch.Realize
 import FrontierResearch.Relation
@@ -53,5 +54,78 @@ theorem criterion {m c p q u w r} (hc : Markers m c) (a : CleanBody m p)
     r (root u) = r (root w) ↔ EncodedInclusion c p q u w := by
   rw [relation hc a.1 b.1 f.1 g.1]
   exact ⟨fun z s _ => sound a b f g h z s,complete a b f g h⟩
+
+theorem constraints (p q u w) :
+    Constraints p q u w (close (graph p q u w) (root p) (root q)) :=
+  ⟨close_consistent _ _ _,close_eq _ _ _,fun _ hs h => close_forced hs h⟩
+
+/-- True iff the first equation implies the second on all closed probes,
+under the syntactic hypotheses of includes_iff. -/
+def includes (p q u w : T) : Bool :=
+  let colour := close (graph p q u w) (root p) (root q)
+  decide (colour (root u) = colour (root w))
+
+def equivalent (p q u w : T) := includes p q u w && includes u w p q
+
+theorem includes_iff {m c p q u w} (hc : Markers m c)
+    (a : CleanBody m p) (b : CleanBody m q) (f : CleanBody m u) (g : CleanBody m w) :
+    includes p q u w = true ↔ EncodedInclusion c p q u w := by
+  unfold includes
+  exact decide_eq_true_iff.trans (criterion hc a b f g (constraints ..))
+
+theorem equivalent_iff {m c p q u w} (hc : Markers m c)
+    (a : CleanBody m p) (b : CleanBody m q) (f : CleanBody m u) (g : CleanBody m w) :
+    equivalent p q u w = true ↔
+      ∀ s, Closed s → (Solves (normalized c p) (normalized c q) s ↔
+        Solves (normalized c u) (normalized c w) s) := by
+  rw [equivalent,Bool.and_eq_true,includes_iff hc a b f g,includes_iff hc f g a b]
+  exact ⟨fun h s hs => ⟨h.1 s hs,h.2 s hs⟩,
+    fun h => ⟨fun s hs => (h s hs).mp,fun s hs => (h s hs).mpr⟩⟩
+
+/-- The positive answer also entails inclusion of the original solution sets. -/
+theorem transfer {n p q u w}
+    (a : CleanBody (n+1) p) (b : CleanBody (n+1) q)
+    (f : CleanBody (n+1) u) (g : CleanBody (n+1) w)
+    (h : includes p q u w = true) (x : T) :
+    Solves (wrap (n+1) p) (wrap (n+1) q) x →
+      Solves (wrap (n+1) u) (wrap (n+1) w) x :=
+  bodyInclusion (selectors _) a b f g ((includes_iff (selectors _) a b f g).mp h) x
+
+namespace Tests
+local infixl:72 " ⬝ " => T.ap
+
+/-- The reverse implication fails at a = J, b = I (see Diagram.strict). -/
+theorem strictPair :
+    let p := v 0 ⬝ v 1
+    let q := v 0 ⬝ ident
+    includes p q (p ⬝ ident) (q ⬝ ident) = true ∧
+    includes (p ⬝ ident) (q ⬝ ident) p q = false ∧
+    equivalent p q q p = true := by decide
+
+/-- A head referring to an outer label can survive within a template:
+its first argument contains a local. The merge has to pass under a lambda. -/
+def localCall (i : Nat) := v 0 ⬝ lam (v (i+1) ⬝ (v 0 ⬝ v 0))
+
+theorem underLambda :
+    CleanBody 2 (localCall 0) ∧ CleanBody 2 (localCall 1) ∧
+    includes (v 0) (v 1) (localCall 0) (localCall 1) = true ∧
+    includes (v 0) (v 0) (localCall 0) (localCall 1) = false := by
+  refine ⟨by simp [CleanBody,Input,Neutral,Head,localCall],
+    by simp [CleanBody,Input,Neutral,Head,localCall],?_⟩
+  decide
+
+/-- The inner call ignores the binder and is lowered before it is recorded. -/
+def independent (i : Nat) := v 0 ⬝ lam (v 0 ⬝ (v (i+1) ⬝ ident))
+
+theorem lowered :
+    CleanBody 2 (independent 0) ∧ CleanBody 2 (independent 1) ∧
+    includes (v 0) (v 1) (independent 0) (independent 1) = true ∧
+    equivalent (v 0) (v 1) (independent 0) (independent 1) = false := by
+  refine ⟨by simp [CleanBody,Input,Neutral,Head,independent,ident],
+    by simp [CleanBody,Input,Neutral,Head,independent,ident],?_⟩
+  decide
+
+end Tests
+
 
 end FrontierResearch.Graph
