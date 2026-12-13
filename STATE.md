@@ -14,7 +14,9 @@ The probes integrator owns these paths. Two independent readers explore
 positive and negative routes without edits. [C024](research/claims/C024.md) now excludes
 every finite list at I without a changed first entry and a nonabsorbing
 second entry of infinite order. [Q004](research/questions/Q004.md) explores
-the remaining possibility of recursive closed states.
+the remaining possibility of recursive closed states. The gated
+checkout holds [C025](research/claims/C025.md) on commuting reductions
+through an administrative calculation.
 
 ## Effective comparison
 

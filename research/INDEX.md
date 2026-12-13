@@ -148,6 +148,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-probes
   - Next: Check the remaining infinite-order case
 
+- [C025: Commuting parallel reductions with a protected self-application](../research/claims/C025.md) (supported)
+  - Owner: TLCA-24-gated
+  - Next: Test the projection theorem on the three recursive commands
+
 ## Experiments
 
 No records yet.

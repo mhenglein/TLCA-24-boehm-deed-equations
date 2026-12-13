@@ -854,6 +854,23 @@
       ],
       "evidence": [],
       "reviews": []
+    },
+    {
+      "id": "C025",
+      "title": "Commuting parallel reductions with a protected self-application",
+      "status": "supported",
+      "path": "research/claims/C025.md",
+      "owner": "TLCA-24-gated",
+      "next_step": "Test the projection theorem on the three recursive commands",
+      "depends_on": [
+        "Q004"
+      ],
+      "evidence": [
+        "notes/2026-12-13-gate.md",
+        "formal/FrontierResearch/Budget.lean",
+        "formal/FrontierResearch/Gate.lean"
+      ],
+      "reviews": []
     }
   ]
 }

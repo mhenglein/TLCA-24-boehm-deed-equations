@@ -10,3 +10,4 @@ import FrontierResearch.Classification
 import FrontierResearch.Relation
 import FrontierResearch.Decision
 import FrontierResearch.ProbeLimits
+import FrontierResearch.Gate
