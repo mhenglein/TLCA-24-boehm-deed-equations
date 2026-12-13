@@ -93,4 +93,20 @@ theorem discriminate (n h b k) (e : space h b ≤ k) : Sorts (Family n k h b) :=
     obtain ⟨c,hc,r⟩ := layers f hf
     exact ⟨c,hc,fun t x y => r _ _ ⟨y,Nat.le_trans (bounded _).2 y.2.2.2.1⟩⟩
 
+/-- Uniqueness follows from classification. A presentation need not
+have the same outer constructor as the syntax it presents. -/
+theorem presentationUnique {n h b k t u x y} (room : space h b ≤ k)
+    (a : Family n k h b t x) (d : Family n k h b u y) (e : x ≈β y) : t = u := by
+  classical
+  apply Classical.byContradiction
+  intro ne
+  obtain ⟨c,_,law⟩ := discriminate n h b k room
+    (fun z => if z = t then konst else second)
+    (by intro z; split <;> simp [Closed,konst,second])
+  have l : c ⬝ x ≈β konst := by simpa using law _ _ a
+  have r : c ⬝ y ≈β second := by simpa only [if_neg (Ne.symm ne)] using law _ _ d
+  have bad := uniqueNF (p:=konst) (q:=second) trivial trivial
+    (l.symm.trans (((Conv.refl c).app e).trans r))
+  contradiction
+
 end FrontierResearch.Observe

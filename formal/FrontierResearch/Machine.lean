@@ -111,28 +111,10 @@ theorem realize (n : Nat) (next : Nat → T → Nat) :
     simpa only [d,if_neg (Nat.lt_irrefl n)] using read hi f
   refine ⟨s,fun i hi => statesClosed (fun j => (hc j).1) (by omega),?_,?_⟩
   · intro i j hi hj e
-    let out := fun i => markers (n+2) i
-    have sep := discriminate n 0 0 k (by exact Nat.zero_le _)
-    obtain ⟨w,_,hw⟩ := sep (fun t => match t with
-      | v i => if i < n+2 then out i else ident
-      | _ => ident) (by
-        intro t
-        cases t with
-        | v i =>
-          by_cases h : i < n+2
-          · simpa only [if_pos h] using (show Closed (out i) from selectorClosed h)
-          · simp [h,Closed,ident]
-        | lam | ap => simp [Closed,ident])
-    have test (i) (l : i < n) : w ⬝ s i ≈β out i := by
-      have u : i < n+2 := by omega
-      have f : Family n k 0 0 (v i) (s i) :=
-        ⟨trivial,trivial,Nat.le_refl _,Nat.le_refl _,.atom _ _ u (bare _ u)⟩
-      simpa only [if_pos u] using hw _ _ f
-    have a : i < n+2 := by omega
-    have b : j < n+2 := by omega
-    exact (selectors (n+2)).distinct i j a b
-      (uniqueNF ((selectors _).nf _ a) ((selectors _).nf _ b)
-        ((test i hi).symm.trans (((Conv.refl w).app e).trans (test j hj))))
+    have atom (l) (hl : l < n) : Family n k 0 0 (v l) (s l) := by
+      have u : l < n+2 := by omega
+      exact ⟨trivial,trivial,Nat.le_refl _,Nat.le_refl _,.atom _ _ u (bare _ u)⟩
+    exact v.inj (presentationUnique (Nat.zero_le _) (atom i hi) (atom j hj) e)
   · intro i hi t ht e l
     have d : dest i t = next i t := if_pos ⟨by simpa only [Nat.zero_add] using ht.1,l⟩
     simpa only [d,if_pos l] using read hi (view t ht e)
