@@ -742,16 +742,18 @@ $(2b)2^{h-1}=b\,2^h$.
 
 \textbf{Direct proof of uniqueness.} Suppose $X\beq X'$ present $P,P'$.
 Along matching paths the presentations stay beta equal by congruence.
-At each leaf use (2) with $f_r$ constant at the $r$th of $k+1$
-distinct projections, numbered from zero. Uniqueness of normal forms
+First compare the fully opened neutral leaves. Let $R_0,\ldots,R_k$
+be the $k+1$ distinct closed normal projections. In (2) choose the
+constant handlers $f_r=\la q.R_r$. Thus $f_p\,s_p\beq R_p$ regardless
+of the stack. Uniqueness of normal forms
 forces the same $p$ on both sides. Next use $f_r=I$ for all $r$.
 The resulting stacks are beta equal. Repeated first projections recover
 the same tag. Second projections after the appropriate first projections
 give beta equal presentations of each corresponding child. By induction
 the children have identical syntax. At rank zero the same test with
-$p=0$ recovers just the tag. Hence the leaf syntaxes agree. Invert
-each pair of openings back to the root. This proves uniqueness without
-any classifier.
+$p=0$ recovers just the tag. Hence the leaf syntaxes agree. Now move up one level at a time. At each fork the two child
+syntaxes determine the parent by the opening lemma. At the root this
+gives $P=P'$ without any classifier.
 
 \textbf{Construction of the classifier.} The bounded syntax set is finite
 up to alpha. A tag selects any desired closed output from a fixed list.
