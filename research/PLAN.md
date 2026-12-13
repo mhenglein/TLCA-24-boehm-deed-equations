@@ -14,6 +14,14 @@ a revision published, [rebuild from clean source](../docs/reproduction.md#rebuil
 inspect the rendered pages, then verify both files and links at the
 public commit. [Publication check](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/47).
 
+## Publication checks
+
+[A012](approaches/A012.md) covers the proof simplification and publication
+audit. Keep one current paper, with the PDF as the reading copy and
+LaTeX as its editable source. Preserve the two earlier papers and their
+own proof pins. Follow the repository checks and the [review record](../reviews/README.md)
+when revising theorem statements or proof links.
+
 ## Current result
 
 [A011](approaches/A011.md) constructs a closed lambda term sending each

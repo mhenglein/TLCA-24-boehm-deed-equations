@@ -9,7 +9,7 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Publication pass
 
-[A012](research/approaches/A012.md) is active. TLCA-24-polish owns the combined proof, evidence and paper. TLCA-24-controls owns the new converse test under [issue 51](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/51).
+[A012](research/approaches/A012.md) is active. TLCA-24-polish owns the combined proof, evidence and paper. The [converse test](research/claims/C036.md) has passed from TLCA-24-controls to the integrator for combined verification.
 
 ## Uniform finite probes
 

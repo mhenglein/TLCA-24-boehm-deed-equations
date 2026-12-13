@@ -196,6 +196,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [C036: The three necessary probe conditions do not suffice](../research/claims/C036.md) (supported)
+  - Owner: TLCA-24-polish
+  - Next: Check the counterexample independently and replay the combined proof
+
 ## Experiments
 
 No records yet.

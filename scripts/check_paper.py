@@ -14,6 +14,23 @@ PDF = ROOT / "output/pdf/tlca24.pdf"
 BASE = "https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/"
 
 
+def check_lean_link(path: Path, fragment: str, label: str) -> None:
+    """Check a local Markdown link to a Lean declaration."""
+    anchor = re.fullmatch(r"L([1-9]\d*)", fragment)
+    lines = path.read_text().splitlines()
+    decl = re.compile(r"^(?:@\[.*?\] )?(?:noncomputable )?"
+                      r"(?:theorem|def|inductive|abbrev|structure|class|instance) ([\w.]+)")
+    index = int(anchor[1]) - 1 if anchor else len(lines)
+    target = decl.match(lines[index]) if index < len(lines) else None
+    if not target:
+        raise ValueError(f"Expected a Lean declaration at {path}#{fragment}")
+    # Descriptive labels are allowed. Match an explicit declaration name exactly.
+    name = label.strip("`").split(".")[-1]
+    if name != target[1].split(".")[-1] and any(
+            m[1].split(".")[-1] == name for line in lines if (m := decl.match(line))):
+        raise ValueError(f"Wrong target for {label} at {path}#{fragment}")
+
+
 def check_source(tex: str, *, pinned: bool = False) -> set[str]:
     match = re.search(re.escape(BASE) + r"([a-f0-9]{40})/formal/FrontierResearch/#1", tex)
     if not match:

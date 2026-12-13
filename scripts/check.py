@@ -13,19 +13,22 @@ from urllib.parse import unquote, urlsplit
 
 from research import ROOT, build
 import experiments
+from check_paper import check_lean_link
 
 
 def check_links(root: Path) -> None:
     for document in root.rglob("*.md"):
         if any(part in {".git", ".lake", ".elan", "work", ".venv"} for part in document.relative_to(root).parts):
             continue
-        for target in re.findall(r"\]\(([^\s)]+)\)", document.read_text()):
+        for label, target in re.findall(r"(?:\[([^\]\n]*))?\]\(([^\s)]+)\)", document.read_text()):
             url = urlsplit(target.strip("<>"))
             if url.scheme or url.netloc or not url.path:
                 continue
             path = (document.parent / unquote(url.path)).resolve()
             if not path.is_relative_to(root.resolve()) or not path.exists():
                 raise ValueError(f"Broken local link in {document.relative_to(root)}: {target}")
+            if path.suffix == ".lean" and url.fragment:
+                check_lean_link(path, url.fragment, label)
 
 
 def main() -> int:

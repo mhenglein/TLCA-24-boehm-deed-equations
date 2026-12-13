@@ -28,6 +28,12 @@ This checks the names and lines in the source, compares each linked module with 
 
 The earlier papers on deeds ([LaTeX](../paper/deeds.tex), [PDF](../output/pdf/deeds.pdf)) and the whole relation ([LaTeX](../paper/whole-relation.tex), [PDF](../output/pdf/whole-relation.pdf)) retain their own proof commits. They are historical records. [The unified paper](../paper/tlca24.tex) supersedes them for the current results.
 
+The current paper and proof correspond to the commit you check out.
+[Version 1.1.0](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/releases/tag/v1.1.0)
+and [version 1.0.0](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/releases/tag/v1.0.0)
+preserve earlier results. Their standalone files and checksums apply only
+to those versions. Cite the revision used for a current result.
+
 ## Base checks
 
 Use Python 3.11 or newer. Start from a clean, committed checkout and run:
