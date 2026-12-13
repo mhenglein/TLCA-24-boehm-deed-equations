@@ -156,6 +156,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-commands
   - Next: Realize Rules and Samples for all clean bodies
 
+- [C029: Whole histories support a uniform closed assignment](../research/claims/C029.md) (supported)
+  - Owner: TLCA-24-samples
+  - Next: Generate both streams by narrow-path programs
+
 ## Experiments
 
 No records yet.

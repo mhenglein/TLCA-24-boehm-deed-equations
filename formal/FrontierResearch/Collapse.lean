@@ -4,6 +4,19 @@ Collapse an independent neutral application to its state number.
 If a binder is used, the translation keeps it used. In particular
 compression cannot manufacture a new eta redex.
 -/
+namespace FrontierResearch.Commands
+open T Observe Diagram
+local infixl:72 " ⬝ " => T.ap
+
+/-- Heights inside the interpretation count the surrounding *local*
+binders. The remaining indices name terms up to beta equality. -/
+def label (d i : Nat) := v (i+d)
+inductive Apply (d : Nat) : T → T → T → Prop where
+  | keep : (∀ i, p = v i → d ≤ i → Local d q) → Apply d p q (p ⬝ q)
+  | merge : Apply d (label d i) (ren (· + d) t) (label d (transition i t))
+
+end FrontierResearch.Commands
+
 namespace FrontierResearch.Diagram
 open T Observe Machine Universal
 local infixl:72 " ⬝ " => T.ap
@@ -101,14 +114,19 @@ structure Copy (a : Env) (d : Nat) (p t : T) : Prop where
   named : ∀ i, t = v (i+d) → ∃ y, i = name y
   link : Link a d p t
 
-theorem variableCopy (a d i) : ∃ t, Copy a d (v i) t := by
+noncomputable def copyVar (a : Env) (d i : Nat) :=
+  if i < d then v i else Commands.label d (name (a (i-d)))
+
+theorem variableCopy (a d i) : Copy a d (v i) (copyVar a d i) := by
   by_cases h : i < d
-  · refine ⟨v i,trivial,trivial,trivial,id,fun _ _ e => e,fun _ _ e => e,by intros; contradiction,by simp only [v.injEq]; intros; omega,0,?_⟩
+  · rw [copyVar,if_pos h]
+    refine ⟨trivial,trivial,trivial,id,fun _ _ e => e,fun _ _ e => e,by intros; contradiction,by simp only [v.injEq]; intros; omega,0,?_⟩
     intro n _ s _
     rw [sub,sub,localSlot _ h,localSlot _ h]
     exact .refl _
   · obtain ⟨l,rfl⟩ : ∃ l, i = l+d := ⟨i-d,(Nat.sub_add_cancel (by omega)).symm⟩
-    refine ⟨v (name (a l)+d),trivial,trivial,trivial,by simp [Head],?_,?_,by intros; contradiction,?_,0,?_⟩
+    rw [copyVar,if_neg h,Nat.add_sub_cancel,Commands.label]
+    refine ⟨trivial,trivial,trivial,by simp [Head],?_,?_,by intros; contradiction,?_,0,?_⟩
     · simp only [Occurs]; intros; omega
     · simp only [v.injEq]; intros; omega
     · intro j w
@@ -127,10 +145,11 @@ theorem abstractionCopy {a d p t} (e : EtaFree (lam p)) (j : Copy a (d+1) p t) :
   exact x (((etaAbs p).mp e).2 g h)
 
 theorem applicationCopy {a d p q t u} (hp : Head p) (j : Copy a d p t) (k : Copy a d q u) :
-    ∃ z, Copy a d (p ⬝ q) z := by
+    ∃ z, Copy a d (p ⬝ q) z ∧ Commands.Apply d t u z := by
   have r := j.link.app k.link
   by_cases ordinary : ∀ i, t = v i → d ≤ i → Local d u
-  · refine ⟨t ⬝ u,⟨j.head hp,j.normal,k.normal⟩,⟨j.clean,k.clean⟩,
+  · refine ⟨t ⬝ u,?_,.keep ordinary⟩
+    refine ⟨⟨j.head hp,j.normal,k.normal⟩,⟨j.clean,k.clean⟩,
       ⟨j.plain,k.plain,ordinary⟩,by simp [Head],fun i hi =>
         Or.imp (j.vars i hi) (k.vars i hi),by intros; contradiction,?_,by intros; contradiction,r⟩
     intro i hi f z
@@ -143,7 +162,8 @@ theorem applicationCopy {a d p q t u} (hp : Head p) (j : Copy a d p t) (k : Copy
   obtain ⟨w,rfl,nw,ew,gw⟩ := lower no k.normal k.clean k.plain
   obtain ⟨l,rfl⟩ : ∃ l, i = l+d := ⟨i-d,(Nat.sub_add_cancel di).symm⟩
   subst t
-  refine ⟨v (transition l w+d),trivial,trivial,trivial,by simp [Head],?_,?_,by intros; contradiction,
+  refine ⟨v (transition l w+d),?_,.merge⟩
+  refine ⟨trivial,trivial,trivial,by simp [Head],?_,?_,by intros; contradiction,
     fun _ eq => ⟨_,(Nat.add_right_cancel (v.inj eq)).symm⟩,r.collapse nw ew gw⟩
   · intro i hi o
     rcases o with left|right
@@ -154,14 +174,15 @@ theorem applicationCopy {a d p q t u} (hp : Head p) (j : Copy a d p t) (k : Copy
 
 theorem translate {p} (h : Normal p) (e : EtaFree p) (a d) : ∃ t, Copy a d p t := by
   induction p generalizing d with
-  | v i => exact variableCopy a d i
+  | v i => exact ⟨_,variableCopy a d i⟩
   | lam p ih =>
     obtain ⟨t,j⟩ := ih h e.1 (d+1)
     exact ⟨_,abstractionCopy e j⟩
   | ap _ _ u w =>
     obtain ⟨t,j⟩ := u h.2.1 e.1 d
     obtain ⟨z,k⟩ := w h.2.2 e.2 d
-    exact applicationCopy h.1 j k
+    obtain ⟨_,g,_⟩ := applicationCopy h.1 j k
+    exact ⟨_,g⟩
 
 theorem labelOnly {t} (h : Neutral t) (a : Shape 0 t) : ∃ i, t = v i := by
   induction t with

@@ -19,16 +19,9 @@ theorem units {p q} (h : unit p = unit q) : p = q := by
   · exact e.symm
   · simp [unit,e] at j
 
-/-- Heights inside the interpretation count the surrounding *local*
-binders. The remaining indices name terms up to beta equality. -/
-def label (d i : Nat) := v (i+d)
 def debt (ν : Nat → Nat) (d : Nat) : Nat → Weight
   | 0 => fun _ => 0
   | i+1 => fun f => -f (label d (ν i))
-
-inductive Apply (d : Nat) : T → T → T → Prop where
-  | keep : (∀ i, p = v i → d ≤ i → Local d q) → Apply d p q (p ⬝ q)
-  | merge : Apply d (label d i) (ren (· + d) t) (label d (transition i t))
 
 theorem lowerUnique {t u : T} {d : Nat} (h : ren (· + d) t = ren (· + d) u) : t = u := by
   have a := congrArg (ren (· - d)) h
