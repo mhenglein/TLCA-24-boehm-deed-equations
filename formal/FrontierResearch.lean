@@ -6,3 +6,5 @@ import FrontierResearch.Slice
 import FrontierResearch.Boundary
 import FrontierResearch.Church
 import FrontierResearch.Inverse
+import FrontierResearch.Classification
+import FrontierResearch.Relation
