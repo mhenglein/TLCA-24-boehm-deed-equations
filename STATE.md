@@ -7,6 +7,16 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
+## Effective comparison
+
+[A010](research/approaches/A010.md) tests a decision procedure for inclusion
+and equality of closed encoded solution sets at fixed common arity on
+eta-free bodies. The [ordinary argument](notes/2026-12-13-decision.md)
+reduces the question to forced equalities in a finite graph.
+The reduction and model construction build in Lean. Checking the terminating
+merge algorithm and independent review remain. The partition worker owns
+Partition.lean and its note. The decision integrator owns all other A010 files.
+
 ## Sharp boundary and decoding
 
 [A009](research/approaches/A009.md) passed [independent readings](reviews/sharp-boundary.md) and

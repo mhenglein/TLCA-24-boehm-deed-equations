@@ -42,6 +42,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [A010: Decide implication by finite state equations](../research/approaches/A010.md) (active)
+  - Owner: TLCA-24-decision
+  - Next: Validate graph completeness and compute the least forced partition
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)

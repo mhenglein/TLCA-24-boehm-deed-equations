@@ -701,6 +701,21 @@
       "reviews": [
         "reviews/sharp-boundary.md"
       ]
+    },
+    {
+      "id": "A010",
+      "title": "Decide implication by finite state equations",
+      "status": "active",
+      "path": "research/approaches/A010.md",
+      "owner": "TLCA-24-decision",
+      "next_step": "Validate graph completeness and compute the least forced partition",
+      "depends_on": [
+        "C015",
+        "C017",
+        "C018"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
