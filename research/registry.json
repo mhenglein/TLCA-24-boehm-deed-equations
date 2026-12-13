@@ -1172,6 +1172,20 @@
       "reviews": [
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A013",
+      "title": "Which probes suffice?",
+      "status": "active",
+      "path": "research/approaches/A013.md",
+      "owner": "TLCA-24-character",
+      "next_step": "Prove the binary identity criterion and test its generality",
+      "depends_on": [
+        "C033",
+        "C036"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

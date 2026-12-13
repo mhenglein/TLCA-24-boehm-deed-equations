@@ -7,6 +7,12 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
+## Probe characterization
+
+[A013](research/approaches/A013.md) is active. TLCA-24-character owns
+the combined ledgers, verification and publication. TLCA-24-binary owns
+the identity case under [issue 53](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/53).
+
 ## Working paper for human review
 
 [A012](research/approaches/A012.md) records the integration and branch audit.

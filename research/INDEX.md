@@ -54,6 +54,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [A013: Which probes suffice?](../research/approaches/A013.md) (active)
+  - Owner: TLCA-24-character
+  - Next: Prove the binary identity criterion and test its generality
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
