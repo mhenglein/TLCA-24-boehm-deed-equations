@@ -1,26 +1,42 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
-\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
-\definecolor{ink}{HTML}{134D65}
-\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={What can a deed equation tell us?}}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{ink} TLCA 24 \quad Lambda calculus}
-\fancyhead[R]{\small 13 December 2026}
-\fancyfoot[R]{\small\thepage}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
-\newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={What can a deed equation tell us?}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
 \newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/cde8b2776b641c4f3be86b4c99d736b962d37470/formal/FrontierResearch#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\parr}{\Rightarrow}
 \newcommand{\join}[2]{\mathrel{\downarrow_{#1,#2}}}
 \newcommand{\lam}{\lambda}
-\newcommand{\D}{D}
-\newcommand{\htm}{\mathrm{ht}}
-\newcommand{\src}{\href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}}
+
+\title{What can a deed equation tell us?}
+\author{}
+\date{13 December 2026}
+
 \begin{document}
-{\LARGE\bfseries What can a deed equation tell us?}\par
-\textbf{Keep the first argument fixed and vary the rest.}
+\maketitle
+
+\begin{abstract}
+Fix a closed candidate for an equation between closed $\beta$-normal
+forms of the same positive arity. Given a decoder for the markers,
+we characterize when the candidate solves the equation by a uniform
+bound on parallel reductions of closed tests. For each proposed
+bound, one suitably chosen closed substitution suffices.
+No normalization of the candidate is required. A counterexample
+shows why the bound must be uniform.
+\end{abstract}
+
+\begin{example}[Projections]
 Consider $F=\lam a b.a$ and $G=\lam a b.b$. The original equation
 $F X\beq G X$ asks for a constant function $\lam b.X$ equal to the identity.
 No closed $X$ works. Applying both sides to two different closed normal forms
@@ -31,13 +47,13 @@ The encoded equation just asks for $S c_1\beq S c_2$. For any closed $X$,
 $S=\lam z.z\,X\,X$ works. To see the problem, replace only the second
 $X$ by a fresh variable $y$. This asks for $X\beq y$, which fails. Can we get
 the same information using only closed tests?
-\lean{/Limits}{opposite}{42}, \lean{/Limits}{noProjectionSolution}{48}.
+\end{example}
 
-\sect{1. A criterion for closed tests}
+\section{A criterion for closed tests}\label{sec:criterion}
 Use pure untyped terms up to renaming bound variables. Equality means
-unrestricted beta conversion. Let $F,G$ be closed beta normal forms with
-the same number $m\ge1$ of leading lambdas. Fix distinct closed beta-eta
-normal forms $c_1,\ldots,c_m$ and write
+unrestricted $\beta$-conversion. Let $F,G$ be closed $\beta$-normal forms with
+the same number $m\ge1$ of leading lambdas. Fix pairwise distinct closed
+$\beta\eta$-normal forms $c_1,\ldots,c_m$ and write
 \[
  D(F)=\lam s.F(s c_1)\cdots(s c_m).
 \]
@@ -49,26 +65,25 @@ identity. For any closed $X$, let $y_2,\ldots,y_m$ be distinct fresh variables a
  L=D(F)\,S_X,\qquad R=D(G)\,S_X .
 \]
 Write $A\join{i}{j}B$ if the terms reach one literal common term in $i$
-and $j$ parallel beta rounds. Idle rounds count. Page 3 defines the rounds.
+and $j$ parallel $\beta$-rounds. Idle rounds count. See
+\cref{sec:rounds}.
 
-\textbf{Theorem 1.} The following conditions are equivalent.
-\begin{enumerate}\setlength\itemsep{2pt}
-\item $F X\beq G X$.
-\item $L\beq R$ with the variables still free.
-\item For some fixed $i,j$, $L\sigma\join{i}{j} R\sigma$ for \emph{every} closed substitution $\sigma$ for the $y$'s.
-\item For some $i,j$ the same join holds for the closed substitution
-$\sigma_{k(i,j)}$ defined on page~3.
+\begin{theorem}[Closed-test criterion]\label{thm:closed-test}
+The following conditions are equivalent.
+\begin{enumerate}
+\item\label{test:1} $F X\beq G X$.
+\item\label{test:2} $L\beq R$ with the variables still free.
+\item\label{test:3} For some fixed $i,j$, $L\sigma\join{i}{j} R\sigma$ for \emph{every} closed substitution $\sigma$ for the $y$'s.
+\item\label{test:4} For some $i,j$ the same join holds for the closed substitution
+$\sigma_{k(i,j)}$ defined in \cref{sec:rounds}.
 \end{enumerate}
 The last test is a finite certificate. Its size can be enormous. Neither
 $X$ nor its applications need normalize. This gives no bound on the search
 for $i,j$. The theorem concerns the displayed syntax of the tests.
+\end{theorem}
 
-\smallskip
-\textbf{Lean.} \lean{}{deedCriterion}{39}, \lean{}{identityDecoder}{57} and
-\lean{/Recovery}{recovery}{117}. The last form uses projection markers directly.
-\newpage
-\sect{2. Reading a solution}
-A deed is a closed beta normal form with exactly one leading lambda.
+\section{Reading a solution}\label{sec:reading}
+A deed is a closed $\beta$-normal form with exactly one leading lambda.
 The displayed code usually needs reduction first. Write
 $F=\lam x_1\ldots x_m.P$ with $P$ headed by a variable. Contracting the
 prefix under $\lam s$ gives
@@ -83,11 +98,11 @@ closed. Thus the result is a deed.
 At fixed $m$ this substitution is reversible. Every occurrence of $s$ is
 the left child in a unique subterm $s c_i$. No marker contains a free $s$.
 Replace these subterms by their corresponding variables, then restore the
-prefix. This proves injectivity even for beta equality, by uniqueness of
-normal forms. The prefix length matters on page 4.
+prefix. This proves injectivity even for $\beta$-equality, by uniqueness of
+normal forms. The prefix length matters in \cref{sec:limits}.
 
-\textbf{What an arbitrary solution supplies.} For any $S$, the encoded
-equation says exactly that $F$ and $G$ agree on the full list
+\subsection{What an arbitrary solution supplies}
+The encoded equation holds at $S$ exactly when $F$ and $G$ agree on
 $(S c_1,\ldots,S c_m)$. If $F X\beq G X$, every $S$ with $S c_1\beq X$
 therefore solves it. A single failure excludes that $X$. For $m=1$ the
 converse holds for each such $S$, and $\lam z.X$ realizes every closed $X$.
@@ -95,40 +110,40 @@ converse holds for each such $S$, and $\lam z.X$ realizes every closed $X$.
 For larger $m$, every closed list is still available. The finite separation
 theorem of B\"ohm, Dezani-Ciancaglini, Peretti and Ronchi Della Rocca
 gives closed arguments $\vec A$ such that $c_i\vec A\beq\pi_i$ simultaneously
-(\href{https://www.cs.ru.nl/~henk/HB.Boehm.pdf#page=18}{Barendregt, Theorem 4.6}).
+(\cite[Theorem~4.6]{barendregt}, attributed there to~\cite{separation}).
 Take $d=\lam z.z\vec A$. The targets here are closed projections. Only
-after decoding do we supply possibly open arguments. This existence theorem
-is external to Lean. Lean takes the decoder law explicitly and verifies it
-for projection markers.
+after decoding do we supply possibly open arguments. This argument for existence is external to the historical Lean proof.
 
-\textbf{Using the same witness can fail in both directions.}
+\begin{example}[Reusing a witness]
+Reusing the same witness can fail in both directions.
 Take $F=\lam a.a\,I$, $G=I=\lam z.z$ and $c_1=\lam a b.a$.
 The original asks for $X I\beq X$. The encoded test asks this of $X c_1$.
 The identity passes only the first test. The term $\lam z.I$ passes only
-the second. Reduce each side to check. \lean{/Limits}{reuseFails}{68}.
+the second. Reduce each side to check.
+\end{example}
 
-\textbf{Proof of 1 $\Leftrightarrow$ 2.}
+\begin{proof}[Proof of \Cref{thm:closed-test}, $\ref{test:1}\Longleftrightarrow\ref{test:2}$]
 Write $G=\lam x_1\ldots x_m.Q$. Put $P_X=P[x_1:=X,x_i:=y_i\ (i>1)]$
 and define $Q_X$ likewise. Table lookup gives $L\beq P_X$ and $R\beq Q_X$.
 But $F X$ and $G X$ reduce to $\lam y_2\ldots y_m.P_X$ and
 $\lam y_2\ldots y_m.Q_X$. Equality of the bodies implies equality under
 these lambdas. Conversely apply the abstractions to the fresh variables.
-This uses no eta rule. For $m=1$ the prefix is empty.
+This uses no $\eta$-rule. For $m=1$ the prefix is empty.
+\end{proof}
 
-\textbf{Lean.} \lean{/Normal}{normalize}{105}, \lean{/Normal}{injective}{186},
-\lean{/Recovery}{necessary}{127}, \lean{/Limits}{unary}{56}, \lean{/Table}{dispatch}{89},
-\lean{/Recovery}{generic}{83}, \lean{}{viaReads}{9}. Indices run from zero at the
-innermost binder, so the first argument has index $m-1$.
-\newpage
-\sect{3. How to replace variables by closed terms}
+\section{How to replace variables by closed terms}\label{sec:rounds}
 A parallel round $\parr$ fixes variables, acts under lambdas and on both
-parts of an application, and may also do the following at a redex:
+parts of an application, and permits the following step at a redex.
 \[
  (\lam x.B)A\parr B'[x:=A']\quad\text{if }B\parr B',\quad A\parr A'.
 \]
-Every round is a finite beta reduction and any single step is a round.
-Two terms are convertible exactly when they join. To recall the proof,
-develop a term by recursively developing its parts and contracting every
+\begin{lemma}[Joining by parallel rounds]
+Two terms are $\beta$-convertible exactly when they join in finitely
+many parallel rounds.
+\end{lemma}
+\begin{proof}
+Every round is a finite $\beta$-reduction and any single step is a round.
+Develop a term by recursively developing its parts and contracting every
 original redex at its root after developing its body and argument. Every
 one-round result reduces in one round to this development. Induct on the
 round. If it left a root redex, contract it now. If it contracted one, use
@@ -136,9 +151,10 @@ parallel substitution, proved by induction on the body round after freshening
 binders. Otherwise use congruence. This triangle gives a diamond, which
 tiles any finite rectangle of rounds. Thus joins compose and characterize
 conversion. Ordinary substitution preserves a round by the same induction. This is the complete development argument
-of \href{https://abella-prover.org/examples/lambda-calculus/cr.html}{Takahashi}.
+of Takahashi~\cite{takahashi}.
+\end{proof}
 
-\textbf{Proof of 2 $\Rightarrow$ 3 $\Rightarrow$ 4.}
+\begin{proof}[Proof of \Cref{thm:closed-test}, $\ref{test:2}\Rightarrow\ref{test:3}\Rightarrow\ref{test:4}$]
 Take a join of $L,R$ and substitute throughout. Then specialize as follows.
 Let $h$ be tree height, zero at variables and one plus the maximum child
 height elsewhere. Set $g(0)=0$, $g(t+1)=2g(t)+1$, and
@@ -151,8 +167,9 @@ where $\Omega=(\lam x.xx)(\lam x.xx)$ and powers denote iteration.
 One round raises height at most from $t$ to $g(t)$ by structural induction.
 In the redex case substitution adds at most the height of its argument
 to that of the developed body. Renaming changes no height.
+\end{proof}
 
-\textbf{Proof of 4 $\Rightarrow$ 2.}
+\begin{proof}[Proof of \Cref{thm:closed-test}, $\ref{test:4}\Rightarrow\ref{test:2}$]
 Each tag $\Omega T_a$ is an application and its only parallel result is itself.
 A round on a substituted term $U\sigma_k$ lifts to a round on $U$ with the
 same substituted result. Induct on $U$. At a variable use the idle round.
@@ -169,28 +186,26 @@ agree by induction and we have a join before substitution. This proves the theor
 
 The size condition prevents accidental equality. For instance, $y$ and
 $\Omega T_0$ are different, but substituting $\Omega T_0$ for $y$ makes
-them identical. \lean{/Stable}{tagCollision}{38}.
+them identical.
+\end{proof}
 
-\textbf{Lean.} \lean{/Beta}{beta\_iff}{131}, \lean{/Uniform}{peel}{97},
-\lean{/Uniform}{largeTest}{248}, \lean{/Uniform}{uniform}{258}, \lean{}{certificate\_iff}{27}.
-\newpage
-\sect{4. How much information can we discard?}
-\textbf{When both bodies normalize, one closed solution test suffices.}
+\section{How much information can we discard?}\label{sec:limits}
+\subsection{One closed test for normalizing bodies}
 Suppose $P_X,Q_X$ have normal forms $U,V$ of height at most $k$.
 Then $F X\beq G X$ iff $L\sigma_k\beq R\sigma_k$, with no bound on
 the join. Indeed the latter equality gives a join of $U\sigma_k,V\sigma_k$.
 Every round on either term is idle by lifting to a normal form. Compare the
-trees as on page 3. The reverse follows by substitution. This assumption
+trees as in \cref{sec:rounds}. The reverse follows by substitution. This assumption
 concerns the residual bodies. Even applying one normal form to another
-can diverge. \lean{/Stable}{oneClosed}{28}.
+can diverge.
 
-\textbf{Without normalization, all closed choices at one first value can mislead.}
-Use Plotkin's \href{https://doi.org/10.2307/2272645}{1974 counterexample}
-to the omega rule. There are closed $P,Q$ with $P Z\beq Q Z$ for every
-closed $Z$, yet $P\ne_{\beta\eta}Q$. The positive part needs only beta,
-as recorded by Hindley and Seldin (2008), Remark 7.3, pp.~77--78,
-and Theorem 7.4. Hence $P y\ne_\beta Q y$ for a fresh $y$, since
-otherwise abstraction and eta give a contradiction. Use the projections
+\subsection{Failure at a fixed first argument}
+Without normalization, all closed choices at one first value can mislead.
+Use Plotkin's 1974 counterexample~\cite{plotkin}
+to the $\omega$-rule. There are closed $P,Q$ with $P Z\beq Q Z$ for every
+closed $Z$, yet $P\ne_{\beta\eta}Q$. The positive part needs only $\beta$,
+as recorded by Hindley and Seldin~\cite[Remark~7.3 and Theorem~7.4]{hindley}. Hence $P y\ne_\beta Q y$ for a fresh $y$, since
+otherwise abstraction and $\eta$ give a contradiction. Use the projections
 $K=\lam a b.a$, $J=\lam a b.b$ as markers. Take
 \[
  F=\lam a b.a\,K\,b,\qquad G=\lam a b.a\,J\,b,\qquad X=\lam z.z\,P\,Q .
@@ -198,24 +213,111 @@ $K=\lam a b.a$, $J=\lam a b.b$ as markers. Take
 Both inputs are closed normal forms. Every closed $S$ with $S K\beq X$
 passes, since the comparison becomes $P(S J)\beq Q(S J)$. Yet $F X$
 and $G X$ disagree on $y$. Hence the joins for these closed table tests
-cannot have uniform depth. Lean checks the transfer
-(\lean{/Limits}{omegaTransfer}{118}) conditional on Plotkin's external result.
-This refutes a test at fixed $X$. Our
+cannot have uniform depth.
+Thus all closed tests at this fixed first entry can mislead. Our
 \href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/main/output/pdf/whole-relation.pdf}{follow-up proof}
 shows that even the \emph{whole} closed solution set can hide solvability
 at every fixed arity $m\ge 2$. It constructs the required terms in Lean.
 
-\textbf{Arity can disappear.} With the same marker sequence,
+\subsection{Loss of the arity}
+With the same marker sequence,
 $J$ and $H=\lam a b c.b$ both encode to $\lam s.s c_2$. Compare $(J,J)$
 with $(J,H)$. Every encoded input works for both pairs. Every original
 input works for the first, none for the second, since $J X\beq\lam b.b$
 and $H X\beq\lam b c.b$. Thus even the normalized codes lose information
 if arities are withheld. An open normal form with no initial lambda, such
 as $w$, gives $\lam s.w$, which is open. A closed normal form cannot
-have that shape. \lean{/Limits}{lostArity}{22}, \lean{/Normal}{noZero}{46}.
+have that shape.
 
-\textbf{Scope.} \src{} allows arbitrary normal forms. We follow the common
-arity reading of \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{Barendregt's Coda}
-for the positive result. We make no claim of priority or final resolution.
-\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/main/sources}{Sources and proof guide}.
+\paragraph{Scope.}
+B\"ohm's question~\cite{bohm} allows arbitrary normal forms. Our
+positive result uses the closed, common-arity reading of Barendregt's
+Coda~\cite{barendregt}. We make no claim of a general historical
+resolution. See the \href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/main/sources}{sources and proof guide}.
+
+\appendix
+
+\section{Formal verification and reproducibility}\label{app:formal}
+
+At revision \texttt{cde8b27}, Lean takes the decoder law as a
+hypothesis and checks it directly for projection markers. The general
+existence argument in \Cref{sec:reading} uses finite separation.
+The transfer in \Cref{sec:limits} assumes Plotkin's result.
+
+Lean uses de Bruijn indices starting at zero at the innermost binder.
+Thus the first argument has index $m-1$. The general formal test writes
+$S_X$ as $\lam z.(\lam p.p\,X\,y_2\cdots y_m)(d z)$.
+This contracts under the binder to the test in \Cref{sec:criterion}.
+The certificate uses the heights of its own unreduced terms in each
+presentation. Equality of the two numerical bounds is not required.
+
+To verify this historical companion, use a checkout of the cited
+revision of the TLCA~24 repository. From its root run
+\texttt{python3 scripts/check\_formal.py} with Python~3.11 or later,
+Lean~4.33.1 and Lake. The script checks the declared axioms and replays
+the compiled proof. The links below point to that revision.
+
+\begingroup
+\small\raggedright
+\paragraph{Criterion and recovery.}
+\lean{}{deedCriterion}{39}, \lean{}{identityDecoder}{57},
+\lean{/Recovery}{recovery}{117}, \lean{/Recovery}{necessary}{127},
+\lean{/Recovery}{generic}{83}, \lean{}{viaReads}{9},
+\lean{/Table}{dispatch}{89}.
+
+\paragraph{Normalization and limits.}
+\lean{/Normal}{normalize}{105}, \lean{/Normal}{injective}{186},
+\lean{/Normal}{noZero}{46}, \lean{/Limits}{opposite}{42},
+\lean{/Limits}{noProjectionSolution}{48}, \lean{/Limits}{reuseFails}{68},
+\lean{/Limits}{unary}{56}, \lean{/Limits}{omegaTransfer}{118},
+\lean{/Limits}{lostArity}{22}.
+
+\paragraph{Substitution and uniform tests.}
+\lean{/Beta}{beta\_iff}{131}, \lean{/Uniform}{peel}{97},
+\lean{/Uniform}{largeTest}{248}, \lean{/Uniform}{uniform}{258},
+\lean{}{certificate\_iff}{27}, \lean{/Stable}{tagCollision}{38},
+\lean{/Stable}{oneClosed}{28}.\par
+\endgroup
+
+\paragraph{Disclosure.}
+AI tools contributed to the research, formalization, editing and
+internal review. This historical companion has not undergone external
+peer review.
+
+\begin{thebibliography}{9}
+
+\bibitem{barendregt}
+H.~Barendregt.
+\emph{Gems of Corrado B\"ohm}.
+Logical Methods in Computer Science 16(3), article 15, 2020.
+See Koan~6.9, the \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{Coda in the author version, p.~27},
+and \href{https://www.cs.ru.nl/~henk/HB.Boehm.pdf#page=18}{Theorem~4.6}.
+
+\bibitem{bohm}
+C.~B\"ohm.
+\href{https://tlca.di.unito.it/opltlca/problem24.pdf}{On the equational meaning of deeds}.
+TLCA open problem 24, 2013. Revised 2014.
+
+\bibitem{separation}
+C.~B\"ohm, M.~Dezani-Ciancaglini, P.~Peretti and S.~Ronchi Della Rocca.
+A discrimination algorithm inside $\lambda\beta$-calculus.
+\emph{Theoretical Computer Science} 8 (1979), 271--291.
+
+\bibitem{hindley}
+J.~R.~Hindley and J.~P.~Seldin.
+\emph{Lambda-Calculus and Combinators, an Introduction}.
+Cambridge University Press, 2008. See \S7A, pp.~77--78.
+
+\bibitem{plotkin}
+G.~Plotkin.
+\href{https://doi.org/10.2307/2272645}{The $\lambda$-calculus is $\omega$-incomplete}.
+\emph{Journal of Symbolic Logic} 39 (1974), 313--317.
+
+\bibitem{takahashi}
+M.~Takahashi.
+Parallel reductions in $\lambda$-calculus.
+\emph{Information and Computation} 118 (1995), 120--127.
+See also the \href{https://abella-prover.org/examples/lambda-calculus/cr.html}{Abella formalization}.
+
+\end{thebibliography}
 \end{document}
