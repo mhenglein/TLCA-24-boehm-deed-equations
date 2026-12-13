@@ -1012,14 +1012,14 @@ normal form. We always rename its internal binders away from the scope.
 preserves and reflects beta equality in scope. For every assignment
 $\tau$ in scope and every body $P$,
 \[
- P[e\circ\tau]\beq e(P[\tau]). \tag{2}
+ P[e\circ\tau]\beq e(P[\tau]). \tag{3}
 \]
 In particular $e(s)e(t)\beq e(s\,t)$. The argument of $U$ is an
 ordinary abstraction. There is no quotation of its input.
 
 \textbf{First fix a finite row.} Extend a finite assignment $\sigma$
 in scope by $I$ elsewhere. We will build a closed $U_\sigma$ with
-the same reflection property for \emph{all} terms in scope and (2)
+the same reflection property for \emph{all} terms in scope and (3)
 for $\tau=\sigma$, simultaneously for every body. This already gives
 one closed test even for open $X$. Take a row with $X$ and the remaining
 fresh variables and a scope containing all their free names. Decode the
@@ -1127,7 +1127,7 @@ arguments. We supply that program in Appendix O.
  F_i(x,z)&\longrightarrow^* F_i(a_i,J(H_{i+1}(x),z)),\\
  G_i&\longrightarrow^* J(H_{i+1}(b_i),G_i),\\
  W(h)&\longrightarrow^* \la v.W(H_0(B(h,v))) \quad(v\text{ fresh}).
-\end{aligned} \tag{3}
+\end{aligned} \tag{4}
 \]
 Then $H_i(a_i)$ by $G_i$ and $H_i(b_i)$ by $F_i$ both reach
 $F_i(a_i,J(H_{i+1}(b_i),G_i))$. Equality at $i+1$ for any pair
@@ -1185,7 +1185,7 @@ Restore children narrowly by induction. Variable heads stay fixed.
 Passive heads only reproduce themselves. In $A$ a reduct of the
 payload still converts to its representative. A command's selector,
 numeral and final $I$ are normal. Its only possible head change is to
-open $Z$, necessarily a broad step. Finish (3) narrowly on the restored
+open $Z$, necessarily a broad step. Finish (4) narrowly on the restored
 arguments. In $F_i$ the new point $[\ell_i]$ cancels the contribution
 of $G_{i+1}$, leaving the old point and tail. In $G_i$ the same
 cancellation leaves its old weight. For $W$ use weakening. The new
@@ -1220,7 +1220,7 @@ law for $U_\sigma=\la z.S(z)$. Reflection follows by reopening as above.
 \normalsize
 \sect{Appendix O. One finite program for the list}
 
-It remains to implement (3). All paths on these two pages are narrow.
+It remains to implement (4). All paths on these two pages are narrow.
 The program computes syntax. The labels, representatives and weights
 of Appendices M and N occur only in the proof.
 
@@ -1315,7 +1315,7 @@ for this operation with constant environment $d$.
 
 \textbf{Dispatch.} Use as the program of Appendix L
 $\la c i x z k.k\,(c\,w\,g\,f\,I)$, with parameter $d$.
-For $w,g,f$ take the right sides of (3) in reverse order, using $x$
+For $w,g,f$ take the right sides of (4) in reverse order, using $x$
 for $h$, $d\,d$ for every call head, and the literal successor constructor
 on $i$. In place of $a_i,b_i$ use $E(L\cdot i,d), E(R\cdot i,d)$.
 After delivery $d=D_*$. Applying the five slots and selecting the branch
@@ -1342,8 +1342,9 @@ answer at $I$ on all fully eta-free inputs, some test $S$ must have
  (S c_2)t\bn S c_2\text{ for some possibly open }t .
 \]
 Infinite order means convertible to abstractions of arbitrarily large
-length. In particular (2) cannot be replaced by merely giving fresh
-variables distinct closed normal names.
+length. These conditions alone do not suffice. Take the second reading
+of an exact test and return it in both slots. It differs from $I$ by
+infinite order. This test cannot tell $a=b$ from $a=a$ at $I$.
 
 \textbf{A common list of arguments.} Call a term rigid if it cannot
 convert to a lambda. For each finite-order second entry strip a maximal
@@ -1376,8 +1377,9 @@ applications. Under the common prefix compare
 \[
  L\,a\,C=L\,I\,C,\qquad L\,a\,C=L\,I\,D'.
 \]
-For $a\beq I$ and closed $b$ both pass by (1). For $a\bn I$ and rigid
-$L$ both fail. An absorbing $b$ makes both true. At fresh $b$, cancellation
+For $a\beq I$ the compiler returns the two sources, so both tests
+pass for closed $b$ by (1). For $a\bn I$ and rigid
+$L$ both fail. If $b\,t\beq b$ for every $t$, both hold. At fresh $b$, cancellation
 forces $a\beq I$, then (1) separates the equations. This proves necessity.
 \note{Lean \quad \lean{Singleton}{minimal}{78}, \lean{ProbeLimits}{infiniteIff}{271},
 \lean{ProbeLimits}{collision}{428}, \lean{ProbeLimits}{necessary}{461}, \lean{Singleton}{forced}{46}.}
