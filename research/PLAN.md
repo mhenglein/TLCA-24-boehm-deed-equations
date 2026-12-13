@@ -3,6 +3,17 @@
 This plan records priorities, not assignments. Current ownership belongs in
 `STATE.md` and `research/registry.json`.
 
+## Publication requirement
+
+For this and every subsequent paper revision, keep the editable
+[LaTeX](../paper/tlca24.tex), any required local inputs and its matching
+[PDF](../output/pdf/tlca24.pdf) together on public `main`. Keep direct
+links and the build command in the README. Label work in progress, credit
+prior authors and identify the scope of the Lean theorems. Before marking
+a revision published, [rebuild from clean source](../docs/reproduction.md#rebuild-the-paper),
+inspect the rendered pages, then verify both files and links at the
+public commit. [Publication check](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/47).
+
 ## Current result
 
 [A010](approaches/A010.md) decides inclusion and equality on the clean
