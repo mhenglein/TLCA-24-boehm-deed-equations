@@ -18,3 +18,4 @@ import FrontierResearch.Programs
 import FrontierResearch.Stream
 import FrontierResearch.Singleton
 import FrontierResearch.Embedding
+import FrontierResearch.Translator

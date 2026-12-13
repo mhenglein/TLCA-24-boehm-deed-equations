@@ -1031,6 +1031,23 @@
         "formal/FrontierResearch/Embedding.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C035",
+      "title": "An injective closed map from candidates to probes",
+      "status": "supported",
+      "path": "research/claims/C035.md",
+      "owner": "TLCA-24-translator",
+      "next_step": "Review both maps and the exact quantifiers before integration",
+      "depends_on": [
+        "C014",
+        "C034"
+      ],
+      "evidence": [
+        "notes/2026-12-13-translator.md",
+        "formal/FrontierResearch/Translator.lean"
+      ],
+      "reviews": []
     }
   ]
 }

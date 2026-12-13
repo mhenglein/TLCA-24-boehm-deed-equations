@@ -188,6 +188,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-embedding
   - Next: Check the independent assignment quantifier and replay from clean source
 
+- [C035: An injective closed map from candidates to probes](../research/claims/C035.md) (supported)
+  - Owner: TLCA-24-translator
+  - Next: Review both maps and the exact quantifiers before integration
+
 ## Experiments
 
 No records yet.
