@@ -44,8 +44,9 @@ exactly when both arities are one. With $\eta$-free bodies, recovery holds exact
 where one translator works for all closed candidates. At equal arities above one,
 one internal $\eta$-redex can hide the packed solutions of any equation.
 We also characterize the individual tests and families of tests that
-suffice for recovery. At the identity, two closed tests can suffice
-together although neither suffices alone. Lean checks the main results.
+suffice for recovery. On $\eta$-free bodies at equal arities above one,
+two closed tests can suffice together at the identity while neither
+suffices alone. Lean checks the main results.
 \end{abstract}
 
 \section{What information determines a solution?}\label{sec:results}
@@ -2039,9 +2040,9 @@ A single exact test exists by \Cref{th:3}. Must a sufficient finite
 family contain such a test? Already at two slots the answer is negative.
 
 \begin{theorem}[Two probes]\label{th:8}
-Fix any arity $m\ge2$ and admissible shared markers. There are two
-closed probes $S_a\bn S_y$ such that for every pair of inputs with
-clean bodies,
+Fix any arity $m\ge2$ and admissible shared markers. There are
+closed probes $S_a\bn S_y$ such that for all inputs of arity $m$
+with clean bodies,
 \[
  I\in\orig(F,G)\quad\Longleftrightarrow\quad
  S_a\in\enc(F,G)\ \text{ or }\ S_y\in\enc(F,G).
@@ -2247,8 +2248,9 @@ For a bare parameter the claim is immediate. Every other root is a
 sampled application $P_i$. Its exposure is $W(H_0(a_i))$, convertible
 to $W(H_0(b_i))=S(L_0(P_i[\sigma]))$, as required. The action and
 reflection just proved give the forward implication of the lemma.
-For the reverse implication use equal marks, congruence under the
-$n$ binders and congruence of the state context.
+Conversely, equal marks and equal open $\beta$-classes give convertible
+packets by congruence under the $n$ binders and the common tag.
+Congruence of $S$ and the action give $P[u]\beq Q[u]$.
 \end{proof}
 
 Apply \Cref{lem:marked} to $\sigma=R$, first marking $a$ and then
