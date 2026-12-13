@@ -871,6 +871,25 @@
         "formal/FrontierResearch/Gate.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C026",
+      "title": "Reflection for recursive commands with a valid stream",
+      "status": "supported",
+      "path": "research/claims/C026.md",
+      "owner": "TLCA-24-commands",
+      "next_step": "Realize Rules and Samples for all clean bodies",
+      "depends_on": [
+        "C025",
+        "C015"
+      ],
+      "evidence": [
+        "notes/2026-12-13-commands.md",
+        "formal/FrontierResearch/Commands.lean",
+        "formal/FrontierResearch/History.lean",
+        "formal/FrontierResearch/Conservation.lean"
+      ],
+      "reviews": []
     }
   ]
 }

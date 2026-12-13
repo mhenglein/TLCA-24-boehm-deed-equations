@@ -16,7 +16,11 @@ every finite list at I without a changed first entry and a nonabsorbing
 second entry of infinite order. [Q004](research/questions/Q004.md) explores
 the remaining possibility of recursive closed states. The gated
 checkout holds [C025](research/claims/C025.md) on commuting reductions
-through an administrative calculation.
+through an administrative calculation. [C026](research/claims/C026.md)
+tests a conditional invariant for all finite reducts on the commands
+branch. Issues [40](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/40)
+and [41](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/41)
+cover free program evaluation and syntax enumeration in separate worktrees.
 
 ## Effective comparison
 

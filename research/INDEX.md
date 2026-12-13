@@ -152,6 +152,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-gated
   - Next: Test the projection theorem on the three recursive commands
 
+- [C026: Reflection for recursive commands with a valid stream](../research/claims/C026.md) (supported)
+  - Owner: TLCA-24-commands
+  - Next: Realize Rules and Samples for all clean bodies
+
 ## Experiments
 
 No records yet.
