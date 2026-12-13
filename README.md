@@ -1,6 +1,6 @@
 # TLCA 24 · Sharp recovery and loss in deed equations
 
-[Read the paper](output/pdf/tlca24.pdf) · [Check the Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem24.pdf) · [Sources](sources/README.md)
+[Working paper (PDF)](output/pdf/tlca24.pdf) · [Editable LaTeX](paper/tlca24.tex) · [Check the Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem24.pdf) · [Sources](sources/README.md)
 
 **Recovery holds for eta-free bodies exactly when the two arities match.**
 At any common arity above one, allowing a single internal eta redex in
@@ -75,6 +75,15 @@ The results address precise readings of [Böhm’s open-ended question](research
 
 ## Verify
 
+Build the paper from the repository root with Tectonic.
+
+```sh
+tectonic --outdir output/pdf paper/tlca24.tex
+```
+
+The [reproduction guide](docs/reproduction.md#rebuild-the-paper) also checks
+the PDF against the source and its links to Lean.
+
 Use Python 3.11+ and Lean 4.33.1. No external Lean packages are required.
 
 ```sh
@@ -83,4 +92,4 @@ python3 scripts/check_formal.py
 
 To build and replay just the single-file version, run `python3 scripts/standalone.py --check`. The [verification guide](docs/reproduction.md) covers the self-contained file, clean builds and PDF checks.
 
-[State](STATE.md) · [Claim index](research/INDEX.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Paper source](paper/tlca24.tex) · [Cite](CITATION.cff)
+[State](STATE.md) · [Claim index](research/INDEX.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Cite](CITATION.cff)
