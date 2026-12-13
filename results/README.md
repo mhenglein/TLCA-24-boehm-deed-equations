@@ -1,8 +1,8 @@
 # Verification evidence
 
-## Entire closed solution sets
+## Entire closed solution sets, historical check
 
-[Clean source receipt](whole-relation.json) at [a54a69e](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a54a69e6c98a06e9f63e63c650e50d146048124f), 13 December 2026. Python 3.12.5, macOS arm64 and the existing Lean 4.33.1 installation. The runner used a fresh local clone with no hard links. After checkout it hashed the tracked inputs and left the tracked tree clean. The subsequent changes affect documentation, evidence and the papers, with no change to the Lean declarations, toolchain, audit or check scripts.
+[Clean source receipt](whole-relation.json) at [a54a69e](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a54a69e6c98a06e9f63e63c650e50d146048124f), 13 December 2026. Python 3.12.5, macOS arm64 and the existing Lean 4.33.1 installation. The runner used a fresh local clone with no hard links. After checkout it hashed the tracked inputs and left the tracked tree clean. This is the receipt for C005-C007 at that revision.
 
 | Check | Outcome |
 | --- | --- |
@@ -12,7 +12,7 @@
 | Fresh kernel replay of FrontierResearch and its dependencies | PASS |
 | Experiment manifest | NOT_RUN, zero entries |
 
-The [current inventory](../formal/audit.json) has 30 declarations with no axioms, 15 with just propext, 125 with propext and Quot.sound, and 33 with those two plus Classical.choice. The main two theorems Rows.classification and Rows.counterexample are in the last group. The original 111 axiom sets are unchanged. The additional 92 include the guard, enumeration, recursion and reduction invariants. No project axioms, proof placeholders or native evaluation are used.
+The [inventory at that revision](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/a54a69e6c98a06e9f63e63c650e50d146048124f/formal/audit.json) had 30 declarations with no axioms, 15 with just propext, 125 with propext and Quot.sound, and 33 with those two plus Classical.choice. The main two theorems Rows.classification and Rows.counterexample are in the last group. The original 111 axiom sets are unchanged. The additional 92 include the guard, enumeration, recursion and reduction invariants. No project axioms, proof placeholders or native evaluation are used.
 
 The empty experiment manifest yields the aggregate label INFRASTRUCTURE_ONLY. The separate formal, infrastructure and gate fields all read PASS. The receipt covers the source checkout at that commit. Installation, external peer review and priority are outside its scope. See the [verification protocol](../docs/reproduction.md).
 

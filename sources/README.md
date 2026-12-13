@@ -25,6 +25,14 @@ On 13 December 2026 the author and a separate search reader checked the title, d
 
 We reread both problem displays, checked work on omega incompleteness, equations on closed arguments, Plotkin terms, extensionality and deeds, and looked for newer preprints. We inspected titles of all records returned by the OpenAlex citing-work queries for [Statman and Barendregt](https://openalex.org/W2118002604) and [Plotkin](https://openalex.org/W1540909559), respectively 5 and 52 results in one page each. Record-level counts were 6 and 58, so coverage is incomplete. The [2019 paper](https://researchprofiles.ku.dk/en/publications/the-fixed-point-property-and-a-technique-to-harness-double-fixed-/) above is directly relevant. GitHub code searches in Lean for Plotkin paired with “omega-incomplete”, “omega rule” and “deeds” each returned zero hits. The much broader Plotkin and lambda query returned 77. We sampled those results, including [Hstar's existential functional](https://github.com/fritzo/hstar-lean/blob/33cfb7c8843ae9d07e75cecffec684e9b996ae63/Hstar/Archive/PlotkinExists.lean), which treats a different problem. We found no prior classification of these solution sets. Index coverage, language and terminology limit the search. We claim no priority.
 
+## Consolidated argument, 13 December 2026
+
+The [unified paper](../output/pdf/tlca24.pdf) follows the problem sheet and author Coda cited above. The fresh check confirmed the common prefix and different candidate letters on p. 27 of the Coda, the closed targets of the published Theorem 4.6 on p. 18, and the persistence property before section 5 on p. 19 of the Manzonetto et al. manuscript. The short proof on p. 3 uses that property. Appendices B-E and the Lean proof supply a direct construction. The decoder for general markers is the only external existence result used to extend the formal recovery statements to every admissible marker list.
+
+The C008-C013 work develops a tuple retraction, fixed tag tests, the single-test lower bound, the guarded embedding and the eta-free boundary. The older search included formal repositories and citation records. A further relevance-ranked search on 13 December checked the title, Plotkin terms, finite closed substitutions, normalizable open terms and recent preprints on the omega rule. It returned the known problem listings and related separation work, including the HOL4 development above. No prior statement of these exact bounds or this embedding was identified. This search does not establish priority.
+
+The [independent eta-free investigation](../notes/2026-12-13-slice.md) suggested focusing on one fixed first entry. The final proof stores two programs in that entry instead of modifying the stream. It leaves the all-entry variant open.
+
 ## Source fingerprints
 
 SHA-256 over the PDF responses fetched on the date above, without local archiving.

@@ -1,25 +1,39 @@
-# Check the proof
+# Check the Lean proof
 
-With Python 3.11+ and Lean 4.33.1 including Lake and leanchecker on PATH, run from the root.
+From the repository root with Python 3.11+ and Lean 4.33.1 on PATH, run
 
 ```sh
 python3 scripts/check_formal.py
 ```
 
-There are no package dependencies. The command checks the version, builds the library, checks each exact axiom set in [audit.json](audit.json) against [AxiomAudit.lean](AxiomAudit.lean) and runs `lake env leanchecker --fresh FrontierResearch`. This replays the aggregate and imports in a new Lean kernel environment. It uses the same Lean implementation. The aggregate is the audit entry module for all 268 declarations, including nine proof-valued structure projections.
+This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-## Whole closed solution sets
+The audit covers 262 named theorems and nine proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. Definitions and the relation to the original question still need mathematical review.
 
-Start with [Determines](FrontierResearch/Rows.lean#L190) and [classification](FrontierResearch/Rows.lean#L206). The first quantifies over four bodies with the same m and a single shared marker environment. The second assumes positive m and admissible markers. The marker predicate checks closedness, beta normality, absence of eta redexes and pairwise syntactic distinctness modulo alpha. These are exactly distinct closed beta-eta normal forms. Equality in the equations uses beta alone.
+## Read the statements
 
-- [counterexample](FrontierResearch/Rows.lean#L172) picks the three bodies for n+2 slots before quantifying over marker environments. The agreement uses only closedness of their first n+2 entries. The separate [normalization proof](FrontierResearch/Normal.lean#L105) yields actual deeds for admissible markers.
-- [agreeAt](FrontierResearch/Rows.lean#L95) needs just a closed second argument. [originals](FrontierResearch/Rows.lean#L117) quantifies over closed X. [controls](FrontierResearch/Rows.lean#L152) checks an accepted and a rejected constant test. [oneSlot](FrontierResearch/Rows.lean#L195) proves the unary boundary.
-- [Plotkin.witness](FrontierResearch/Plotkin.lean#L149) takes a stream. [Programs.enumeration](FrontierResearch/Queue.lean#L139) supplies it using [Basis.complete](FrontierResearch/Basis.lean#L44). [Trace.separate](FrontierResearch/Trace.lean#L382) proves the unequal open instances by incompatible properties of all reducts. There is no residual stream, decoder, confluence or omega-incompleteness hypothesis in the counterexample.
+| Question | Declaration and scope |
+| --- | --- |
+| What is equality? | [beta_iff](FrontierResearch/Beta.lean#L131) relates parallel joins to the least beta congruence, including under lambdas. |
+| What is an input? | [Input, Deed and Markers](FrontierResearch/Normal.lean#L13) use de Bruijn syntax. Index 0 denotes the innermost binder. [normalize](FrontierResearch/Normal.lean#L105) gives the actual deed. [injective](FrontierResearch/Normal.lean#L186) fixes arity and marker list. |
+| Which test reads the slots? | [generic](FrontierResearch/Recovery.lean), [viaReads and identityDecoder](FrontierResearch/Criteria.lean) and [selectors](FrontierResearch/Normal.lean#L32). Only the general decoder existence proof uses external finite separation. |
+| Is one occurrence enough? | [oneFree](FrontierResearch/Sharp.lean#L63) applies a closed term to one free variable. |
+| How many closed tests? | [fixedTests](FrontierResearch/Fixed.lean#L139) quantifies over inputs after defining both closed tests. [optimal](FrontierResearch/Optimal.lean#L77) defeats any single test at the identity even if one reverses its bit. |
+| Do all answers suffice? | [Determines](FrontierResearch/Rows.lean#L190) compares four inputs. [classification](FrontierResearch/Rows.lean#L206) gives the exact arity boundary. [counterexample](FrontierResearch/Rows.lean#L172) hides the identity class versus none. |
+| Can the loss be arbitrary? | [universal](FrontierResearch/Universal.lean#L159) supplies full inputs and normalized deeds. [equation](FrontierResearch/Universal.lean#L178) quantifies over arbitrary terms with at most one free variable. [packInj and controls](FrontierResearch/Universal.lean#L197) check reflection, rejection and acceptance. |
+| What if inputs are eta-free? | [failure](FrontierResearch/Slice.lean#L22) fixes the first entry. [obstruction](FrontierResearch/Eta.lean#L96) concerns equality of terms. Neither settles [Q002](../research/questions/Q002.md). |
 
-## Earlier recovery criteria
+## Proof dependencies
 
-- [deedCriterion](FrontierResearch/Criteria.lean#L39) quantifies over two normal bodies, a common positive prefix, a closed candidate, markers and a closed decoder. [identityDecoder](FrontierResearch/Criteria.lean#L57) and [selectors](FrontierResearch/Normal.lean) instantiate the last two assumptions at every positive arity. [recovery](FrontierResearch/Recovery.lean#L118) gives the simpler direct table.
-- [Syntax](FrontierResearch/Syntax.lean) uses untyped de Bruijn terms. Scope n bounds free indices. Renaming and simultaneous substitution lift under binders. [Beta](FrontierResearch/Beta.lean) proves that the least beta congruence equals joining by finite runs of parallel beta. No eta conversion is in that relation.
-- [Table](FrontierResearch/Table.lean) reads slots from index m-1 down to zero. [Recovery](FrontierResearch/Recovery.lean) opens the remaining binders after the first substitution. [Normal](FrontierResearch/Normal.lean) checks the code up to beta equality with a normal form, the deed predicate, and injectivity for one common arity. Its eta check excludes exactly a body of the form shifted function applied to index zero.
-- [Uniform](FrontierResearch/Uniform.lean) proves the bound and reflection lemma for arbitrary open terms. [Stable](FrontierResearch/Stable.lean) needs normal forms of both residual bodies for its simpler test. [Limits](FrontierResearch/Limits.lean) checks the examples and conditional transfer of Plotkin's result.
-- [Paper](../output/pdf/deeds.pdf) and [source boundaries](../sources/README.md). The first paper uses external finite separation for general decoding and Plotkin for a pointwise example. The [follow-up paper](../output/pdf/whole-relation.pdf) and its Lean proof construct the term for the stronger negative result directly.
+- [Syntax](FrontierResearch/Syntax.lean), [Table](FrontierResearch/Table.lean) and [Recovery](FrontierResearch/Recovery.lean) implement simultaneous capture-free substitution, projection selection, and opening and closing the tail binders.
+- [Uniform](FrontierResearch/Uniform.lean) lifts reductions through tags and bounds parallel rounds. [Criteria](FrontierResearch/Criteria.lean#L39) states the proof-length certificate for the unreduced code. [Stable](FrontierResearch/Stable.lean) derives the earlier bounded normal-form criterion from the stronger [oneTag](FrontierResearch/Fixed.lean).
+- [Basis.complete](FrontierResearch/Basis.lean#L44) and [Programs.enumeration](FrontierResearch/Queue.lean#L139) supply all closed terms up to beta conversion. [Plotkin.witness](FrontierResearch/Plotkin.lean#L149) uses the stream. [Trace.separate](FrontierResearch/Trace.lean#L382) rules out a common reduct at a fresh variable. These are internal constructions.
+- [Compiler](FrontierResearch/Compiler.lean) guards every application under binders. [Rows.cancel](FrontierResearch/Rows.lean#L50) decomposes rigid applications. [Universal.atRigid](FrontierResearch/Universal.lean#L79) gives an exact equivalence, including both directions of the reduction.
+
+## Standalone check
+
+```sh
+python3 scripts/standalone.py --check
+```
+
+The [builder](../scripts/standalone.py) traverses the import graph once, strips the local imports and emits the same definitions and proofs in dependency order. It fails on an unknown, cyclic or omitted module. The command checks the generated file in isolation with warnings as errors, then replays its compiled module. Run `python3 scripts/standalone.py > TLCA24.lean` outside the tracked source paths to save a copy. With the release file and Lean 4.33.1 the command `lean -DwarningAsError=true TLCA24.lean` checks it without Python or Lake.

@@ -3,25 +3,15 @@
 This plan records priorities, not assignments. Current ownership belongs in
 `STATE.md` and `research/registry.json`.
 
-## Priority order
+## Current question
 
-1. Make the exact problem and notation unambiguous.
-2. Map existing results and their hypotheses.
-3. Run the cheapest falsification tests for the most important assumptions.
-4. Develop one end-to-end route with named obligations.
-5. Obtain independent mathematical review and selective formal checks.
-6. Reproduce the accepted evidence from a clean clone.
+[Q002](questions/Q002.md) asks whether equal closed solution sets imply equal original sets for eta-free inputs. Start at two slots. [C012](claims/C012.md) prevents reusing the right-side equality argument and [C013](claims/C013.md) prevents reasoning from a single first entry.
 
-## Route template
+The next test is to vary one argument through closed contexts that force just one equation true. A positive proof must work for every pair of equations in this class. A counterexample must match every closed tuple and separate the originals at one closed candidate. Finite samples cannot prove that universal condition.
 
-For each route, record:
+## Previous routes
 
-- `Axxx` and the exact target.
-- Why this route could answer the problem.
-- The next obligation that would distinguish it from alternatives.
-- Dependencies on `Cxxx`, `Exxx`, or `Qxxx` records.
-- A bound, resource limit, or stopping condition.
-- What result would make the route `completed`, `blocked`, or `abandoned`.
+[A001](approaches/A001.md) and [A002](approaches/A002.md) establish the recovery criteria and proof-length certificate. [A003](approaches/A003.md) and [A004](approaches/A004.md) classify the unrestricted closed-set question. [A005](approaches/A005.md), [A006](approaches/A006.md) and [A007](approaches/A007.md) sharpen the bounds, generalize the loss and provide the combined review.
 
 ## Decision log
 

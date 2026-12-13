@@ -1,38 +1,50 @@
-# TLCA 24 · What can a deed equation tell us?
+# TLCA 24 · Sharp recovery and loss in deed equations
 
-[Four-page proof and two appendices](output/pdf/whole-relation.pdf) · [Lean theorem](formal/FrontierResearch/Rows.lean#L206) · [Recovery criteria](output/pdf/deeds.pdf) · [Böhm's question](https://tlca.di.unito.it/opltlca/problem24.pdf)
+[Read the paper](output/pdf/tlca24.pdf) · [Check the Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem24.pdf) · [Sources](sources/README.md)
 
-**With one argument, the closed solutions determine the original solutions. With two or more, they can hide even whether a solution exists.** This holds for every fixed positive arity. We use closed beta normal inputs, shared distinct closed beta-eta normal markers and pure beta conversion. Neither candidate has to normalize.
+**One argument is the exact boundary.** With one argument, all closed solutions of the encoded equation determine the original solutions. With two or more, the same closed answers can hide the solutions of any equation in one unknown.
 
-## What the whole set can miss
+Take K = λab.a and J = λab.b. No closed X solves K X =β J X. That would make a constant function equal to the identity. But with K and J as markers, the encoded equation just asks whether S K =β S J. Every table S = λz.z X X passes. Replacing the second X by a fresh variable exposes the failure.
 
-Let I = λx.x and Ω = (λx.x x)(λx.x x). For each fixed arity at least two, the [same three inputs](research/claims/C005.md) work for any allowed marker list.
+## How many tests?
 
-| Original equation | Closed solutions | Closed solutions after encoding |
+Write F = λx₁…xₘ.P and D(F) = λs.F (s c₁) … (s cₘ). Use the same markers for G. A test supplies the truth value of D(F) S =β D(G) S. To check a proposed X, substitute X in each first slot and leave the other variables free. Call the resulting bodies the residuals.
+
+At fixed arity m ≥ 2 choose tests before seeing the two inputs. They may depend on the markers, decoder and X.
+
+| Assumption | Sufficient and worst-case necessary | Lean |
 | --- | --- | --- |
-| F X =β G X | Exactly the terms beta equal to I | A set E |
-| F X =β J X | None | The same E |
+| Both residuals have normal forms | One closed test | [fixedTests](formal/FrontierResearch/Fixed.lean#L139) |
+| At least one has a normal form | Two closed tests, both must pass | [fixedTests](formal/FrontierResearch/Fixed.lean#L139) and [optimal](formal/FrontierResearch/Optimal.lean#L77) |
+| No normalization promise | One open test with one free occurrence. All closed answers can fail to determine membership. | [oneFree](formal/FrontierResearch/Sharp.lean#L63) and [classification](formal/FrontierResearch/Rows.lean#L206) |
 
-For each marker list, E contains λz.I and excludes λz.Ω. The equality covers **every** closed test. At arity one, testing λz.X recovers the answer for any closed X.
+These are logical equivalences. Testing beta equality need not terminate. For a different criterion using proof lengths see Appendix A.
 
-## What extra information works
+## What all closed answers can miss
 
-Take two projections F = λab.a and G = λab.b as inputs and markers. No closed X makes λb.X equal to the identity. Yet the encoded equation just asks for S F =β S G. Every table S = λz.z X X passes. Replacing its second X by a fresh variable exposes the failure.
+Give [the construction](formal/FrontierResearch/Universal.lean#L178) any equation M(x) =β N(x). It returns three normal forms F,G,R at any chosen arity m ≥ 2. Every prefix binder occurs. Both equations have the same closed encoded solutions for every admissible shared marker list.
 
-- With a decoder, a [generic table](research/claims/C001.md) returns X at the first marker and distinct fresh variables at the rest. It solves the encoded equation exactly when X solves the original.
-- With only closed tables, a [single bound on parallel reduction depth](research/claims/C003.md) across all substitutions recovers the same criterion. For proposed counts, [one closed test](research/claims/C004.md) suffices. If both residual bodies normalize, one sufficiently large test works without counting rounds.
-- At known common arity, the normalized code itself [identifies the input](research/claims/C002.md). Forgetting the arity or keeping only the closed solution set can lose information.
+| Original equation | Original solutions |
+| --- | --- |
+| F A =β G A | Exactly the beta classes of λp.p I X for closed solutions X of the submitted equation |
+| F A =β R A | None, even for open A |
 
-These are precise readings of Böhm's open-ended question. We make no priority claim. The [source notes](sources/README.md) distinguish borrowed results, independent checks and the scope of the two papers.
+Here I = λz.z. Applying the pair to J recovers X. For example, submit x =β Ω, where Ω = (λz.z z)(λz.z z). The first set is then the class of λp.p I Ω. The common encoded set may depend on the submitted equation.
+
+## Scope
+
+Use closed beta normal inputs of known common positive arity and distinct closed beta-eta normal markers. Equality uses beta alone. General recovery uses the [finite separation theorem](sources/README.md) to get a decoder. Lean makes that hypothesis explicit and supplies a decoder for projection markers. The negative results need no decoder.
+
+The [eta-free variant](research/questions/Q002.md) remains open for entire sets. [One first entry](formal/FrontierResearch/Slice.lean#L22) can still mislead. A [separating tuple](formal/FrontierResearch/Eta.lean#L96) rules out the current proof strategy for that variant. The results answer precise readings of Böhm's question. We make no priority claim.
 
 ## Verify
 
-With Python 3.11+ and Lean 4.33.1 on PATH, run from the repository root
+Use Python 3.11+ and Lean 4.33.1. No external Lean packages are required.
 
 ```sh
 python3 scripts/check_formal.py
 ```
 
-The [Lean guide](formal/README.md) explains the statements and the 268-declaration audit. The classification needs no outside existence theorem. A [standalone binary proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/ce9f693b375232e744b23e0a7f56dab3dd4eee2b/standalone/A003Guard.md) checks the guard separately and shares the closed stream and witness construction.
+To build and replay just the single-file version, run `python3 scripts/standalone.py --check`. The [verification guide](docs/reproduction.md) covers the self-contained file, clean builds and PDF checks.
 
-[State](STATE.md) · [Claim index](research/INDEX.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Reproduction](docs/reproduction.md) · [Paper sources](paper/)
+[State](STATE.md) · [Claim index](research/INDEX.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Paper source](paper/tlca24.tex) · [Cite](CITATION.cff)

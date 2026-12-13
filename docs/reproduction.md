@@ -1,23 +1,32 @@
 # Reproduction protocol
 
-Reproduction has three separate scopes: infrastructure, research experiments,
-and optional formal checking. Report them separately in the receipt. A healthy
+Reproduction separates infrastructure checks, research experiments and proof verification. Report them separately in the receipt. A healthy
 process exit is not enough to call a scientific result reproduced.
 
 ## TLCA 24
 
-Use a unique, unused output path below. Install Lean 4.33.1 and Python 3.11+ independently. The [proof check](../formal/README.md) has no third-party Lean dependencies. The experiment suite is empty. The receipt field `formal` reports the audit and fresh kernel replay separately from the infrastructure label.
-
-Build the PDFs with Tectonic 0.17.0 and inspect them with Poppler. The first paper links to proof commit cde8b2776b641c4f3be86b4c99d736b962d37470. The second links to a54a69e6c98a06e9f63e63c650e50d146048124f. The follow-up has four main pages and two appendix pages. A rebuild can differ in metadata.
+The main check needs Python 3.11+ and Lean 4.33.1 with Lake. The [Lean guide](../formal/README.md) explains the statements, zero package dependencies and audit. From a clean Git checkout, give the runner a new, empty destination name outside the source tree.
 
 ```sh
-tectonic paper/deeds.tex --outdir output/pdf
-pdfinfo -url output/pdf/deeds.pdf
-pdftotext -layout output/pdf/deeds.pdf -
-tectonic paper/whole-relation.tex --outdir output/pdf
-pdfinfo -url output/pdf/whole-relation.pdf
-pdftotext -layout output/pdf/whole-relation.pdf -
+out=$(mktemp -d "${TMPDIR:-/tmp}/TLCA-24-replay.XXXXXX")
+python3 scripts/reproduce.py --formal --output "$out/check"
+python3 scripts/standalone.py --check
+python3 scripts/standalone.py > "$out/TLCA24.lean"
 ```
+
+The first command after creating the temporary directory clones the committed revision, hashes tracked files, checks the ledger, tests the tooling, builds the Lean modules, checks the exact inventory and replays the kernel. See `receipt.json` and `formal.log` inside the output directory. The experiment suite is empty, so its status is NOT_RUN and the aggregate label is INFRASTRUCTURE_ONLY. Check the separate `formal`, `infrastructure` and `gate` fields. The standalone check uses a separate temporary directory and replays the single compiled file. A release includes that source and its SHA-256 digest.
+
+## Rebuild the paper
+
+Install Tectonic and Poppler. Use a full clone containing the [cited proof commit](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/10705fe292ecfd203896c37391405224468970a5). The first Tectonic run can fetch missing TeX resources.
+
+```sh
+python3 scripts/check_paper.py --pinned --rebuild
+```
+
+This checks the names and lines in the source, compares each linked module with the cited revision, rebuilds in a temporary directory, and compares extracted text and PDF link targets. It ignores PDF metadata. A shallow checkout can omit `--pinned`. With no flags the check only needs Python. To inspect the pages run `pdftoppm -scale-to 1200 -png output/pdf/tlca24.pdf "$out/page"`. Release verification used Tectonic 0.17.0 and Poppler 26.11.0.
+
+The earlier papers [deeds](../paper/deeds.tex) and [whole relation](../paper/whole-relation.tex) retain their own proof commits. They are historical records. [The unified paper](../paper/tlca24.tex) supersedes them for the current results.
 
 ## Base checks
 
