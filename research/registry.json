@@ -7,48 +7,99 @@
       "status": "active",
       "path": "research/approaches/A001.md",
       "owner": "Codex TLCA-24-generic",
-      "next_step": "Check the reduction calculus",
+      "next_step": "Complete independent review and clean replay",
       "depends_on": [],
-      "evidence": [],
+      "evidence": [
+        "notes/2026-12-13-attempt.md",
+        "sources/README.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A002",
+      "title": "Review and reproduction",
+      "status": "active",
+      "path": "research/approaches/A002.md",
+      "owner": "Codex TLCA-24-generic",
+      "next_step": "Complete independent review and clean replay",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "formal/audit.json",
+        "docs/reproduction.md"
+      ],
       "reviews": []
     },
     {
       "id": "C001",
       "title": "Generic test at common arity",
-      "status": "conjectured",
+      "status": "supported",
       "path": "research/claims/C001.md",
       "owner": "Codex TLCA-24-generic",
-      "next_step": "Prove reabstraction",
+      "next_step": "Complete independent review and clean replay",
       "depends_on": [
         "A001"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch.lean",
+        "formal/FrontierResearch/Recovery.lean",
+        "formal/FrontierResearch/Table.lean",
+        "output/pdf/deeds.pdf"
+      ],
       "reviews": []
     },
     {
       "id": "C002",
       "title": "Normalization and arity loss",
-      "status": "conjectured",
+      "status": "supported",
       "path": "research/claims/C002.md",
       "owner": "Codex TLCA-24-generic",
-      "next_step": "Check the unused binder",
+      "next_step": "Complete independent review and clean replay",
       "depends_on": [
         "A001"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Normal.lean",
+        "formal/FrontierResearch/Limits.lean",
+        "output/pdf/deeds.pdf"
+      ],
       "reviews": []
     },
     {
       "id": "C003",
       "title": "Uniform closed joins",
-      "status": "conjectured",
+      "status": "supported",
       "path": "research/claims/C003.md",
       "owner": "Codex TLCA-24-generic",
-      "next_step": "Lift inert tests",
+      "next_step": "Complete independent review and clean replay",
       "depends_on": [
         "C001"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Beta.lean",
+        "formal/FrontierResearch/Uniform.lean",
+        "formal/FrontierResearch/Recovery.lean",
+        "output/pdf/deeds.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C004",
+      "title": "One closed certificate",
+      "status": "supported",
+      "path": "research/claims/C004.md",
+      "owner": "Codex TLCA-24-generic",
+      "next_step": "Complete independent review and clean replay",
+      "depends_on": [
+        "C003",
+        "C002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch.lean",
+        "formal/FrontierResearch/Stable.lean",
+        "output/pdf/deeds.pdf"
+      ],
       "reviews": []
     },
     {
@@ -57,11 +108,15 @@
       "status": "open",
       "path": "research/questions/Q001.md",
       "owner": "Codex TLCA-24-generic",
-      "next_step": "Check omega incompleteness",
+      "next_step": "Compare the whole binary relation at common arity two",
       "depends_on": [
         "C001"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Limits.lean",
+        "notes/2026-12-13-attempt.md",
+        "sources/README.md"
+      ],
       "reviews": []
     }
   ]

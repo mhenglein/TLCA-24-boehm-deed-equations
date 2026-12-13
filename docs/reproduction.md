@@ -4,6 +4,18 @@ Reproduction has three separate scopes: infrastructure, research experiments,
 and optional formal checking. Report them separately in the receipt. A healthy
 process exit is not enough to call a scientific result reproduced.
 
+## TLCA 24
+
+Use a unique, unused output path below. Install Lean 4.33.1 and Python 3.11+ independently. The [proof check](../formal/README.md) has no third-party Lean dependencies. The experiment suite is empty. The receipt field `formal` reports the audit and fresh kernel replay separately from the infrastructure label.
+
+Build the PDF with Tectonic 0.17.0 and inspect it with Poppler. The paper links to exact lines in proof commit cde8b2776b641c4f3be86b4c99d736b962d37470. A rebuild can differ in metadata.
+
+```sh
+tectonic paper/deeds.tex --outdir output/pdf
+pdfinfo -url output/pdf/deeds.pdf
+pdftotext -layout output/pdf/deeds.pdf -
+```
+
 ## Base checks
 
 Use Python 3.11 or newer. Start from a clean, committed checkout and run:
@@ -67,7 +79,7 @@ hand.
 To reproduce the exact local `HEAD`, with no uncommitted changes:
 
 ```sh
-python3 scripts/reproduce.py --output /tmp/research-reproduction
+python3 scripts/reproduce.py --output /tmp/TLCA-24-reproduction-UNIQUE
 ```
 
 Reproduction always runs the registered manifest. Add `--formal` to also run
@@ -75,7 +87,7 @@ the pinned formal job:
 
 ```sh
 python3 scripts/reproduce.py \
-  --output /tmp/research-reproduction \
+  --output /tmp/TLCA-24-reproduction-UNIQUE \
   --formal
 ```
 

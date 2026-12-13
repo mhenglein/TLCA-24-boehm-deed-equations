@@ -1,31 +1,17 @@
-# Optional Lean lane
+# Check the proof
 
-This directory is an optional proof lane for a frontier-research repository.
-The included theorem is an infrastructure smoke test. It says nothing about a
-future project's scientific problem.
-
-The pinned toolchain is Lean `v4.33.1`. From the repository root, run:
+With Python 3.11+ and Lean 4.33.1 including Lake and leanchecker on PATH, run from the root.
 
 ```sh
 python3 scripts/check_formal.py
 ```
 
-The check builds the package, checks the runtime version, audits every
-declaration listed in `formal/audit.json`, and runs `lake env leanchecker
-FrontierResearch` against the compiled `.olean`. `leanchecker` replays the
-compiled declaration through Lean's kernel; it does not replace an independent
-mathematical review.
+There are no package dependencies. The command checks the version, builds the library, checks each exact axiom set in [audit.json](audit.json) against [AxiomAudit.lean](AxiomAudit.lean) and runs `lake env leanchecker --fresh FrontierResearch`. This replays the aggregate and imports in a new Lean kernel environment. It uses the same Lean implementation. The aggregate is the audit entry module for all 111 named theorems.
 
-When adding a reviewed formal claim:
+## Read from the statement down
 
-1. Put definitions and theorems in a named module under `formal/`.
-2. Add an `#print axioms` line for the declaration to `AxiomAudit.lean`.
-3. Add its fully qualified name, source module, and permitted axioms to
-   `formal/audit.json`.
-4. Record the exact statement, quantifiers, hypotheses, and semantic mapping in
-   the relevant research claim and review files.
-
-The audit inventory is intentionally explicit. A declaration is not covered by
-the formal check until it appears in both the Lean audit module and the JSON
-inventory. A passing build or kernel replay does not promote a conjecture to an
-established research result.
+- [deedCriterion](FrontierResearch.lean#L39) quantifies over two normal bodies, a common positive prefix, a closed candidate, markers and a closed decoder. [identityDecoder](FrontierResearch.lean#L57) and [selectors](FrontierResearch/Normal.lean) instantiate the last two assumptions at every positive arity. [recovery](FrontierResearch/Recovery.lean#L117) gives the simpler direct table.
+- [Syntax](FrontierResearch/Syntax.lean) uses untyped de Bruijn terms. Scope n bounds free indices. Renaming and simultaneous substitution lift under binders. [Beta](FrontierResearch/Beta.lean) proves that the least beta congruence equals joining by finite runs of parallel beta. No eta conversion is in that relation.
+- [Table](FrontierResearch/Table.lean) reads slots from index m-1 down to zero. [Recovery](FrontierResearch/Recovery.lean) opens the remaining binders after the first substitution. [Normal](FrontierResearch/Normal.lean) checks the code up to beta equality with a normal form, the deed predicate, and injectivity for one common arity. Its eta check excludes exactly a body of the form shifted function applied to index zero.
+- [Uniform](FrontierResearch/Uniform.lean) proves the bound and reflection lemma for arbitrary open terms. [Stable](FrontierResearch/Stable.lean) needs normal forms of both residual bodies for its simpler test. [Limits](FrontierResearch/Limits.lean) checks the examples and conditional transfer of Plotkin's result.
+- [Paper](../output/pdf/deeds.pdf) and [source boundaries](../sources/README.md). General finite separation and the existence of Plotkin terms are literature inputs to two ordinary corollaries. Neither is a Lean axiom.
