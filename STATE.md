@@ -27,6 +27,8 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 - [C061](research/claims/C061.md) · Finite certificates and quantifier bounds for recognition · TLCA-24-semidecision · [Issue 76](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/76).
 
+- [A025](research/approaches/A025.md) · Observation results and publication checks · TLCA-24-observations · [Issue 77](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/77).
+
 ## Work after Q006
 
 1. [A018](research/approaches/A018.md) · [Issue 70](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/70).

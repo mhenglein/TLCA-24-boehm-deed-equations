@@ -2067,6 +2067,24 @@
         "formal/FrontierResearch/Semidecision/Verify.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "A025",
+      "title": "Observation results and publication checks",
+      "status": "active",
+      "path": "research/approaches/A025.md",
+      "owner": "TLCA-24-observations",
+      "next_step": "Check the combined proof and manuscript with independent readers",
+      "depends_on": [
+        "C056",
+        "C057",
+        "C058",
+        "C059",
+        "C060",
+        "C061"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

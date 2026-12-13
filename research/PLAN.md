@@ -9,8 +9,8 @@ This plan records priorities, not assignments. Current ownership belongs in
    finding whether any solution exists. Treat adaptive queries explicitly.
 2. [A023](approaches/A023.md) classifies reuse of one closed term in both equations, starting at two.
 3. [A024](approaches/A024.md) tests both semidecision directions for the candidate and probe problems.
-4. Consolidate the Lean interfaces, focus the LaTeX manuscript, rebuild
-   the reading copies and source ZIP, and review and replay clean sources.
+4. [A025](approaches/A025.md) consolidates the Lean interfaces, focuses the LaTeX manuscript, rebuilds
+   the reading copies and source ZIP, and checks review and replay from clean sources.
 
 ## Four milestones after Q006
 

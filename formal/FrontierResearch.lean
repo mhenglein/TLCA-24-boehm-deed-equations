@@ -13,6 +13,4 @@ import FrontierResearch.Information
 import FrontierResearch.Divergence
 import FrontierResearch.Diagonal
 import FrontierResearch.Reading
-import FrontierResearch.Existence.Certificates
-import FrontierResearch.Reuse.Controls
-import FrontierResearch.Semidecision.Verify
+import FrontierResearch.Observations

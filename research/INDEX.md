@@ -102,6 +102,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-semidecision
   - Next: Check the combined proof and manuscript with independent readers
 
+- [A025: Observation results and publication checks](../research/approaches/A025.md) (active)
+  - Owner: TLCA-24-observations
+  - Next: Check the combined proof and manuscript with independent readers
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
