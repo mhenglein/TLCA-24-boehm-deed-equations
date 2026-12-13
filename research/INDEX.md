@@ -106,6 +106,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
+- [A026: Negative certificates on the full clean class](../research/approaches/A026.md) (active)
+  - Owner: TLCA-24-certificates
+  - Next: Check the combined proofs, review and replay
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -351,6 +355,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C061: Finite certificates and quantifier bounds for recognition](../research/claims/C061.md) (established)
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
+
+- [C062: One answer never certifies failure on the full clean domain](../research/claims/C062.md) (supported)
+  - Owner: TLCA-24-certificates
+  - Next: Check the combined proofs, review and replay
+
+- [C063: Two clean deeds identify a family of negative equations](../research/claims/C063.md) (supported)
+  - Owner: TLCA-24-certificates
+  - Next: Check the combined proofs, review and replay
 
 ## Experiments
 

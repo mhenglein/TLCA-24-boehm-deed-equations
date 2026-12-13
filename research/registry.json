@@ -2164,6 +2164,59 @@
         "formal/FrontierResearch/Existence/Certificates.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "A026",
+      "title": "Negative certificates on the full clean class",
+      "path": "research/approaches/A026.md",
+      "status": "active",
+      "owner": "TLCA-24-certificates",
+      "next_step": "Check the combined proofs, review and replay",
+      "depends_on": [
+        "C046",
+        "C052",
+        "C057",
+        "C058"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C062",
+      "title": "One answer never certifies failure on the full clean domain",
+      "path": "research/claims/C062.md",
+      "status": "supported",
+      "owner": "TLCA-24-certificates",
+      "next_step": "Check the combined proofs, review and replay",
+      "depends_on": [
+        "A026",
+        "C057"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Certificate/Lower.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C063",
+      "title": "Two clean deeds identify a family of negative equations",
+      "path": "research/claims/C063.md",
+      "status": "supported",
+      "owner": "TLCA-24-certificates",
+      "next_step": "Check the combined proofs, review and replay",
+      "depends_on": [
+        "A026",
+        "C062",
+        "C046",
+        "C052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Certificate/Constant.lean",
+        "formal/FrontierResearch/Certificate/Bare.lean",
+        "formal/FrontierResearch/Certificate/Identify.lean",
+        "formal/FrontierResearch/Certificate/Answer.lean"
+      ],
+      "reviews": []
     }
   ]
 }

@@ -7,6 +7,11 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
+## Certificates and the adaptive question
+
+[A026](research/approaches/A026.md) · [Issue 79](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/79) · active on the two-test family.
+The general case belongs to [Q007](research/questions/Q007.md).
+
 ## Existence, reuse and semidecision
 
 Fix a common arity ≥ 2. The [short Lean guide](formal/FrontierResearch/Observations.lean)

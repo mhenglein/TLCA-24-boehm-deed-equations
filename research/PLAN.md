@@ -3,6 +3,15 @@
 This plan records priorities, not assignments. Current ownership belongs in
 `STATE.md` and `research/registry.json`.
 
+## Certificates and the adaptive question
+
+1. [A026](approaches/A026.md) seeks sharp negative certificates on the full clean class.
+2. Test both directions of [Q007](questions/Q007.md) on genuine equations.
+3. Investigate the hierarchy upper bounds and the model of computation.
+4. Prepare a short editable LaTeX article, a technical supplement, a
+   Lean entry point and independent review. Preserve the existing
+   publication links and human decisions on external review.
+
 ## Existence and reuse
 
 The four steps below cover [Theorems 14–16](../output/pdf/tlca24.pdf#page=40).
