@@ -2,15 +2,28 @@
 
 [Read the paper](output/pdf/tlca24.pdf) · [Check the Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem24.pdf) · [Sources](sources/README.md)
 
-**One argument is the exact boundary.** With one argument, all closed solutions of the encoded equation determine the original solutions. With two or more, the same closed answers can hide the solutions of any equation in one unknown.
+**Eta-free inputs restore recovery at every positive arity.** At arity two, write each input as λab.P. The entire closed solution set of the encoded equation determines the original solutions, even when a proposed solution diverges. An eta redex is a subterm λz.M z where z is absent from the free variables of M.
+
+| Closed inputs of the same arity | One argument | Two or more arguments |
+| --- | --- | --- |
+| Beta normal | Recovery | [Loss is possible](research/claims/C011.md) |
+| Beta normal and eta-free | Recovery | [Recovery](research/questions/Q002.md) |
+
+Recovery here means that two equations with the same closed encoded solutions have the same original solutions. In the eta-free case even inclusion transfers. All equations use beta equality.
 
 Take K = λab.a and J = λab.b. No closed X solves K X =β J X. That would make a constant function equal to the identity. But with K and J as markers, the encoded equation just asks whether S K =β S J. Every table S = λz.z X X passes. Replacing the second X by a fresh variable exposes the failure.
 
-## How many tests?
+## Why the entire set matters
+
+Suppose X solves just the first of two binary equations. Substitute X for a and leave b fresh in the four bodies. The first pair agrees and the second pair differs. The [finite pattern theorem](formal/FrontierResearch/Finite.lean#L23) reproduces those comparisons at a closed pair A,B. A [closed decoder](formal/FrontierResearch/Decoder.lean#L144) turns that pair into one test that separates the encoded equations.
+
+The test can depend on all four bodies. It may have to [change the first entry](formal/FrontierResearch/Boundary.lean#L49), even if every test reading X there succeeds. See [Theorem 3 and its proof](output/pdf/tlca24.pdf#page=10), [the binary case](formal/FrontierResearch/Finite.lean#L92) and [all arities](formal/FrontierResearch/Finite.lean#L115).
+
+## How many fixed tests?
 
 Write F = λx₁…xₘ.P and D(F) = λs.F (s c₁) … (s cₘ). Use the same markers for G. A test supplies the truth value of D(F) S =β D(G) S. To check a proposed X, substitute X in each first slot and leave the other variables free. Call the resulting bodies the residuals.
 
-At fixed arity m ≥ 2 choose tests before seeing the two inputs. They may depend on the markers, decoder and X.
+For general beta normal inputs at fixed arity m ≥ 2 choose tests before seeing the two inputs. They may depend on the markers, decoder and X.
 
 | Assumption | Sufficient and worst-case necessary | Lean |
 | --- | --- | --- |
@@ -20,7 +33,7 @@ At fixed arity m ≥ 2 choose tests before seeing the two inputs. They may depen
 
 These are logical equivalences. Testing beta equality need not terminate. For a different criterion using proof lengths see Appendix A.
 
-## What all closed answers can miss
+## What all closed answers can miss when eta redexes are allowed
 
 Give [the construction](formal/FrontierResearch/Universal.lean#L178) any equation M(x) =β N(x). It returns three normal forms F,G,R at any chosen arity m ≥ 2. Every prefix binder occurs. Both equations have the same closed encoded solutions for every admissible shared marker list.
 
@@ -33,9 +46,9 @@ Here I = λz.z. Applying the pair to J recovers X. For example, submit x =β Ω,
 
 ## Scope
 
-Use closed beta normal inputs of known common positive arity and distinct closed beta-eta normal markers. Equality uses beta alone. General recovery uses the [finite separation theorem](sources/README.md) to get a decoder. Lean makes that hypothesis explicit and supplies a decoder for projection markers. The negative results need no decoder.
+Use closed beta normal inputs of known common positive arity and the same distinct closed beta-eta normal markers for both equations. Lean now proves the [finite separation consequence](research/claims/C014.md) for every admissible marker family. The earlier fixed-test theorems take the decoder as an explicit parameter.
 
-The [eta-free variant](research/questions/Q002.md) remains open for entire sets. [One first entry](formal/FrontierResearch/Slice.lean#L22) can still mislead. A [separating tuple](formal/FrontierResearch/Eta.lean#L96) rules out the current proof strategy for that variant. The results answer precise readings of Böhm's question. We make no priority claim.
+The results address precise readings of [Böhm’s open-ended question](research/problem.md). The finite pattern argument uses classical choice and gives no decision procedure for beta equality. We make no priority claim.
 
 ## Verify
 

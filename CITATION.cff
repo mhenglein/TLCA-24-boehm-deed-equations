@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this work, cite the repository and the exact commit used. Cite original scientific sources separately."
 title: "TLCA 24. Deed equations"
 type: software
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-13
-url: "https://github.com/mhenglein/TLCA-24-boehm-deed-equations/releases/tag/v1.0.0"
+url: "https://github.com/mhenglein/TLCA-24-boehm-deed-equations/releases/tag/v1.1.0"
 authors:
   - family-names: Henglein
     given-names: Marcus

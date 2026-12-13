@@ -3,11 +3,11 @@
 This plan records priorities, not assignments. Current ownership belongs in
 `STATE.md` and `research/registry.json`.
 
-## Current question
+## Current result
 
-[Q002](questions/Q002.md) asks whether equal closed solution sets imply equal original sets for eta-free inputs. Start at two slots. [C012](claims/C012.md) prevents reusing the right-side equality argument and [C013](claims/C013.md) prevents reasoning from a single first entry.
+[Q002](questions/Q002.md) has a positive answer from [A008](approaches/A008.md). Preserve a finite list of true and false equalities using a single closed assignment. The probe may have to change the first entry. The earlier [C013](claims/C013.md) is consistent with this result. Both Q001 and Q002 use closed inputs of a known common positive arity and beta equality.
 
-The next test is to vary one argument through closed contexts that force just one equation true. A positive proof must work for every pair of equations in this class. A counterexample must match every closed tuple and separate the originals at one closed candidate. Finite samples cannot prove that universal condition.
+The result uses the entire closed solution set. It gives no algorithm for finding the probe from the syntax. If the syntax or equality changes, recheck the opening and translation lemmas first.
 
 ## Previous routes
 
@@ -22,3 +22,4 @@ The next test is to vary one argument through closed contexts that force just on
 | 2026-12-13 | Separate eta-free normal forms by one tuple of abstractions. | [C012](claims/C012.md) | Check what is left of Q002. |
 | 2026-12-13 | Consolidate and review all statements and pin a single checked version. | [A007](approaches/A007.md) | Verify clean reproduction and hosted release. |
 | 2026-12-13 | Put both programs in the candidate instead of a controller in the input. | [C013](claims/C013.md) | Separate fixed first-entry failure from Q002. |
+| 2026-12-13 | Preserve all comparisons of a finite list by a closed assignment. | [C014](claims/C014.md), [C015](claims/C015.md), [C016](claims/C016.md) | Recover inclusion for eta-free inputs at every positive arity. |

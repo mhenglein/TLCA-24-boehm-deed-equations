@@ -147,7 +147,7 @@
       "status": "resolved",
       "path": "research/questions/Q001.md",
       "owner": "Unassigned",
-      "next_step": "The separate eta-free input variant is outside the resolved question",
+      "next_step": "See Q002 for the separate eta-free restriction",
       "depends_on": [
         "C005"
       ],
@@ -388,21 +388,29 @@
     {
       "id": "Q002",
       "title": "Does requiring eta-free inputs restore recovery?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q002.md",
-      "owner": "Codex TLCA-24-eta-all",
-      "next_step": "Match two nontrivial predicates across every first entry, or show that this forces recovery",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "C005",
         "C012",
-        "C013"
+        "C013",
+        "C016"
       ],
       "evidence": [
         "notes/2026-12-13-eta.md",
-        "notes/2026-12-13-slice.md"
+        "notes/2026-12-13-slice.md",
+        "notes/2026-12-13-inspection.md",
+        "notes/2026-12-13-diagram.md",
+        "formal/FrontierResearch/Finite.lean",
+        "output/pdf/tlca24.pdf",
+        "results/eta-free.json",
+        "results/eta-portable.json"
       ],
       "reviews": [
-        "reviews/release.md"
+        "reviews/release.md",
+        "reviews/eta-free.md"
       ]
     },
     {
@@ -480,26 +488,35 @@
     {
       "id": "A008",
       "title": "Compare both eta-free equations on every closed row",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A008.md",
-      "owner": "Codex TLCA-24-eta-all",
-      "next_step": "Prove or refute recovery at two slots, allowing every closed first entry",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "C005",
         "C006",
         "C012",
         "C013"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "notes/2026-12-13-inspection.md",
+        "notes/2026-12-13-diagram.md",
+        "formal/FrontierResearch/Finite.lean",
+        "output/pdf/tlca24.pdf",
+        "results/eta-free.json",
+        "results/eta-portable.json"
+      ],
+      "reviews": [
+        "reviews/eta-free.md"
+      ]
     },
     {
       "id": "C014",
       "title": "A finite classifier and an unconditional marker decoder",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C014.md",
-      "owner": "Codex TLCA-24-eta-all",
-      "next_step": "Review the classifier and its use in finite application tables",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "A008"
       ],
@@ -509,17 +526,22 @@
         "formal/FrontierResearch/Inspect.lean",
         "formal/FrontierResearch/Opening.lean",
         "formal/FrontierResearch/Discriminate.lean",
-        "formal/FrontierResearch/Decoder.lean"
+        "formal/FrontierResearch/Decoder.lean",
+        "output/pdf/tlca24.pdf",
+        "results/eta-free.json",
+        "results/eta-portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/eta-free.md"
+      ]
     },
     {
       "id": "C015",
       "title": "Finite patterns of beta equality survive closing",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C015.md",
-      "owner": "Codex TLCA-24-eta-all",
-      "next_step": "Complete independent review and clean reproduction",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "C014"
       ],
@@ -528,17 +550,22 @@
         "formal/FrontierResearch/Machine.lean",
         "formal/FrontierResearch/Labels.lean",
         "formal/FrontierResearch/Collapse.lean",
-        "formal/FrontierResearch/Finite.lean"
+        "formal/FrontierResearch/Finite.lean",
+        "output/pdf/tlca24.pdf",
+        "results/eta-free.json",
+        "results/eta-portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/eta-free.md"
+      ]
     },
     {
       "id": "C016",
       "title": "Eta-free inputs restore recovery at every positive arity",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C016.md",
-      "owner": "Codex TLCA-24-eta-all",
-      "next_step": "Complete independent review and clean reproduction",
+      "owner": "Unassigned",
+      "next_step": "Recheck if the hypotheses, proof or tooling change",
       "depends_on": [
         "C014",
         "C015",
@@ -548,9 +575,14 @@
       "evidence": [
         "notes/2026-12-13-diagram.md",
         "formal/FrontierResearch/Finite.lean",
-        "formal/FrontierResearch/Boundary.lean"
+        "formal/FrontierResearch/Boundary.lean",
+        "output/pdf/tlca24.pdf",
+        "results/eta-free.json",
+        "results/eta-portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/eta-free.md"
+      ]
     }
   ]
 }

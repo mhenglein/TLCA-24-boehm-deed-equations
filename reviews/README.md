@@ -1,5 +1,7 @@
 # Independent reviews
 
+[Eta-free inputs, version 1.1.0](eta-free.md) covers C014-C016, the proof of Q002 and the two boundary examples.
+
 [Release 1.0.0](release.md) covers C008-C013 and the combined review. It records the objections and how they were addressed.
 
 The [whole-set review](whole-relation.md) covers C005-C007 and Q001. The account below belongs to the earlier recovery criteria.

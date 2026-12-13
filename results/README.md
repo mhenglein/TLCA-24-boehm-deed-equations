@@ -1,6 +1,22 @@
 # Verification evidence
 
-## Release 1.0.0
+## Version 1.1.0 · Eta-free recovery
+
+[Modular receipt](eta-free.json) · [Standalone and paper checks](eta-portable.json) · [Independent readings](../reviews/eta-free.md) · [Release log](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/24)
+
+The [proof revision](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/c324982a6374c3d7a452564c0117bb84e23b93ec) was cloned from GitHub. The reproduction script made another clean checkout. Each proof file, the audit, scripts, tests and workflows matched the hashes in the receipt. The [paper revision](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/4970bf2514214ba12aef4bd215b1fc20f716cb68) uses the same proof and pins its declaration links there. The PDF was rebuilt in the clean checkout and compared by text and targets. All 13 pages were also rendered and inspected.
+
+| Check | Result |
+| --- | --- |
+| Generated index, paths, links and 40 tooling tests with Python 3.12.5 | PASS |
+| Lean 4.33.1, 32 modules including the aggregate, exact axiom sets, fresh replay | PASS |
+| Standalone file of 4,454 lines, warnings as errors, fresh replay | PASS |
+| 75 distinct Lean links and eight external links in the PDF | PASS |
+| Experiments | NOT_RUN, empty suite |
+
+The [audit](../formal/audit.json) includes 361 named theorems and 18 proof-valued projections. All 271 earlier entries match. Of the 379 entries, 50 use no axioms, 19 use only propext, one uses only Classical.choice, 202 use propext and Quot.sound, and 107 use all three. No project axioms or proof placeholders are allowed. Both replays use Lean's kernel. The receipt records PASS for formal, infrastructure and gate. INFRASTRUCTURE_ONLY refers to the empty experiment suite. See [reproduction](../docs/reproduction.md).
+
+## Release 1.0.0 (historical)
 
 [Clean receipt](release.json) and [standalone and paper record](portable.json) for [eb59f18](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/eb59f180bd8224559ab68eaa05a68e551405194e), 13 December 2026. The check began with a fresh GitHub clone. The reproduction script made a second clean checkout without hard links and hashed every tracked file. The [post-review paper](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/c05415d056d62d3027436098929d829e731d0c84) changed the TeX and PDF only. Its rebuild and final hashes are in the post_review_paper field. The [release log](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/20) records the final revision and hosted runs. The paper pins [10705fe](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/10705fe292ecfd203896c37391405224468970a5), which has identical Lean sources and proof inventory.
 
@@ -13,7 +29,7 @@
 | Eight other links in the PDF, HTTP readback after redirects | PASS |
 | Experiment suite | NOT_RUN, zero entries |
 
-The proof audit includes 262 explicit theorems and nine proof-valued structure projections. Of those 271 declarations, 41 have no axioms, 16 use only propext, 164 use propext and Quot.sound, and 50 also use Classical.choice. See [the inventory](../formal/audit.json) for the exact set per declaration. No project axioms, proof placeholders or native evaluation are used. This is kernel replay with the same Lean implementation.
+The proof audit includes 262 explicit theorems and nine proof-valued structure projections. Of those 271 declarations, 41 have no axioms, 16 use only propext, 164 use propext and Quot.sound, and 50 also use Classical.choice. See [the v1.0.0 inventory](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/v1.0.0/formal/audit.json) for the exact set per declaration. No project axioms, proof placeholders or native evaluation are used. This is kernel replay with the same Lean implementation.
 
 The summary label INFRASTRUCTURE_ONLY comes from the empty experiment suite. In the modular receipt, formal, infrastructure and gate each report PASS. The [reproduction protocol](../docs/reproduction.md) lists commands and limits. The two receipts below are retained for the earlier versions only.
 

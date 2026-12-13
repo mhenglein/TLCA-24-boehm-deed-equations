@@ -18,13 +18,13 @@ The first command after creating the temporary directory clones the committed re
 
 ## Rebuild the paper
 
-Install Tectonic and Poppler. Use a full clone containing the [cited proof commit](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/10705fe292ecfd203896c37391405224468970a5). The first Tectonic run can fetch missing TeX resources.
+Install Tectonic and Poppler. Use a full clone containing the [cited proof commit](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/c324982a6374c3d7a452564c0117bb84e23b93ec). The first Tectonic run can fetch missing TeX resources.
 
 ```sh
 python3 scripts/check_paper.py --pinned --rebuild
 ```
 
-This checks the names and lines in the source, compares each linked module with the cited revision, rebuilds in a temporary directory, and compares extracted text and PDF link targets. It ignores PDF metadata. A shallow checkout can omit `--pinned`. With no flags the check only needs Python. To inspect the pages run `pdftoppm -scale-to 1200 -png output/pdf/tlca24.pdf "$out/page"`. Release verification used Tectonic 0.17.0 and Poppler 26.11.0.
+This checks the names and lines in the source, compares each linked module with the cited revision, rebuilds in a temporary directory, and compares extracted text and PDF link targets. It ignores PDF metadata. A shallow checkout can omit `--pinned`. With no flags the check only needs Python. To inspect the pages run `pdftoppm -scale-to 1200 -png output/pdf/tlca24.pdf "$out/page"`. Release verification used Tectonic 0.17.0 and Poppler (pdftotext 26.06.0).
 
 The earlier papers [deeds](../paper/deeds.tex) and [whole relation](../paper/whole-relation.tex) retain their own proof commits. They are historical records. [The unified paper](../paper/tlca24.tex) supersedes them for the current results.
 

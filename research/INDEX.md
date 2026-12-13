@@ -34,9 +34,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if the hypotheses, proof or tooling change
 
-- [A008: Compare both eta-free equations on every closed row](../research/approaches/A008.md) (active)
-  - Owner: Codex TLCA-24-eta-all
-  - Next: Prove or refute recovery at two slots, allowing every closed first entry
+- [A008: Compare both eta-free equations on every closed row](../research/approaches/A008.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if the hypotheses, proof or tooling change
 
 ## Claims
 
@@ -92,17 +92,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if the hypotheses, proof or tooling change
 
-- [C014: A finite classifier and an unconditional marker decoder](../research/claims/C014.md) (supported)
-  - Owner: Codex TLCA-24-eta-all
-  - Next: Review the classifier and its use in finite application tables
+- [C014: A finite classifier and an unconditional marker decoder](../research/claims/C014.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if the hypotheses, proof or tooling change
 
-- [C015: Finite patterns of beta equality survive closing](../research/claims/C015.md) (supported)
-  - Owner: Codex TLCA-24-eta-all
-  - Next: Complete independent review and clean reproduction
+- [C015: Finite patterns of beta equality survive closing](../research/claims/C015.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if the hypotheses, proof or tooling change
 
-- [C016: Eta-free inputs restore recovery at every positive arity](../research/claims/C016.md) (supported)
-  - Owner: Codex TLCA-24-eta-all
-  - Next: Complete independent review and clean reproduction
+- [C016: Eta-free inputs restore recovery at every positive arity](../research/claims/C016.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if the hypotheses, proof or tooling change
 
 ## Experiments
 
@@ -112,8 +112,8 @@ No records yet.
 
 - [Q001: Do closed solutions alone determine the original ones?](../research/questions/Q001.md) (resolved)
   - Owner: Unassigned
-  - Next: The separate eta-free input variant is outside the resolved question
+  - Next: See Q002 for the separate eta-free restriction
 
-- [Q002: Does requiring eta-free inputs restore recovery?](../research/questions/Q002.md) (open)
-  - Owner: Codex TLCA-24-eta-all
-  - Next: Match two nontrivial predicates across every first entry, or show that this forces recovery
+- [Q002: Does requiring eta-free inputs restore recovery?](../research/questions/Q002.md) (resolved)
+  - Owner: Unassigned
+  - Next: Recheck if the hypotheses, proof or tooling change

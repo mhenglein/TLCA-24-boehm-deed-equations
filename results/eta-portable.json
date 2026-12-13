@@ -1,0 +1,51 @@
+{
+  "revision": "c324982a6374c3d7a452564c0117bb84e23b93ec",
+  "paper_revision": "4970bf2514214ba12aef4bd215b1fc20f716cb68",
+  "verified_utc": "2026-12-13T03:53:56.068950+00:00",
+  "clean_github_checkout": true,
+  "proof_pin": "c324982a6374c3d7a452564c0117bb84e23b93ec",
+  "python": "3.12.5",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "lean": "4.33.1",
+  "tectonic": "0.17.0",
+  "pdftotext": "26.06.0",
+  "modules": 32,
+  "audit_entries": 379,
+  "tests": 40,
+  "source_lines": 4454,
+  "commands": [
+    {
+      "command": "python3.12 scripts/reproduce.py --formal --output <new-output-directory>",
+      "formal_log": "formal checks: PASS (v4.33.1; 379 audited declaration(s); fresh kernel replay)",
+      "exit_code": 0
+    },
+    {
+      "command": "python3.12 scripts/standalone.py --check",
+      "output": "Standalone TLCA24.lean: PASS (Lean 4.33.1, fresh kernel replay)",
+      "exit_code": 0
+    },
+    {
+      "command": "python3.12 scripts/check_paper.py --pinned --rebuild",
+      "output": "Source links: PASS (75 distinct Lean declarations)\nPDF: PASS (13 pages, 83 distinct links)",
+      "exit_code": 0
+    }
+  ],
+  "sha256": {
+    "TLCA24.lean": "4fcdde492b40d7d0d54ca3eff95bdd31791f2b4a4b1969aa51bc5cd70aad84ee",
+    "tlca24.pdf": "24fc6e4472f688c8f20d428c41f77cfb86838f8f7680dec31c70d69b58c959cf",
+    "audit.json": "50d6fada6ea67735cfc6566688b6611819e3ca26ad04b7c97475c04bc88668dc",
+    "eta-free.json": "9215bc43f5e828d70105b138d8aca8e6f73ebb27f5fab4bdde4ee5bc9d89797e"
+  },
+  "tex_sha256": "927b2f6b84e5cf0366886b255bcde20041767d19c2a0b9d392bb853d04ca2584",
+  "external_pdf_links_http_after_redirects": {
+    "https://abella-prover.org/examples/lambda-calculus/cr.html": 200,
+    "https://doi.org/10.1017/S0956796899003548": 200,
+    "https://doi.org/10.2307/2272645": 200,
+    "https://github.com/mhenglein/TLCA-24-boehm-deed-equations": 200,
+    "https://tlca.di.unito.it/opltlca/problem24.pdf": 200,
+    "https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27": 200,
+    "https://www.cs.ru.nl/~henk/HB.Boehm.pdf#page=18": 200,
+    "https://www.irif.fr/~gmanzone/papers/ManzonettoPSS18.pdf#page=19": 200
+  },
+  "scope": "The modular check and the standalone check ran at revision. The paper check ran at paper_revision. The proof, audit and check scripts match in both revisions. PDF rebuild compares extracted text and targets. The hashes refer to the files distributed with version 1.1.0."
+}
