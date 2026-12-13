@@ -47,8 +47,10 @@ distinct closed beta-eta normal markers $c_1,\ldots,c_m$. Put
  \orig(F,G)=\{X\text{ closed}: F X\beq G X\},
  \quad \enc(F,G)=\orig(D F,D G).
 \]
-The code normalizes to a deed (Appendix A). Neither $X$ nor $S$ needs to normalize. A test asks for the truth of $D(F)S\beq D(G)S$. It need not
-be decidable. A recovery rule gets only these answers, with no access to the inputs. Write $F=\la x_1\ldots x_m.P$ and similarly $G$ with body
+The code normalizes to a deed (Appendix A). By beta congruence, normalizing
+the codes leaves $\enc$ unchanged. Neither $X$ nor $S$ needs to normalize.
+A test asks whether $D(F)S\beq D(G)S$. Recovery uses only the answers.
+Tests need not be decidable. Write $F=\la x_1\ldots x_m.P$ and similarly $G$ with body
 $Q$. The residual $P_X$ substitutes $X$ for $x_1$ and fresh variables
 $y_2,\ldots,y_m$ for the rest. Define $Q_X$ likewise.
 
@@ -77,8 +79,8 @@ free, there are $F,G,R$ using all $m$ prefix variables such that
 Here $\pair X=\la p.p\,I\,X$, $I=\la x.x$, and $(\pair X)J\beq X$.
 The inputs work for all marker lists. The common set may depend on the equation.
 
-\textbf{Theorem 3 (eta-free inputs).} If all four inputs have no eta
-redexes, then $\enc(F,G)\subseteq\enc(U,W)$ implies
+\textbf{Theorem 3 (eta-free inputs).} Take $F,G,U,W$ as above at the
+same arity with the same markers. If all four terms have no eta redexes, then $\enc(F,G)\subseteq\enc(U,W)$ implies
 $\orig(F,G)\subseteq\orig(U,W)$ at \emph{every} common arity $m\ge1$.
 In particular equality suffices. An eta redex is $\la z.P z$
 where $z$ is not free in $P$. See Appendices F--H.
@@ -88,8 +90,9 @@ These are precise readings of
 using \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{Barendregt's Coda, p.~27}.
 The sheet allows arbitrary normal forms. Appendix A explains the boundaries.
 \note{Lean \quad \lean{Limits}{opposite}{42}, \lean{Limits}{noProjectionSolution}{48},
-\lean{Rows}{classification}{206}, \lean{Universal}{equation}{178}, \lean{Universal}{packInj}{197},
-\lean{Finite}{inclusion}{105}.}
+\lean{Rows}{classification}{206},\\
+\lean{Universal}{equation}{178}, \lean{Universal}{packInj}{197},
+\lean{Finite}{codes}{99}, \lean{Finite}{inclusion}{105}.}
 
 \newpage
 \normalsize
@@ -597,7 +600,7 @@ Thus no step exposes a bare free $y$ in argument position.
 \textbf{Lemma (closing a finite family).} Let $P_1,\ldots,P_r$ be beta
 normal forms of shape $y\,T_1\cdots T_s$ ($s\ge0$, $y$ a variable)
 with no eta redexes. Given any simultaneous substitution $\sigma$, there is a
-substitution $\tau$ of closed terms for those variables such that
+substitution $\tau$ of closed terms for all their free variables such that
 \[
  P_i[\sigma]\beq P_j[\sigma]\quad\Longleftrightarrow\quad
  P_i[\tau]\beq P_j[\tau]\qquad(1\le i,j\le r).
@@ -652,7 +655,7 @@ since it contains a free spare. This is what lets us inspect the lambda.
 Use a finite alphabet of labels including two extra names $u,v$. Let
 $D_i$ be a closed term that stores its label $i$ as a projection tag, then
 stores $k+1$ arguments and gives the result to the next argument. More
-precisely start with $s=\pi_i$ and put
+precisely let $\pi_i$ select $i$ among all labels, including $u,v$, and put
 \[
  L_0(s)=\la c.c\,s,\qquad L_{j+1}(s)=\la x.L_j(\sh{s,x}),
  \qquad D_i=L_{k+1}(\pi_i),\quad \sh{s,x}=\la p.p\,s\,x.
@@ -692,8 +695,8 @@ the first output a classifier for the second. This realizes arbitrary
 outputs on pairs, hence on the stack and on the two openings.
 
 \textbf{Induction.} Depth counts applications and lambdas on a longest
-path. Rank counts only lambdas and descents into arguments. At rank
-zero read a bare label. For positive rank bound $h$ and depth bound $b$,
+path. Rank is the maximum, over all paths, of the number of lambdas plus
+descents into arguments. At rank zero read a bare label. For positive rank bound $h$ and depth bound $b$,
 open $b$ times. This gives neutral terms of depth at most $2b$ and rank
 at most $h$. Each child has rank at most $h-1$. Recurse, then combine
 the outputs as above. Thus $k=b\,2^h$ suffices. Closed markers present
@@ -759,11 +762,13 @@ so its renamed syntax contains a spare. The classifier on this smaller
 argument therefore selects the passive option. This proves the remaining
 application condition without using any table equation.
 
-Consequently $S_i(t[S])\beq S_j$ for every recorded key. A classifier
-on bare labels distinguishes the states. Replace each free parameter
-by its state. Repeating the translation with $S$ in place of $V$ now
-gives exactly the same final labels. Distinct states are beta unequal,
-proving the lemma.
+Thus $S_i(t[S])\beq S_j$ for every recorded key. Keep the labels fixed.
+Let $\tau$ replace each free parameter by its state. Read the translation
+with states in place of representatives. Each replacement still preserves
+beta equality by the table equations and congruence. Hence
+$P_i[\tau]\beq S_j$ whenever $j$ labels $P_i[\sigma]$. A classifier
+sending bare labels to distinct projections separates these states.
+This proves both directions of the lemma.
 
 \note{Lean \quad \lean{Labels}{names}{51}, \lean{Collapse}{translate}{155},
 \lean{Collapse}{collapse}{177}, \lean{Decoder}{display}{59}, \lean{Machine}{jump}{56},
