@@ -46,3 +46,38 @@ back. Restriction proves the other implication.
 from the formal directory with the pinned toolchain and
 `lake build FrontierResearch.ProbeBinary`. The argument uses no
 normalization of either reading and applies only to singletons here.
+
+## Application and abstraction arguments
+
+Write R for the original row I,y₁,…,yₙ and D for the probe readings.
+For any term t in the n tail variables take its representative a t'
+from the outline. This is a variable-headed clean beta normal body.
+Guarding the two children of an application prevents a beta redex
+and leaves an application as final argument. This also works beneath
+abstractions. At R it gives t up to beta. Define E(t) as its value at D.
+The prefix argument above lets us use these body representatives
+even if a representative itself ends in an eta-redex upon wrapping.
+
+Suppose a singleton suffices. Apply the exact test to representatives
+of t and u. It gives E(t) =β E(u) exactly when t =β u. Moreover if a
+clean body p has value t at R up to beta, its value at D must be E(t).
+Use this first on a single slot, then on two representatives applied
+to each other. This gives the slot and application laws. Finally take a
+representative as operator and a clean abstraction L as its argument.
+This gives E(t L[R]) =β E(t) L[D]. There is no need to read a bare
+lambda as an entire input body.
+
+Conversely induct on p to get E(p[R]) =β p[D]. A variable uses the slot
+law. In a neutral application the left child is neutral. If the argument
+is also neutral, use the application law and both induction hypotheses.
+If the argument is an abstraction, use the right-action law and the
+induction hypothesis on the operator alone. Faithfulness now gives the
+test in both directions. The same induction forces any beta-preserving
+map respecting these laws to agree with E on every term. Indeed, evaluate
+the representative of that term.
+
+This criterion ranges over the full algebra of terms on the remaining
+variables. Those terms may diverge. It does not promise a finite check.
+The exact [singleton](../formal/FrontierResearch/Singleton.lean#L20)
+satisfies it. The [constant probe](../formal/FrontierResearch/Control.lean#L28)
+fails it even though all three earlier necessary conditions hold.

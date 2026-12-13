@@ -101,3 +101,134 @@ theorem stripIff {n c s} (hc : Markers (n+2) c) :
     Sufficient (CleanInput (n+2)) (n+2) c ident [s] ↔
     Sufficient (CleanBody (n+2)) (n+2) c ident [s] :=
   ⟨fun h => (bodyIff hc).mpr (removeBoundary ((wholeIff hc).mp h)),restrict⟩
+
+/-- A lambda literal can occur as an argument, never as the head of
+a neutral body. No special equation for two such literals is required. -/
+def Literal (m : Nat) (l : T) :=
+  Scope m l ∧ Normal l ∧ EtaFree l ∧ ∃ t, l = lam t
+
+/-- Interface for translating the action of a row. The carrier is
+specified independently of the equations being tested. -/
+structure Action (m : Nat) (r d : Env) (D : T → Prop) (F : T → T) : Prop where
+  slot : ∀ i, i < m → F (r i) ≈β d i
+  mul : ∀ t u, D t → D u → F (t ⬝ u) ≈β F t ⬝ F u
+  right : ∀ t l, D t → Literal m l → F (t ⬝ sub r l) ≈β F t ⬝ sub d l
+
+def Faithful (D : T → Prop) (F : T → T) :=
+  ∀ t u, D t → D u → (F t ≈β F u ↔ t ≈β u)
+
+/-- A head acts either on a previously constructed neutral value
+or on a literal abstraction. -/
+theorem Action.evaluate {m r d D F} (h : Action m r d D F)
+    (mem : ∀ p, CleanBody m p → D (sub r p)) {p} (hp : CleanBody m p) :
+    F (sub r p) ≈β sub d p := by
+  induction p with
+  | v i => exact h.slot i hp.1.1
+  | lam _ => exact (hp.1.2.1 _ rfl).elim
+  | ap f t ih it =>
+    have hf : CleanBody m f := ⟨⟨hp.1.1.1,hp.1.2.2.1,hp.1.2.2.2.1⟩,hp.2.1⟩
+    have dt := mem f hf
+    rw [sub,sub]
+    by_cases head : Head t
+    · have ht : CleanBody m t := ⟨⟨hp.1.1.2,head,hp.1.2.2.2.2⟩,hp.2.2⟩
+      exact (h.mul _ _ dt (mem t ht)).trans ((ih hf).app (it ht))
+    · have l : ∃ u, t = lam u := Classical.byContradiction
+        fun no => head fun u e => no ⟨u,e⟩
+      exact (h.right _ _ dt ⟨hp.1.1.2,hp.1.2.2.2.2,hp.2.2,l⟩).trans
+        ((ih hf).app (.refl _))
+
+theorem Action.matches {m r d D F} (h : Action m r d D F) (faith : Faithful D F)
+    (mem : ∀ p, CleanBody m p → D (sub r p)) :
+    Matches (CleanBody m) r d := by
+  intro p q hp hq
+  exact (changeSides (h.evaluate mem hp) (h.evaluate mem hq)).symm.trans
+    (faith _ _ (mem p hp) (mem q hq))
+
+/-- Reify every term on the n tail variables by guarding both
+children of each application with the first slot. -/
+def present (n : Nat) (t : T) := v n ⬝ freeze n t
+def induced (n : Nat) (d : Env) (t : T) := sub d (present n t)
+
+theorem presentation {n t} (ht : Scope n t) :
+    CleanBody (n+1) (present n t) ∧ sub (row n ident) (present n t) ≈β t := by
+  have i : Closed ident := by simp [Closed,ident]
+  obtain ⟨a,b⟩ := frozen (d:=n) (widen ht (Nat.le_succ n)) (Nat.lt_succ_self _)
+  refine ⟨cleanApp (by simp [CleanBody,Input,Neutral,Head]) a b
+    ((countZero _).mp (cleanFreeze n t)),?_⟩
+  have e : row n ident n ≈β ident := (first i n).symm ▸ Conv.refl _
+  have j := thaw e t
+  rw [agree ht (s:=row n ident) (q:=v) (fun _ h => tail h _),subId] at j
+  exact (e.app j).trans (identity _)
+
+theorem inScope {n p} (hp : CleanBody (n+1) p) : Scope n (sub (row n ident) p) := by
+  apply scopeSub hp.1.1
+  intro i h
+  by_cases e : i < n
+  · rw [tail e]; exact e
+  · rw [show i = n by omega,first (by simp [Closed,ident])]
+    simp [ident]
+
+/-- If every element of the carrier has a clean representative, the
+probe readings of those representatives force the only possible map. -/
+theorem byRepresentatives {m r d D} (rep : T → T)
+    (ok : ∀ t, D t → CleanBody m (rep t) ∧ sub r (rep t) ≈β t)
+    (mem : ∀ p, CleanBody m p → D (sub r p))
+    (mul : ∀ t u, D t → D u → D (t ⬝ u))
+    (right : ∀ t l, D t → Literal m l → D (t ⬝ sub r l)) :
+    Matches (CleanBody m) r d ↔
+      Action m r d D (fun t => sub d (rep t)) ∧
+      Faithful D (fun t => sub d (rep t)) := by
+  refine ⟨fun h => ?_,fun g => g.1.matches g.2 mem⟩
+  have eval {p t} (hp : CleanBody m p) (ht : D t) (e : sub r p ≈β t) :
+      sub d (rep t) ≈β sub d p :=
+    (h _ _ (ok t ht).1 hp).mpr ((ok t ht).2.trans e.symm)
+  refine ⟨⟨?_,?_,?_⟩,?_⟩
+  · intro i hi
+    have hv : CleanBody m (v i) := ⟨⟨hi,by simp [Head],trivial⟩,trivial⟩
+    exact eval hv (mem _ hv) (.refl _)
+  · intro t u ht hu
+    obtain ⟨p,a⟩ := ok t ht
+    obtain ⟨q,b⟩ := ok u hu
+    exact eval (cleanApp p q.1.1 q.1.2.2 q.2) (mul _ _ ht hu) (a.app b)
+  · intro t l ht hl
+    obtain ⟨p,a⟩ := ok t ht
+    exact eval (cleanApp p hl.1 hl.2.1 hl.2.2.1) (right _ _ ht hl) (a.app (.refl _))
+  · intro t u ht hu
+    exact (h _ _ (ok t ht).1 (ok u hu).1).trans
+      (changeSides (ok t ht).2 (ok u hu).2)
+
+/-- A single probe at I acts faithfully on the *entire* open term
+algebra. The right-action test is only for abstraction arguments. -/
+def IdentityTest (n : Nat) (d : Env) :=
+  Action (n+1) (row n ident) d (Scope n) (induced n d) ∧
+  Faithful (Scope n) (induced n d)
+
+theorem identityTestIff {n d} :
+    Matches (CleanBody (n+1)) (row n ident) d ↔ IdentityTest n d := by
+  apply byRepresentatives (present n) (fun _ ht => presentation ht) (fun _ hp => inScope hp)
+    (fun _ _ ht hu => ⟨ht,hu⟩)
+  intro t l ht hl
+  have p := (presentation ht).1
+  exact ⟨ht,(inScope (cleanApp p hl.1 hl.2.1 hl.2.2.1)).2⟩
+
+theorem identityCriterion {n c s} (hc : Markers (n+2) c) :
+    Sufficient (CleanInput (n+2)) (n+2) c ident [s] ↔
+      IdentityTest (n+1) (readings s c) :=
+  (stripIff hc).trans ((bodyIff hc).trans identityTestIff)
+
+theorem binaryCriterion {c s} (hc : Markers 2 c) :
+    Sufficient (CleanInput 2) 2 c ident [s] ↔ IdentityTest 1 (readings s c) :=
+  identityCriterion hc
+
+theorem closedInduced {n c s t} (hc : Markers (n+1) c) (cl : Closed s) (ht : Scope n t) :
+    Closed (induced n (readings s c) t) :=
+  scopeSub (presentation ht).1.1.1 fun i h => ⟨cl,hc.closed i h⟩
+
+/-- Uniqueness pointwise up to beta. Only preservation is needed. -/
+theorem uniqueAction {n d F} (h : Action (n+1) (row n ident) d (Scope n) F)
+    (pres : ∀ t u, Scope n t → Scope n u → t ≈β u → F t ≈β F u)
+    {t} (ht : Scope n t) : F t ≈β induced n d t := by
+  obtain ⟨p,e⟩ := presentation ht
+  exact (pres _ _ ht (inScope p) e.symm).trans (h.evaluate (fun _ hp => inScope hp) p)
+
+end FrontierResearch.Probe
