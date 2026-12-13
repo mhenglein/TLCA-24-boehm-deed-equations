@@ -41,6 +41,25 @@ The finite marker consequence of [Theorem 4.6](https://www.cs.ru.nl/~henk/HB.Boe
 
 Further searches covered the deed problem and Koan 6.9, omega completeness, normal forms under closing substitutions, simultaneous ground equations, finite partial applicative algebras and recent preprints. Related results included the [HOL4 separation development](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2025.28) cited above. We found no statement of this exact finite substitution result or its recovery consequence. These searches are incomplete and do not establish priority.
 
+## Sharp boundary and the literal marker list, 13 December 2026
+
+Rechecked [the original sheet, p. 1](https://tlca.di.unito.it/opltlca/problem24.pdf)
+and [the Coda, p. 27](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27).
+The sheet gives the marker list in argument order, names Church numerals
+separately and permits zero leading lambdas. The Coda uses a common length
+and asks about closed solutions. [C019](../research/claims/C019.md) tests
+the injectivity assertion at varying lengths. [C020](../research/claims/C020.md)
+handles the literal positive numerals by cyclic projection selection.
+
+The [OpenTCS listing](https://opentcs.cc/problems/the-equational-meaning-of-deeds/)
+restates the question. Searches for the problem title, deed equations with
+Böhm and eta, arXiv, and indexed GitHub formalizations did not locate a
+proof of this particular sharp boundary or ordered-length classification.
+These were targeted searches. The problem lists and search results do not
+establish priority. The count, the arity comparison and the decoding
+argument are developments in this repository, with prior dependencies as
+recorded above.
+
 ## Source fingerprints
 
 SHA-256 over the PDF responses fetched on the date above, without local archiving.
