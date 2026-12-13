@@ -30,6 +30,12 @@ prefix binders. [Appendix I](output/pdf/tlca24.pdf#page=14) explains the differe
 
 Take K = λab.a and J = λab.b. No closed X solves K X =β J X. That would make a constant function equal to the identity. But with K and J as markers, the encoded equation just asks whether S K =β S J. Every table S = λz.z X X passes. Replacing the second X by a fresh variable exposes the failure.
 
+**Comparison is decidable at a common positive arity with eta-free bodies.**
+[Appendix J](output/pdf/tlca24.pdf#page=15) and the
+[Lean program](formal/FrontierResearch/Decision.lean#L64) compute inclusion
+and equality of closed encoded solution sets from the four bodies. Checking
+an individual probe still asks about beta conversion.
+
 ## Why the entire set matters
 
 Suppose X solves just the first of two binary equations. Substitute X for a and leave b fresh in the four bodies. The first pair agrees and the second pair differs. The [finite pattern theorem](formal/FrontierResearch/Finite.lean#L23) reproduces those comparisons at a closed pair A,B. A [closed decoder](formal/FrontierResearch/Decoder.lean#L144) turns that pair into one test that separates the encoded equations.

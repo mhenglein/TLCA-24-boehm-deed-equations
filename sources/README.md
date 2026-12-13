@@ -60,6 +60,19 @@ establish priority. The count, the arity comparison and the decoding
 argument are developments in this repository, with prior dependencies as
 recorded above.
 
+## Effective comparison, 13 December 2026
+
+Greg Nelson and Derek C. Oppen,
+[Fast Decision Procedures Based on Congruence Closure](https://people.eecs.berkeley.edu/~necula/Papers/NelsonOppenCong.pdf#page=2),
+JACM 27(2), April 1980, pp. 356–364. See §2, pp. 357–359 for
+merging equivalent vertices of a finite term graph. That work concerns
+uninterpreted functions. [A010](../research/approaches/A010.md) uses the
+same congruence rule. It also needs an exact reduction across lambda
+binders and closed lambda terms realizing a stable table. The 1980 paper
+is not evidence of these additional steps. The targeted searches above
+and the original problem sources did not establish priority for this
+particular decision theorem. No novelty claim is made.
+
 ## Source fingerprints
 
 SHA-256 over the PDF responses fetched on the date above, without local archiving.
@@ -71,3 +84,4 @@ SHA-256 over the PDF responses fetched on the date above, without local archivin
 | HB.Boehm.pdf | 694358 | 366f7ff7c66c80ef1e2b94c9c77101567ec44982a9499a7243629e238aa98d02 |
 | Statman and Barendregt, publisher PDF | 258316 | b5c30e5d131114a1a1591bb8e90ffffe02d29118728579cfc92d321dfce9a7e4 |
 | Manzonetto et al., author manuscript | 583139 | 150852c0dbbb108ec744f7a7fee35cf8d9c030690cd7c597387abff7847ba72b |
+| Nelson and Oppen, Berkeley copy | 565731 | 8fe33bbf2ce738421e6038fc2dd8e52442ad4784e108fa63cb7297365f410a5f |

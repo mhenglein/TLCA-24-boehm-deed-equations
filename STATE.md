@@ -9,13 +9,13 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Effective comparison
 
-[A010](research/approaches/A010.md) tests a decision procedure for inclusion
-and equality of closed encoded solution sets at fixed common arity on
-eta-free bodies. The [ordinary argument](notes/2026-12-13-decision.md)
-reduces the question to forced equalities in a finite graph.
-The reduction and model construction build in Lean. Checking the terminating
-merge algorithm and independent review remain. The partition worker owns
-Partition.lean and its note. The decision integrator owns all other A010 files.
+[A010](research/approaches/A010.md) has an executable comparison for
+closed beta-normal inputs with eta-free bodies, the same positive arity
+and shared markers. [C021](research/claims/C021.md) records the syntax.
+[C022](research/claims/C022.md) merges forced equalities and realizes a
+separating model. [C023](research/claims/C023.md) proves that the Boolean
+answers decide inclusion and equality of the closed encoded solution sets.
+The integrator holds A010 through independent review and clean replay.
 
 ## Sharp boundary and decoding
 

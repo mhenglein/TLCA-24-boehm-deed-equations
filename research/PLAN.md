@@ -5,6 +5,11 @@ This plan records priorities, not assignments. Current ownership belongs in
 
 ## Current result
 
+[A010](approaches/A010.md) decides inclusion and equality on the clean
+fragment using syntax alone. The proof never tests the conversion of
+arbitrary closed terms. The next question asks if the observer can use
+just finitely many probes fixed before seeing the bodies.
+
 [Q002](questions/Q002.md) has a positive answer from [A008](approaches/A008.md). Preserve a finite list of true and false equalities using a single closed assignment. The probe may have to change the first entry. The earlier [C013](claims/C013.md) is consistent with this result. Both Q001 and Q002 use closed inputs of a known common positive arity and beta equality.
 
 The result uses the entire closed solution set. It gives no algorithm for finding the probe from the syntax. If the syntax or equality changes, recheck the opening and translation lemmas first.

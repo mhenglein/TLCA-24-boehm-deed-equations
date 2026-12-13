@@ -8,7 +8,36 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 414 named theorems and 18 proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [source review](../reviews/eta-free.md) checks the mathematical meaning of the definitions separately.
+The audit covers 488 declarations, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [source review](../reviews/eta-free.md) checks the mathematical meaning of the definitions separately.
+
+## Run the inclusion test
+
+[Graph.includes](FrontierResearch/Decision.lean#L64) takes bodies P, Q, U, W.
+Use the same exact positive arity, eta-free beta-normal neutral bodies
+scoped over that prefix and shared admissible markers. The caller supplies
+those hypotheses to [includes_iff](FrontierResearch/Decision.lean#L70).
+The Boolean program only takes the syntax. Its answer outside this
+domain has no specification. The natural number labels can grow rapidly.
+
+After building, save this example in a file and use `lake env lean` from
+the formal directory. Index 0 denotes the last argument b in λab.
+
+```lean
+import FrontierResearch.Decision
+open FrontierResearch FrontierResearch.T FrontierResearch.Graph
+def p := ap (v 0) (v 1)
+def q := ap (v 0) ident
+#eval includes p q (ap p ident) (ap q ident)  -- true
+#eval includes (ap p ident) (ap q ident) p q  -- false
+#eval equivalent p q q p                      -- true
+#eval includes (v 1) (v 1) (v 0) (v 1)         -- false
+```
+
+[CompileGraph](FrontierResearch/CompileGraph.lean) labels syntax and records
+the applications. [Partition](FrontierResearch/Partition.lean) closes the
+forced equalities. [Realize](FrontierResearch/Realize.lean) turns a surviving
+difference into a closed counterexample in the proof. Neither that existence
+proof nor the inverse lookup of syntax runs in the program.
 
 ## Start with the classification
 

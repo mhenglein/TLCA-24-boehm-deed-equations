@@ -10,7 +10,7 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
 \newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par}
-\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/6dff66a24c051317dcaaa03da93ca78e4d0355d9/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/5ddcb4b57ac94dc98029e125fe9104196116a984/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\bn}{\ne_{\beta}}
 \newcommand{\cl}{\mathcal{C}}
@@ -84,7 +84,7 @@ forms of the same exact arity $m\ge1$, with no eta redex in any body after strip
 the prefix. Use the same markers throughout. With beta
 conversion alone, $\enc(F,G)\subseteq\enc(U,W)$ implies
 $\orig(F,G)\subseteq\orig(U,W)$. In particular equality suffices. An eta
-redex is $\la z.P z$ where $z$ is not free in $P$. See Appendices F--H.
+redex is $\la z.P z$ where $z$ is not free in $P$. Appendix J decides inclusion.
 
 These are precise readings of
 \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
@@ -275,7 +275,7 @@ distinguishing terms can make \emph{both} equations false.
 Instead, keep all four bodies together and record which open instances
 agree. Appendices F--H reproduce exactly those agreements at a closed
 tuple. In the example above, a probe reproducing the failure must
-change the first entry. Theorem 3 gives no decision procedure.
+change the first entry. Appendix J decides inclusion from syntax.
 \note{Lean \quad \lean{Optimal}{oneBit}{19}, \lean{Optimal}{optimal}{77}, \lean{Slice}{failure}{22},
 \lean{Eta}{expand}{48}, \lean{Eta}{separate}{79}, \lean{Eta}{obstruction}{96}, \lean{Eta}{collision}{104}.}
 
@@ -916,5 +916,63 @@ same result. Thus $X$ solves only the second original.
 \lean{Inverse}{deedIff}{117}, \lean{Inverse}{paddedCode\_iff}{162},\\
 \lean{Relation}{relation}{16}, \lean{Classification}{cleanBodies}{43},
 \lean{Classification}{cleanInputs}{52}, \lean{Classification}{general}{66}.}
+
+\newpage
+\small
+\sect{Appendix J. Deciding inclusion from the four bodies}
+
+\textbf{Theorem 4.} Under the hypotheses of Theorem 3 we can decide
+$\enc(F,G)\subseteq\enc(U,W)$ and hence equality. No beta conversion
+test is needed. By Appendix I we need to know whether some closed tuple
+makes $P\beq Q$ and $R\bn T$, where $P,Q,R,T$ are the four bodies.
+
+\textbf{Record syntax.} Use Appendix H's traversal with one change.
+Name each independent neutral subterm by its \emph{syntax}, before any
+substitution. Compare up to renaming of bound variables. In a context
+of local binders, a call collapses when its operator is a label $i$ and
+its translated argument $t$ mentions no surrounding local. Move the
+argument out of those binders. Record $(i,t,j)$, where $j$ names the
+original call, and replace the call by $j$. No surrounding local can
+occur in that call, since no earlier collapse hid one. As in Appendix H,
+all four roots are labels, and each recorded argument is normal, eta-free
+and satisfies the local occurrence condition there.
+
+A triple requires $S_i(t[S])\beq S_j$ for an assignment of terms to
+labels. Expanding every label into its syntax restores every translated
+term by induction. Hence all triples hold literally after this expansion,
+and still hold after any substitution for the parameters. Conversely,
+given any assignment satisfying all triples, assign the parameter labels'
+values to the parameters. Each body then has its root's value up to beta.
+Induct over the traversal, using congruence at retained nodes and the
+triple equality at each collapse, weakened under the local binders.
+
+\textbf{Merge.} Start with a distinct colour for every label and identify
+the roots of $P,Q$. A triple has key $(c(i),t[c])$, where $c$ replaces
+only free labels by their colours. Whenever keys agree and outputs have
+different colours, merge those output classes. Repeat until stable.
+Each step removes at least one ordered pair of triples with differently
+coloured outputs and adds none. This is
+\href{https://people.eecs.berkeley.edu/~necula/Papers/NelsonOppenCong.pdf#page=2}{congruence closure}
+with keys that can contain binders.
+
+\textbf{Read the result.} Answer yes exactly when $R,T$ finish together.
+Every merge is forced under any substitution making $P\beq Q$. Indeed,
+equal colours already have beta-equal values by induction, so using a
+single representative per colour preserves all template values. Matching
+keys force equal outputs. This even proves implication on open tuples.
+
+If the roots stay apart, the final keys yield a single-valued table with
+the prescribed output colours. Renaming free labels preserves all template
+conditions. Choose a bound covering all colours in use, including parameters
+and roots, and all template depths. Appendix H realizes the table by
+pairwise beta-distinct closed states. Assign each label its colour's state.
+All triples hold, so the converse above supplies the required closed tuple.
+For the example in Appendix F the first merge forces the two calls on $I$
+together. In reverse no merge forces the earlier results together.
+
+\note{Lean \quad \lean{CompileGraph}{checked}{207}, \lean{CompileGraph}{rootReplay}{229},
+\lean{Partition}{close\_consistent}{141}, \lean{Partition}{close\_forced}{225},\\
+\lean{Realize}{model}{63}, \lean{Decision}{includes\_iff}{70},
+\lean{Decision}{equivalent\_iff}{76}, \lean{Decision}{transfer}{86}.}
 
 \end{document}

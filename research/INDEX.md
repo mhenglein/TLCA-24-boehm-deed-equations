@@ -44,7 +44,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A010: Decide implication by finite state equations](../research/approaches/A010.md) (active)
   - Owner: TLCA-24-decision
-  - Next: Validate graph completeness and compute the least forced partition
+  - Next: Review both directions and check the combined source
 
 ## Claims
 
@@ -127,6 +127,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C020: Decode the conventional Church numerals without eta conversion](../research/claims/C020.md) (established)
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
+
+- [C021: Compile clean bodies to finite application equations](../research/claims/C021.md) (supported)
+  - Owner: TLCA-24-decision
+  - Next: Review and replay on the combined source
+
+- [C022: Close forced equalities and realize a stable graph](../research/claims/C022.md) (supported)
+  - Owner: TLCA-24-decision
+  - Next: Review and replay on the combined source
+
+- [C023: Decide inclusion and equality of closed encoded solution sets](../research/claims/C023.md) (supported)
+  - Owner: TLCA-24-decision
+  - Next: Review and replay on the combined source
 
 ## Experiments
 

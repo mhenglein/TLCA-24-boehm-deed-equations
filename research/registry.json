@@ -708,13 +708,69 @@
       "status": "active",
       "path": "research/approaches/A010.md",
       "owner": "TLCA-24-decision",
-      "next_step": "Validate graph completeness and compute the least forced partition",
+      "next_step": "Review both directions and check the combined source",
       "depends_on": [
         "C015",
         "C017",
         "C018"
       ],
       "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C021",
+      "title": "Compile clean bodies to finite application equations",
+      "status": "supported",
+      "path": "research/claims/C021.md",
+      "owner": "TLCA-24-decision",
+      "next_step": "Review and replay on the combined source",
+      "depends_on": [
+        "C015",
+        "C017"
+      ],
+      "evidence": [
+        "notes/2026-12-13-decision.md",
+        "formal/FrontierResearch/Graph.lean",
+        "formal/FrontierResearch/CompileGraph.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C022",
+      "title": "Close forced equalities and realize a stable graph",
+      "status": "supported",
+      "path": "research/claims/C022.md",
+      "owner": "TLCA-24-decision",
+      "next_step": "Review and replay on the combined source",
+      "depends_on": [
+        "C014",
+        "C015",
+        "C021"
+      ],
+      "evidence": [
+        "notes/2026-12-13-decision.md",
+        "notes/2026-12-13-partition.md",
+        "formal/FrontierResearch/Partition.lean",
+        "formal/FrontierResearch/Realize.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C023",
+      "title": "Decide inclusion and equality of closed encoded solution sets",
+      "status": "supported",
+      "path": "research/claims/C023.md",
+      "owner": "TLCA-24-decision",
+      "next_step": "Review and replay on the combined source",
+      "depends_on": [
+        "C018",
+        "C021",
+        "C022"
+      ],
+      "evidence": [
+        "notes/2026-12-13-decision.md",
+        "formal/FrontierResearch/Decision.lean"
+      ],
       "reviews": []
     }
   ]
