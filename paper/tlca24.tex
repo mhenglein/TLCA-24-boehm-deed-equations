@@ -40,7 +40,9 @@ Every table $\la z.z\,X\,X$ passes. What if we could ask about
 Use finite pure untyped lambda terms up to renaming bound variables.
 Application associates left. Equality $\beq$ is beta conversion, including
 under lambdas. No eta rule is used. A deed is a closed beta normal form
-with exactly one initial lambda. Take closed beta normal forms $F,G$ with
+with exactly one initial lambda. An open input gives an open code.
+At $m=0$ no closed input exists (Appendices A, I).
+Take closed beta normal forms $F,G$ with
 the same exact number $m\geq1$ of initial lambdas. Use a common list of
 distinct closed beta-eta normal markers $c_1,\ldots,c_m$. Put
 \[
@@ -87,9 +89,8 @@ such that for \emph{all} closed $X$ and inputs with clean bodies
 \[
  X\in\orig(F,G)\quad\Longleftrightarrow\quad TX\in\enc(F,G).
 \]
-Thus inclusion of encoded sets implies inclusion of original sets.
-Appendix J decides the former from syntax. Appendices K--P prove the
-uniform result and its limits.
+Thus $\orig=T^{-1}(\enc)$, so even inclusion transfers. Appendix J
+decides encoded inclusion from syntax. Appendices K--P prove Theorem 3.
 
 We study the information in solutions, one reading of
 \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
@@ -129,8 +130,8 @@ $m-1$ remaining entries. Take
 $(\la u.S_X[y_i:=u\,\rho_i])\,v$ with fresh $u,v$.
 A true equation survives the substitution. Conversely substitute
 $\la p.p\,y_2\cdots y_m$ for $v$ and reduce each selection.
-This open test uses just one free occurrence and needs no normalization
-promise. The following closed tests use stronger hypotheses.
+The written probe has exactly one free occurrence, the final $v$.
+Reduction may copy it. No normalization promise is needed.
 
 \textbf{Closing the table.} Put $\Delta=\la z.zz$, $\Omega=\Delta\Delta$,
 $T_j=\la u_1\ldots u_j.\la w.w$, and $\tg_j=\Omega T_j$.
@@ -154,14 +155,16 @@ reflects back to the two normal forms.
 Let one residual normalize to $U$ and write $V$ for the other. For each $k=0,1$,
 $V\sigma_k$ reduces to $U\sigma_k$ by confluence and the preceding
 invariance. Lift to two reducts of $V$ and join them at $W$.
-Then $W\sigma_k=U\sigma_k$ for both $k$. These two substitutions together
-reflect syntax on \emph{all} terms. A free variable cannot match an
+Since $U\sigma_k$ reduces only to itself, $W\sigma_k$ and $U\sigma_k$
+are literally the same tree for both $k$. Joint \emph{syntactic} equality
+of these images implies $W=U$ even for arbitrary terms. No beta steps
+are allowed in this comparison. A free variable cannot match an
 application in both images, since the last argument would need two
 different numbers of leading lambdas. Tagging preserves this number.
 All remaining cases follow by shapes, distinctness and induction.
-Thus $W=U$, so $V$ reduces to $U$. Conversely a true residual equality survives either substitution.
+Hence $V$ reduces to $U$. The converse follows by substitution.
 \note{Lean \quad \lean{Criteria}{viaReads}{8}, \lean{Recovery}{generic}{84}, \lean{Sharp}{oneFree}{63},
-\lean{Fixed}{reflectNormal}{29}, \lean{Fixed}{reflectLeft}{107}, \lean{Fixed}{fixedTests}{139}.}
+\lean{Fixed}{reflectNormal}{29}, \lean{Fixed}{reflectPair}{91}, \lean{Fixed}{reflectLeft}{107}, \lean{Fixed}{fixedTests}{139}.}
 
 \newpage
 \sect{3. How much can the entire closed set hide?}
@@ -197,21 +200,22 @@ lambdas and avoiding capture. Put $C(W,t)=D\,W'\,t$. Use
 \end{array}
 \]
 Every prefix variable occurs. Each inserted operator has a variable head.
-The bodies are neutral beta normal forms. Every translated application ends
-in an application, so no translated lambda is an eta redex. The pair ends
-in $Z=a J$ and the bodies end in calls. Only $b^+$ contributes an eta redex.
+The bodies are neutral beta normal forms. Even a source $\la z.Uz$
+becomes $\la z.D\,U'\,(D z)$. Every translated application ends in an
+application, so induction removes \emph{all} source eta redexes, including
+those in $M,N,H$. The pair ends in $Z=a J$ and the bodies end in calls.
+Only $b^+$ contributes an eta redex.
 Whenever $D\beq I$ after substitution, $W'$ then equals $W$ by induction
 under fresh binders, so $C(W,t)$ gives $W$ applied to the substituted $t$.
 
-Give the first two entries values $A,B$. If $B$ converts to a lambda,
-$B^+\beq B$ by beta alone, so the right sides agree. Otherwise call
-$B$ \emph{rigid}. Every reduct of an application with rigid operator
-retains that application, since a first root step would require a lambda.
-The application stays rigid. By confluence we can therefore cancel $T$
-and compare its last three arguments separately. The first forces
+\textbf{Rigid cancellation.} Call $L$ rigid if it cannot convert to a lambda.
+Then $L\,u$ stays rigid since a root step requires a lambda. If $L\,u\beq L\,v$,
+the argument in a common reduct is a reduct of both $u$ and $v$. Thus $u\beq v$.
+
+At closed entries $A,B$, if $B$ converts to a lambda then $B^+\beq B$
+and $G,R$ agree. Otherwise $T$ is rigid. Compare the last three slots. The first forces
 $A\beq\pair{A J}$, hence $A K\beq I$. The second now asks
-$f(A J)\beq g(A J)$. The third is automatic for $G$ and holds for $R$
-when $B$ is closed by (1). This proves agreement at every closed tuple.
+$f(A J)\beq g(A J)$. The third holds for both by (1). Thus the encoded sets agree.
 
 For the originals, freshen the remaining binders before substituting $A$,
 even if $A$ is open. Now $b$ is fresh and rigid. Either equality first
@@ -221,12 +225,10 @@ For $G$ the first two conditions suffice. Take $X=A J$ in one direction.
 Conversely a pair $\pair X$ has projections $I,X$. This gives the exact image.
 Taking $M=N$ proves failure of determination. Page 2 proved the unary case.
 
-\textbf{Example.} Submit $x\beq\Omega$. The first set is exactly the beta
-class of $\pair\Omega$. In both encoded equations a constant test
-returning $\Omega$ fails, since it would force $\Omega$ equal to a lambda.
-A constant test returning a function that ignores $n+3$ arguments
-and gives $I$ passes.
-\note{Lean \quad \lean{Rows}{cancel}{50}, \lean{Compiler}{runCall}{71}, \lean{Universal}{fullInputs}{68},
+\textbf{Example.} For $x\beq\Omega$, the first original set is the beta class
+of $\pair\Omega$. In both codes $\la z.\Omega$ fails by rigidity.
+The test $\la z.\la^{n+3}.I$ with unused binders passes.
+\note{Lean \quad \lean{Rows}{cancel}{50}, \lean{OneEta}{countCompile}{43}, \lean{Compiler}{runCall}{71}, \lean{Universal}{fullInputs}{68},
 \lean{Universal}{atRigid}{80}, \lean{Universal}{sameRow}{110}, \lean{Universal}{original}{125}, \lean{Universal}{accepts}{237}, \lean{Universal}{rejects}{219}.}
 
 \newpage
