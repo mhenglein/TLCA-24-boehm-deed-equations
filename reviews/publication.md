@@ -1,7 +1,7 @@
 # Reading the proof of the recovery boundary
 
 13 December 2026 · [A012](../research/approaches/A012.md) ·
-[Working paper](../output/pdf/tlca24.pdf) · [LaTeX](../paper/tlca24.tex)
+[Reviewed paper](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/af0eb4bbb5ee400b3814dbbcf19a7bf14964bc8d/output/pdf/tlca24.pdf) · [LaTeX](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/af0eb4bbb5ee400b3814dbbcf19a7bf14964bc8d/paper/tlca24.tex)
 
 ## For a human reader
 
@@ -12,13 +12,13 @@ Pages 1–4 give the argument. To challenge it, check these distinctions.
 1. **What is observed?** Equality of the two encoded solution sets compares
    two equations, hence four inputs. It gives one bit per closed probe.
    Seeing the encoded terms is stronger. Compare the decoder and trailing
-   binder example on [page 14](../output/pdf/tlca24.pdf#page=14).
+   binder example on [page 14](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/af0eb4bbb5ee400b3814dbbcf19a7bf14964bc8d/output/pdf/tlca24.pdf#page=14).
 2. **Which inputs?** Keeping every binder but permitting a single internal
    eta redex already allows one equation to hide all the packed solutions
    of any submitted unary equation. The positive case strips all initial
    lambdas before checking for eta redexes. At different arities even
    entirely eta-free projections can collide.
-3. **Where does the uniformity enter?** On [page 16](../output/pdf/tlca24.pdf#page=16)
+3. **Where does the uniformity enter?** On [page 16](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/af0eb4bbb5ee400b3814dbbcf19a7bf14964bc8d/output/pdf/tlca24.pdf#page=16)
    the row of combinators and free variables is fixed. The list enumerates
    clean operations. Inputs to the embedding may diverge. Check the
    assignments of labels on page 19 before using the projection argument.
@@ -27,9 +27,9 @@ Pages 1–4 give the argument. To challenge it, check these distinctions.
    must change the first entry and achieve an infinite-order,
    nonabsorbing second reading in the same test. Even these three
    properties together fail to suffice. Compare both projections on
-   [page 23](../output/pdf/tlca24.pdf#page=23) and check the two
+   [page 23](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/af0eb4bbb5ee400b3814dbbcf19a7bf14964bc8d/output/pdf/tlca24.pdf#page=23) and check the two
    cancellations with the head rigid.
-5. **What is decidable?** [Page 15](../output/pdf/tlca24.pdf#page=15)
+5. **What is decidable?** [Page 15](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/af0eb4bbb5ee400b3814dbbcf19a7bf14964bc8d/output/pdf/tlca24.pdf#page=15)
    takes four bodies as input. The proof of completeness constructs a
    countermodel when the finite closure leaves two labels distinct.
    No algorithm for testing a given divergent candidate is assumed.

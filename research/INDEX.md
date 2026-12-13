@@ -54,9 +54,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [A013: Which probes suffice?](../research/approaches/A013.md) (active)
-  - Owner: TLCA-24-character
-  - Next: Read the mathematics and Lean independently, replay and publish the verified manuscript
+- [A013: Which probes suffice?](../research/approaches/A013.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 ## Claims
 
@@ -204,25 +204,25 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C037: The identity probe is an embedding with a right action](../research/claims/C037.md) (supported)
-  - Owner: TLCA-24-character
-  - Next: Read the mathematics and Lean independently, replay and publish the verified manuscript
+- [C037: The identity probe is an embedding with a right action](../research/claims/C037.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C038: Local certificates for singletons at the identity](../research/claims/C038.md) (supported)
-  - Owner: TLCA-24-character
-  - Next: Read the mathematics and Lean independently, replay and publish the verified manuscript
+- [C038: Local certificates for singletons at the identity](../research/claims/C038.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C039: A generated relation for visible values](../research/claims/C039.md) (supported)
-  - Owner: TLCA-24-character
-  - Next: Read the mathematics and Lean independently, replay and publish the verified manuscript
+- [C039: A generated relation for visible values](../research/claims/C039.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C040: Which probes suffice at any candidate?](../research/claims/C040.md) (supported)
-  - Owner: TLCA-24-character
-  - Next: Read the mathematics and Lean independently, replay and publish the verified manuscript
+- [C040: Which probes suffice at any candidate?](../research/claims/C040.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C041: Decoding individual values is insufficient](../research/claims/C041.md) (supported)
-  - Owner: TLCA-24-character
-  - Next: Read the mathematics and Lean independently, replay and publish the verified manuscript
+- [C041: Decoding individual values is insufficient](../research/claims/C041.md) (established)
+  - Owner: Unassigned
+  - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 ## Experiments
 

@@ -1,6 +1,30 @@
 # Verification evidence
 
-## A012 · Human review copy
+## A013 · Exact probe criteria
+
+[Clean checkout receipt](character.json) · [Standalone and paper receipt](character-portable.json) · [Internal readings](../reviews/character.md) · [Public revision and hosted checks](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/52)
+
+The [proof pin](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/01489fcff28e0498504b249b218a08f0d5cc3cc8) passed 41 tooling
+tests and the modular check in a clean source checkout with the installed
+Lean 4.33.1 toolchain and Python 3.12.5. The final proof, scripts and tests
+match that receipt. The empty experiment suite reports NOT_RUN. Read the
+separate formal, infrastructure and gate results, all PASS.
+
+| Check | Outcome |
+| --- | --- |
+| Modular proof | 877 audited declarations across 72 modules including the aggregate. Fresh kernel replay passed. |
+| Exact axiom sets | 111 empty, 54 propext only, 2 Classical.choice only, 432 propext and Quot.sound, 278 all three |
+| Standalone proof | 10,028 lines. The independent single-file build and fresh kernel replay passed. |
+| [Paper checkout](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/2b543bf9c977efa649db36cf5b5dff0a312918f2) | 31 pages, 165 distinct theorem targets across 64 modules and 11 other links |
+
+The portable receipt gives the standalone SHA-256, paper revision and PDF
+SHA-256. The paper changed after the proof replay. A clean rebuild with
+Tectonic 0.17.0 and Poppler 26.06.0 matched the extracted text and links.
+We checked all rendered pages and the changed pages again after revision.
+The two replays use the same Lean kernel. These checks leave the fit to
+the informal question and to prior work for readers to assess.
+
+## A012 · Earlier human review copy
 
 [Clean checkout receipt](polish.json) · [Standalone and paper receipt](polish-portable.json) · [Independent readings](../reviews/publication.md) · [Publication record](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/50)
 
@@ -14,7 +38,7 @@ as errors and no package imports. Both kernel replays passed.
 | Source-located Lean declarations | 821 across 66 modules including the aggregate |
 | Exact axiom sets | 107 empty, 53 propext only, 2 Classical.choice only, 420 propext and Quot.sound, 239 all three |
 | Standalone source | 9,284 lines with SHA-256 in the portable receipt |
-| Current paper | 23 pages, 134 Lean targets in 58 modules and 9 other links |
+| Paper at A012 | 23 pages, 134 Lean targets in 58 modules and 9 other links |
 | Earlier papers | 4 and 6 pages, 23 and 32 Lean targets at their respective revisions |
 
 The [final paper checkout](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/42839155b473a9f7b486876915cb79b4b942de9e)

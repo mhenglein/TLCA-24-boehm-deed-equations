@@ -1176,95 +1176,132 @@
     {
       "id": "A013",
       "title": "Which probes suffice?",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A013.md",
-      "owner": "TLCA-24-character",
-      "next_step": "Read the mathematics and Lean independently, replay and publish the verified manuscript",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C033",
         "C036"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/character.json",
+        "results/character-portable.json"
+      ],
+      "reviews": [
+        "reviews/character.md"
+      ]
     },
     {
       "id": "C037",
       "title": "The identity probe is an embedding with a right action",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C037.md",
-      "owner": "TLCA-24-character",
-      "next_step": "Read the mathematics and Lean independently, replay and publish the verified manuscript",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C033",
         "C036"
       ],
       "evidence": [
-        "formal/FrontierResearch/ProbeBinary.lean"
+        "formal/FrontierResearch/ProbeBinary.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/character.json",
+        "results/character-portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/character.md"
+      ]
     },
     {
       "id": "C038",
       "title": "Local certificates for singletons at the identity",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C038.md",
-      "owner": "TLCA-24-character",
-      "next_step": "Read the mathematics and Lean independently, replay and publish the verified manuscript",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C037"
       ],
       "evidence": [
-        "formal/FrontierResearch/ProbeLocal.lean"
+        "formal/FrontierResearch/ProbeLocal.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/character.json",
+        "results/character-portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/character.md"
+      ]
     },
     {
       "id": "C039",
       "title": "A generated relation for visible values",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C039.md",
-      "owner": "TLCA-24-character",
-      "next_step": "Read the mathematics and Lean independently, replay and publish the verified manuscript",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C037"
       ],
       "evidence": [
-        "formal/FrontierResearch/ProbeStates.lean"
+        "formal/FrontierResearch/ProbeStates.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/character.json",
+        "results/character-portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/character.md"
+      ]
     },
     {
       "id": "C040",
       "title": "Which probes suffice at any candidate?",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C040.md",
-      "owner": "TLCA-24-character",
-      "next_step": "Read the mathematics and Lean independently, replay and publish the verified manuscript",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C038",
         "C039"
       ],
       "evidence": [
         "formal/FrontierResearch/ProbeRelabel.lean",
-        "formal/FrontierResearch/ProbeFamily.lean"
+        "formal/FrontierResearch/ProbeFamily.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/character.json",
+        "results/character-portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/character.md"
+      ]
     },
     {
       "id": "C041",
       "title": "Decoding individual values is insufficient",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C041.md",
-      "owner": "TLCA-24-character",
-      "next_step": "Read the mathematics and Lean independently, replay and publish the verified manuscript",
+      "owner": "Unassigned",
+      "next_step": "Recheck if definitions, hypotheses, proofs or checks change",
       "depends_on": [
         "C033",
         "C040"
       ],
       "evidence": [
-        "formal/FrontierResearch/ProbeValue.lean"
+        "formal/FrontierResearch/ProbeValue.lean",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "results/character.json",
+        "results/character-portable.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/character.md"
+      ]
     },
     {
       "id": "Q005",

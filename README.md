@@ -4,11 +4,11 @@
 
 **[Böhm’s question](https://tlca.di.unito.it/opltlca/problem24.pdf).** What can the solutions of the encoded equation D(F) S =β D(G) S tell us about the solutions of F X =β G X?
 
-**Answer for closed solution sets.** Fix the ordered positive arities and shared markers. Take closed beta-normal inputs. With no further restriction, the entire encoded solution set determines the original set exactly when both arities are one. If the bodies have no eta redexes, recovery holds exactly when the arities match.
+**Answer for closed solution sets.** Fix the ordered positive arities and shared [admissible markers](formal/FrontierResearch/Normal.lean#L21). Take closed beta-normal inputs. With no further restriction, the entire encoded solution set determines the original set exactly when both arities are one. If the bodies have no eta redexes, recovery holds exactly when the arities match.
 
 **What this work adds.** At equal arities one fixed translator turns each closed candidate into an exact closed test on the restricted class. At arity two and above, even one internal eta redex can hide the solutions of an arbitrary equation. [See the classification](research/claims/C018.md).
 
-**Which tests work?** [Theorems 5–7](output/pdf/tlca24.pdf#page=24) characterize every single probe and every indexed family at a fixed candidate and common positive arity. At the identity and arity two or more, one probe works exactly when its readings give a faithful map on terms that respects slots, application and abstraction arguments. Distinguishing every clean body can still give the wrong equality bit. The bodies `y` and `a(a y)` differ as syntax but agree when `a` is the identity.
+**Which tests work?** [Theorems 5–7](output/pdf/tlca24.pdf#page=28) characterize every single probe and every indexed family at a fixed candidate and common positive arity. At the identity and arity two or more, one probe works exactly when its readings give a faithful map on terms that respects slots, application and abstraction arguments. Distinguishing every clean body can still give the wrong equality bit. The bodies `y` and `a(a y)` differ as syntax but agree when `a` is the identity.
 
 **What remains open?** The tests give mathematical criteria. We have no decision procedure for arbitrary probes. [Issue 60](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) asks whether a sufficient finite family at the identity must already contain a sufficient member.
 
@@ -31,7 +31,7 @@ At a common arity, choose a closed term T before seeing F, G or X. For all such 
 | Four clean bodies at equal arity | [Lean decides inclusion and equality](formal/README.md#run-the-inclusion-test) of the encoded sets. An individual test still asks about beta conversion. |
 | Both encoded terms and their lengths | A [left inverse](research/claims/C019.md) recovers both inputs. Missing lengths allow unused trailing binders. |
 
-[Fixed tests with normalization promises](output/pdf/tlca24.pdf#page=2) · [Limits on probes](output/pdf/tlca24.pdf#page=23) · [Family criterion](formal/FrontierResearch/ProbeFamily.lean#L31) · [Proof guide](formal/README.md) · [Original scope](research/problem.md)
+[Fixed tests with normalization promises](output/pdf/tlca24.pdf#page=2) · [Limits on probes](output/pdf/tlca24.pdf#page=27) · [Family criterion](formal/FrontierResearch/ProbeFamily.lean#L31) · [Proof guide](formal/README.md) · [Original scope](research/problem.md)
 
 ## Reproduce
 

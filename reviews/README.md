@@ -1,5 +1,9 @@
 # Independent reviews
 
+[Which probes suffice?](character.md) records the paper-only and formal
+readings of C037–C041, the changes to the main proof and the limits of
+these internal checks. See the [external review guide](../docs/external-review.md).
+
 [Publication review and reading guide](publication.md) covers the integrated proof, the independent readings and the new negative control. These are internal AI-assisted reviews. Human peer review is pending.
 
 [Uniform probes and embedding](probes.md) covers the successive

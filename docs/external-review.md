@@ -14,13 +14,13 @@ Three proof questions deserve particular attention.
 
 1. On pages 2–4, do the changes of quantifiers and the single internal
    eta redex give exactly the advertised loss? Compare the independent
-   construction of the witness on pages 6–9 with the shorter literature
+   construction of the witness on pages 7–10 with the shorter literature
    argument on page 3.
-2. Does the construction on pages 16–22 justify one translator even on
+2. Does the construction on pages 18–26 justify one translator even on
    diverging arguments? In particular, check the passage from restricted
    reductions to arbitrary reductions, the use of weights for reflection
    and the final change from one row to every assignment.
-3. On pages 24–26, do the three flags admit exactly the desired bodies?
+3. On pages 28–30, do the three flags admit exactly the desired bodies?
    Does the second decoder law account for all Boolean readouts? The
    existence of a decision algorithm for those certificates and
    [extraction of a sufficient member](../research/questions/Q005.md)

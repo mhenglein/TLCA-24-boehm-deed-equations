@@ -9,10 +9,22 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Probe characterization
 
-[A013](research/approaches/A013.md) is under review. TLCA-24-character
-owns the combined check, manuscript and evidence. The [identity test](research/claims/C037.md)
-and [family criterion](research/claims/C040.md) have passed the incremental
-Lean build. Independent readings and clean verification are pending.
+[A013](research/approaches/A013.md) characterizes a closed probe at
+the identity by a [unique map](research/claims/C037.md) preserving
+application and the action of abstraction arguments. This starts
+at arity two. At every positive common arity and candidate, the
+[family criterion](research/claims/C040.md) allows any function of
+the membership bits. It works for empty and infinite families too.
+[Decoding each individual value](research/claims/C041.md) is weaker.
+
+The [two internal readings](reviews/character.md) and
+[clean checks](results/README.md) cover C037–C041. The probe proof,
+ledger and publication paths for A013 are released. No decision
+procedure is claimed. [Q005](research/questions/Q005.md) asks whether
+a sufficient finite family must contain a sufficient member at I.
+The [open-input](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/61)
+and [beta-eta](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/62)
+investigations are separate from this result.
 
 ## Working paper for human review
 
