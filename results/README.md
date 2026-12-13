@@ -1,5 +1,17 @@
 # Verification evidence
 
+## A011 · One closed translator
+
+[Clean checkout](probes.json) · [Standalone and paper checks](probes-portable.json) · [Review record](../reviews/probes.md) · [Issue 34](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/34)
+
+The [frozen checkout](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/db8a3fe5a7d3166539d1186009c8fed2bd1820c3)
+includes the proof at fb037a3. It passed 40 infrastructure tests, the
+819-declaration audit across 65 modules, and both fresh kernel replays.
+The standalone file has 9,245 lines. The clean rebuild matched the text
+and 136 distinct links of the 22-page PDF. The experiment registry was
+empty, so the aggregate status is INFRASTRUCTURE_ONLY. The independent
+formal field is PASS.
+
 ## A010 · Deciding inclusion and equality
 
 [Clean checkout](decision.json) · [Additional checks](decision-portable.json) · [Issue 33](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/33)

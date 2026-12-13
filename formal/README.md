@@ -8,7 +8,19 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 521 declarations, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [source review](../reviews/eta-free.md) checks the mathematical meaning of the definitions separately.
+The audit covers 819 declarations, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [source review](../reviews/probes.md) checks the mathematical meaning of the definitions separately.
+
+## Start with the change of argument
+
+[Probe.translation](FrontierResearch/Translator.lean#L38) chooses T and U
+once for an admissible marker list of length n+1. For any closed X,
+the probe T X is closed. The theorem gives its injectivity, the equation
+D(F)(T X) =β U(F X) and the exact two-sided test for all clean bodies.
+
+- [Embedding](FrontierResearch/Embedding.lean#L121) works at scope n. Apply one closed operator to the n-fold abstraction of each value. It reflects beta equality and preserves every clean variable-headed normal operation.
+- [Singleton](FrontierResearch/Singleton.lean) also covers open X by choosing a scope that includes its free variables. [ProbeLimits](FrontierResearch/ProbeLimits.lean#L461) rules out finite lists with only finite-order second readings at the identity.
+- [Samples](FrontierResearch/Samples.lean#L49) reduces the main lemma to three exact program rules. [Conservation](FrontierResearch/Conservation.lean) and [Budget](FrontierResearch/Budget.lean#L270) prove reflection under unrestricted beta reduction.
+- [Dispatch](FrontierResearch/Dispatch.lean#L143) supplies the rules by literal generation and extraction. The programs use Scott codes for syntax, including terms with no normal form. Lean proves existence and the exact reduction laws. The repository does not extract a runnable translator.
 
 ## Run the inclusion test
 

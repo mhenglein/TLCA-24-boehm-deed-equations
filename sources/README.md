@@ -73,6 +73,27 @@ is not evidence of these additional steps. The targeted searches above
 and the original problem sources did not establish priority for this
 particular decision theorem. No novelty claim is made.
 
+## Uniform probes and the open-term embedding, 13 December 2026
+
+The comparison concerns [C034](../research/claims/C034.md), the lemma
+behind [C035](../research/claims/C035.md). For fixed n the closed term U
+takes an actual n-fold abstraction. On this representation it reflects
+beta equality and preserves clean neutral operations, including ordinary
+application in the target. It need not send the basis combinators to
+themselves. We do not assert that it preserves every abstraction.
+
+- Henk Barendregt, [Discriminating coded lambda terms](https://ir.cwi.nl/pub/13471/13471D.pdf#page=3), [CWI record](https://ir.cwi.nl/pub/13471), 1 December 1994. Proposition 1.3 and Theorem 1.5 on p. 143 distinguish quotation from evaluation. The evaluator credited to P. de Bruin takes a code and environment. Theorem 2.7 and Corollary 2.8 on p. 146 treat constructors. [Theorem 3.3](https://ir.cwi.nl/pub/13471/13471D.pdf#page=7), p. 147, gives Mogensen's evaluator, with the proof credited there to Böhm and collaborators. See also Torben Æ. Mogensen, [Efficient self-interpretation in lambda calculus](https://doi.org/10.1017/S0956796800000423), 1992, §§2–3. Appendix O uses codes internally for a structural enumeration and an evaluator with restricted reduction paths. It never quotes the arguments of U.
+- [Statman and Barendregt (1999)](https://doi.org/10.1017/S0956796899003548), Definition 1.6 and Lemma 1.7 on p. 567 and Proposition 1.9 on p. 568. A morphism there is effective on codes and respects beta equality. Left application by a closed term gives such a morphism. This definition does not require reflection or preservation of application. The pair identification in Appendix M adapts their §2 construction. Here the samples contain the same operator used to identify them. The projection and weight proofs handle that dependency.
+- Peter Selinger, [The lambda calculus is algebraic](https://www.mscs.dal.ca/~selinger/papers/combinatory.pdf#page=7), 2002, author manuscript §2.1, pp. 7–8, Proposition 8. The internal model of adjoining an indeterminate uses a derived application a • b = s a b. C034 instead uses ordinary application of closed terms in the image.
+- Thorsten Altenkirch, Ambrus Kaposi, Artjoms Šinkarovs and Tamás Végh, [Combinatory Logic and Lambda Calculus Are Equal, Algebraically](https://doi.org/10.4230/LIPIcs.FSCD.2023.24), FSCD 2023, abstract and §§1.1–1.2. This formalization in Cubical Agda treats context-indexed syntax with extensional conversion. Our use of bracket abstraction in Appendix K is elementary and uses beta alone.
+
+A targeted search covered the original sheet and Coda, recent work under
+the deed title, open-term evaluators, morphisms of the closed term algebra,
+combinatory algebra embeddings and related mechanizations. We did not
+locate the exact fixed-scope statement or the resulting injective map of
+candidates in those sources. This is a limited comparison. It cannot
+establish a first discovery or close every reading of the koan.
+
 ## Source fingerprints
 
 SHA-256 over the PDF responses fetched on the date above, without local archiving.
@@ -85,3 +106,6 @@ SHA-256 over the PDF responses fetched on the date above, without local archivin
 | Statman and Barendregt, publisher PDF | 258316 | b5c30e5d131114a1a1591bb8e90ffffe02d29118728579cfc92d321dfce9a7e4 |
 | Manzonetto et al., author manuscript | 583139 | 150852c0dbbb108ec744f7a7fee35cf8d9c030690cd7c597387abff7847ba72b |
 | Nelson and Oppen, Berkeley copy | 565731 | 8fe33bbf2ce738421e6038fc2dd8e52442ad4784e108fa63cb7297365f410a5f |
+| Barendregt, CWI PDF | 774354 | cc60189926f71fe11c52d62c24de9c0b15405a88b6b5f9047abc84622885f4e3 |
+| Selinger, author manuscript | 191986 | 9181e69111610badb14d4afa1a546af908bd24405867a17470f5f5eb09a21dd4 |
+| Altenkirch et al., FSCD proceedings PDF | 703694 | bc4833c105129e3ba88b37b4f30323caed17410dab1c381bd57132726c4cf8c1 |

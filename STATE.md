@@ -9,12 +9,18 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Uniform finite probes
 
-[A011](research/approaches/A011.md) has a checked positive construction
-on its working branch. [C033](research/claims/C033.md) uses one closed
-test chosen after the candidate and before every equation in the clean
-fragment. At arity two and above none can be omitted. The test at I
-must meet [C024](research/claims/C024.md). Independent review and a
-clean combined replay are pending.
+[A011](research/approaches/A011.md) gives an exact change of argument.
+Fix a positive length and common admissible markers. On clean bodies,
+[C035](research/claims/C035.md) gives one closed T, injective on closed
+beta classes, such that every original set is the inverse image under T
+of its corresponding encoded set. The closed candidate and both inputs
+can all be chosen after T. [C034](research/claims/C034.md) is the
+underlying embedding at each fixed scope of free variables.
+
+[C033](research/claims/C033.md) also gives an exact closed probe at
+every open candidate, chosen before either body. One bit is optimal
+from arity two. [C024](research/claims/C024.md) explains why a finite
+list at I needs a nonabsorbing second reading of infinite order.
 
 ## Effective comparison
 
@@ -25,8 +31,7 @@ and shared markers. [C021](research/claims/C021.md) records the syntax.
 separating model. [C023](research/claims/C023.md) proves that the Boolean
 answers decide inclusion and equality of the closed encoded solution sets.
 The [readings](reviews/decision.md) and [checks](results/decision-portable.json)
-are complete. A010 releases its paths. The next question is uniform
-recovery from a finite list of candidate-dependent probes.
+are complete. A010 releases its paths. A011 addresses the stronger order of quantifiers.
 
 ## Sharp boundary and decoding
 
@@ -49,7 +54,7 @@ asks whether inclusion can be decided from the four clean bodies.
 
 For two slots, substitute a candidate X for the first variable and keep the second variable fresh. Apply [C015](research/claims/C015.md) to all four bodies. It replaces this open assignment by a closed pair preserving every equality and inequality among the results. [C014](research/claims/C014.md) supplies a closed decoder to read that pair. The same method works with any finite list of bodies and any number of fresh variables.
 
-The probe can depend on the bodies and X. [C013](research/claims/C013.md) and [mustMove](formal/FrontierResearch/Boundary.lean#L49) show that slot one sometimes has to change. [C012](research/claims/C012.md) alone separates different bodies but need not preserve a true equality at the same time. The proof uses classical choice and gives no algorithm for testing beta equality.
+In this earlier argument the probe can depend on the bodies and X. [C013](research/claims/C013.md) and [mustMove](formal/FrontierResearch/Boundary.lean#L49) show that slot one sometimes has to change. [C012](research/claims/C012.md) alone separates different bodies but need not preserve a true equality at the same time. The proof uses classical choice and gives no algorithm for testing beta equality.
 
 ## General beta normal inputs
 

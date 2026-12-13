@@ -807,7 +807,11 @@
         "C017",
         "C023"
       ],
-      "evidence": [],
+      "evidence": [
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
+      ],
       "reviews": []
     },
     {
@@ -818,9 +822,15 @@
       "owner": "TLCA-24-probes",
       "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
-        "A011"
+        "A011",
+        "C033",
+        "C035"
       ],
-      "evidence": [],
+      "evidence": [
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
+      ],
       "reviews": []
     },
     {
@@ -837,7 +847,11 @@
       ],
       "evidence": [
         "notes/2026-12-13-probe-limits.md",
-        "formal/FrontierResearch/ProbeLimits.lean"
+        "formal/FrontierResearch/ProbeLimits.lean",
+        "formal/FrontierResearch/Singleton.lean",
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
       "reviews": []
     },
@@ -849,10 +863,14 @@
       "owner": "TLCA-24-probes",
       "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
-        "Q003",
-        "C021"
+        "A011",
+        "C034"
       ],
-      "evidence": [],
+      "evidence": [
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
+      ],
       "reviews": []
     },
     {
@@ -863,12 +881,16 @@
       "owner": "TLCA-24-gated",
       "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
-        "Q004"
+        "A011",
+        "C011"
       ],
       "evidence": [
         "notes/2026-12-13-gate.md",
         "formal/FrontierResearch/Budget.lean",
-        "formal/FrontierResearch/Gate.lean"
+        "formal/FrontierResearch/Gate.lean",
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
       "reviews": []
     },
@@ -887,7 +909,10 @@
         "notes/2026-12-13-commands.md",
         "formal/FrontierResearch/Commands.lean",
         "formal/FrontierResearch/History.lean",
-        "formal/FrontierResearch/Conservation.lean"
+        "formal/FrontierResearch/Conservation.lean",
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
       "reviews": []
     },
@@ -903,7 +928,10 @@
       ],
       "evidence": [
         "notes/2026-12-13-realizers.md",
-        "formal/FrontierResearch/Recursors.lean"
+        "formal/FrontierResearch/Recursors.lean",
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
       "reviews": []
     },
@@ -915,11 +943,14 @@
       "owner": "TLCA-24-enumerate",
       "next_step": "Review the uniform construction and verify its dependencies",
       "depends_on": [
-        "Q004"
+        "A011"
       ],
       "evidence": [
         "formal/FrontierResearch/Enumerate.lean",
-        "notes/2026-12-13-enumerate.md"
+        "notes/2026-12-13-enumerate.md",
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
       "reviews": []
     },
@@ -938,7 +969,10 @@
         "notes/2026-12-13-samples.md",
         "formal/FrontierResearch/Interpret.lean",
         "formal/FrontierResearch/Samples.lean",
-        "formal/FrontierResearch/Transfer.lean"
+        "formal/FrontierResearch/Transfer.lean",
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
       "reviews": []
     },
@@ -957,7 +991,10 @@
         "notes/2026-12-13-programs.md",
         "formal/FrontierResearch/Computable.lean",
         "formal/FrontierResearch/Folds.lean",
-        "formal/FrontierResearch/Programs.lean"
+        "formal/FrontierResearch/Programs.lean",
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
       "reviews": []
     },
@@ -976,7 +1013,10 @@
         "notes/2026-12-13-stream.md",
         "formal/FrontierResearch/Filter.lean",
         "formal/FrontierResearch/Emit.lean",
-        "formal/FrontierResearch/Stream.lean"
+        "formal/FrontierResearch/Stream.lean",
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
       "reviews": []
     },
@@ -992,7 +1032,10 @@
       ],
       "evidence": [
         "notes/2026-12-13-extract.md",
-        "formal/FrontierResearch/Extract.lean"
+        "formal/FrontierResearch/Extract.lean",
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
       "reviews": []
     },
@@ -1012,7 +1055,10 @@
       "evidence": [
         "notes/2026-12-13-dispatch.md",
         "formal/FrontierResearch/Dispatch.lean",
-        "formal/FrontierResearch/Singleton.lean"
+        "formal/FrontierResearch/Singleton.lean",
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
       "reviews": []
     },
@@ -1028,7 +1074,10 @@
       ],
       "evidence": [
         "notes/2026-12-13-embedding.md",
-        "formal/FrontierResearch/Embedding.lean"
+        "formal/FrontierResearch/Embedding.lean",
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
       "reviews": []
     },
@@ -1045,7 +1094,11 @@
       ],
       "evidence": [
         "notes/2026-12-13-translator.md",
-        "formal/FrontierResearch/Translator.lean"
+        "formal/FrontierResearch/Translator.lean",
+        "paper/tlca24.tex",
+        "results/probes.json",
+        "results/probes-portable.json",
+        "output/pdf/tlca24.pdf"
       ],
       "reviews": []
     }

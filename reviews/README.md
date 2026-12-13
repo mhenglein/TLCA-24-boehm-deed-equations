@@ -1,5 +1,8 @@
 # Independent reviews
 
+[Uniform probes and embedding](probes.md) covers the successive
+mathematical and Lean readings of C024–C035.
+
 [Decision theorem](decision.md) covers the two readings, proof corrections
 and verification of C021–C023.
 

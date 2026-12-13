@@ -36,11 +36,32 @@ Take K = λab.a and J = λab.b. No closed X solves K X =β J X. That would make 
 and equality of closed encoded solution sets from the four bodies. Checking
 an individual probe still asks about beta conversion.
 
-## Why the entire set matters
+## One closed probe suffices
 
-Suppose X solves just the first of two binary equations. Substitute X for a and leave b fresh in the four bodies. The first pair agrees and the second pair differs. The [finite pattern theorem](formal/FrontierResearch/Finite.lean#L23) reproduces those comparisons at a closed pair A,B. A [closed decoder](formal/FrontierResearch/Decoder.lean#L144) turns that pair into one test that separates the encoded equations.
+For a common positive arity and eta-free bodies, choose one closed lambda
+term T before seeing either the candidate or the equation. For **every**
+closed candidate X, including divergent terms,
 
-The test can depend on all four bodies. It may have to [change the first entry](formal/FrontierResearch/Boundary.lean#L49), even if every test reading X there succeeds. See [Theorem 3 and its proof](output/pdf/tlca24.pdf#page=10), [the binary case](formal/FrontierResearch/Finite.lean#L100) and [all arities](formal/FrontierResearch/Finite.lean#L132).
+    F X =β G X    if and only if    D(F) (T X) =β D(G) (T X).
+
+T also preserves and reflects beta equality of candidates. So the original
+set is exactly the inverse image of the encoded set under T. At arity two
+and above, even fully eta-free inputs need at least one bit. For open X
+a [closed probe still exists](formal/FrontierResearch/Singleton.lean#L20)
+and can be chosen before the equation.
+
+The idea is to replace each open value by a closed term that remembers
+how it was formed. A single recursive program connects each record to its
+value. An invariant proves that different values stay different. The
+[short argument](output/pdf/tlca24.pdf#page=4) uses this to build T.
+[Appendix K](output/pdf/tlca24.pdf#page=16) and
+[Embedding.embedding](formal/FrontierResearch/Embedding.lean#L121)
+prove the underlying lemma. [Probe.translation](formal/FrontierResearch/Translator.lean#L38)
+is the exact statement.
+
+An exact probe may have to [change the first entry](formal/FrontierResearch/Boundary.lean#L49).
+At the identity, [Appendix P](output/pdf/tlca24.pdf#page=22) also shows
+why closed normal forms in the second slot cannot suffice.
 
 ## How many fixed tests?
 
@@ -71,7 +92,7 @@ Here I = λz.z. Applying the pair to J recovers X. For example, submit x =β Ω,
 
 Use a common sequence of distinct closed beta-eta normal markers or [the usual Church numerals](research/claims/C020.md). The fixed-test results assume equal positive lengths. Lean now proves the [finite separation consequence](research/claims/C014.md) for every admissible marker family. The earlier fixed-test theorems take the decoder as an explicit parameter.
 
-The results address precise readings of [Böhm’s open-ended question](research/problem.md). The finite pattern argument uses classical choice and gives no decision procedure for beta equality. We make no priority claim.
+The results address precise readings of [Böhm’s open-ended question](research/problem.md). The proofs use classical choice for naming beta classes. The lambda programs never test equality of these names. We make no priority claim.
 
 ## Verify
 

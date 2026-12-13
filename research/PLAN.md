@@ -16,14 +16,18 @@ public commit. [Publication check](https://github.com/mhenglein/TLCA-24-boehm-de
 
 ## Current result
 
+[A011](approaches/A011.md) constructs a closed lambda term sending each
+closed candidate to one exact probe, uniformly over all inputs with
+eta-free bodies and the fixed common positive arity and markers.
+[C035](claims/C035.md) also proves injectivity on closed beta classes.
+
 [A010](approaches/A010.md) decides inclusion and equality on the clean
 fragment using syntax alone. The proof never tests the conversion of
-arbitrary closed terms. The next question asks if the observer can use
-just finitely many probes fixed before seeing the bodies.
+arbitrary closed terms. This compares sets without obtaining any individual membership bit.
 
 [Q002](questions/Q002.md) has a positive answer from [A008](approaches/A008.md). Preserve a finite list of true and false equalities using a single closed assignment. The probe may have to change the first entry. The earlier [C013](claims/C013.md) is consistent with this result. Both Q001 and Q002 use closed inputs of a known common positive arity and beta equality.
 
-The result uses the entire closed solution set. It gives no algorithm for finding the probe from the syntax. If the syntax or equality changes, recheck the opening and translation lemmas first.
+The earlier finite construction allows the probe to depend on the bodies. A011 removes that dependence. If the syntax or equality changes, recheck the opening and translation lemmas first.
 
 ## Previous routes
 
@@ -44,3 +48,4 @@ The result uses the entire closed solution set. It gives no algorithm for findin
 | 2026-12-13 | Label syntax before beta substitution, then merge equal keys and realize the remaining colours. | [A010](approaches/A010.md) | Verify both directions and termination of the executable test. |
 | 2026-12-13 | Prove an executable decision for closed inclusion and equality on clean bodies. | [C023](claims/C023.md) | Test finite probes chosen before seeing the inputs. |
 | 2026-12-13 | Fix the candidate and probes before seeing an equation. Allow arbitrary readout. | [A011](approaches/A011.md) | Test the order of quantifiers in the binary case. |
+| 2026-12-13 | Pair whole histories with their abstracted values. Use a fixed generator row to remove dependence on the assignment. | [A011](approaches/A011.md), [C035](claims/C035.md) | One injective closed translator suffices. Check presentation and simplify the proof for human review. |
