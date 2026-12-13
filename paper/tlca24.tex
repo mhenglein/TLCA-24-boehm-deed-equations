@@ -2068,9 +2068,9 @@ expression does not count. We shall realize the two tests
 \begin{proof}[Deduction of \Cref{th:8} from \eqref{eq:marked}]
 The first comparison on the right is exactly the original bit at $I$
 by opening the remaining binders. If both marks disagree across the
-pair, one body must be $a$ and the other $y$. Their values $I,y$ are
-distinct normal forms. Thus every true comparison passes at least
-one test, and either positive answer suffices.
+pair, one body must be $a$ and the other $y$. With the remaining
+binders open, $I$ and $y$ are distinct normal forms. Thus every true
+comparison passes at least one test, and either positive answer suffices.
 
 Here are all four answer vectors, with the common prefix omitted.
 \begin{center}
@@ -2268,11 +2268,11 @@ uses recursion. Must a sufficient pair contain a sufficient member
 if the tests themselves must be deeds?
 
 \begin{theorem}[Deeds as probes]\label{th:9}
-At each common arity $m\ge2$ and for each admissible shared marker
-list there are two $\beta$-distinct, $\eta$-free deeds satisfying
-\Cref{th:8}. Their disjunction recovers the answer at $I$ on clean
-bodies. Neither deed suffices alone, even with arbitrary readout on
-wholly $\eta$-free inputs.
+Fix $m\ge2$ and one admissible list of $m$ markers. There are two
+$\beta$-distinct, $\eta$-free deeds whose disjunction recovers the
+answer at $I$ for all closed $\beta$-normal $F,G$ of exact arity $m$
+with clean bodies. Neither deed suffices alone, even with arbitrary
+readout on wholly $\eta$-free inputs.
 \end{theorem}
 
 The point is to keep the probe normal before application. Its value
@@ -2324,10 +2324,10 @@ markers already in normal form. Write each marker as
            \la x_1\ldots x_r.x_j\,P_1\cdots P_p
            \qquad (1\le j\le r).
 \]
-The head is bound by closedness and normality. Take $k$ bounding
-both $r$ and $p$ throughout the list. The maximum syntax tree
-height suffices, counting a variable as height zero. Take $k=0$
-for an empty list. Write $T_q=\la u_1\ldots u_q.I$, so $T_0=I$.
+The prefix is maximal and the head is bound. Take any
+$k\ge\max_i\max(r_i,p_i)$, with empty maximum zero. The maximum
+tree height suffices, counting a variable as height zero.
+Write $T_q=\la u_1\ldots u_q.I$, so $T_0=I$.
 The argument list is
 \[
  \vec A=
@@ -2353,8 +2353,8 @@ $z$ also occurs in the operator. Finally,
 \end{proof}
 
 \begin{proof}[Proof of \Cref{th:9}]
-Replace each of the two probes in \Cref{th:8} by the deed from
-\Cref{lem:deedprogram}. For every $F$ of arity $m$,
+Choose one list $\vec A$ from \Cref{lem:deedprogram} for the shared
+markers. Use it for both probes $S$ of \Cref{th:8}. For every $F$,
 \[
  D(F)\,N_{\vec A}(S)
  \beq F\,(N_{\vec A}(S)\,c_1)\cdots(N_{\vec A}(S)\,c_m)
