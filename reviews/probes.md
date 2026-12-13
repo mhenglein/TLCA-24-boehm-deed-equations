@@ -113,3 +113,48 @@ not claim a line-by-line reading of every imported module. It identified
 no remaining program assumption. The [clean replay](../results/probes.json)
 and [standalone verification](../results/probes-portable.json) are
 separate evidence.
+
+## Reconstructing Theorem 3 from the paper alone
+
+A fresh reader started with the sheet and the Coda and then read only
+[the first complete draft](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/db8a3fe5a7d3166539d1186009c8fed2bd1820c3/paper/tlca24.tex).
+They reconstructed the change of argument from the embedding lemma.
+They challenged its scope for arbitrary candidates and the treatment
+of eta in the lemma, the extra parameters of the basis row, use of
+congruence before reflection, the amount of program detail, the
+finite induction and the zero-probe control. They initially accepted
+only a conditional conclusion. The
+[revision](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a72ccffec1e407e77f54d8320708c3e6f85f0284)
+keeps the mathematical claims and explains the following distinctions.
+
+1. The list restricts the operations P. A(q) is a leaf for any closed q,
+   including a divergent term or an eta expansion. Its label is the
+   beta class after applying q to n variables. The lambda rule for
+   records never examines q. Therefore S(p) and S(q) are compared by
+   projection and unique weights for arbitrary closed p,q. Specialize
+   to abstractions to obtain reflection on terms in scope.
+2. The formal generator variables disappear by substitution. The
+   scope of e is unchanged. Preservation for any fixed U is ordinary
+   congruence, independent of the reflection proof.
+3. The equality at level i propagates to zero in i steps. Appendix O
+   now displays both recursors, the literal interpreter handlers, the
+   calls, the successor term and the dispatcher branches.
+4. The reader suggested I as a counterexample to the empty-list test,
+   using I I =β I. This substitutes for the last variable. Only the
+   first variable gets X. At length two the second equation compares
+   λy.y with λy.y y for every candidate, including I. The control is
+   unchanged. The draft now gives these residual terms explicitly.
+
+## Testing for circular dependence
+
+A second paper-only reader independently recovered the reduction and
+both signed-weight cancellations. They requested that the sample
+invariant be proved before the projection argument. The
+[reordered proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/d53bb46dd6023d25b19f5d64f2cd96f093aa4619)
+uses a structural induction on the source operation. The syntactic
+occurrences of H₀ and W are parsed by grammar rules alone at this
+stage. A label names a beta class, while the values on which weights
+act are syntax trees over local variables and labels, up to alpha.
+Confusing all these trees with beta classes would lose the syntactic
+lambda cases. The proof uses the direct equality of histories only
+when deriving the final action law.

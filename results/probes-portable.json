@@ -15,11 +15,11 @@
     {
       "command": "python3 scripts/check_paper.py --pinned --rebuild",
       "result": "PASS",
-      "pages": 22,
-      "lean_targets": 127,
-      "distinct_links": 136,
-      "pdf_sha256": "664ee11e46f7e105f9592719128a5c1a2ddc052096b6020bf66b5b96e70d0d28",
-      "paper_revision": "db8a3fe5a7d3166539d1186009c8fed2bd1820c3"
+      "pages": 23,
+      "lean_targets": 129,
+      "distinct_links": 138,
+      "pdf_sha256": "512c1bd24b37ad860c1b41c0ca4d490604ac2d025add4b35bc528859e985e840",
+      "paper_revision": "a72ccffec1e407e77f54d8320708c3e6f85f0284"
     }
   ]
 }
