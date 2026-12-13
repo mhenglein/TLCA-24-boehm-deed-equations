@@ -245,3 +245,7 @@ No records yet.
 - [Q004: Can recursive states realize all clean transitions at once?](../research/questions/Q004.md) (resolved)
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
+
+- [Q005: Must a sufficient finite family at I contain a sufficient member?](../research/questions/Q005.md) (open)
+  - Owner: Unassigned
+  - Next: Test the two-probe case at arity two without assuming conjunction

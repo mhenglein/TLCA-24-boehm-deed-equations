@@ -8,6 +8,10 @@
 
 **What this work adds.** At equal arities one fixed translator turns each closed candidate into an exact closed test on the restricted class. At arity two and above, even one internal eta redex can hide the solutions of an arbitrary equation. [See the classification](research/claims/C018.md).
 
+**Which tests work?** [Theorems 5–7](output/pdf/tlca24.pdf#page=24) characterize every single probe and every indexed family at a fixed candidate and common positive arity. At the identity and arity two or more, one probe works exactly when its readings give a faithful map on terms that respects slots, application and abstraction arguments. Distinguishing every clean body can still give the wrong equality bit. The bodies `y` and `a(a y)` differ as syntax but agree when `a` is the identity.
+
+**What remains open?** The tests give mathematical criteria. We have no decision procedure for arbitrary probes. [Issue 60](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) asks whether a sufficient finite family at the identity must already contain a sufficient member.
+
 **Scope and credit.** This AI-assisted working paper follows [Barendregt’s Coda, p. 27](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27). It builds on finite separation by Böhm and coauthors, Plotkin’s ω-incompleteness result and work of Statman and Barendregt. [Sources and prior work](sources/README.md) give exact dependencies. The original question is open-ended. We make no claim of priority or of covering every interpretation. An open input gives an open code. At arity zero there is no closed beta-normal input. Human review remains open.
 
 ## How to read the result
@@ -22,12 +26,12 @@ At a common arity, choose a closed term T before seeing F, G or X. For all such 
 
 | What the observer has | What follows |
 | --- | --- |
-| One encoded solution | It can pass even when the original has no solution. See the [opening example](output/pdf/tlca24.pdf#page=1). |
+| One encoded solution | It can pass even when the original has no solution. See the [example with K and J](output/pdf/tlca24.pdf#page=2). |
 | All closed answers on unrestricted inputs | At any common arity above one the [loss construction](formal/FrontierResearch/Universal.lean#L195) can hide every packed solution against the empty set. |
 | Four clean bodies at equal arity | [Lean decides inclusion and equality](formal/README.md#run-the-inclusion-test) of the encoded sets. An individual test still asks about beta conversion. |
 | Both encoded terms and their lengths | A [left inverse](research/claims/C019.md) recovers both inputs. Missing lengths allow unused trailing binders. |
 
-[Fixed tests with normalization promises](output/pdf/tlca24.pdf#page=2) · [Limits on probes](output/pdf/tlca24.pdf#page=23) · [Proof guide](formal/README.md) · [Original scope](research/problem.md)
+[Fixed tests with normalization promises](output/pdf/tlca24.pdf#page=2) · [Limits on probes](output/pdf/tlca24.pdf#page=23) · [Family criterion](formal/FrontierResearch/ProbeFamily.lean#L31) · [Proof guide](formal/README.md) · [Original scope](research/problem.md)
 
 ## Reproduce
 
@@ -39,4 +43,4 @@ python3 scripts/standalone.py --check
 tectonic --outdir output/pdf paper/tlca24.tex
 ```
 
-[Clean checkout and PDF checks](docs/reproduction.md) · [Claims](research/INDEX.md) · [State](STATE.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Cite](CITATION.cff)
+[Clean checkout and PDF checks](docs/reproduction.md) · [External review guide](docs/external-review.md) · [Claims](research/INDEX.md) · [State](STATE.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Cite](CITATION.cff)

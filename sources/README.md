@@ -94,6 +94,39 @@ locate the exact fixed-scope statement or the resulting injective map of
 candidates in those sources. This is a limited comparison. It cannot
 establish a first discovery or close every reading of the koan.
 
+## Which probes suffice, 13 December 2026
+
+We rechecked the [2014 sheet](https://tlca.di.unito.it/opltlca/problem24.pdf)
+and [author Coda](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27).
+They motivate the comparison of closed solution sets. Neither specifies
+the fixed-probe problem or a Boolean readout. [C037](../research/claims/C037.md)
+to [C041](../research/claims/C041.md) treat this further question.
+The choice of a label for each beta class and the total extensions
+in the proof need no effective representative.
+
+- [Statman and Barendregt, 1999](https://doi.org/10.1017/S0956796899003548),
+  Definition 1.6 and Lemma 1.7, p. 567, concern effective maps of closed
+  terms that respect conversion. The forced action in C037 instead starts
+  on a fixed open scope and must also reflect equality, preserve ordinary
+  application and respect a right action of abstraction arguments.
+- Mikołaj Bojańczyk, Bartek Klin and Sławomir Lasota,
+  [Automata theory in nominal sets](https://lmcs.episciences.org/1157/pdf#page=6),
+  LMCS 10(3), article 4 (2014), Example 2.5, p. 6. Under the full permutation
+  group ordered pairs have two orbits, according to equality. This standard
+  fact explains the swaps in Appendix S. We prove the two-swap realization
+  directly in Lean. The independent coordinate actions and the two decoder
+  laws apply to the generated probe relation. No finite support restriction
+  or theorem about recognizable languages is used.
+
+Searches by the deed and koan titles, beta conversion of substitutions,
+open-term embeddings, omega incompleteness, equality patterns, recent
+preprints and indexed formalizations found no prior theorem giving this
+probe classification. The searches include the older references above
+and the [OpenTCS entry](https://opentcs.cc/problems/the-equational-meaning-of-deeds/).
+This is a bounded source comparison, with no inference about priority.
+The [review note](../docs/external-review.md) links the journal's current
+author guidance separately from mathematical sources.
+
 ## Source fingerprints
 
 SHA-256 over the PDF responses fetched on the date above, without local archiving.
@@ -109,3 +142,4 @@ SHA-256 over the PDF responses fetched on the date above, without local archivin
 | Barendregt, CWI PDF | 774354 | cc60189926f71fe11c52d62c24de9c0b15405a88b6b5f9047abc84622885f4e3 |
 | Selinger, author manuscript | 191986 | 9181e69111610badb14d4afa1a546af908bd24405867a17470f5f5eb09a21dd4 |
 | Altenkirch et al., FSCD proceedings PDF | 703694 | bc4833c105129e3ba88b37b4f30323caed17410dab1c381bd57132726c4cf8c1 |
+| Bojańczyk, Klin and Lasota, LMCS PDF | 452576 | 34f8941537d09fb1e89166469087a6accd10a107dbbb9c360d3e8d57fe6cd8af |

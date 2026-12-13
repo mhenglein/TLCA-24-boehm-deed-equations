@@ -16,6 +16,10 @@ python3 scripts/standalone.py > "$out/TLCA24.lean"
 
 The first command after creating the temporary directory clones the committed revision, hashes tracked files, checks the ledger, tests the tooling, builds the Lean modules, checks the exact inventory and replays the kernel. See `receipt.json` and `formal.log` inside the output directory. The experiment suite is empty, so its status is NOT_RUN and the aggregate label is INFRASTRUCTURE_ONLY. Check the separate `formal`, `infrastructure` and `gate` fields. The standalone check uses a separate temporary directory and replays the single compiled file. A release includes that source and its SHA-256 digest.
 
+## Review copy
+
+The [modular proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/01489fcff28e0498504b249b218a08f0d5cc3cc8) is the pin in the paper. Check the matching theorem names and source lines with the command below. The [current guide](../formal/README.md) maps the main results to declarations. For independent reading, start from [the problem](https://tlca.di.unito.it/opltlca/problem24.pdf) and the [manuscript](../output/pdf/tlca24.pdf) before consulting the formalization.
+
 ## Rebuild the paper
 
 Install Tectonic and Poppler. Use a full clone containing the proof revision in the `\lean` macro of [the LaTeX source](../paper/tlca24.tex). The first Tectonic run can fetch missing TeX resources.

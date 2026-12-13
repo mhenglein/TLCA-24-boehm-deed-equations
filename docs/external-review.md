@@ -1,0 +1,63 @@
+# External review and possible publication
+
+13 December 2026 · [Manuscript](../output/pdf/tlca24.pdf) · [Source](../paper/tlca24.tex) · [Checks](reproduction.md)
+
+## Scope for a referee
+
+Please assess the classification for closed beta-normal inputs at fixed
+ordered arities, and the exact tests at a common positive arity. The
+original problem invites several readings. The contribution here concerns
+information in solution sets. No claim of priority or definitive resolution
+of the koan is made.
+
+Three proof questions deserve particular attention.
+
+1. On pages 2–4, do the changes of quantifiers and the single internal
+   eta redex give exactly the advertised loss? Compare the independent
+   construction of the witness on pages 6–9 with the shorter literature
+   argument on page 3.
+2. Does the construction on pages 16–22 justify one translator even on
+   diverging arguments? In particular, check the passage from restricted
+   reductions to arbitrary reductions, the use of weights for reflection
+   and the final change from one row to every assignment.
+3. On pages 24–26, do the three flags admit exactly the desired bodies?
+   Does the second decoder law account for all Boolean readouts? The
+   existence of a decision algorithm for those certificates and
+   [extraction of a sufficient member](../research/questions/Q005.md)
+   are outside the result.
+
+## Venue recommendation
+
+[Logical Methods in Computer Science](https://lmcs.episciences.org/page/list-of-topics)
+lists functional programming and lambda calculus. It is a good subject
+fit for the proofs and their Lean verification. Barendregt's
+[account of the problem](https://www.cs.ru.nl/~henk/HB.Boehm.pdf#page=25)
+appeared there. First seek specialist review of the mathematics and
+attribution. Internal AI readings do not provide external peer review.
+
+The [editorial policy](https://lmcs.episciences.org/page/policies)
+sets a high bar for papers claiming long-standing problem solutions.
+If that policy applies, it calls for a cover letter explaining the new
+ideas and expects prior public expert discussion. The
+[author instructions](https://lmcs.episciences.org/page/authors-information)
+and [checklist](https://lmcs.episciences.org/page/authors-submit)
+require a public CoRR/arXiv preprint with TeX sources and the cs.LO
+category before submission. A venue version should use the
+[journal style](https://lmcs.episciences.org/page/authors-latex-style).
+The present file uses the repository's article layout.
+
+## Decisions before submission
+
+- Confirm the responsible human authors, order, affiliations, contributions,
+  acknowledgments and permission to use all author details. Software
+  citation metadata alone cannot establish a manuscript byline.
+- Have those authors check the mathematical claims and
+  [attribution](../sources/README.md). Preserve the disclosure of AI use
+  in research, Lean development, drafting and internal review. Check the
+  selected venue's current requirements before finalizing it.
+- Decide whether to pursue anonymous review. The public proof links and
+  repository history identify the project. The current copy is unsuitable
+  for blind review without further preparation.
+- Decide separately on any outreach, public discussion, preprint,
+  licensing, venue, handling editor and submission. No outside reviewers
+  have been contacted or submissions made as part of this preparation.

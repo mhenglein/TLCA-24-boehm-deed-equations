@@ -41,8 +41,8 @@ families of closed tests suffice. The proofs are formalized in Lean.
 \sect{1. What information determines a solution?}
 Follow \href{https://tlca.di.unito.it/opltlca/problem24.pdf}{B\"ohm's question}
 in \href{https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27}{Barendregt's Coda, p.~27}.
-Use untyped lambda terms up to bound renaming and beta conversion
-$\beq$, including under binders. A deed is a closed beta normal form
+Take untyped lambda terms up to bound renaming. Equality $\beq$ means
+beta conversion, including under binders. A deed is a closed beta normal form
 with exactly one initial lambda. Take $F=\la x_1\ldots x_m.P$ closed and beta
 normal with exactly $m\ge1$ leading lambdas, and similarly $G$ of
 arity $n$ with body $Q$. Use a shared sequence of distinct closed
@@ -76,7 +76,7 @@ are worst-case optimal for $m\ge2$.
 \]
 \textbf{Theorem 2 (one internal redex).} For $m\ge2$ and any equation
 $M(x)\beq N(x)$ with at most $x$ free, there exist $F,G,R$ using
-every prefix binder and just one eta redex in total, in $R$, such that
+every prefix binder and just one eta redex, in the body of $R$, such that
 \[
  \begin{gathered}
  \enc(F,G)=\enc(F,R),\qquad \orig(F,R)=\varnothing,\\
@@ -95,7 +95,7 @@ there is a closed $T$, injective on closed beta classes, such that for
 \]
 Thus $\orig=T^{-1}(\enc)$. Appendix J decides encoded inclusion from
 syntax. Appendices K--O prove the embedding behind $T$. Appendices
-P--S characterize sufficient tests. See Appendix T for scope and sources.
+P--S characterize sufficient tests (Theorems 5--7). See Appendix T for scope and sources.
 \note{Lean \quad \lean{Classification}{general}{66}, \lean{Classification}{cleanBodies}{43}, \lean{Classification}{cleanInputs}{52}, \lean{Universal}{equation}{195},
 \lean{Universal}{packInj}{215}, \lean{Translator}{translation}{38}.}
 
@@ -105,7 +105,7 @@ P--S characterize sufficient tests. See Appendix T for scope and sources.
 \textbf{Example.} Let $K=\la ab.a$. No closed $X$ solves $KX\beq JX$.
 Otherwise applying both sides to $K$ and to $J$ gives $K\beq X\beq J$. With
 markers $K,J$ the encoded test asks $S K\beq S J$. Every
-$\la z.z\,X\,X$ passes. A single solution need not identify an original one.
+$\la z.z\,X\,X$ passes. A single solution need not identify an original solution.
 
 \textbf{Reading the arguments.} A test compares the two bodies at the tuple
 $(S c_1,\ldots,S c_m)$. If $F X\beq G X$, applying both sides to the remaining
@@ -1491,25 +1491,22 @@ equality at $r=(X,y_2,\ldots,y_m)$. We identify tail slots with these
 fresh variables. The rule may be any function fixed before seeing the
 equation. All bodies below are beta normal with a variable head.
 
-\textbf{Theorem 4.} At $X=I$, sufficiency on whole eta-free inputs is
+\textbf{Theorem 5 (identity).} At $X=I$, sufficiency on whole eta-free inputs is
 equivalent to sufficiency on clean bodies. Here is an intrinsic criterion
 for both. For $m=2$ use $r=(I,y)$ and $d=(A,B)$. In general let $t,u$
-range over \emph{all} terms on the $m-1$ tail variables. Form $t'$ by
+range over \emph{all} terms with at most the $m-1$ tail variables free. Form $t'$ by
 retaining variables and binders and replacing each application $f\,v$
 recursively by $a\,f'\,(a\,v')$, avoiding capture. Put
 \[
         C(t)=a\,t',\qquad E(t)=C(t)[d].
 \]
 The probe suffices iff $E$ preserves and reflects beta equality on these
-terms, and the following laws hold.
+terms, and for every clean beta-normal abstraction $L$ on the $m$ slots it obeys
 \[
-\begin{aligned}
- E(r_i)&\beq d_i, &
- E(t\,u)&\beq E(t)\,E(u),\\
- E(t\,L[r])&\beq E(t)\,L[d]
-\end{aligned}
+ E(r_i)\beq d_i, \quad E(t\,u)\beq E(t)\,E(u),\quad
+ E(t\,L[r])\beq E(t)\,L[d].
 \]
-for every clean beta-normal abstraction $L$ on the $m$ slots. The last
+ The last
 law accounts for arguments that cannot themselves be input bodies.
 
 \textbf{Proof.} The diagonal gives two true bits. The test $y=y\,y$
@@ -1551,7 +1548,7 @@ components. Necessity follows from stability. For sufficiency choose
 one related output for each represented input class and $I$ elsewhere.
 No computability or lambda definability is required.
 
-Thus in Theorem 4 we can replace preservation and reflection by two
+Thus in Theorem 5 we can replace preservation and reflection by two
 positive laws. Require stable $f,g$ on all syntax with
 $f(t)\beq E(t)$ and $g(E(t))\beq t$ on the indicated scope.
 Apply the preceding fact to the graph of $E$ and its converse.
@@ -1581,7 +1578,7 @@ body at its last application, as in the induction in Appendix Q.
 The flag rule is precisely the test at the innermost binder. This
 argument does not reduce any value.
 
-\textbf{Theorem 5 (single probe).} For $m\ge2$, one probe suffices at
+\textbf{Theorem 6 (single probe).} For $m\ge2$, one probe suffices at
 $X$ iff there exist stable $f,g$ such that for every visible state
 $(t,v)$, dropping flags and identifying a one-entry vector with its entry,
 \[
@@ -1607,7 +1604,7 @@ Appendix R replace terms by natural numbers naming their beta classes
 injectively. Such names exist by countability. Write $(x,u)$ for the
 original label and vector of probe labels.
 
-\textbf{Theorem 6 (two swaps).} In each coordinate independently choose
+\textbf{Theorem 7 (two swaps).} In each coordinate independently choose
 four labels $a,b,c,d$, with repetitions allowed. Swap $a$ and $c$,
 then swap the current image of $b$ with $d$. Let $\pi$ be the resulting
 operation on vectors. The family suffices iff for \emph{each} such $\pi$
@@ -1669,7 +1666,7 @@ $K$ solves every deed equation, so existence alone cannot distinguish
 the original sets.
 
 \textbf{Proof coverage.} Lean checks the ordered classification,
-Theorems 1--6, their controls and the embedding lemma. Its terms use
+Theorems 1--7, their controls and the embedding lemma. Its terms use
 de Bruijn indices. In the ordered classification the two natural-number
 parameters count binders \emph{after} the first. Lean allows distinct
 closed beta-normal markers with either eta freedom or a closed decoder.

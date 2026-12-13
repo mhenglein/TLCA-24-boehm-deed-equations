@@ -34,6 +34,11 @@ and submission are separate decisions. Keep external review open.
 
 ## Current result
 
+[A013](approaches/A013.md) gives necessary and sufficient conditions
+for fixed probes. [C040](claims/C040.md) covers arbitrary families.
+[Q005](questions/Q005.md) asks about a sufficient member within such
+a family, starting with two probes at the identity.
+
 [A011](approaches/A011.md) constructs a closed lambda term sending each
 closed candidate to one exact probe, uniformly over all inputs with
 eta-free bodies and the fixed common positive arity and markers.
@@ -68,3 +73,4 @@ The earlier finite construction allows the probe to depend on the bodies. A011 r
 | 2026-12-13 | Fix the candidate and probes before seeing an equation. Allow arbitrary readout. | [A011](approaches/A011.md) | Test the order of quantifiers in the binary case. |
 | 2026-12-13 | Pair whole histories with their abstracted values. Use a fixed generator row to remove dependence on the assignment. | [A011](approaches/A011.md), [C035](claims/C035.md) | One injective closed translator suffices. Check presentation and simplify the proof for human review. |
 | 2026-12-13 | Share the application lemma, test the converse, and verify the editable paper against the proof. | [A012](approaches/A012.md), [C036](claims/C036.md) | The necessary probe conditions alone fail. See the [reading guide](../reviews/publication.md) for human review. |
+| 2026-12-13 | Classify the induced action at I, then characterize arbitrary families by two swaps per coordinate. | [A013](approaches/A013.md), [C040](claims/C040.md), [C041](claims/C041.md) | Separate sufficiency from finding a sufficient member inside a given list in [Q005](questions/Q005.md). |

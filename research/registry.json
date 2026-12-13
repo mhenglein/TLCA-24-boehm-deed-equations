@@ -1265,6 +1265,20 @@
         "formal/FrontierResearch/ProbeValue.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "Q005",
+      "title": "Must a sufficient finite family at I contain a sufficient member?",
+      "status": "open",
+      "path": "research/questions/Q005.md",
+      "owner": "Unassigned",
+      "next_step": "Test the two-probe case at arity two without assuming conjunction",
+      "depends_on": [
+        "C040",
+        "C041"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
