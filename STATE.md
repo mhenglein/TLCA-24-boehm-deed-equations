@@ -259,8 +259,12 @@ neutral tuples, [C176](research/claims/C176.md),
 projections, even for different internal tuple
 lengths. [C178](research/claims/C178.md) treats
 simultaneous variable laws. [C179](research/claims/C179.md)
-covers direct application to neutral fields.
-The actual input arities stay equal.
+covers direct application to neutral fields at
+equal lengths. [C186](research/claims/C186.md)
+allows **any two lengths** in one such law,
+using [forced projections](research/claims/C182.md)
+at finite order and [periodic live positions](research/claims/C185.md)
+at infinite order. The actual input arities stay equal.
 
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.

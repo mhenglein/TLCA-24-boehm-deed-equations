@@ -2532,6 +2532,12 @@
         "research/claims/C178.md",
         "research/claims/C179.md",
         "research/claims/C180.md",
+        "research/claims/C181.md",
+        "research/claims/C182.md",
+        "research/claims/C183.md",
+        "research/claims/C184.md",
+        "research/claims/C185.md",
+        "research/claims/C186.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2568,7 +2574,8 @@
         "reviews/point-overlap.md",
         "reviews/point-one-name.md",
         "reviews/point-endpoints.md",
-        "reviews/point-turns.md"
+        "reviews/point-turns.md",
+        "reviews/point-tails.md"
       ]
     },
     {
@@ -5125,12 +5132,152 @@
       ]
     },
     {
+      "id": "C181",
+      "title": "Exact reversible paths with a changing block of ordinary arguments",
+      "path": "research/claims/C181.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Analyze interactions of several changing blocks.",
+      "depends_on": [
+        "C025",
+        "C092",
+        "C166",
+        "C173"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointWindow.lean",
+        "formal/FrontierResearch/Hierarchy/PointReversible.lean",
+        "notes/2026-12-14-point-tails.md",
+        "tests/test_point_tails.py"
+      ],
+      "reviews": [
+        "reviews/point-tails.md"
+      ]
+    },
+    {
+      "id": "C182",
+      "title": "Finite-order solutions to an unequal curried law have an infinite sequence of projections",
+      "path": "research/claims/C182.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Study simultaneous projection sequences from different open laws.",
+      "depends_on": [
+        "C080",
+        "C116",
+        "C125",
+        "C126",
+        "C171",
+        "C174"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-tails.md",
+        "tests/test_point_tails.py"
+      ],
+      "reviews": [
+        "reviews/point-tails.md"
+      ]
+    },
+    {
+      "id": "C183",
+      "title": "Transfer at every finite-order Simple solution to one unequal curried neutral law",
+      "path": "research/claims/C183.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine whether multiple laws can share the same moving block.",
+      "depends_on": [
+        "C116",
+        "C166",
+        "C168",
+        "C173",
+        "C174",
+        "C179",
+        "C181",
+        "C182"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-tails.md",
+        "tests/test_point_tails.py"
+      ],
+      "reviews": [
+        "reviews/point-tails.md"
+      ]
+    },
+    {
+      "id": "C184",
+      "title": "Well-founded comparison when a distinguished head exposes infinitely many lambdas",
+      "path": "research/claims/C184.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check comparisons of multiple infinite-order transformations.",
+      "depends_on": [
+        "C115",
+        "C168"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-tails.md",
+        "tests/test_point_tails.py"
+      ],
+      "reviews": [
+        "reviews/point-tails.md"
+      ]
+    },
+    {
+      "id": "C185",
+      "title": "Transfer for unequal curried neutral laws at infinite order",
+      "path": "research/claims/C185.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Analyze several laws with different periods and projections.",
+      "depends_on": [
+        "C025",
+        "C116",
+        "C126",
+        "C166",
+        "C170",
+        "C173",
+        "C174",
+        "C184"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-tails.md",
+        "tests/test_point_tails.py"
+      ],
+      "reviews": [
+        "reviews/point-tails.md"
+      ]
+    },
+    {
+      "id": "C186",
+      "title": "One curried law on neutral arguments transfers at every length",
+      "path": "research/claims/C186.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Handle simultaneous neutral laws or arguments with internal candidate occurrences.",
+      "depends_on": [
+        "C046",
+        "C167",
+        "C179",
+        "C181",
+        "C182",
+        "C183",
+        "C184",
+        "C185"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-tails.md",
+        "tests/test_point_tails.py"
+      ],
+      "reviews": [
+        "reviews/point-tails.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Does Simple suffice for simultaneous laws on neutral arguments without a common projection or equal lengths?",
+      "next_step": "Can unrelated projections in a system of simultaneous neutral laws defeat transfer at a Simple solution?",
       "depends_on": [
         "C080",
         "C081"
@@ -5233,7 +5380,13 @@
         "research/claims/C177.md",
         "research/claims/C178.md",
         "research/claims/C179.md",
-        "research/claims/C180.md"
+        "research/claims/C180.md",
+        "research/claims/C181.md",
+        "research/claims/C182.md",
+        "research/claims/C183.md",
+        "research/claims/C184.md",
+        "research/claims/C185.md",
+        "research/claims/C186.md"
       ],
       "reviews": []
     }

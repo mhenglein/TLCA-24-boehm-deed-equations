@@ -848,6 +848,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Test whether the row can be chosen independently of the negative list.
 
+- [C181: Exact reversible paths with a changing block of ordinary arguments](../research/claims/C181.md) (established)
+  - Owner: Unassigned
+  - Next: Analyze interactions of several changing blocks.
+
+- [C182: Finite-order solutions to an unequal curried law have an infinite sequence of projections](../research/claims/C182.md) (established)
+  - Owner: Unassigned
+  - Next: Study simultaneous projection sequences from different open laws.
+
+- [C183: Transfer at every finite-order Simple solution to one unequal curried neutral law](../research/claims/C183.md) (established)
+  - Owner: Unassigned
+  - Next: Determine whether multiple laws can share the same moving block.
+
+- [C184: Well-founded comparison when a distinguished head exposes infinitely many lambdas](../research/claims/C184.md) (established)
+  - Owner: Unassigned
+  - Next: Check comparisons of multiple infinite-order transformations.
+
+- [C185: Transfer for unequal curried neutral laws at infinite order](../research/claims/C185.md) (established)
+  - Owner: Unassigned
+  - Next: Analyze several laws with different periods and projections.
+
+- [C186: One curried law on neutral arguments transfers at every length](../research/claims/C186.md) (established)
+  - Owner: Unassigned
+  - Next: Handle simultaneous neutral laws or arguments with internal candidate occurrences.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -890,4 +914,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Does Simple suffice for simultaneous laws on neutral arguments without a common projection or equal lengths?
+  - Next: Can unrelated projections in a system of simultaneous neutral laws defeat transfer at a Simple solution?
