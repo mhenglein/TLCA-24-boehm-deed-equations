@@ -44,8 +44,10 @@ This plan records priorities, not assignments. Current ownership belongs in
   reflecting assignment for certain finite laws with a local
   name. [C090](claims/C090.md) transfers inclusion for the
   corresponding packed equations. [C091](claims/C091.md) gives
-  a single test for common consequences. Can recursive assignments
-  also handle changes of application depth?
+  a single test for common consequences. [C092](claims/C092.md)
+  and [C093](claims/C093.md) handle different argument counts
+  at a common head above a threshold. Below it consider the
+  whole system of constraints obtained by cancelling arguments.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

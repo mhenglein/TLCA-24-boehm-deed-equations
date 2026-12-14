@@ -492,6 +492,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Test whether other open systems admit a single model of their common consequences.
 
+- [C092: One closed solution tests all normal consequences above a given order](../research/claims/C092.md) (established)
+  - Owner: Unassigned
+  - Next: Test whether a single ground congruence describes the entire consequence relation.
+
+- [C093: Encoded inclusion reduces to one test and the lower orders](../research/claims/C093.md) (established)
+  - Owner: Unassigned
+  - Next: Analyze all comparisons at the lower orders after cancellation.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -534,4 +542,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Seek a realization of general positive equations of a Simple candidate or an obstruction using recursive computations.
+  - Next: Determine whether the lower-order comparisons in C093 always admit separating assignments for Simple X.

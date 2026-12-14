@@ -2443,6 +2443,8 @@
         "research/claims/C089.md",
         "research/claims/C090.md",
         "research/claims/C091.md",
+        "research/claims/C092.md",
+        "research/claims/C093.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2455,7 +2457,8 @@
         "reviews/point-ground.md",
         "reviews/point-splitting.md",
         "reviews/point-applications.md",
-        "reviews/point-open-laws.md"
+        "reviews/point-open-laws.md",
+        "reviews/point-spines.md"
       ]
     },
     {
@@ -2952,12 +2955,62 @@
       ]
     },
     {
+      "id": "C092",
+      "title": "One closed solution tests all normal consequences above a given order",
+      "path": "research/claims/C092.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether a single ground congruence describes the entire consequence relation.",
+      "depends_on": [
+        "C082",
+        "C088"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointStack.lean",
+        "formal/FrontierResearch/Hierarchy/PointCut.lean",
+        "formal/FrontierResearch/Hierarchy/PointWindow.lean",
+        "formal/FrontierResearch/Hierarchy/PointTrack.lean",
+        "formal/FrontierResearch/Hierarchy/PointFrame.lean",
+        "formal/FrontierResearch/Hierarchy/PointMoves.lean",
+        "formal/FrontierResearch/Hierarchy/PointPath.lean",
+        "formal/FrontierResearch/Hierarchy/PointProjection.lean",
+        "formal/FrontierResearch/Hierarchy/PointCurried.lean",
+        "formal/FrontierResearch/Hierarchy/PointSpine.lean",
+        "formal/FrontierResearch/Hierarchy/PointLoad.lean",
+        "formal/FrontierResearch/Hierarchy/PointNode.lean",
+        "formal/FrontierResearch/Hierarchy/PointPositive.lean"
+      ],
+      "reviews": [
+        "reviews/point-spines.md"
+      ]
+    },
+    {
+      "id": "C093",
+      "title": "Encoded inclusion reduces to one test and the lower orders",
+      "path": "research/claims/C093.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Analyze all comparisons at the lower orders after cancellation.",
+      "depends_on": [
+        "C052",
+        "C068",
+        "C092"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointPositive.lean",
+        "research/claims/C093.md"
+      ],
+      "reviews": [
+        "reviews/point-spines.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Seek a realization of general positive equations of a Simple candidate or an obstruction using recursive computations.",
+      "next_step": "Determine whether the lower-order comparisons in C093 always admit separating assignments for Simple X.",
       "depends_on": [
         "C080",
         "C081"
@@ -2971,7 +3024,9 @@
         "research/claims/C088.md",
         "research/claims/C089.md",
         "research/claims/C090.md",
-        "research/claims/C091.md"
+        "research/claims/C091.md",
+        "research/claims/C092.md",
+        "research/claims/C093.md"
       ],
       "reviews": []
     }

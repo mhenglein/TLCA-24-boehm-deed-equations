@@ -48,7 +48,14 @@ is [necessary](research/claims/C087.md) in general.
 a shared projection. [C090](research/claims/C090.md) transfers
 inclusion for equations packing such laws under binders.
 [C091](research/claims/C091.md) tests their common consequences
-at abstraction-valued solutions with one closed term. The exact
+at abstraction-valued solutions with one closed term.
+
+[C092](research/claims/C092.md) gives a single assignment for
+every normal equation with the same head on both sides. It
+tests common consequences at all substitutions where the head
+exposes at least as many lambdas as the shorter side has arguments.
+[C093](research/claims/C093.md) isolates the remaining lower
+orders in the encoded inclusion problem. The exact
 complexity with all probes remains open. Work continues under the
 paths reserved in the issue.
 

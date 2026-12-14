@@ -26,6 +26,7 @@ import FrontierResearch.Hierarchy.PointSplit
 import FrontierResearch.Hierarchy.PointForest
 import FrontierResearch.Hierarchy.PointLaw
 import FrontierResearch.Hierarchy.PointInitial
+import FrontierResearch.Hierarchy.PointPositive
 
 /-!
 ## Reading the results
@@ -66,4 +67,6 @@ use n+2, and count the first argument among the prefix variables.
   PointEdges.lean realizes finite open laws with a shared projection.
   PointLaw.lean transfers inclusion for the packed pair equations.
   PointInitial.lean tests their common consequences at one reader.
+  PointPositive.lean tests consequences at or above the shorter
+  root length, including equations with unequal numbers of arguments.
 -/
