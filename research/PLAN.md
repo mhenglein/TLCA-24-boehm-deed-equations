@@ -55,6 +55,9 @@ This plan records priorities, not assignments. Current ownership belongs in
   [C096](claims/C096.md) proves an erasure alternative under a
   local binder. Test whether it propagates through longer
   chains without assuming that their parameters are closed.
+  [C097](claims/C097.md) rules out using only the two typed
+  reader constructions. Seek implementations that can apply
+  two general arguments under a guard.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

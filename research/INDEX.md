@@ -512,6 +512,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Check overlapping or alternating uses of a call under several local binders.
 
+- [C097: A recoverable candidate requires a probe outside both typed reader classes](../research/claims/C097.md) (established)
+  - Owner: Unassigned
+  - Next: Try guarded applications of data in implementations of open laws.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -554,4 +558,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Can one eliminate unsafe dependencies under several local binders, then build a closed solution for the remaining identities?
+  - Next: Test the sufficiency of guarded implementations at patterns involving active parameters and nested local calls.

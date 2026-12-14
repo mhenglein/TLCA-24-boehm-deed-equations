@@ -66,7 +66,9 @@ two new arguments are ordinary proofs.
 [C096](research/claims/C096.md) treats a call under a local
 binder. Either the outer comparison holds independently of
 that call at every abstraction or the inner expression ignores
-its result for arbitrary arguments. The exact complexity with
+its result for arbitrary arguments. [C097](research/claims/C097.md)
+gives a candidate with one exact deed where a specific separation
+requires going outside both typed reader classes. The exact complexity with
 all probes remains open. Work continues under the paths
 reserved in the issue.
 

@@ -28,6 +28,7 @@ import FrontierResearch.Hierarchy.PointLaw
 import FrontierResearch.Hierarchy.PointInitial
 import FrontierResearch.Hierarchy.PointPositive
 import FrontierResearch.Hierarchy.PointDepend
+import FrontierResearch.Hierarchy.PointSpill
 
 /-!
 ## Reading the results
@@ -72,4 +73,6 @@ use n+2, and count the first argument among the prefix variables.
   root length, including equations with unequal numbers of arguments.
   PointDepend.lean follows a call under a local binder. It proves
   either independence outside or erasure at the inner expression.
+  PointSpill.lean shows that even at a recoverable candidate some
+  separations require going beyond both typed reader grammars.
 -/
