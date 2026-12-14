@@ -2462,6 +2462,10 @@
         "research/claims/C108.md",
         "research/claims/C109.md",
         "research/claims/C110.md",
+        "research/claims/C111.md",
+        "research/claims/C112.md",
+        "research/claims/C113.md",
+        "research/claims/C114.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2481,7 +2485,8 @@
         "reviews/point-untyped.md",
         "reviews/point-paths.md",
         "reviews/point-erasure.md",
-        "reviews/point-persistence.md"
+        "reviews/point-persistence.md",
+        "reviews/point-extensionality.md"
       ]
     },
     {
@@ -3426,12 +3431,106 @@
       ]
     },
     {
+      "id": "C111",
+      "title": "Repeated generation is Π⁰₂-complete inside one recoverable comparison theory",
+      "path": "research/claims/C111.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine which generating fields must affect the comparison theory.",
+      "depends_on": [
+        "C007",
+        "C046",
+        "C067",
+        "C071",
+        "C080",
+        "C106",
+        "C108"
+      ],
+      "evidence": [
+        "research/claims/C111.md",
+        "notes/2026-12-14-point-extensionality.md"
+      ],
+      "reviews": [
+        "reviews/point-extensionality.md"
+      ]
+    },
+    {
+      "id": "C112",
+      "title": "Persistence of every frozen term is Π⁰₃-complete even with repeated generation",
+      "path": "research/claims/C112.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Separate essential persistence from arbitrary stored tags.",
+      "depends_on": [
+        "C067",
+        "C084",
+        "C105",
+        "C106",
+        "C108",
+        "C109",
+        "C110",
+        "C111"
+      ],
+      "evidence": [
+        "research/claims/C112.md",
+        "notes/2026-12-14-point-extensionality.md"
+      ],
+      "reviews": [
+        "reviews/point-extensionality.md"
+      ]
+    },
+    {
+      "id": "C113",
+      "title": "Hardness requires discrepancies sensitive to the timing of the source",
+      "path": "research/claims/C113.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Try implementing a timing-sensitive family at Simple solutions.",
+      "depends_on": [
+        "C050",
+        "C067",
+        "C068",
+        "C081",
+        "C084"
+      ],
+      "evidence": [
+        "research/claims/C113.md",
+        "notes/2026-12-14-point-extensionality.md"
+      ],
+      "reviews": [
+        "reviews/point-extensionality.md"
+      ]
+    },
+    {
+      "id": "C114",
+      "title": "A common rigid argument escapes every normal program at exposed environments",
+      "path": "research/claims/C114.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test relational presentations of closed membership without a discriminator.",
+      "depends_on": [
+        "C051",
+        "C080",
+        "C085",
+        "C108",
+        "C109",
+        "C113"
+      ],
+      "evidence": [
+        "research/claims/C114.md",
+        "notes/2026-12-14-point-extensionality.md"
+      ],
+      "reviews": [
+        "reviews/point-extensionality.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Can normal equations at a Simple candidate force essential generation at all first readings preserving a positive and a negative comparison?",
+      "next_step": "Can several related calls test every closed argument at all solutions, while a Simple solution still fails on an open argument?",
       "depends_on": [
         "C080",
         "C081"
@@ -3464,7 +3563,11 @@
         "research/claims/C107.md",
         "research/claims/C108.md",
         "research/claims/C109.md",
-        "research/claims/C110.md"
+        "research/claims/C110.md",
+        "research/claims/C111.md",
+        "research/claims/C112.md",
+        "research/claims/C113.md",
+        "research/claims/C114.md"
       ],
       "reviews": []
     }

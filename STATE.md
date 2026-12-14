@@ -96,6 +96,15 @@ joint tests for finite lists and rules out a computable choice.
 [C110](research/claims/C110.md) gives two fixed deed tests
 when some residual omits any of those terms. These last
 three proofs are ordinary mathematics.
+
+[C111](research/claims/C111.md) and [C112](research/claims/C112.md)
+show that the two generation tests are respectively Π⁰₂-
+and Π⁰₃-complete even within a single recoverable theory
+of original comparisons. [C113](research/claims/C113.md)
+shows that any Π⁰₃ hardness reduction can be made to
+satisfy Simple throughout. [C114](research/claims/C114.md)
+excludes universal emission by certain normal programs.
+These are ordinary proofs.
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 

@@ -568,6 +568,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Try to construct reflecting assignments with a missing literal, or characterize their obstructions.
 
+- [C111: Repeated generation is Π⁰₂-complete inside one recoverable comparison theory](../research/claims/C111.md) (established)
+  - Owner: Unassigned
+  - Next: Determine which generating fields must affect the comparison theory.
+
+- [C112: Persistence of every frozen term is Π⁰₃-complete even with repeated generation](../research/claims/C112.md) (established)
+  - Owner: Unassigned
+  - Next: Separate essential persistence from arbitrary stored tags.
+
+- [C113: Hardness requires discrepancies sensitive to the timing of the source](../research/claims/C113.md) (established)
+  - Owner: Unassigned
+  - Next: Try implementing a timing-sensitive family at Simple solutions.
+
+- [C114: A common rigid argument escapes every normal program at exposed environments](../research/claims/C114.md) (established)
+  - Owner: Unassigned
+  - Next: Test relational presentations of closed membership without a discriminator.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -610,4 +626,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Can normal equations at a Simple candidate force essential generation at all first readings preserving a positive and a negative comparison?
+  - Next: Can several related calls test every closed argument at all solutions, while a Simple solution still fails on an open argument?

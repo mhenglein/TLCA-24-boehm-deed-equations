@@ -69,8 +69,14 @@ This plan records priorities, not assignments. Current ownership belongs in
   of a lost comparison. [C108](claims/C108.md) interpolates
   occurrences of arbitrary closed arguments. [C109](claims/C109.md)
   combines finite tests and [C110](claims/C110.md) gives a
-  fixed pair for every omission. Can essential occurrences
-  be separated from arbitrary redundant fields of a reader?
+  fixed pair for every omission. [C111](claims/C111.md) and
+  [C112](claims/C112.md) show that the tests themselves can
+  have high complexity within one recoverable theory.
+  [C113](claims/C113.md) forces timing dependence in proposed
+  reductions. [C114](claims/C114.md) excludes a common rigid
+  value from all normal programs in certain environments.
+  Can several calls of a parameter enforce closed membership
+  without requiring any such emission?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 
