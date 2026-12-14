@@ -150,6 +150,17 @@ agreement of two open programs at every numeral.
 child states in the nested systems. [C132](research/claims/C132.md)
 characterizes what a single equation can observe on
 privately marked outputs. The last two proofs are ordinary.
+
+[C133](research/claims/C133.md) proves in Lean that one
+exact η-free deed can retain any closed rigid X. In the
+ordinary proofs, [C134](research/claims/C134.md) characterizes
+uniform choice by diagonal avoidance. [C135](research/claims/C135.md)
+and [C136](research/claims/C136.md) give a finite basis,
+[decision procedure](experiments/point_stock.py) and
+compactness for normal comparisons on finitely many rigid
+readings. [C137](research/claims/C137.md) makes a sequence
+of tests available on one rigid argument by adding one
+active reading whose own recovery has an exact deed.
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 

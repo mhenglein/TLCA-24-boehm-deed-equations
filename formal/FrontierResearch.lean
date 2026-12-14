@@ -36,6 +36,7 @@ import FrontierResearch.Hierarchy.PointSound
 import FrontierResearch.Hierarchy.PointLook
 import FrontierResearch.Hierarchy.PointSharing
 import FrontierResearch.Hierarchy.PointCubeTest
+import FrontierResearch.Hierarchy.PointRigidRow
 
 /-!
 ## Reading the results
@@ -104,4 +105,6 @@ use n+2, and count the first argument among the prefix variables.
   between arbitrary parameters and an erased final slot.
   PointCubeTest.lean tests each numeral comparison using
   only the numeral and a single rigid output.
+  PointRigidRow.lean gives one exact deed retaining any
+  closed rigid first reading on all normal comparisons.
 -/

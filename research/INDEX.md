@@ -656,6 +656,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Contrast arbitrary contexts on a private output with the β-normal contexts in the problem.
 
+- [C133: One exact deed retaining any closed rigid candidate](../research/claims/C133.md) (established)
+  - Owner: Unassigned
+  - Next: Find exact rows for active candidates beyond the finite stock condition.
+
+- [C134: Choosing an exact retaining probe for rigid inputs has the degree requirement of diagonal avoidance](../research/claims/C134.md) (established)
+  - Owner: Unassigned
+  - Next: Separate the selection costs for more active promises.
+
+- [C135: The normal theory of any finite family of rigid terms has a finite ground basis](../research/claims/C135.md) (established)
+  - Owner: Unassigned
+  - Next: Determine how much of the finite presentation survives active parameters.
+
+- [C136: Finite systems of normal equations and inequations on rigid readings are decidable](../research/claims/C136.md) (established)
+  - Owner: Unassigned
+  - Next: Test extensions with mixed orders and fixed application constraints.
+
+- [C137: A single active reading makes the hidden tests available on normal inputs](../research/claims/C137.md) (established)
+  - Owner: Unassigned
+  - Next: Separate positive laws with active readings from finite rigid systems.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -698,4 +718,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Determine the normal comparison theory of a finite list of rigid terms and the effect of adding an active operation.
+  - Next: Can active laws propagate equality from closed generators through application without the free instance?
