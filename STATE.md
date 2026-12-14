@@ -10,7 +10,10 @@ closed solutions of the encoded equation from the terms on its two sides.
 ## Certificates and the adaptive question
 
 [A026](research/approaches/A026.md) · [Issue 79](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/79) · active on the two-test family.
-The general case belongs to [Q007](research/questions/Q007.md).
+[A027](research/approaches/A027.md) · TLCA-24-genuine · [Issue 78](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/78).
+[C064](research/claims/C064.md) classifies solutions by divisibility.
+[C065](research/claims/C065.md) rules out termination even on genuine
+hidden equations at every common arity ≥ 2. Pending independent review.
 
 ## Existence, reuse and semidecision
 
@@ -20,8 +23,8 @@ uses the raw D of the sheet for the first three statements.
 - [A022](research/approaches/A022.md) · [Issue 74](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/74).
   [C056](research/claims/C056.md) rules out bounded adaptive detection
   of existence on wholly clean inputs. [C057](research/claims/C057.md)
-  excludes stopping on every total reply. Stopping only on genuine
-  equations remains open in [Q007](research/questions/Q007.md).
+  excludes stopping on every total reply. [C065](research/claims/C065.md) now excludes stopping only on
+  genuine equations as well.
 - [A023](research/approaches/A023.md) · [Issue 75](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/75).
   [C058](research/claims/C058.md) proves exact reuse of X on all
   normal inputs iff X separates them. Equivalently X is rigid and

@@ -18,7 +18,7 @@ Here `n+2` is the actual arity. Original solutions are always closed.
 | Question | Statements to read |
 | --- | --- |
 | Can a fixed list decide existence? | [Raw collision](FrontierResearch/Observations.lean#L12), [matrix](FrontierResearch/Existence/Matrix.lean#L67), [count](FrontierResearch/Existence/Count.lean#L73) |
-| What if the next test depends on the replies? | [Finite trees](FrontierResearch/Existence/Adaptive.lean#L80), [all replies](FrontierResearch/Observations.lean#L19), [genuine inputs](FrontierResearch/Existence/Certificates.lean#L65) |
+| What if the next test depends on the replies? | [Finite trees](FrontierResearch/Existence/Adaptive.lean#L80), [all replies](FrontierResearch/Observations.lean#L19), [certificate criterion](FrontierResearch/Existence/Certificates.lean#L65), [genuine inputs](FrontierResearch/Certificate/Genuine.lean#L45) |
 | When can X serve as its own test? | [Equivalence](FrontierResearch/Reuse/Answer.lean#L74), [different marker lists and lengths](FrontierResearch/Observations.lean#L33), [rigid counterexample](FrontierResearch/Reuse/Controls.lean#L60) |
 | Can a program recognize just one side? | [Candidates](FrontierResearch/Semidecision/Diagonal.lean#L35), [sufficiency](FrontierResearch/Semidecision/Probes.lean#L22), [insufficiency](FrontierResearch/Semidecision/Answer.lean#L21), [both failures at I](FrontierResearch/Observations.lean#L39) |
 

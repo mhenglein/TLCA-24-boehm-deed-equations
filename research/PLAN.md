@@ -6,7 +6,7 @@ This plan records priorities, not assignments. Current ownership belongs in
 ## Certificates and the adaptive question
 
 1. [A026](approaches/A026.md) seeks sharp negative certificates on the full clean class.
-2. Test both directions of [Q007](questions/Q007.md) on genuine equations.
+2. [A027](approaches/A027.md) tests [Q007](questions/Q007.md) on genuine equations.
 3. Investigate the hierarchy upper bounds and the model of computation.
 4. Prepare a short editable LaTeX article, a technical supplement, a
    Lean entry point and independent review. Preserve the existing
@@ -24,10 +24,8 @@ See the [review](../reviews/observations.md) for the formal scope.
 4. [A025](approaches/A025.md) consolidates the Lean interfaces, focuses the LaTeX manuscript, rebuilds
    the reading copies and source ZIP, and checks review and replay from clean sources.
 
-[Q007](questions/Q007.md) remains open. At arity two, either construct a
-fixed unsolvable equation surviving every finite list with a varying
-solvable match, or produce a negative certificate at every unsolvable
-input. Keep the termination promise explicit.
+[Q007](questions/Q007.md) has a negative answer by [C065](claims/C065.md).
+Which negative equations have a finite certificate remains a separate question.
 
 ## Four milestones after Q006
 

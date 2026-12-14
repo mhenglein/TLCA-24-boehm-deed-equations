@@ -8,9 +8,9 @@
 
 **What this work adds.** At equal arities one fixed translator turns each closed candidate into an exact closed test on the restricted class. At arity two and above, even one internal eta redex can hide the solutions of an arbitrary equation. [See the classification](research/claims/C018.md).
 
-**What can a finite test tell us?** For a hidden equation at common arity ≥ 2, even wholly η-free inputs and a promise of at most one solution class do not make existence decidable by bounded adaptive queries. The proof also excludes strategies stopping on every possible reply function. [Theorem 14](output/pdf/tlca24.pdf#page=40) · [Lean](formal/FrontierResearch/Observations.lean#L19).
+**Can adaptive probes decide existence?** No. At every common arity ≥ 2 there is one unsolvable equation that any finite run confuses with an equation having a unique solution up to β. Both inputs can be wholly η-free and use every binder. This holds even if the strategy only needs to stop on genuine equations. [Proof](research/claims/C065.md) · [Lean](formal/FrontierResearch/Certificate/Genuine.lean#L45) · [Issue 78](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/78).
 
-**What remains open?** If a strategy needs to stop only on genuine equations, does every unsolvable input have a finite certificate? [Exact gap and failed construction](research/questions/Q007.md) · [Issue 78](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/78).
+Some negative instances do admit finite certificates. For b against any clean neutral P in the preceding variables, [two η-free deeds suffice and one probe cannot](research/claims/C063.md). The classification of all negatives with finite certificates remains open.
 
 **Scope and credit.** This AI-assisted working paper follows [Barendregt’s Coda, p. 27](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27). It builds on finite separation by Böhm and coauthors, Plotkin’s ω-incompleteness result, work of Statman and Barendregt and Scott’s undecidability theorem. [Sources and prior work](sources/README.md) give exact dependencies. The original question is open-ended. We make no claim of priority or of covering every interpretation. An open input gives an open code. At arity zero there is no closed beta-normal input. Human review remains open.
 

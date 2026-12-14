@@ -2152,16 +2152,17 @@
     {
       "id": "Q007",
       "title": "Can adaptive tests decide existence when required to stop only on genuine equations?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q007.md",
-      "owner": "Unassigned",
-      "next_step": "Find one fixed negative without a finite certificate or construct all negative certificates at arity two",
+      "owner": "TLCA-24-genuine",
+      "next_step": "Review the exact statement and verify the combined proof",
       "depends_on": [
-        "C056",
-        "C057"
+        "A027",
+        "C065"
       ],
       "evidence": [
-        "formal/FrontierResearch/Existence/Certificates.lean"
+        "formal/FrontierResearch/Certificate/Genuine.lean",
+        "research/claims/C065.md"
       ],
       "reviews": []
     },
@@ -2215,6 +2216,62 @@
         "formal/FrontierResearch/Certificate/Bare.lean",
         "formal/FrontierResearch/Certificate/Identify.lean",
         "formal/FrontierResearch/Certificate/Answer.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A027",
+      "title": "Return periods on genuine inputs",
+      "path": "research/approaches/A027.md",
+      "status": "active",
+      "owner": "TLCA-24-genuine",
+      "next_step": "Check the combined proofs, review and replay",
+      "depends_on": [
+        "C057",
+        "C062",
+        "C063"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C064",
+      "title": "A clean equation with a prescribed set of divisor witnesses",
+      "path": "research/claims/C064.md",
+      "status": "supported",
+      "owner": "TLCA-24-genuine",
+      "next_step": "Check the combined proofs, review and replay",
+      "depends_on": [
+        "A027"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Certificate/Solutions.lean",
+        "formal/FrontierResearch/Certificate/Numeral.lean",
+        "formal/FrontierResearch/Certificate/Head.lean",
+        "formal/FrontierResearch/Certificate/Simulate.lean",
+        "formal/FrontierResearch/Certificate/Cycle.lean",
+        "formal/FrontierResearch/Certificate/ReturnDvd.lean",
+        "formal/FrontierResearch/Certificate/Family.lean",
+        "formal/FrontierResearch/Certificate/Guard.lean",
+        "formal/FrontierResearch/Certificate/Tags.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C065",
+      "title": "No adaptive decision even with termination only on genuine equations",
+      "path": "research/claims/C065.md",
+      "status": "supported",
+      "owner": "TLCA-24-genuine",
+      "next_step": "Check the combined proofs, review and replay",
+      "depends_on": [
+        "C064",
+        "C057"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Certificate/Genuine.lean",
+        "formal/FrontierResearch/Certificate/Protocol.lean",
+        "formal/FrontierResearch/Certificate/Returns.lean"
       ],
       "reviews": []
     }

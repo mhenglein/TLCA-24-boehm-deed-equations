@@ -110,6 +110,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-certificates
   - Next: Check the combined proofs, review and replay
 
+- [A027: Return periods on genuine inputs](../research/approaches/A027.md) (active)
+  - Owner: TLCA-24-genuine
+  - Next: Check the combined proofs, review and replay
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -364,6 +368,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-certificates
   - Next: Check the combined proofs, review and replay
 
+- [C064: A clean equation with a prescribed set of divisor witnesses](../research/claims/C064.md) (supported)
+  - Owner: TLCA-24-genuine
+  - Next: Check the combined proofs, review and replay
+
+- [C065: No adaptive decision even with termination only on genuine equations](../research/claims/C065.md) (supported)
+  - Owner: TLCA-24-genuine
+  - Next: Check the combined proofs, review and replay
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -400,6 +412,6 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [Q007: Can adaptive tests decide existence when required to stop only on genuine equations?](../research/questions/Q007.md) (open)
-  - Owner: Unassigned
-  - Next: Find one fixed negative without a finite certificate or construct all negative certificates at arity two
+- [Q007: Can adaptive tests decide existence when required to stop only on genuine equations?](../research/questions/Q007.md) (resolved)
+  - Owner: TLCA-24-genuine
+  - Next: Review the exact statement and verify the combined proof

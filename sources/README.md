@@ -241,6 +241,32 @@ give the syntax diagonal and the scope of the ordinary simulation.
 The application of Scott's theorem described above is a separate
 argument against total decision.
 
+## Finite observations on genuine equations
+
+Checked 14 December 2026. [C064](../research/claims/C064.md) and
+[C065](../research/claims/C065.md) concern exact β-equality at a
+finite sequence of hidden-equation probes. They do not identify
+any strategy suggested in the historical problem.
+
+- Beniamino Accattoli, Claudia Faggian and Giulio Guerrieri,
+  [Factorization and Normalization, Essentially](https://arxiv.org/abs/1908.11289),
+  v2, 27 November 2019, [§3, p. 10, Lemma 9](https://arxiv.org/pdf/1908.11289#page=10).
+  The parallel contraction cost counts occurrences in the **reduct**
+  of the body. We use a de Bruijn simultaneous-substitution version
+  and pull back the head machine on terms convertible to a variable.
+  This source supplies the index and substitution principle. It does
+  not concern deed equations.
+- Jörg Endrullis, Dimitri Hendriks, Jan Willem Klop and Andrew
+  Polonsky, [Discriminating Lambda-Terms Using Clocked Böhm Trees](https://arxiv.org/abs/1212.0401).
+  Related work on distinguishing terms with equal ordinary trees.
+  The period proof uses a direct invariant of finite reducts, without
+  assuming a clock comparison theorem for our self-applications.
+
+Searches for the original question, lambda equations defining Church
+numerals, cycles and weak fixed points did not establish priority for
+the combination. The arithmetic of returns is elementary. No priority
+claim is intended.
+
 ## Source fingerprints
 
 SHA-256 over the PDF responses fetched on the date above, without local archiving.
