@@ -8,6 +8,8 @@
 
 **What this work adds.** At equal arities one fixed translator turns each closed candidate into an exact closed test on the restricted class. At arity two and above, even one internal eta redex can hide the solutions of an arbitrary equation. [See the classification](research/claims/C018.md).
 
+[One β-equation](research/claims/C119.md) expresses agreement at some numeral for two arbitrary open terms. The [review](reviews/point-countable.md) separates the Lean proof from its applications. The complexity of individual recovery remains open.
+
 [Repeated generation](research/claims/C111.md) is Π⁰₂-complete and [persistence of all frozen terms](research/claims/C112.md) is Π⁰₃-complete even among recoverable candidates. These ordinary proofs leave the complexity of individual recovery open. [Scope and review](reviews/point-extensionality.md)
 
 [Common consequences of fixed-head erasures](research/claims/C103.md) are decidable under the stated independence conditions. Even a finite list of these laws [still admits the full recovery problem](research/claims/C104.md). Both are ordinary proofs using the [checked erasure argument](research/claims/C102.md).
@@ -18,7 +20,7 @@
 
 Some negative instances do admit finite certificates. For b against any clean neutral P in the preceding variables, [two η-free deeds suffice and one probe cannot](research/claims/C063.md). The classification of all negatives with finite certificates remains open.
 
-**How hard is it to check a probe?** When both the candidate and the probe are given, sufficiency is [Π⁰₂-complete](research/claims/C067.md) at each common arity ≥ 2. Recovering one candidate’s answer from the whole set on unrestricted inputs is Π⁰₂-hard and in Π⁰₃. [The same candidates work at every common arity ≥ 2](research/claims/C072.md). The exact level remains open, as does the corresponding lower bound for probe sufficiency at a fixed identity candidate. A [necessary rule on normal equations](research/claims/C080.md) is [Π⁰₂-complete](research/claims/C081.md). Whether it [suffices](research/questions/Q008.md) remains open.
+**How hard is it to check a probe?** When both the candidate and the probe are given, sufficiency is [Π⁰₂-complete](research/claims/C067.md) at each common arity ≥ 2. [One fixed candidate with decidable original bits](research/claims/C122.md) already gives this hardness. Recovering one candidate’s answer from the whole set on unrestricted inputs is Π⁰₂-hard and in Π⁰₃. [The same candidates work at every common arity ≥ 2](research/claims/C072.md). The exact level remains open, as does the corresponding lower bound for probe sufficiency at a fixed identity candidate. A [necessary rule on normal equations](research/claims/C080.md) is [Π⁰₂-complete](research/claims/C081.md). Whether it [suffices](research/questions/Q008.md) remains open.
 
 **How hard is it to compare two encoded sets?** With no internal η-redex the comparison is decidable. At common arity ≥ 2, [one such redex makes inclusion and equality Π⁰₂-complete](research/claims/C068.md). This holds with a shared left side and all prefix variables used. [Checking one proposed failure of recovery](research/claims/C069.md) has the same complexity. These results extend the paper.
 

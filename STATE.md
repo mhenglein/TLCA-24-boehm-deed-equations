@@ -105,6 +105,25 @@ shows that any Π⁰₃ hardness reduction can be made to
 satisfy Simple throughout. [C114](research/claims/C114.md)
 excludes universal emission by certain normal programs.
 These are ordinary proofs.
+
+[C115](research/claims/C115.md) and [C116](research/claims/C116.md)
+propagate identities at simultaneous neutral substitutions.
+[C117](research/claims/C117.md) decides all passive consequences
+at Simple or recoverable candidates. [C118](research/claims/C118.md)
+decides all common normal consequences of positive laws
+changing a final I to λw.I after the same neutral arguments.
+It rules out loss against every negative equation in that case.
+See the [procedure](experiments/point_widths.py) and
+[ordinary proof review](reviews/point-widths.md).
+
+[C119](research/claims/C119.md) gives a Lean proof of
+countable disjunction on open programs. [C120](research/claims/C120.md)
+uses it to remove the size bound on switch consequences.
+[C121](research/claims/C121.md) tests all such systems
+after translation at one binary reader. [C122](research/claims/C122.md)
+realizes finite membership tests and proves Π⁰₂-completeness
+of single-probe sufficiency even at one fixed candidate with
+decidable original bits. These three applications are ordinary proofs.
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 
@@ -121,7 +140,7 @@ A026–A029 release their paths. Issue 83 records the final main SHA and CI.
 ## Totality and recognition
 
 [A028](research/approaches/A028.md) · TLCA-24-hierarchy · [Issue 82](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/82).
-[C066](research/claims/C066.md) reduces the predicate ∀i ∃k f(e,i,k) = 0 for any primitive recursive f to two problems. [C067](research/claims/C067.md) proves joint sufficiency Π⁰₂-complete. Individual recovery is Π⁰₂-hard and in Π⁰₃. Its exact level and the lower bound for a prescribed X remain separate questions.
+[C066](research/claims/C066.md) reduces the predicate ∀i ∃k f(e,i,k) = 0 for any primitive recursive f to two problems. [C067](research/claims/C067.md) proves joint sufficiency Π⁰₂-complete. Individual recovery is Π⁰₂-hard and in Π⁰₃. Its exact level and the lower bound for probe sufficiency at I remain separate questions.
 
 ## Certificates and the adaptive question
 
