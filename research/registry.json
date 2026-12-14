@@ -2410,7 +2410,7 @@
       "path": "research/approaches/A030.md",
       "status": "active",
       "owner": "TLCA-24-point",
-      "next_step": "Test the law independently of the implementation via interpolation of a common reduct.",
+      "next_step": "Generalize the two open tests to normal templates and test sufficiency.",
       "depends_on": [
         "C006",
         "C050",
@@ -2428,13 +2428,16 @@
         "research/claims/C074.md",
         "research/claims/C075.md",
         "research/claims/C076.md",
-        "research/claims/C077.md"
+        "research/claims/C077.md",
+        "research/claims/C078.md",
+        "research/claims/C079.md"
       ],
       "reviews": [
         "reviews/point-comparison.md",
         "reviews/point-slot.md",
         "reviews/point-guard.md",
-        "reviews/point-coupled.md"
+        "reviews/point-coupled.md",
+        "reviews/point-terminal.md"
       ]
     },
     {
@@ -2609,7 +2612,8 @@
         "formal/FrontierResearch/Hierarchy/PointPin.lean"
       ],
       "reviews": [
-        "reviews/point-coupled.md"
+        "reviews/point-coupled.md",
+        "reviews/point-terminal.md"
       ]
     },
     {
@@ -2618,7 +2622,7 @@
       "path": "research/claims/C077.md",
       "status": "established",
       "owner": "Unassigned",
-      "next_step": "Remove the use of stored references from the reader obstruction.",
+      "next_step": "See C079 for the law independent of the implementation.",
       "depends_on": [
         "C006",
         "C072",
@@ -2630,7 +2634,50 @@
         "formal/FrontierResearch/Hierarchy/PointPin.lean"
       ],
       "reviews": [
-        "reviews/point-coupled.md"
+        "reviews/point-coupled.md",
+        "reviews/point-terminal.md"
+      ]
+    },
+    {
+      "id": "C078",
+      "title": "Interpolation at a fresh variable head",
+      "path": "research/claims/C078.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Apply the change lemma to tests on free variables.",
+      "depends_on": [
+        "A030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointShift.lean",
+        "formal/FrontierResearch/Hierarchy/PointLift.lean",
+        "formal/FrontierResearch/Hierarchy/PointInterpolate.lean"
+      ],
+      "reviews": [
+        "reviews/point-terminal.md"
+      ]
+    },
+    {
+      "id": "C079",
+      "title": "Recovery forces the coupled law to hold at every abstraction",
+      "path": "research/claims/C079.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test arbitrary normal templates in place of the coupled comparison.",
+      "depends_on": [
+        "C006",
+        "C072",
+        "C076",
+        "C078"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointColour.lean",
+        "formal/FrontierResearch/Hierarchy/PointPin.lean",
+        "formal/FrontierResearch/Hierarchy/PointExposure.lean",
+        "formal/FrontierResearch/Hierarchy/PointTerminal.lean"
+      ],
+      "reviews": [
+        "reviews/point-terminal.md"
       ]
     }
   ]

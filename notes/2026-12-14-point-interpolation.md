@@ -82,3 +82,13 @@ for U also needs a support bound to exclude hidden w. Check
 non-overlap, scoping, under-binder substitution, equality of the
 entire abstractions and normality after introducing the parameters.
 No condition of normalization is imposed on X or on its outputs.
+
+## Result
+
+[C078](../research/claims/C078.md) supplies the lifting and
+interpolation. [C079](../research/claims/C079.md) settles the
+question affirmatively. The proof actually needs the hypothesis
+only for abstraction-valued k. The two joins defining the positive
+and negative tests use fixed open variables. The family of
+compositions obtained by C072 is a candidate for a larger
+effective test. No converse has been proved.

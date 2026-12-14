@@ -124,7 +124,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A030: Elimination and hardness for individual recovery](../research/approaches/A030.md) (active)
   - Owner: TLCA-24-point
-  - Next: Test the law independently of the implementation via interpolation of a common reduct.
+  - Next: Generalize the two open tests to normal templates and test sufficiency.
 
 ## Claims
 
@@ -434,7 +434,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C077: The coupled reader fails even with all closed probes](../research/claims/C077.md) (established)
   - Owner: Unassigned
-  - Next: Remove the use of stored references from the reader obstruction.
+  - Next: See C079 for the law independent of the implementation.
+
+- [C078: Interpolation at a fresh variable head](../research/claims/C078.md) (established)
+  - Owner: Unassigned
+  - Next: Apply the change lemma to tests on free variables.
+
+- [C079: Recovery forces the coupled law to hold at every abstraction](../research/claims/C079.md) (established)
+  - Owner: Unassigned
+  - Next: Test arbitrary normal templates in place of the coupled comparison.
 
 ## Experiments
 

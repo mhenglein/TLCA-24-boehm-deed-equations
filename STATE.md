@@ -24,7 +24,11 @@ delayed programs. [C074](research/claims/C074.md) and
 comparison. [C076](research/claims/C076.md) pins the first reading
 by one normal identity up to a universal exception.
 [C077](research/claims/C077.md) uses it to rule out that reader
-against all closed probes. Recognition from X alone remains open.
+against all closed probes. [C078](research/claims/C078.md)
+interpolates a join at a fresh head. [C079](research/claims/C079.md)
+uses it to rule out any implementation of the law that rejects
+even one comparison at an abstraction. This supplies a pair of
+necessary open tests. Recognition from X alone remains open.
 Work continues on the third-block reduction under the paths reserved
 in the issue.
 

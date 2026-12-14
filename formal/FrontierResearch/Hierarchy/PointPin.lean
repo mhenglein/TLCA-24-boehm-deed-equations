@@ -5,7 +5,7 @@ import FrontierResearch.Hierarchy.PointLaws
 reading is the original X up to β or it accepts every abstraction
 at every datum. Combine this with the two delayed comparisons. -/
 namespace FrontierResearch.Hierarchy.Coupled
-open T Rows Plotkin Trace Candidate
+open T Rows Plotkin Trace Candidate Layer
 local infixl:72 " ⬝ " => T.ap
 
 def branch (h) := lam (v 1 ⬝ v 0 ⬝ (v 0 ⬝ h ⬝ v 0))
@@ -14,6 +14,9 @@ def pinL (h) := lam (query (v 1) (branch h) (arg (v 1)) (arg (v 1)))
 def pinR (h) := lam (query (v 1) (branch h) (arg (v 1)) (eta (arg (v 1))))
 def Broad (a) := ∀ k p, Accept a (eta k) p
 def Law (a) := ∀ k p, k ⬝ ident ≈β p → Accept a k p
+def OnAbstractions (a) := ∀ k p, eta k ≈β k → k ⬝ ident ≈β p → Accept a k p
+
+theorem Law.restrict {a} (h : Law a) : OnAbstractions a := fun k p _ => h k p
 
 theorem pinData {h} (ch : Closed h) (nh : Normal h) :
     Data 1 (pinL h) ∧ Data 1 (pinR h) := by
@@ -25,27 +28,33 @@ theorem pinAt {h a} (ch : Closed h) (ca : Closed a) :
   simp only [query,branch,arg,sub,subEta,fixed ch,fixed DeedProbe.safeI.1,ext,fixedRen ca]
   exact wrap_iff 1 _ _
 
-theorem readBranch (d : Colour.Data) :
-    Colour.Read d 0 (branch d.h) (eta (v 0)) :=
+theorem readBranch (d : Colour.References) :
+    Colour.Read d 0 (branch (over 2 d.h)) (eta (v 0)) :=
   .abs (.funMark (.name (by decide)) (.refl _))
 
-theorem readArg (d : Colour.Data) :
-    Colour.Read d 0 (arg d.a) (v 1) :=
+theorem readArg (d : Colour.References) :
+    Colour.Read d 0 (arg (over 1 d.a)) (v 1) :=
   .argMark (.refl _) (.refl _)
 
-theorem readEta (d : Colour.Data) :
-    Colour.Read d 0 (eta (arg d.a)) (eta (v 1)) := by
-  have r := (readArg d).rename (f:=Nat.succ) rfl rfl (by intro; omega)
+theorem readEta (d : Colour.References) :
+    Colour.Read d 0 (eta (arg (over 1 d.a))) (eta (v 1)) := by
+  have r := (readArg d).rename (f:=Nat.succ) (higherSucc 0) (by intro; omega)
   exact .abs (.app r (.name (by decide)))
 
-theorem splitReading (d : Colour.Data) (e : Accept d.a (branch d.h) (arg d.a)) :
-    Broad d.a := by
-  have s := ((Colour.Read.plain (d:=d) d.ca).app (readBranch d)).app (readArg d)
+theorem splitAt (d : Colour.References) {x} (cx : Closed x)
+    (e : Accept x (branch (over 2 d.h)) (arg (over 1 d.a))) :
+    Broad x := by
+  have s := ((Colour.Read.plain (d:=d) cx).app (readBranch d)).app (readArg d)
   have f := (s.app (readArg d)).reflect (s.app (readEta d)) e
   intro k p
   have u := f.inst (push k (one p))
-  simp only [sub,subEta,fixed d.ca] at u
+  simp only [sub,subEta,fixed cx] at u
   exact u
+
+theorem splitReading (d : Colour.Data) (e : Accept d.a (branch d.h) (arg d.a)) :
+    Broad d.a := by
+  apply splitAt d.refs d.ca
+  simpa only [Colour.Data.refs,overClosed d.ch,overClosed d.ca] using e
 
 theorem branchEval {h x} (ch : Closed h) (e : h ⬝ ident ≈β x) :
     branch h ⬝ ident ≈β arg x := by
@@ -61,7 +70,8 @@ theorem sameFirst {a x} (e : a ≈β x) (k p) : Accept a k p ↔ Accept x k p :=
   have f := (e.app (.refl k)).app (.refl p)
   exact changeSides (f.app (.refl _)) (f.app (.refl _))
 
-theorem pinIff {h x a} (ch : Closed h) (ca : Closed a) (e : h ⬝ ident ≈β x) (j : Law x) :
+theorem pinOnAbstractions {h x a} (ch : Closed h) (ca : Closed a)
+    (e : h ⬝ ident ≈β x) (j : OnAbstractions x) :
     Holds (pinL h) (pinR h) a ↔ a ≈β x ∨ Broad a := by
   rw [pinAt ch ca]
   constructor
@@ -71,19 +81,27 @@ theorem pinIff {h x a} (ch : Closed h) (ca : Closed a) (e : h ⬝ ident ≈β x)
     · exact .inr (splitReading ⟨h,a,ch,ca,fun z => l (z.symm.trans e)⟩ f)
   · rintro (g|g)
     · apply (sameFirst g _ _).mpr
-      apply j
+      apply j _ _ (etaLam _)
       exact (branchEval ch e).trans ((Conv.refl _).app g.symm)
     · let u := v 1 ⬝ v 0 ⬝ (v 0 ⬝ h ⬝ v 0)
       have r := ((Conv.refl a).app (etaLam u)).app (Conv.refl (arg a))
       exact (changeSides (r.app (.refl _)) (r.app (.refl _))).mp (g _ _)
 
+theorem pinIff {h x a} (ch : Closed h) (ca : Closed a) (e : h ⬝ ident ≈β x) (j : Law x) :
+    Holds (pinL h) (pinR h) a ↔ a ≈β x ∨ Broad a :=
+  pinOnAbstractions ch ca e j.restrict
+
 /-- A finite normal guard for the class consisting of x and the
 readings admitting all comparisons with an actual abstraction. -/
-theorem specify {x} (cx : Closed x) (j : Law x) :
+theorem specifyOnAbstractions {x} (cx : Closed x) (j : OnAbstractions x) :
     ∃ g l, Data 1 g ∧ Data 1 l ∧ ∀ a, Closed a → (Holds g l a ↔ a ≈β x ∨ Broad a) := by
   obtain ⟨ch,nh,_⟩ := DeedProbe.delaySafe cx
   obtain ⟨fg,fl⟩ := pinData ch nh
-  exact ⟨_,_,fg,fl,fun _ ca => pinIff ch ca (DeedProbe.force cx) j⟩
+  exact ⟨_,_,fg,fl,fun _ ca => pinOnAbstractions ch ca (DeedProbe.force cx) j⟩
+
+theorem specify {x} (cx : Closed x) (j : Law x) :
+    ∃ g l, Data 1 g ∧ Data 1 l ∧ ∀ a, Closed a → (Holds g l a ↔ a ≈β x ∨ Broad a) :=
+  specifyOnAbstractions cx j.restrict
 
 theorem broadByValue {a} (j : Broad a) : ByValue a := by
   intro k l p _ _ _ f g _

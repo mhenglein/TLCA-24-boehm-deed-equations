@@ -20,7 +20,7 @@ import FrontierResearch.Hierarchy.Bounds
 import FrontierResearch.Hierarchy.PointComparison
 import FrontierResearch.Hierarchy.PointSlot
 import FrontierResearch.Hierarchy.PointGuard
-import FrontierResearch.Hierarchy.PointPin
+import FrontierResearch.Hierarchy.PointTerminal
 
 /-!
 ## Reading the results
@@ -45,5 +45,7 @@ use n+2, and count the first argument among the prefix variables.
   excludes exact tests of unguarded thunk evaluation. PointMerge.lean
   and PointCoupled.lean realize a conditional law. PointColour.lean
   and PointPin.lean use a single identity to rule out recovery at
-  this reader for all closed probes.
+  this reader for all closed probes. PointInterpolate.lean and
+  PointTerminal.lean exclude any nontrivial implementation of the
+  same law on abstractions.
 -/

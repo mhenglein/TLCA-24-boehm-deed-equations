@@ -1,12 +1,18 @@
-import FrontierResearch.Rows
+import FrontierResearch.Hierarchy.PointShift
 
 /-! Two uses of a fresh head. If h I and a differ, a free z can
 encode two fresh names, a function in z r (r h r) and a datum in z I a.
 The interpretation is stable under arbitrary parallel β-reductions. -/
 namespace FrontierResearch.Hierarchy.Colour
-open T Rows Trace Plotkin
+open T Rows Trace Plotkin Layer
 local infixl:72 " ⬝ " => T.ap
 
+structure References where
+  h : T
+  a : T
+  apart : ¬ h ⬝ ident ≈β a
+
+/-- The original closed-reference case of the guard. -/
 structure Data where
   h : T
   a : T
@@ -14,25 +20,32 @@ structure Data where
   ca : Closed a
   apart : ¬ h ⬝ ident ≈β a
 
+def Data.refs (d : Data) : References := ⟨d.h,d.a,d.apart⟩
+
 /-- Depth n is the name of the marker, distinct from every ordinary
 variable. Only the first argument of a function mark is interpreted. -/
-inductive Read (d : Data) : Nat → T → T → Prop where
+inductive Read (d : References) : Nat → T → T → Prop where
   | name {n i} : i < n → Read d n (v i) (v i)
   | abs {n p q} : Read d (n+1) p q → Read d n (lam p) (lam q)
   | app {n p q r t} : Read d n p q → Read d n r t → Read d n (p ⬝ r) (q ⬝ t)
-  | funMark {n r t s} : Read d n r t → s ≈β r ⬝ d.h ⬝ r →
+  | funMark {n r t s} : Read d n r t → s ≈β r ⬝ over (n+1) d.h ⬝ r →
       Read d n (v n ⬝ r ⬝ s) (v n ⬝ t)
-  | argMark {n r s} : r ≈β ident → s ≈β d.a → Read d n (v n ⬝ r ⬝ s) (v (n+1))
+  | argMark {n r s} : r ≈β ident → s ≈β over (n+1) d.a → Read d n (v n ⬝ r ⬝ s) (v (n+1))
 
-variable {d : Data} {n m i : Nat} {p q r s t u : T}
+variable {d : References} {n m i : Nat} {p q r s t u : T}
 
 theorem Read.partialHead (j : Read d n (v n ⬝ r) q) : False := by
   cases j with
   | app h _ => cases h with | name h => omega
 
-theorem different (e : s ≈β r ⬝ d.h ⬝ r) (i : r ≈β ident) (a : s ≈β d.a) : False := by
-  have f := ((i.app (.refl d.h)).trans (identity _)).app i
-  exact d.apart (f.symm.trans (e.symm.trans a))
+theorem different (e : s ≈β r ⬝ over (n+1) d.h ⬝ r) (i : r ≈β ident) (a : s ≈β over (n+1) d.a) : False := by
+  have f := ((i.app (.refl (over (n+1) d.h))).trans (identity _)).app i
+  have b := f.symm.trans (e.symm.trans a)
+  apply d.apart
+  apply overReflect (n:=n+1)
+  have c : over (n+1) ident = ident := overClosed (by simp [Closed,ident]) _
+  change over (n+1) d.h ⬝ over (n+1) ident ≈β _
+  rwa [c]
 
 theorem Read.unique (j : Read d n p q) (k : Read d n p t) : q = t := by
   induction j generalizing t with
@@ -54,55 +67,55 @@ theorem Read.unique (j : Read d n p q) (k : Read d n p t) : q = t := by
     | argMark => rfl
 
 theorem Read.rename (h : Read d n p q) {f : Nat → Nat}
-    (mark : f n = m) (other : f (n+1) = m+1) (a : ∀ i, i < n → f i < m) : Read d m (ren f p) (ren f q) := by
+    (mark : Higher n m f) (a : ∀ i, i < n → f i < m) : Read d m (ren f p) (ren f q) := by
   induction h generalizing m f with
   | name i => exact .name (a _ i)
   | abs _ ih =>
     apply Read.abs
-    apply ih (f:=up f) (by simp [up,mark]) (by simp [up,other])
+    apply ih (f:=up f) mark.more
     intro i j
     cases i with
     | zero => exact Nat.zero_lt_succ _
     | succ i => exact Nat.succ_lt_succ (a i (Nat.lt_of_succ_lt_succ j))
-  | app _ _ l r => exact .app (l mark other a) (r mark other a)
+  | app _ _ l r => exact .app (l mark a) (r mark a)
   | funMark _ e ih =>
-    simp only [ren,mark]
-    apply Read.funMark (ih mark other a)
-    simpa only [ren,fixedRen d.ch] using e.map (ren f) (fun g => g.rename _)
+    simp only [ren,mark.atMark]
+    apply Read.funMark (ih mark a)
+    simpa only [ren,renOver mark.next] using e.map (ren f) (fun g => g.rename _)
   | argMark i e =>
-    simp only [ren,mark,other]
+    simp only [ren,mark.atMark,mark.next.atMark]
     apply Read.argMark
     · simpa only [fixedRen (show Closed ident by simp [Closed,ident])] using i.map (ren f) (fun g => g.rename _)
-    · simpa only [fixedRen d.ca] using e.map (ren f) (fun g => g.rename _)
+    · simpa only [renOver mark.next] using e.map (ren f) (fun g => g.rename _)
 
-theorem Read.subst (h : Read d n p q) {σ τ : Env} (mark : σ n = v m)
+theorem Read.subst (h : Read d n p q) {σ τ : Env} (mark : Above n m σ)
     (first : τ n = v m) (other : τ (n+1) = v (m+1))
     (a : ∀ i, i < n → Read d m (σ i) (τ i)) : Read d m (sub σ p) (sub τ q) := by
   induction h generalizing m σ τ with
   | name i => exact a _ i
   | abs _ ih =>
     apply Read.abs
-    apply ih (σ:=ext σ) (τ:=ext τ) (by simp [ext,mark])
+    apply ih (σ:=ext σ) (τ:=ext τ) mark.more
       (by simp [ext,first]) (by simp [ext,other])
     intro i j
     cases i with
     | zero => exact .name (Nat.zero_lt_succ _)
     | succ i =>
-      exact (a i (Nat.lt_of_succ_lt_succ j)).rename (f:=Nat.succ) rfl rfl (fun _ h => Nat.succ_lt_succ h)
+      exact (a i (Nat.lt_of_succ_lt_succ j)).rename (f:=Nat.succ) (higherSucc m) (fun _ h => Nat.succ_lt_succ h)
   | app _ _ l r => exact .app (l mark first other a) (r mark first other a)
   | funMark _ e ih =>
-    simp only [sub,mark,first]
+    simp only [sub,mark.atMark,first]
     apply Read.funMark (ih mark first other a)
-    simpa only [sub,fixed d.ch] using e.inst σ
+    simpa only [sub,subOver mark.next] using e.inst σ
   | argMark i e =>
-    simp only [sub,mark,other]
+    simp only [sub,mark.atMark,other]
     apply Read.argMark
     · simpa only [fixed (show Closed ident by simp [Closed,ident])] using i.inst σ
-    · simpa only [fixed d.ca] using e.inst σ
+    · simpa only [subOver mark.next] using e.inst σ
 
 theorem Read.beta (b : Read d (n+1) p q) (j : Read d n r s) :
     Read d n (sub (one r) p) (sub (one s) q) := by
-  apply b.subst (σ:=one r) (τ:=one s) (m:=n) rfl rfl rfl
+  apply b.subst (σ:=one r) (τ:=one s) (m:=n) (aboveOne _ _) rfl rfl
   intro i l
   cases i with
   | zero => exact j
@@ -137,7 +150,7 @@ theorem Read.step (h : Read d n p q) (j : Par p r) : ∃ s, Read d n r s ∧ Par
       | app a b =>
         cases a
         obtain ⟨_,h,k⟩ := ih b
-        have w := y.conv.symm.trans (e.trans ((b.conv.app (.refl d.h)).app b.conv))
+        have w := y.conv.symm.trans (e.trans ((b.conv.app (.refl _)).app b.conv))
         exact ⟨_,.funMark h w,.app (idle _) k⟩
   | argMark i e =>
     cases j with

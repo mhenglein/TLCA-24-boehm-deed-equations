@@ -27,9 +27,11 @@ This plan records priorities, not assignments. Current ownership belongs in
   bound needs a reduction to X alone, with a positive proof on all
   normal inputs. [C073](claims/C073.md) rules out an uncoupled
   comparison against an arbitrary delayed program. The
-  [coupled example](claims/C077.md) fails as well. Test whether
-  [the law](claims/C076.md) alone forces any recoverable reading
-  to accept all comparisons at abstractions.
+  [coupled example](claims/C077.md) fails as well.
+  [C079](claims/C079.md) rules out the law itself whenever
+  some comparison at an abstraction is rejected. Try extending
+  the two open tests to arbitrary normal templates and check
+  whether the resulting family detects every failure.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 
