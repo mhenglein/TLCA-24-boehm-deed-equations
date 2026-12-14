@@ -18,6 +18,7 @@ import FrontierResearch.Certificate.Answer
 import FrontierResearch.Certificate.Genuine
 import FrontierResearch.Hierarchy.Bounds
 import FrontierResearch.Hierarchy.PointComparison
+import FrontierResearch.Hierarchy.PointSlot
 
 /-!
 ## Reading the results
@@ -37,4 +38,5 @@ use n+2, and count the first argument among the prefix variables.
   both varying. Hierarchy/Bounds.lean gives the quantifiers for
   recovery at X from the entire solution set. PointComparison.lean
   isolates the complexity of a single premise of that test.
+  PointSlot.lean separates recovery from keeping the first entry.
 -/

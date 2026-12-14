@@ -20,7 +20,10 @@ This plan records priorities, not assignments. Current ownership belongs in
 - Does individual recovery admit a Π⁰₂ test? Try eliminating the last
   universal block in C067 by replacing failure witnesses globally.
   [C069](claims/C069.md) rules out a Π⁰₂ test equivalent to each local
-  implication separately. A Π⁰₃ lower bound needs a reduction to X
+  implication separately. [C071](claims/C071.md) shows that keeping
+  the first reading fixed at X can lose information. Try allowing it
+  to vary with a finite system of equations and one disequality.
+  A Π⁰₃ lower bound needs a reduction to X
   alone, with a positive proof on all normal inputs.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.

@@ -16,6 +16,8 @@ Some negative instances do admit finite certificates. For b against any clean ne
 
 **How hard is it to compare two encoded sets?** With no internal η-redex the comparison is decidable. At common arity ≥ 2, [one such redex makes inclusion and equality Π⁰₂-complete](research/claims/C068.md). This holds with a shared left side and all prefix variables used. [Checking one proposed failure of recovery](research/claims/C069.md) has the same complexity. These results extend the paper.
 
+**Can the first marker always be sent to X?** [No](research/claims/C071.md). One closed X admits a single exact η-free deed at every common arity ≥ 2. Yet even all closed probes sending the first marker to X up to β can miss an answer.
+
 **Scope and credit.** This AI-assisted working paper follows [Barendregt’s Coda, p. 27](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27). It builds on finite separation by Böhm and coauthors, Plotkin’s ω-incompleteness result, work of Statman and Barendregt and Scott’s undecidability theorem. [Sources and prior work](sources/README.md) give exact dependencies. The original question is open-ended. We make no claim of priority or of covering every interpretation. An open input gives an open code. At arity zero there is no closed beta-normal input. Human review remains open.
 
 The article occupies pages 1–10. Jump to the [classification](output/pdf/tlca24.pdf#page=2), [adaptive proof](output/pdf/tlca24.pdf#page=7), [technical supplement](output/pdf/tlca24.pdf#page=10), [two-test optimum](output/pdf/tlca24.pdf#page=45) or [complexity bounds](output/pdf/tlca24.pdf#page=49).

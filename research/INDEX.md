@@ -404,6 +404,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Can a different witness detect the same global failure?
 
+- [C070: Exact quotients by sampled pairs of terms](../research/claims/C070.md) (established)
+  - Owner: Unassigned
+  - Next: Use the kernel to test guarded reductions.
+
+- [C071: A recoverable candidate can require a different first reading](../research/claims/C071.md) (established)
+  - Owner: Unassigned
+  - Next: Check finite constraints with a freely chosen first entry.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)

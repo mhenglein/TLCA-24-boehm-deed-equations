@@ -2420,10 +2420,13 @@
       ],
       "evidence": [
         "research/claims/C068.md",
-        "research/claims/C069.md"
+        "research/claims/C069.md",
+        "research/claims/C070.md",
+        "research/claims/C071.md"
       ],
       "reviews": [
-        "reviews/point-comparison.md"
+        "reviews/point-comparison.md",
+        "reviews/point-slot.md"
       ]
     },
     {
@@ -2464,6 +2467,47 @@
       ],
       "reviews": [
         "reviews/point-comparison.md"
+      ]
+    },
+    {
+      "id": "C070",
+      "title": "Exact quotients by sampled pairs of terms",
+      "path": "research/claims/C070.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Use the kernel to test guarded reductions.",
+      "depends_on": [
+        "A030",
+        "C025",
+        "C026",
+        "C032"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointKernel.lean"
+      ],
+      "reviews": [
+        "reviews/point-slot.md"
+      ]
+    },
+    {
+      "id": "C071",
+      "title": "A recoverable candidate can require a different first reading",
+      "path": "research/claims/C071.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check finite constraints with a freely chosen first entry.",
+      "depends_on": [
+        "C013",
+        "C046",
+        "C050",
+        "C070"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointForms.lean",
+        "formal/FrontierResearch/Hierarchy/PointSlot.lean"
+      ],
+      "reviews": [
+        "reviews/point-slot.md"
       ]
     }
   ]
