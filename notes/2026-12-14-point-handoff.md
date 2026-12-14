@@ -77,6 +77,14 @@ explain how the second can still access its data.
 The finite permutation strategy fails even if
 the feature and extraction programs may diverge.
 
+For **equality** of encoded sets, [C095](../research/claims/C095.md)
+already settles the fully abstracted packing because
+the final name occurs only at the root. Use the
+[variant keeping b free](../research/questions/Q008.md#keeping-equality-of-encoded-sets-in-view)
+inside the first law to test actual individual
+recovery. This keeps its original truth and changes
+the encoded comparison.
+
 ## Verification and handoff
 
 Local branch `codex/tlca-24-20261214`, starting at

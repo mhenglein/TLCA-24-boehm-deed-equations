@@ -958,4 +958,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: Unassigned
-  - Next: Does the three-field system of C197 admit transfer without any finite permutation of projected data?
+  - Next: Test C197 for inclusion and its free-b variant in Q008 for equality of encoded sets.

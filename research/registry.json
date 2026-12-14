@@ -5541,7 +5541,7 @@
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "Unassigned",
-      "next_step": "Does the three-field system of C197 admit transfer without any finite permutation of projected data?",
+      "next_step": "Test C197 for inclusion and its free-b variant in Q008 for equality of encoded sets.",
       "depends_on": [
         "C080",
         "C081"
