@@ -5,16 +5,16 @@ This plan records priorities, not assignments. Current ownership belongs in
 
 ## Certificates and the adaptive question
 
-1. [A026](approaches/A026.md) seeks sharp negative certificates on the full clean class.
-2. [A027](approaches/A027.md) tests [Q007](questions/Q007.md) on genuine equations.
-3. [A028](approaches/A028.md) investigates the hierarchy bounds and the model of computation.
+1. [A026](approaches/A026.md) establishes the sharp two-test bound for [a negative family](claims/C063.md) on the full clean class.
+2. [A027](approaches/A027.md) resolves [Q007](questions/Q007.md) on genuine equations using [a fixed negative](claims/C065.md).
+3. [A028](approaches/A028.md) establishes the [joint complexity classification](claims/C067.md) and separates the machine argument from the Lean reduction.
 4. [A029](approaches/A029.md) prepares a short editable LaTeX article, a technical supplement, a
    Lean entry point and independent review. Preserve the existing
    publication links and human decisions on external review.
 
 ## Existence and reuse
 
-The four steps below cover [Theorems 14–16](../output/pdf/tlca24.pdf#page=40).
+The four steps below cover [Theorems 14–16](../output/pdf/tlca24.pdf#page=44).
 See the [review](../reviews/observations.md) for the formal scope.
 
 1. [A022](approaches/A022.md) separates checking a candidate from
@@ -25,7 +25,7 @@ See the [review](../reviews/observations.md) for the formal scope.
    the reading copies and source ZIP, and checks review and replay from clean sources.
 
 [Q007](questions/Q007.md) has a negative answer by [C065](claims/C065.md).
-Which negative equations have a finite certificate remains a separate question.
+It remains open which negative equations admit finite certificates.
 
 ## Four milestones after Q006
 
@@ -91,7 +91,7 @@ the [βη fixtures](../experiments/records/E002.md). Keep the
 [A016](approaches/A016.md) starts with two probes at arity two.
 [C044](claims/C044.md) implements a test for a single bare variable.
 [C045](claims/C045.md) combines two such tests at every arity above one.
-The [paper](../output/pdf/tlca24.pdf#page=31) gives the construction
+The [paper](../output/pdf/tlca24.pdf#page=35) gives the construction
 and the four possible answer vectors. Preserve both negative controls
 when changing the definition of sufficiency.
 

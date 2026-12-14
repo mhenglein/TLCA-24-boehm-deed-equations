@@ -15,7 +15,7 @@ standalone replay of 15,140 lines with Lean 4.33.1. The tooling ran
 165 negative cases. E002 has 116 joins, 37 distinct normal forms
 and one expected unknown. These fixtures do not prove a general result.
 
-The [full inventory](../formal/audit.json) covers 1,225 declarations
+The [then-current inventory](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/5c1a8c373c13e5f6b131061cc10f1ed83555a856/formal/audit.json) covers 1,225 declarations
 in 111 modules including the aggregate. All 1,132 previous axiom
 sets are unchanged. Of 93 additions, three need no axioms, three
 use only `propext`, 34 also use `Quot.sound` and 53 use those two
@@ -23,7 +23,7 @@ with `Classical.choice`. There are no project axioms. The receipt lists
 each new dependency set and the source hashes.
 
 A clean checkout of [5a673dd](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/5a673dda0baa1373ce7150b063cea3af2346fdba) rebuilt all three PDFs from the
-packaged LaTeX. Text, rendered pages and link sets matched. The
+packaged LaTeX. Text, rendered pages and link sets matched. That
 main paper has 47 pages and 268 distinct links, including all 239
 previous targets. The 252 links to Lean declarations in 97 files
 match the lines and names at five revisions. The file objects agree
@@ -116,7 +116,7 @@ At [a4e9a5d](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a4
 the new test for independent proof links brings the tooling count to 44.
 The [final paper](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/52e527a7b0f576831e1a189d06a06f9a36d39adb)
 gives Theorem 8 and the construction in Lemma 10 in
-[Appendix S.2](../output/pdf/tlca24.pdf#page=31).
+[Appendix S.2](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/52e527a7b0f576831e1a189d06a06f9a36d39adb/output/pdf/tlca24.pdf#page=31).
 The 36-page paper retains all 176 earlier
 targets and adds 17 Lean links. The 182 Lean targets now cite 71 modules.
 Both companion papers are unchanged. The three packaged sources rebuilt

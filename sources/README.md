@@ -155,7 +155,7 @@ Corollary 2.15 on p. 445 uses that fact to simulate K with a finite
 restriction on the second argument in the λI-calculus. The shared
 reduction to I is prior work.
 
-In [Lemma 11](../output/pdf/tlca24.pdf#page=35), the markers are
+In [Lemma 11](../output/pdf/tlca24.pdf#page=38), the markers are
 already β-normal. A length bound as in Appendix P.2 gives explicit
 βη-normal arguments, this time returning I. The guarded compilation
 from Appendix A.5 delays an arbitrary closed program. Reusing the

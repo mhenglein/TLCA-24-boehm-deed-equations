@@ -8,11 +8,12 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 1,383 declarations across 136 source modules, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+The audit covers 1,383 declarations across 137 modules including the aggregate, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
 
 ## Existence, reuse and recognition
 
 [Observations](FrontierResearch/Observations.lean) gives four short entry points.
+For the stronger existence theorem start with [the strategy and finite transcript](FrontierResearch/Certificate/Protocol.lean#L18). The two domain predicates differ. The [one-class promise](FrontierResearch/Existence/Matrix.lean#L38) requires every binder to occur. The [two-test optimum](FrontierResearch/Certificate/Answer.lean#L23) permits unused binders and compares against all clean pairs.
 Here `n+2` is the actual arity. Original solutions are always closed.
 
 | Question | Statements to read |
@@ -112,7 +113,7 @@ allows an arbitrary function of the equality bits.
 
 ### When each probe must be a deed
 
-[Theorem 9](../output/pdf/tlca24.pdf#page=34) keeps both probes in
+[Theorem 9](../output/pdf/tlca24.pdf#page=37) keeps both probes in
 βη-normal form with exactly one leading lambda. Their applications
 can still diverge.
 

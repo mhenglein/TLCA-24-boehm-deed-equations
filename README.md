@@ -8,13 +8,15 @@
 
 **What this work adds.** At equal arities one fixed translator turns each closed candidate into an exact closed test on the restricted class. At arity two and above, even one internal eta redex can hide the solutions of an arbitrary equation. [See the classification](research/claims/C018.md).
 
-**Can adaptive probes decide existence?** No. At every common arity ≥ 2 there is one unsolvable equation that any finite run confuses with an equation having a unique solution up to β. Both inputs can be wholly η-free and use every binder. This holds even if the strategy only needs to stop on genuine equations. [Proof](research/claims/C065.md) · [Lean](formal/FrontierResearch/Certificate/Genuine.lean#L45) · [Issue 78](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/78).
+**Can adaptive probes decide existence?** No. At each common arity ≥ 2, take one fixed unsolvable equation. For every finite run on it, some equation with a unique solution up to β gives the same replies. The two equations share their left side. All inputs can be wholly η-free and use every binder in the prefix. The strategy need only stop on genuine equations. [Proof](research/claims/C065.md) · [Lean](formal/FrontierResearch/Certificate/Genuine.lean#L45) · [Issue 78](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/78).
 
 Some negative instances do admit finite certificates. For b against any clean neutral P in the preceding variables, [two η-free deeds suffice and one probe cannot](research/claims/C063.md). The classification of all negatives with finite certificates remains open.
 
-**How hard is it to check a probe?** When both the candidate and the probe are given, sufficiency is [Π⁰₂-complete](research/claims/C067.md) at each common arity ≥ 2. For recovery from the whole set at a given candidate on unrestricted inputs, the exact level between Π⁰₂-hard and Π⁰₃ remains open.
+**How hard is it to check a probe?** When both the candidate and the probe are given, sufficiency is [Π⁰₂-complete](research/claims/C067.md) at each common arity ≥ 2. Recovering one candidate’s answer from the whole set on unrestricted inputs is Π⁰₂-hard and in Π⁰₃. Its exact level remains open, as does the corresponding lower bound for probe sufficiency at a fixed identity candidate.
 
 **Scope and credit.** This AI-assisted working paper follows [Barendregt’s Coda, p. 27](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27). It builds on finite separation by Böhm and coauthors, Plotkin’s ω-incompleteness result, work of Statman and Barendregt and Scott’s undecidability theorem. [Sources and prior work](sources/README.md) give exact dependencies. The original question is open-ended. We make no claim of priority or of covering every interpretation. An open input gives an open code. At arity zero there is no closed beta-normal input. Human review remains open.
+
+The article occupies pages 1–10. Jump to the [classification](output/pdf/tlca24.pdf#page=2), [adaptive proof](output/pdf/tlca24.pdf#page=6), [technical supplement](output/pdf/tlca24.pdf#page=10), [two-test optimum](output/pdf/tlca24.pdf#page=45) or [complexity bounds](output/pdf/tlca24.pdf#page=48).
 
 ## How to read the result
 
@@ -33,31 +35,31 @@ At a common arity, choose a closed term T before seeing F, G or X. For all such 
 | Four clean bodies at equal arity | [Lean decides inclusion and equality](formal/README.md#run-the-inclusion-test) of the encoded sets. An individual test still asks about beta conversion. |
 | Both encoded terms and their lengths | A [left inverse](research/claims/C019.md) recovers both inputs. Missing lengths allow unused trailing binders. |
 
-[Fixed tests with normalization promises](output/pdf/tlca24.pdf#page=2) · [Limits on probes](output/pdf/tlca24.pdf#page=27) · [Family criterion](formal/FrontierResearch/ProbeFamily.lean#L31) · [Proof guide](formal/README.md) · [Original scope](research/problem.md)
+[Fixed tests with normalization promises](output/pdf/tlca24.pdf#page=2) · [Limits on probes](output/pdf/tlca24.pdf#page=31) · [Family criterion](formal/FrontierResearch/ProbeFamily.lean#L31) · [Proof guide](formal/README.md) · [Original scope](research/problem.md)
 
 ## Reuse and recognition
 
-At fixed markers, [η-free deeds preserve all closed answers](output/pdf/tlca24.pdf#page=36).
+At fixed markers, [η-free deeds preserve all closed answers](output/pdf/tlca24.pdf#page=39).
 One free occurrence restores recovery at equal arities. For a single X,
-[Theorems 11–12](output/pdf/tlca24.pdf#page=37) give the exact criterion
+[Theorems 11–12](output/pdf/tlca24.pdf#page=40) give the exact criterion
 and explain why divergence alone does not decide recovery.
 
 At a common arity ≥ 2 on all β-normal inputs, **X can serve as its own
 probe exactly when applying inputs to X keeps all distinct inputs apart**.
 Ω works. A rigid term W satisfying W =β W I fails.
-[Theorem 15](output/pdf/tlca24.pdf#page=41) · [Lean](formal/FrontierResearch/Reuse/Answer.lean#L74).
+[Theorem 15](output/pdf/tlca24.pdf#page=46) · [Lean](formal/FrontierResearch/Reuse/Answer.lean#L74).
 
 A program cannot recognize even one side of individual recovery. On the
 clean classes, recognizing sufficient probes also fails. Recognizing
 insufficiency works exactly when X separates the allowed inputs.
-At I neither side works. [Theorem 16](output/pdf/tlca24.pdf#page=42) ·
+At I neither side works. [Theorem 16](output/pdf/tlca24.pdf#page=47) ·
 [Lean and executable example](formal/README.md#existence-reuse-and-recognition).
 
 ## Single probes and families on clean inputs
 
-**Which tests work?** [Theorems 5–7](output/pdf/tlca24.pdf#page=28) characterize every single probe and every indexed family on the clean fragments at a fixed candidate and common positive arity. At the identity and arity two or more, one probe works exactly when its readings give a faithful map on terms that respects slots, application and abstraction arguments. Distinguishing every clean body can still give the wrong equality bit. The bodies `y` and `a(a y)` differ as syntax but agree when `a` is the identity.
+**Which tests work?** [Theorems 5–7](output/pdf/tlca24.pdf#page=32) characterize every single probe and every indexed family on the clean fragments at a fixed candidate and common positive arity. At the identity and arity two or more, one probe works exactly when its readings give a faithful map on terms that respects slots, application and abstraction arguments. Distinguishing every clean body can still give the wrong equality bit. The bodies `y` and `a(a y)` differ as syntax but agree when `a` is the identity.
 
-**Must one member work alone?** No. At the identity and every common arity above one, two eta-free deeds can recover the answer by OR. Neither alone suffices, even on wholly eta-free inputs. The [four examples](output/pdf/tlca24.pdf#page=31) for [closed probes](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) still work because a deed can [match any closed probe on the fixed markers](research/claims/C046.md). [Theorem 9](output/pdf/tlca24.pdf#page=34) · [Lean proof](formal/FrontierResearch/DeedProbe/Answer.lean#L38) · [Issue 68](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/68).
+**Must one member work alone?** No. At the identity and every common arity above one, two eta-free deeds can recover the answer by OR. Neither alone suffices, even on wholly eta-free inputs. The [four examples](output/pdf/tlca24.pdf#page=35) for [closed probes](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) still work because a deed can [match any closed probe on the fixed markers](research/claims/C046.md). [Theorem 9](output/pdf/tlca24.pdf#page=37) · [Lean proof](formal/FrontierResearch/DeedProbe/Answer.lean#L38) · [Issue 68](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/68).
 
 ## Two separate variants
 
@@ -70,7 +72,7 @@ At I neither side works. [Theorem 16](output/pdf/tlca24.pdf#page=42) ·
   given prefixes before contraction. See the [scope of the Lean proof](research/claims/C043.md).
 
 These results extend the [checked library](formal/README.md#two-variants).
-The three manuscripts retain their original β questions and proof revisions.
+The main manuscript treats β equality on closed inputs. The historical companions keep their original proof revisions.
 
 ## Reproduce
 

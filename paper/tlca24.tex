@@ -12,6 +12,9 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
+\newtheorem{claim}{Claim}
+\crefname{claim}{claim}{claims}
+\Crefname{claim}{Claim}{Claims}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
 \newtheorem{example}{Example}
@@ -25,6 +28,8 @@
 \newcommand{\existlean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/5c1a8c373c13e5f6b131061cc10f1ed83555a856/formal/FrontierResearch/Existence/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\reuselean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/5c1a8c373c13e5f6b131061cc10f1ed83555a856/formal/FrontierResearch/Reuse/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\semlean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/5c1a8c373c13e5f6b131061cc10f1ed83555a856/formal/FrontierResearch/Semidecision/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\certlean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/fc9b371feba3b0d355c96eac09f3ac9300aeae6f/formal/FrontierResearch/Certificate/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\hierlean}[3]{\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/fc9b371feba3b0d355c96eac09f3ac9300aeae6f/formal/FrontierResearch/Hierarchy/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\beq}{=_{\beta}}
 \newcommand{\bn}{\ne_{\beta}}
 \newcommand{\orig}{\mathcal{O}}
@@ -50,11 +55,12 @@ positive arities and shared admissible markers, recovery holds exactly
 when both arities are one. A single internal $\eta$-redex can hide
 the solutions of any equation at equal arities above one. With
 $\eta$-free bodies, recovery holds exactly at equal arities, where
-one translator tests every closed candidate. Yet no bounded adaptive
-strategy decides whether a solution exists, even given at most one
-solution class. We characterize when a candidate is its own test
-and which failures of a proposed test can be recognized. We give
-mathematical proofs and a Lean formalization.
+one translator tests every closed candidate. Yet even adaptive tests cannot
+always decide existence in finitely many queries. One unsolvable
+equation matches every finite run with an equation having a unique
+solution class. We give mathematical proofs and a Lean formalization.
+For a candidate and probe supplied as syntax, checking whether that
+probe suffices is $\Pi^0_2$-complete at common arity at least two.
 \end{abstract}
 
 \section{What information determines a solution?}\label{sec:results}
@@ -106,8 +112,9 @@ and iff $m=n$ for clean bodies or for wholly $\eta$-free inputs.
 At equal arities above one, a single internal $\eta$-redex can hide
 an arbitrary equation from every closed test. With clean bodies we can
 instead translate the candidate so that even divergent values remain
-distinguishable. Appendix~\ref{app:I} proves failure at unequal lengths and treats open inputs,
-zero arity and Church numerals. Henceforth take $m=n$.
+distinguishable. Section~\ref{sec:unequal} explains the role of equal lengths.
+Appendix~\ref{app:I} treats open inputs, zero arity and Church
+numerals. Until \Cref{sec:unequal} take $m=n$.
 
 \begin{theorem}[Fixed tests]\label{th:1}
 Fix closed $X$ before $F,G$. Put $(X,y_2,\ldots,y_m)$
@@ -151,17 +158,19 @@ not return $X$ at the first marker.
 
 \paragraph{Membership and existence.}
 A test for each $X$ need not give a finite test of nonemptiness.
-Even with at most one solution class, no bounded adaptive strategy
-can decide existence at $m\ge2$ (\Cref{th:14}). Using $X$ itself as
+At $m\ge2$, even a strategy required to stop only on genuine
+equations with at most one solution class fails (\Cref{prop:adaptive}).
+Using $X$ itself as
 the probe on all normal inputs works precisely when application to $X$
 separates them (\Cref{th:15}).
 
 \paragraph{Reading guide.}
-Sections~\ref{sec:tests}--\ref{sec:sharp} prove the main results.
-Appendices~\ref{app:A}--\ref{app:O} give constructions and the
-inclusion algorithm. For probes, candidates and recognition see
-Appendices~\ref{app:P}--\ref{app:semi}. Appendix~\ref{app:T}
-links the proofs in Lean.
+Sections~\ref{sec:tests}--\ref{sec:sharp} give the recovery
+arguments. Section~\ref{sec:adaptive} proves the obstruction to
+finite observation. The technical supplement begins on
+page~\pageref{app:A}. It supplies the constructions, the inclusion
+algorithm, further results on probes and a guide to Lean
+(Appendix~\ref{app:T}).
 
 \section{Fixed tests and the role of normalization}\label{sec:tests}
 \begin{example}[Projection markers]\label{ex:project}
@@ -371,6 +380,290 @@ alone proves injectivity of $T$. In the example above that reading
 must change $X$. Appendix~\ref{app:P} shows how severe the restriction is even at $I$.
 \end{proof}
 
+\subsection{Why one translator works for every candidate}\label{sec:generators}
+
+We explain the uniformity in the embedding used above. Fix the
+scope of $n=m-1$ free variables, renamed $y_1,\ldots,y_n$. Put
+$\bar t=\la y_1\ldots y_n.t$. An assignment $\tau$ sends the
+parameters of a body $P$ to terms in this scope. We need a single
+map $e(t)=U\bar t$ that reflects equality and satisfies
+\[
+                     P[e\circ\tau]\beq e(P[\tau])
+\]
+for every assignment and every clean neutral normal body.
+
+The technical step (\Cref{prop:row}) gives these two properties
+for any one fixed finite row $\sigma$. It builds the image of a
+parameter as a closed record of its value. Application adds the
+argument to the record. A recursive program identifies every
+completed record with the record of the value of the corresponding
+body. For reflection the crucial invariant is that a common reduct
+of two value records gives equal underlying values after opening
+them at the fresh variables. Appendices~\ref{app:K}--\ref{app:O}
+prove these laws, including reductions under binders.
+Here is how to choose the row once and for all.
+
+Take the row
+$I,K,\mathsf S,y_1,\ldots,y_n$, where $\mathsf S=\la abc.ac(bc)$.
+Every term in scope equals an application tree over this row up to $\beta$.
+Indeed abstract a variable from itself by $I$, from another variable or
+a combinator by $K$, and from an application by applying $\mathsf S$
+to the two abstractions. Each rule gives the actual lambda by $\beta$.
+This works also when $n=0$ and for divergent terms.
+
+Use fresh parameter names $z_1,\ldots,z_{n+3}$ for the row entries.
+For example $\sigma(z_1)=I$ and $\sigma(z_{j+3})=y_j$.
+Write $b_i$ for the tree of $\tau_i$ with these names as leaves.
+Then $b_i[\sigma]\beq\tau_i$, hence $e(b_i[\sigma])\beq e(\tau_i)$.
+The $z$'s disappear before $e$ is applied. Its scope still has size $n$.
+Each $b_i$ and also $P[b]$ is a body. Variable heads stay variable
+heads. A replacement cannot supply a fresh bound variable as a last
+argument. If the last argument is that variable, its occurrence in
+the operator survives. Thus no new $\eta$-redex appears. Apply the
+fixed-row law first to the $b_i$, then to $P[b]$. With $U=U_\sigma$,
+\[
+ P[e\circ\tau]\beq P[b][e\circ\sigma]\beq e(P[b][\sigma])
+ \beq e(P[\tau]).
+\]
+No part of the translator has to recover the syntax of $X$. The trees
+$b_i$ appear only in this proof.
+
+\subsection{Why the lengths must match}\label{sec:unequal}
+
+At different positive lengths $m,n$ even $\eta$-free
+inputs can lose information. Put
+\[
+ F_k=\la x_1\ldots x_k.x_1,\qquad
+ G_k=\la x_1\ldots x_k.x_1 x_1,\qquad X=\la uv.u u .
+\]
+Both comparisons $(F_m,F_n)$ and $(G_m,G_n)$ accept every probe,
+since only $c_1$ occurs. But $F_m X$ and $F_n X$ have different normal
+forms, with different numbers of unused binders over $X$. In contrast
+$XX\beq\la v.XX$, so any number of unused binders over $XX$ gives the
+same result. Thus $X$ solves only the second original.
+
+This proves \Cref{prop:class}. At equal length one, any closed
+candidate is tested by the corresponding constant probe. Above one,
+choose $M=N=I$ in \Cref{th:2} to witness loss. For clean bodies
+\Cref{th:3} reads every original bit. We return to common arities.
+
+\section{Why a finite search can fail}\label{sec:adaptive}
+
+Suppose that the two inputs are hidden. At each step a strategy may
+ask for the exact equality bit at any probe or give its verdict.
+Its choice depends only on the finite history of replies. We allow
+unlimited computation, even noncomputable choices. We require a
+correct verdict after finitely many questions on each promised pair.
+There is no common time bound.
+
+\begin{proposition}[Adaptive impossibility]\label{prop:adaptive}
+At each common arity $m\ge2$, no such strategy decides nonemptiness
+of $\orig$, even with the following information. Both inputs are
+wholly clean, every prefix variable occurs on each side, the left
+input is known and the answer set $\orig$ contains at most one
+$\beta$-class. The conclusion holds even if a question may substitute
+any tuple of terms, including open ones, for the prefix in both bodies.
+\end{proposition}
+
+The difficulty occurs at one fixed unsolvable equation. Every finite
+sequence of replies there agrees with the replies for some equation
+having a unique solution class. We prove this in two steps. The first
+uses only elementary arithmetic. The second constructs the equations.
+
+\subsection{Matching a finite run}\label{sec:returns}
+
+Write $f^0t=t$ and $f^{j+1}t=f(f^j t)$. We shall construct neutral
+normal bodies $P,C$ such that the inputs with bodies
+\[
+                        P,\qquad C^kP
+\]
+meet the stated syntactic restrictions. The original equation will
+have no solution at $k=1$ and exactly one class at each prime $k$.
+In one query let $t,f$ be the images of $P,C$. The reply at exponent
+$j$ is true exactly when $t\beq f^j t$. Call this a \emph{return}.
+Every positive multiple of a return is a return by congruence.
+
+Run the strategy at $k=1$. For each query on this finite run with
+a positive return choose one such integer. Let $M$ be their product,
+or $1$ for the empty product, and take a prime $k$ dividing $M+1$.
+Every return at $1$ gives a return at $k$. Conversely, if $k$ is a
+return, this query has a chosen return dividing $M$. Hence $M$ and
+$M+1$ are both returns, and
+\[
+                   t\beq f^{M+1}t\beq f t .
+\]
+Thus all replies match. Induction along the run gives the same
+questions and verdict at the prime, a contradiction. We never
+needed to decide which queries had positive returns. A deed probe
+is the special tuple $(S c_1,\ldots,S c_m)$.
+
+\subsection{An equation whose solutions count divisors}\label{sec:divisors}
+
+Use the prefix $a,b,y_1,\ldots,y_{m-2}$ and write
+$B=b\,y_1\cdots y_{m-2}$. Put $\sh{u,v}=\la h.h\,u\,v$ and use
+the same convention for triples. With $N=a\,J$, define
+\[
+\begin{aligned}
+ E(N)&=\la w z.z(z(N\,z\,(w\,w\,z))),&
+ L(N)&=\la s x.N\,s\,(N\,I\,x),\\
+ T(a)&=\la s x.\sh{a,N\,s\,(s\,x),N\,I\,x},\\
+ V(a)&=\la s x.\sh{\sh{E(N),L(N)},s\,(N\,s\,x),x},\\
+ P&=a\,K\,(a\,K)\,(B\,T(a)),&
+ C&=B\,V(a).
+\end{aligned}
+\]
+All binders are fresh. The displayed expressions are abbreviations
+for substitution into syntax. For example $T(a)$ is an abstraction,
+not an application of an abstraction. All heads in the expanded
+bodies are variables. No binder can be contracted by $\eta$.
+In particular $L$ ends in the argument $N\,I\,x$ and has no final bare $x$.
+Neither body ends by applying a term to the last prefix variable. All prefix variables occur, including when $B=b$.
+
+\begin{claim}[Divisors]\label{lem:divisors}
+For $k>0$ the closed solution classes are exactly
+\[
+ X_j=\sh{E_{j+2},\nu_j},\qquad
+ E_r=\la w z.z^r(w\,w\,z),\qquad \nu_j=\la s x.s^jx,
+ \qquad j\ge0,\quad j+2\mid k .
+\]
+\end{claim}
+
+Thus $k=6$ gives the three classes $X_0,X_1,X_4$, distinguished by
+projection to distinct normal numerals. At $k=0$ the equation is
+reflexive. The cases $1$ and prime give \Cref{prop:adaptive}.
+
+\begin{proof}
+\emph{Forcing equality of the tags.}
+Substitute an arbitrary closed solution $X$ for $a$, cancel the
+remaining binders and specialize $b$ to a constant function of
+$m-2$ arguments with fresh value $z$. Now $B$ becomes $z$.
+Write $T=T(X)$ and $V=V(X)$. The left side is $W(z\,T)$ with
+$W=X\,K\,(X\,K)$ closed. Every reduct of the right side starts
+with $z\,V'$ applied to one more term, where $V$ reduces to $V'$.
+
+To see what survives on the left, form the class generated by variables
+other than $z$, marks $z\,U$ with $U\beq T$, application and abstraction
+over variables other than $z$. It contains every closed term after
+renaming. It is stable under substitution of its members for variables
+other than $z$. Indeed a mark remains a mark since $T$ is closed,
+and the other constructors follow by induction. It is therefore
+stable under reduction. A step inside a mark preserves it, its root
+cannot contract, and a root redex outside a mark uses the substitution
+property. Take a common reduct. Its $z\,V'$ must be a mark because
+bare $z$ is absent from the class. Hence $T\beq V$.
+
+\emph{Forcing a numeral.}
+Cancel the binders of the tags and project the triples. Now $N=XJ$,
+and for fresh $s,x$ we have
+\[
+ X\beq\sh{E(N),L(N)},\qquad
+ N\,s\,(s\,x)\beq s\,(N\,s\,x),\qquad N\,I\,x\beq x .
+\]
+We claim $t=N\,s\,x\beq s^j x$ for some $j$. We cannot assume
+$X$ has a normal form.
+
+Use a stack that pushes an argument when the head is an application
+and substitutes the top argument when it is an abstraction. A term
+convertible to $x$ reaches $x$ with empty stack
+(\Cref{lem:stack} below). For any state
+representing $t$ with $t[x:=s\,x]\beq s\,t$, induct on the number of
+steps to $x$ after replacing $s$ by $I$ in the entire state.
+Each push or pop possible before replacement is still possible after
+it, preserves the represented term up to $\beta$ and shortens the
+calculation by one. A variable head other than $s$ must be $x$ with
+no arguments. At head $s$ the specialized stack must be nonempty.
+Before specialization the recurrence compares two spines headed by
+$s$, the right one with a single argument. Confluence forces a single
+argument $u$ on the left and $u[x:=s\,x]\beq s\,u$. The specialized
+state pops $I$ to reach $u[s:=I]$ with empty stack. Induction gives
+$u\beq s^j x$ and hence $t\beq s^{j+1}x$.
+
+Substitution now yields $N\,f\,p\beq f^j p$ for all $f,p$. We infer
+$L(N)\beq \nu_j$ and $E(N)\beq E_{j+2}$. The copy of $X$ in the
+first coordinate is essential here. Pointwise equality alone would
+not justify replacing $N$ itself by $\nu_j$.
+
+\emph{Counting returns.}
+Conversely $X_j$ satisfies all three tag equalities. Set $r=j+2$
+and $A(z)=E_r\,E_r\,z$. Our test reduces to
+$A(z)\beq z^k A(z)$ with $z=B\,T(X_j)$. Since $A(z)\beq z^r A(z)$,
+every multiple of $r$ works. To prove necessity specialize $B$ to
+$\la u.z$ for a fresh variable $z$, so that the same equality holds
+at a variable.
+
+Start a class of closed operators with $E_rE_r$ and close it under
+$F\mapsto\la x.x^{lr}(F x)$ for $l\ge1$. One reduction keeps $F$
+in the class and takes $Fz$ to $z^{dr}(Gz)$ with $d\ge0$ and $G$
+in the class. Prove both assertions together by induction on the
+construction of $F$. At the base $E_r$ is normal and contracting
+$E_rE_r$ gives the first delayed abstraction. In the inductive case
+a step inside the binder adds a multiple of $r$ by induction.
+A root contraction at $z$ exposes the displayed multiple and leaves
+the inner operator closed. The exposed $z$'s cannot contract. Thus in
+a common reduct the number of leading applications $z\,U$, counted
+by continuing into $U$ until reaching $Gz$, is both $0$ and $k$
+modulo $r$. The count is unambiguous since $G$ cannot be a variable.
+Hence $r\mid k$.
+\end{proof}
+
+This separates two kinds of information. Under the same promise a
+positive instance has a one-query certificate, obtained by translating
+one solution. The unsolvable instance at $k=1$ has no finite
+certificate. On the full clean class some negatives have a sharp
+two-query certificate (Appendix~\ref{app:existence}).
+
+\subsection{Pulling back a head computation}\label{sec:stack}
+
+\begin{claim}\label{lem:stack}
+The stack computation in \Cref{sec:divisors} reaches $(x,[])$ on
+a term convertible to $x$. On a term convertible to an abstraction
+it reaches some abstraction with empty stack.
+\end{claim}
+\begin{proof}
+The state $(p,\Gamma)$ denotes $p$ applied to the list $\Gamma$
+in order. Its deterministic steps are
+\[
+ (p\,q,\Gamma)\longmapsto(p,q::\Gamma),\qquad
+ (\la a.p,q::\Gamma)\longmapsto(p[a:=q],\Gamma).
+\]
+Use the indexed parallel reduction of Accattoli, Faggian and
+Guerrieri~\cite[\S3, Lemma~9]{afg}. Variables have cost zero.
+Abstraction preserves cost and application adds the costs. A parallel
+contraction with body $p\Rightarrow p'$ and argument $q\Rightarrow q'$
+of costs $i,j$ costs $1+i+rj$, where $r$ counts free occurrences of
+the bound variable in $p'$.
+
+If $\sigma,\tau$ are pointwise related by rounds of weights $w(a)$,
+a round $t\Rightarrow t'$ of cost $d$ induces one from $t\sigma$
+to $t'\tau$ of cost
+\[
+              d+\sum_a w(a)\,\#_a(t')
+\]
+where $\#_a$ counts free occurrences. Induct on the round after
+freshening binders. A variable adds its weight, application adds
+the two sums and under a binder the new variable has weight zero.
+In a contraction the fresh binder still occurs $r$ times after
+substitution. The sum on $p'$ with that binder weighted zero plus
+$r$ times the sum on $q'$ is precisely the sum on the contractum.
+This also handles erasure.
+
+Suppose the head round from $p$ to $p'$ costs $d$, the stack round
+is pointwise, and the target state reaches the specified kind of
+final state in $l$ transitions. Pull this calculation back by induction
+on $(l,d)$ in lexicographic order. If the round contracts the root,
+push and pop at the source. The formula just proved gives a head
+round of cost $d-1$ to the same target, with the same $l$. Otherwise
+the head constructor is preserved. A terminal variable or abstraction
+with empty stack is already terminal. For an application push on both
+sides, moving the argument round to the stack. For an abstraction
+with an argument pop on both sides, using substitution to relate
+the new heads. In either case $l$ decreases and the new head cost
+need not be bounded. A variable with arguments cannot lead to either
+target. Finally Church--Rosser supplies a path from the original
+term to $x$ or to a reduct of the given abstraction, itself an
+abstraction. Pull back along this finite path.
+\end{proof}
+
 \section{Scope and related work}\label{sec:context}
 
 B\"ohm asked what can be learned about an
@@ -406,6 +699,16 @@ No priority claim is made.
 \end{remark}
 
 \appendix
+\section*{Technical supplement}
+\addcontentsline{toc}{section}{Technical supplement}
+Appendices~\ref{app:A}--\ref{app:I} construct the codes, witnesses
+and decoders. Appendix~\ref{app:J} treats inclusion.
+Appendices~\ref{app:K}--\ref{app:O} prove the embedding used in the
+translator. Appendices~\ref{app:P}--\ref{app:semi} study what different
+observers can recover. For the two-query certificate and the counting argument see
+Appendix~\ref{app:existence}. For reproducibility
+see Appendix~\ref{app:T}.
+
 \section{Normalizing the code and bounding reductions}\label{app:A}
 \subsection{Normal form and scope}
 Contract the prefix of $F$ beneath
@@ -1148,17 +1451,8 @@ uniqueness of normal forms. For $k>0$ using the last binder rules this out.
 \subsection{Only the closed solution sets}
 At equal arities the answers give exactly the truth values of
 $F A_1\cdots A_m\beq G A_1\cdots A_m$ on closed tuples. Each probe reads such a tuple, and the table in Section~\ref{sec:tests} can
-read any of them. At different positive lengths $m,n$ even $\eta$-free
-inputs can lose information. Put
-\[
- F_k=\la x_1\ldots x_k.x_1,\qquad
- G_k=\la x_1\ldots x_k.x_1 x_1,\qquad X=\la uv.u u .
-\]
-Both comparisons $(F_m,F_n)$ and $(G_m,G_n)$ accept every probe,
-since only $c_1$ occurs. But $F_m X$ and $F_n X$ have different normal
-forms, with different numbers of unused binders over $X$. In contrast
-$XX\beq\la v.XX$, so any number of unused binders over $XX$ gives the
-same result. Thus $X$ solves only the second original.
+read any of them. Section~\ref{sec:unequal} gives the counterexample
+at unequal lengths. Its two coded equations agree even on open probes.
 
 \section{Deciding inclusion from the four bodies}\label{app:J}
 
@@ -1265,28 +1559,10 @@ tuple of images as in Section~\ref{sec:sharp}. Comparing the two images is equiv
 to comparing the original residuals, since fresh binders cancel.
 
 \subsection{All assignments}
-Take the row
-$I,K,\mathsf S,y_1,\ldots,y_n$, where $\mathsf S=\la abc.ac(bc)$.
-Every term in scope equals an application tree over this row up to $\beta$.
-Indeed abstract a variable from itself by $I$, from another variable or
-a combinator by $K$, and from an application by applying $\mathsf S$
-to the two abstractions. Each rule gives the actual lambda by $\beta$.
-This works also when $n=0$ and for divergent terms.
-
-Use fresh parameter names $z_1,\ldots,z_{n+3}$ for the row entries.
-For example $\sigma(z_1)=I$ and $\sigma(z_{j+3})=y_j$.
-Write $b_i$ for the tree of $\tau_i$ with these names as leaves.
-Then $b_i[\sigma]\beq\tau_i$, hence $e(b_i[\sigma])\beq e(\tau_i)$.
-The $z$'s disappear before $e$ is applied. Its scope still has size $n$.
-Each $b_i$ and also $P[b]$ is a body. Variable heads stay variable
-heads. A replacement cannot supply a fresh bound variable as a last
-argument. If the last argument is that variable, its occurrence in
-the operator survives. Thus no new $\eta$-redex appears. Apply the
-fixed-row law first to the $b_i$, then to $P[b]$. With $U=U_\sigma$,
-\[
- P[e\circ\tau]\beq P[b][e\circ\sigma]\beq e(P[b][\sigma])
- \beq e(P[\tau]).
-\]
+The generator argument in \Cref{sec:generators} deduces the law
+for every assignment from the single finite assignment of
+\Cref{prop:row}. It uses neither normalization nor an effective
+choice of representatives.
 It remains to prove the fixed-row law. We record a computation as
 syntax, then use a single recursive program to identify each complete
 record with its value. The hard direction is to prevent extra equalities.
@@ -2807,8 +3083,10 @@ instance. A run stopping at $z$ has used only such a restriction,
 so cannot be correct on both.
 \end{proof}
 
-\paragraph{The remaining promise.}
-The limit $z$ need not have been realized by an equation.
+\subsection{Which negative answers have short certificates?}\label{sec:cert}
+
+The counting proof alone need not realize the limit $z$ by an
+equation. Section~\ref{sec:returns} avoids that difficulty.
 Suppose now that a strategy using closed probes need stop only
 on genuine inputs. A \emph{certificate} is a finite list of replies
 forcing the verdict among the promised inputs. Existence always
@@ -2819,8 +3097,65 @@ the closed probes in syntax order until all compatible instances
 have the same answer. Each certificate lies in some finite prefix.
 This argument allows a noncomputable rule for detecting agreement.
 It works with or without the promise on the number of classes, and
-\Cref{th:9} permits restriction to clean deeds. We do not know
-whether every negative instance has such a certificate.
+\Cref{lem:deedprogram} permits restriction to clean deeds.
+\Cref{prop:adaptive} gives a negative instance without a finite
+certificate even under the stronger promise. The following examples
+show that this is not a property of every negative.
+
+\begin{proposition}[A sharp pair of tests]\label{prop:two}
+On the full class of wholly clean inputs of common arity $m\ge2$,
+one reply never certifies nonexistence. Let $b$ be the final variable
+and let $R$ be any clean neutral normal body in the preceding variables.
+For the equation with bodies $b$ and $R$, two clean deeds suffice.
+They identify the pair up to order among all pairs in this class.
+\end{proposition}
+\begin{proof}
+For the lower bound link any body $P$ to the first variable $a$ by
+\[
+                      P\ \longleftrightarrow\ a\,P\,P\
+                        \longleftrightarrow\ a .
+\]
+The first edge has solution $K$, the second an absorber $A$ with
+$A\,t\beq A$. Both copies of $P$ preserve cleanliness even when
+$P=b$. At any one probe each body has a label, its value modulo
+$\beta$. Equality of labels holds on reflexive pairs. If two labels
+differ, some edge connecting them through $a$ has different labels.
+Thus every possible bit occurs on a solvable pair. This argument uses
+the full class, including unused binders and multiple solutions.
+
+The proposed pair has no solution. After inserting the candidate,
+the side from $R$ cannot contain the fresh $b$. Equality would
+persist on replacing $b$ by either $I$ or $K$, which is impossible.
+For instance $m=2$ and $R=a\,(a\,a)$ qualify.
+
+For the first test use the closed term $H_0$ constant on closed
+arguments with $H_0z\bn H_0I$ at fresh $z$ from the proof of
+\Cref{lem:witness}. Take $U=D D$ with $D=\la t h z.t\,t\,h$.
+Then $U\,t\,v\beq U\,t$, and $U$ reflects equality on all terms
+by the carrying relation in the proof of \Cref{th:12}. Set
+\[
+       B_0=U(H_0 I),\qquad B_1=\la x.U(H_0 x).
+\]
+They differ by applying to $z$, yet $B_1t\beq B_0$ for all closed
+$t$. Send $b$ to $B_1$ and the other variables to $B_0$. Only bare
+$b$ yields $B_1$. Each nonempty spine has closed arguments under
+this substitution and yields $B_0$. A negative bit singles out exactly
+one bare $b$.
+
+For the second test substitute $R$ for $b$ and tag the other
+variables with distinct $\tg_j$ as in \Cref{sec:read}. Neutral
+substitution preserves normality, since it introduces no abstraction
+in operator position. Tagging reflects literal equality of normal
+forms by the one-test argument of \Cref{th:1}. The target bit is now
+positive. Thus the other body $Q$ satisfies $Q[R/b]=R$ as syntax.
+Since $Q$ is not bare $b$, any occurrence of $b$ would place a copy
+of $R$ strictly below its own root. This contradicts finite height,
+so $Q=R$. Both closed assignments can be realized by clean deeds
+by the decoder and \Cref{lem:deedprogram}.
+\end{proof}
+
+The second test depends on $R$. A classification of all negative
+instances with a finite certificate remains open.
 
 \section{When can the candidate be its own probe?}\label{app:reuse}
 
@@ -2915,25 +3250,40 @@ separates the chosen class. Both probe conclusions persist for
 deeds and for clean deeds. At $I$ neither side is semidecidable.
 \end{theorem}
 
-\paragraph{The model.}
-In Lean a recognizer $A$ returns $I$ up to $\beta$ on the syntax
-codes of members and is rigid on the codes of promised nonmembers.
-Here is the connection with the usual model, on paper. In one
-direction enumerate reductions until the result is $I$. Conversely
-read the tree and unary indices of Appendix~\ref{app:O} into a
-numerical code by recursion. Given a machine, testing acceptance by
-stage $k$ is primitive recursive. Represent this bounded test by a
-term returning a Church boolean~\cite[Theorems 3.13--3.14]{recursion}.
-Start at $k=0$ and use a fixed point to select $I$ on true and the
-recursive call at $k+1$ on false. Use head unfolding, for instance
-$(L L)$ with $L=\la l.\la k.B(k)\,I\,(l\,l\,(\mathrm{succ}\,k))$
-at the fixed input. To verify each selection, first give the test
-two fresh branch variables. Its normal form is the selected variable.
-Weak head normalization~\cite[Section~2]{weakhead} and confluence
-force head evaluation to reach that bare variable. Substituting the
-actual branches preserves those steps. Thus a negative input continues
-forever without exposing a lambda, excluding conversion to a lambda
-by the same normalization fact. A positive one returns $I$.
+\paragraph{From machines to the syntax model.}
+A recognizer $A$ in the formalization returns $I$ up to $\beta$ on
+the tree codes of members and is rigid on promised nonmembers.
+In one direction, enumerate reductions until the result is $I$.
+Conversely, fold the finite syntax tree into a number by disjoint
+tags for the three constructors and primitive recursive pairing.
+For a Turing machine, acceptance by stage $k$ is primitive recursive.
+Encode the tape by two stacks of digits with nonzero symbol codes,
+reading an empty stack as blank. A step uses the finite control,
+multiplication and quotient and remainder by a constant. Use absorbing
+final states and iterate by primitive recursion. This is the ordinary
+machine argument behind the stage test~\cite[\S2.2.2]{dean}.
+
+Lean starts with such a test. Primitive recursive functions admit
+closed realizers~\cite[Theorems 3.13--3.14]{recursion}. Here use the
+numerals and tree codes of Appendix~\ref{app:O}. Constants, successor,
+pairing, projections and composition are represented directly.
+The natural recursor threads the parameters, index and previous
+result through the step program. A fold gives the initial tree code.
+Decode a zero output as the first selector $K$ and any successor as
+the second $J$. Call the resulting test on datum $x$ at stage $k$
+the term $b(x,k)$. Put
+\[
+ H=\la h x k.b(x,k)\,I\,(h\,h\,x\,(\mathsf{succ}\,k)).
+\]
+Start $H\,H\,x$ at zero. A first success gives $I$ after finitely
+many unfoldings. In the absence of success, for every stage term
+representing the current numeral, $b(x,k)\,I\,y\beq y$ with $y$
+fresh. By \Cref{lem:stack} the machine reaches that bare variable.
+Specializing $y$ to the recursive call preserves the steps up to it.
+A finite computation to a lambda would therefore give a strictly
+shorter one at the next stage, since unfolding the driver already
+took steps. The second assertion of \Cref{lem:stack} proves rigidity.
+This proves the required recognition property.
 
 \paragraph{A common diagonal.}
 Suppose $A$ recognizes a property $\mathcal P$. It suffices to build
@@ -3011,18 +3361,142 @@ allowed pairs and dovetail searches for common reducts. Finally
 $a$ and $a\,a$ for the first parameter $a$ exhibit failure of
 separation at $I$. This completes the proof of \Cref{th:16}.
 
-\paragraph{Upper bounds.}
-Two finite lists of parallel rounds ending at the same term
-witness conversion. Thus agreement of two equality bits has a
+\subsection{When the candidate and probe are both given}\label{sec:joint}
+
+\begin{theorem}[Joint sufficiency]\label{th:joint}
+Fix $m\ge2$ and the admissible markers. Given closed syntax $X,S$,
+deciding whether the bit at $S$ suffices for the bit at $X$ is
+$\Pi^0_2$-complete under computable many-one reductions. This holds
+for all normal inputs, for clean bodies and for wholly clean inputs,
+even with $S$ an $\eta$-free deed. Given closed $X$ alone, individual
+recovery on all normal inputs is $\Pi^0_2$-hard and in $\Pi^0_3$.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bounds.}
+Two finite lists of parallel rounds ending at the same term witness
+conversion. Thus agreement of two equality bits has a
 $\forall\exists$ test. Every successful script for either side
-must have a matching script on the other. Sufficiency is exactness
-here, since reflexive pairs give a positive and the last variable
-against its self-application gives a negative. This yields a
-$\Pi^0_2$ upper bound. For candidate recovery, a counterexample
-consists of four inputs with agreement on every closed test but
-disagreement at $X$. Agreement is still $\Pi^0_2$ and disagreement
-is $\Sigma^0_2$, so failure is $\Sigma^0_3$ and recovery is
-$\Pi^0_3$. We make no completeness claim.
+must have a matching script on the other. A sufficient single bit
+must be exact. Reflexive pairs give a positive and the last variable
+against its self-application gives a negative at $X$. Those two
+cases force the readout. Quantifying universally over the allowed
+pairs therefore gives a $\Pi^0_2$ test. The syntactic restrictions
+are decidable and the first $m$ markers suffice.
+
+For individual recovery compare two equations. Let $F(s,i,r)$ check
+the two script implications for the probe bits at $s$ with proposed
+script $i$ and two replies $r$. Let $G(j,t)$ check the corresponding
+implications for the original bits at $X$. For every four allowed
+bodies we need
+\[
+ (\forall s\text{ closed}\ \forall i\ \exists r\ F(s,i,r))
+                   \ \Longrightarrow\ \forall j\ \exists t\ G(j,t).
+\]
+Equivalently, for every $j$ there exist $s,i,t$ such that for all
+$r$,
+\[
+             (\mathrm{Closed}(s)\Rightarrow F(s,i,r))\Rightarrow G(j,t).
+\]
+Indeed either choose a closed $s$ and $i$ without a reply or supply
+$t$ directly. Conversely the premise supplies $r$ for closed $s$,
+and any $r$ suffices otherwise. This gives the $\Pi^0_3$ bound.
+
+\emph{One reduction for both problems.}
+Write any $\Pi^0_2$ predicate in the form $\forall i\,\exists k\, f(e,i,k)=0$
+with $f$ primitive recursive~\cite[Definition 3.15]{dean}. A
+decidable matrix reduces to this form by checking at stage $k$
+all witnesses up to $k$ for acceptance within $k$ steps.
+
+One matrix suffices even if we fix the machine convention in advance.
+Number deterministic Turing machines over a fixed alphabet by finite
+lists of transition tuples. Use Cantor pairing, with $0$ for an empty
+list and $1+\langle a,b\rangle_{\mathbb N}$ for a head and tail.
+Both projections are bounded searches and tails decrease. Use unary
+input, a designated initial state and a separate halting state.
+An invalid table loops. Put $f(e,i,k)=0$ if table $e$ halts on $i$
+by step $k$, and $1$ otherwise. Table checks and lookup are bounded
+by the code, so the previous simulation is primitive recursive
+uniformly in $e$. Given a predicate $\forall i\,\exists w\,R(d,i,w)$
+with decidable $R$, output the table for the machine that writes the
+constant $d$ and searches $w$ in order on input $i$, halting on
+success. Concatenating the finite writing routine with this fixed
+search and renaming states computes the index from $d$. Thus the
+universal witness predicate already gives the required hardness.
+
+On input $e$ construct a closed test $Z$ by the search above, specialized
+to $e$. On numeral $\underline i$ it gives $I$ if the search at $i$
+succeeds and is rigid otherwise. Put
+\[
+ \begin{aligned}
+ D&=\la d n u.Z\,n\,(\la w.d\,d\,(\mathsf{succ}\,n))\,(u\,I),\\
+ X_i&=D\,D\,\underline i,\qquad X=X_0 .
+ \end{aligned}
+\]
+On success $X_i\beq\la u.X_{i+1}$. On failure $X_i\beq\la u.R(u I)$
+where $R=Z\,\underline i\,(\la w.D\,D\,(\mathsf{succ}\,\underline i))$
+is closed and rigid. Send the first variable $a$ to $X$ and the
+others to the distinct tags $\tg_j$ of \Cref{sec:read}, indexing
+from the last variable $b$ at $j=0$. Realize this assignment by
+the fixed decoder and \Cref{lem:deedprogram} to obtain $S$.
+
+\emph{Every search succeeds.}
+After substituting $X$ for $a$ alone, each residual has, up to
+conversion, a finite presentation by variables, closed states $X_i$,
+abstractions and applications whose operators stay rigid under
+tagging, also under binders. Indeed each neutral head is a variable
+with a spine or a state. Each argument of a state can be discarded,
+advancing the index. A variable with a spine stays rigid. This gives
+the assertion by induction on the input, keeping bound variables fresh.
+
+Tagging reflects equality of these presentations. First no tagged
+presentation equals $\Omega$. Variables give bound variables or
+tags, and states and abstractions expose a lambda. A retained
+application keeps its outer constructor and its rigid operator
+cannot reduce to $\Delta$, whereas every reduct of $\Omega$ is
+$\Delta\Delta$. Thus a retained application cannot equal a tag
+either, as its operator would have to equal $\Omega$.
+A match with a variable therefore forces the same variable.
+For a state against another state there is nothing to prove, since
+both are closed. Against an abstraction unfold the state once,
+cancel the binder and compare the successor state with the smaller
+body. Induction on the opposite presentation proves this state
+comparison. Now induct on both presentations. Two applications
+cancel to their children by rigidity and confluence, and two
+abstractions cancel to their bodies. All other mixed cases are
+impossible. The reverse direction is substitution. Thus the bit
+at $S$ is exact on all normal inputs, giving individual recovery too.
+
+\emph{A first failure at $i$.}
+Write $t[i]$ for $t$ applied to $i$ copies of $I$.
+Then $X[i]\beq\la u.R(u I)$. Recovery at $X$ implies recovery
+at $X[i]$. Replace $a$ by $a[i]$ in all four bodies of a comparison.
+They remain neutral and normal with the same prefix. Each closed
+row after replacement corresponds to an old row with first entry
+padded by those copies of $I$. Every closed row is realized by the
+decoder. But the reader construction in the proof of \Cref{th:12}
+excludes recovery at $X[i]$, since rigid $R$ cancels arguments.
+
+Even on the wholly clean class the proposed single probe fails.
+Compare the bodies
+\[
+          a[i]\,(\la r.r\,\Delta\,\Delta\,I),\qquad
+          a[i]\,(\la r.b).
+\]
+At $X$ their values are $R(\Omega I)$ and $R b$, unequal by
+cancellation. The probe sends $b$ to $\Omega I$, merging the two.
+A reflexive pair gives the same bit and the opposite target answer.
+
+The two maps construct syntax without executing the search.
+The formal reduction represents them by programs taking the
+numeral for $e$ to the tree codes of $X$ and $S$. Enumerate finite
+reductions to such codes. Their normality, injectivity and guaranteed
+reachability make these maps computable in the ordinary sense.
+\end{proof}
+
+The reduction varies $X$. It leaves open the exact level at a
+specified candidate such as $I$, as well as the exact level of
+individual recovery on unrestricted inputs.
 
 \section{Formal verification and reproducibility}\label{app:T}
 
@@ -3032,12 +3506,17 @@ in Appendix~\ref{app:algorithm}, their controls and the embedding lemma.
 For \Cref{th:14} the raw finite collision even allows arbitrary
 marker terms. Normalization uses the stated admissibility hypothesis.
 Lean checks the trees, the obstruction for locally determined answers
-and the prefix criterion. The inference
-from a terminating run to a finite transcript is on paper.
+and the prefix criterion. For \Cref{prop:adaptive} it checks the
+divisor classification at every positive exponent, matching at a
+prime and the finite transcript of any terminating deterministic
+run. Exponent zero is reflexive. The two-test optimum in
+\Cref{prop:two} uses the full clean domain.
 Lean checks \Cref{th:15}. For \Cref{th:16} it checks the diagonals
 on syntax codes, the finite verifier and the quantifier formulas.
-Simulation of ordinary machines, dovetailing and the hierarchy bounds
-are mathematical arguments. The Lean links identify the corresponding
+For \Cref{th:joint} it checks the search on primitive recursive stage
+tests, the two represented syntax maps and the quantifier formulas.
+Simulation of ordinary machines, dovetailing and the identification
+with the arithmetical hierarchy are mathematical arguments. The Lean links identify the corresponding
 results, including existence statements proved using choice. Lean terms use
 de Bruijn indices. In the ordered classification the two natural-number
 parameters count binders \emph{after} the first. At length $m$
@@ -3333,6 +3812,21 @@ The links below pin each declaration to its checked proof revision.
 \existlean{Limit}{limit}{42}, \frontlean{Observations}{allReplies}{19},
 \existlean{Certificates}{positive}{25}, \existlean{Certificates}{genuine}{65}.\par
 
+\noindent\textit{Genuine equations} (\ref{sec:adaptive}).\enspace
+\certlean{Family}{family}{22}, \certlean{Guard}{tagForced}{82},
+\certlean{Head}{Weight.inst}{137}, \certlean{Simulate}{reach}{51},
+\certlean{Numeral}{numeralOfTests}{78}, \certlean{ReturnDvd}{return\_dvd}{34},
+\certlean{Solutions}{divisors}{66}, \certlean{Solutions}{negative}{83},
+\certlean{Solutions}{unique}{89}, \certlean{Returns}{primeMatch}{77},
+\certlean{Protocol}{transcript}{18}, \certlean{Protocol}{matchRaw}{56},
+\certlean{Genuine}{arbitraryRows}{38}, \certlean{Genuine}{adaptive}{45},
+\certlean{Genuine}{adaptiveNormalized}{50}.\par
+
+\noindent\textit{Negative certificates} (\ref{sec:cert}).\enspace
+\certlean{Lower}{mimic}{45}, \certlean{Lower}{lower}{63},
+\certlean{Constant}{witness}{68}, \certlean{Bare}{detector}{38},
+\certlean{Identify}{isolate}{85}, \certlean{Answer}{sharp}{23}.\par
+
 \noindent\textit{Reuse} (\ref{app:reuse}).\enspace
 \reuselean{Rigidity}{SameX.rigid}{64}, \reuselean{Reflection}{reflect}{76},
 \reuselean{Answer}{classification}{74}, \frontlean{Observations}{allLengths}{33},
@@ -3346,6 +3840,15 @@ The links below pin each declaration to its checked proof revision.
 \frontlean{Observations}{identity}{39}, \semlean{Verify}{joined}{71},
 \semlean{Verify}{verified}{114}, \semlean{Verify}{probeForm}{147},
 \semlean{Verify}{pointForm}{161}.\par
+
+\noindent\textit{Joint sufficiency} (\ref{sec:joint}).\enspace
+\hierlean{Weak}{reachesLam}{39}, \hierlean{Search}{failure}{83},
+\hierlean{Primitive}{Prim.maps}{30}, \hierlean{Primitive}{recognizes}{47},
+\hierlean{Stages}{oneRow}{129}, \hierlean{Failure}{downward}{34},
+\hierlean{Failure}{forge}{90}, \hierlean{Program}{pointIff}{91},
+\hierlean{Joint}{joint}{54}, \hierlean{Reduction}{reduce}{19},
+\hierlean{Reduction}{controls}{34}, \hierlean{Reduction}{late}{44},
+\hierlean{Bounds}{unrestricted}{9}, \hierlean{Bounds}{pointBound}{53}.\par
 \endgroup
 
 \paragraph{Disclosure.} AI tools contributed to the research, formalization,
@@ -3353,6 +3856,11 @@ drafting and internal review. This working paper has not undergone
 external peer review.
 
 \begin{thebibliography}{10}
+
+\bibitem{afg}
+B.~Accattoli, C.~Faggian and G.~Guerrieri.
+\href{https://arxiv.org/abs/1908.11289}{Factorization and Normalization, Essentially}.
+Author version, 2019, \S3, Lemma~9.
 
 \bibitem{finiteI}
 H.~Barendregt.
@@ -3371,6 +3879,12 @@ H.~Barendregt.
 \href{https://shop.elsevier.com/books/the-lambda-calculus/barendregt/978-0-444-87508-2}{\emph{The Lambda Calculus. Its Syntax and Semantics}}.
 Revised edition, North-Holland, 1984. Section~6.6,
 Theorem~6.6.2 and Corollary~6.6.4, crediting D.~Scott.
+
+\bibitem{dean}
+W.~Dean.
+\href{https://plato.stanford.edu/entries/recursive-functions/}{Recursive functions}.
+\emph{Stanford Encyclopedia of Philosophy}, 2024.
+See Theorem~2.3 and Definition~3.15.
 
 \bibitem{recursion}
 H.~Barendregt and E.~Barendsen.

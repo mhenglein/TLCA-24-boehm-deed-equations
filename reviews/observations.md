@@ -1,6 +1,6 @@
 # Independent readings of Theorems 14–16
 
-13 December 2026 · [First draft](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/ffa3ae7e170a9f60b49f0a67977a6b5f259c25e3) · [Revised paper](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/5a673dda0baa1373ce7150b063cea3af2346fdba) · [Article](../output/pdf/tlca24.pdf#page=40)
+13 December 2026 · [First draft](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/ffa3ae7e170a9f60b49f0a67977a6b5f259c25e3) · [Revised paper](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/5a673dda0baa1373ce7150b063cea3af2346fdba) · [Article](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/5a673dda0baa1373ce7150b063cea3af2346fdba/output/pdf/tlca24.pdf#page=40)
 
 These were independent internal readings by AI agents. There has
 been no external peer review. The readings address the proofs and

@@ -45,7 +45,7 @@ uses the raw D of the sheet for the first three statements.
   semidecision split for probes. [C061](research/claims/C061.md)
   records the finite verifier and the ordinary model argument.
 - [A025](research/approaches/A025.md) · [Issue 77](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/77).
-  [Theorems 14–16](output/pdf/tlca24.pdf#page=40) ·
+  [Theorems 14–16](output/pdf/tlca24.pdf#page=44) ·
   [Independent readings](reviews/observations.md) ·
   [Combined proof and paper checks](results/observations.json).
 
@@ -84,7 +84,7 @@ completeness open.
 [Q006](research/questions/Q006.md) has a negative answer. At every common
 arity ≥ 2 and every admissible shared marker list, two η-free deeds
 suffice by OR. Neither suffices alone, even for wholly η-free inputs.
-[Theorem 9](output/pdf/tlca24.pdf#page=34) transfers the two probes
+[Theorem 9](output/pdf/tlca24.pdf#page=37) transfers the two probes
 below. [C046](research/claims/C046.md) reproduces any closed probe on
 the fixed markers. A single deed cannot in general match the program
 on all closed βη-normal arguments. [C047](research/claims/C047.md)
@@ -98,7 +98,7 @@ The [A017](research/approaches/A017.md) proof, publication and ledger paths are 
 ## Two probes at the identity
 
 [Q005](research/questions/Q005.md) has a negative answer for every common
-arity ≥ 2 and admissible shared markers. [Theorem 8](output/pdf/tlca24.pdf#page=31)
+arity ≥ 2 and admissible shared markers. [Theorem 8](output/pdf/tlca24.pdf#page=35)
 gives two closed probes. Either positive answer proves the original
 equality. Every true equality passes at least one test. Neither probe
 alone suffices, even on wholly η-free inputs. The
@@ -144,8 +144,8 @@ the existence of a closed ω-incompleteness pair.
 The [current article](output/pdf/tlca24.pdf) and two earlier papers
 share a [standalone LaTeX package](output/latex/tlca24-source.zip).
 See the [edition review](reviews/typesetting.md) and
-[rebuild checks](results/README.md#information-and-decision-boundaries).
-The article cites four proof revisions. The two companions each retain
+[rebuild checks](results/README.md).
+The article cites six proof revisions. The two companions each retain
 their own revision. The original question is unchanged.
 
 [A012](research/approaches/A012.md) records the integration and branch audit.

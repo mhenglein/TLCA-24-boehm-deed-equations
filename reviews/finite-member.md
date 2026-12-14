@@ -1,7 +1,7 @@
 # Two probes at the identity
 
 13 December 2026 · [Issue 60](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) · [Publication](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/67) ·
-[Paper, pp. 31–34](../output/pdf/tlca24.pdf#page=31) · [Receipt](../results/finite-member.json)
+[Paper, pp. 31–34](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/52e527a7b0f576831e1a189d06a06f9a36d39adb/output/pdf/tlca24.pdf#page=31) · [Receipt](../results/finite-member.json)
 
 Two separate read-only AI reviewers worked on the mathematics and the
 formal statements. The integrator ran the builds and replays. These
