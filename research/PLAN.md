@@ -140,8 +140,11 @@ This plan records priorities, not assignments. Current ownership belongs in
   through [C180](claims/C180.md) remove the projection
   in several cases, including one law between neutral
   tuples. [C186](claims/C186.md) covers a single curried
-  law at any two lengths. Can one do this for a simultaneous family
-  with active fields?
+  law at any two lengths. [C190](claims/C190.md)
+  and [C196](claims/C196.md) give simultaneous
+  results for permuted data. Test the two laws
+  of [C197](claims/C197.md), which exclude every
+  such finite action on their full triples.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

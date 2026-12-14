@@ -266,6 +266,17 @@ using [forced projections](research/claims/C182.md)
 at finite order and [periodic live positions](research/claims/C185.md)
 at infinite order. The actual input arities stay equal.
 
+[C187](research/claims/C187.md) through
+[C191](research/claims/C191.md) treat simultaneous
+laws whose projected data permute. A [word
+reader](research/claims/C192.md) and [periodic
+substitute](research/claims/C194.md) allow
+[several length changes](research/claims/C196.md)
+under explicit header and order hypotheses.
+[C197](research/claims/C197.md) gives two
+three-field laws excluding this finite permutation
+method. Whether they still transfer is open.
+
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 
