@@ -788,6 +788,34 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Look for an obstruction whose informative branch works at unsolvables.
 
+- [C166: Transfer for projected tuple laws on comparisons with independent nested calls](../research/claims/C166.md) (established)
+  - Owner: Unassigned
+  - Next: Remove the restriction on nested calls.
+
+- [C167: All normal negatives transfer for finite systems of projected words on closed arguments](../research/claims/C167.md) (established)
+  - Owner: Unassigned
+  - Next: Allow parameters inside the operands.
+
+- [C168: Well-founded comparison through all typed computations on one tuple](../research/claims/C168.md) (established)
+  - Owner: Unassigned
+  - Next: Investigate obligations for fields from several tuples.
+
+- [C169: Transfer for several active projected laws without proper overlaps of nonvariable fields](../research/claims/C169.md) (established)
+  - Owner: Unassigned
+  - Next: Allow proper overlaps at hidden junctions.
+
+- [C170: Deciding erasure for one additional neutral field with unrestricted overlaps](../research/claims/C170.md) (established)
+  - Owner: Unassigned
+  - Next: Test dependencies among several extra fields.
+
+- [C171: Eliminating one-sided free fields gives unrestricted transfer for one projected law](../research/claims/C171.md) (established)
+  - Owner: Unassigned
+  - Next: Handle a chain with hidden fields subject to surviving equations.
+
+- [C172: Deciding common consequences of tuple erasure with freely retained fields](../research/claims/C172.md) (established)
+  - Owner: Unassigned
+  - Next: Examine several projections or a repeated retained parameter.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -830,4 +858,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Test all normal negatives at Simple solutions of laws on tuples of overlapping words of closed arguments.
+  - Next: Investigate invisible fields at junctions in systems of projected laws with arbitrary proper overlaps.

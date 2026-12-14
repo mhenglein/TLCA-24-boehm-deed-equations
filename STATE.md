@@ -232,6 +232,21 @@ equation and a finite list of solvable candidates in
 the local lower bound for arities at least two. Its
 witnesses cannot separate the bits at any unsolvable X.
 
+At a Simple candidate the fixed positive of
+[C163](research/claims/C163.md) cannot lose **any**
+negative by [C167](research/claims/C167.md).
+[C166](research/claims/C166.md) and [C168](research/claims/C168.md)
+supply the closed row and comparison induction.
+[C171](research/claims/C171.md) handles one projected
+law on arbitrary neutral fields. Several laws are
+covered for closed operands, for
+[fields without proper overlaps](research/claims/C169.md)
+and for [one extra field](research/claims/C170.md).
+That last case and [tuple erasure](research/claims/C172.md)
+admit a decision procedure for common normal
+consequences at Simple solutions. These are ordinary
+proofs.
+
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 
