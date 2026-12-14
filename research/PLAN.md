@@ -75,8 +75,12 @@ This plan records priorities, not assignments. Current ownership belongs in
   [C113](claims/C113.md) forces timing dependence in proposed
   reductions. [C114](claims/C114.md) excludes a common rigid
   value from all normal programs in certain environments.
-  Can several calls of a parameter enforce closed membership
-  without requiring any such emission?
+  [C115](claims/C115.md) and [C116](claims/C116.md) cover
+  simultaneous calls at arbitrary widths. [C117](claims/C117.md)
+  decides all passive consequences and [C118](claims/C118.md)
+  handles every normal conclusion for neutral switch laws.
+  Can a single reader test the entire family, with no
+  limit on the widths? Can the two tuples differ as well?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

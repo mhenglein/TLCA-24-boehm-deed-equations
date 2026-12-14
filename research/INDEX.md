@@ -584,6 +584,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Test relational presentations of closed membership without a discriminator.
 
+- [C115: Probes for arbitrary finite expansion depths](../research/claims/C115.md) (established)
+  - Owner: Unassigned
+  - Next: Allow the candidate as a parameter of a probed argument.
+
+- [C116: Simultaneous substitution laws admit finite propagation up to any prescribed orders](../research/claims/C116.md) (established)
+  - Owner: Unassigned
+  - Next: Check leading lambdas in the substituted tuples.
+
+- [C117: Deciding all passive consequences of neutral substitutions at recoverable candidates](../research/claims/C117.md) (established)
+  - Owner: Unassigned
+  - Next: Remove the order limit in the witnessing candidate.
+
+- [C118: Deciding all common normal consequences of finite neutral switch laws](../research/claims/C118.md) (established)
+  - Owner: Unassigned
+  - Next: Test a positive system changing data fields too.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -626,4 +642,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Can several related calls test every closed argument at all solutions, while a Simple solution still fails on an open argument?
+  - Next: Can the switch-law reader cover all comparisons at once and accommodate different data on the two sides?

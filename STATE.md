@@ -105,6 +105,16 @@ shows that any Π⁰₃ hardness reduction can be made to
 satisfy Simple throughout. [C114](research/claims/C114.md)
 excludes universal emission by certain normal programs.
 These are ordinary proofs.
+
+[C115](research/claims/C115.md) and [C116](research/claims/C116.md)
+propagate identities at simultaneous neutral substitutions.
+[C117](research/claims/C117.md) decides all passive consequences
+at Simple or recoverable candidates. [C118](research/claims/C118.md)
+decides all common normal consequences of positive laws
+changing a final I to λw.I after the same neutral arguments.
+It rules out loss against every negative equation in that case.
+See the [procedure](experiments/point_widths.py) and
+[ordinary proof review](reviews/point-widths.md).
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 

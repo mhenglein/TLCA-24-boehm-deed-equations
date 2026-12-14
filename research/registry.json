@@ -2466,6 +2466,10 @@
         "research/claims/C112.md",
         "research/claims/C113.md",
         "research/claims/C114.md",
+        "research/claims/C115.md",
+        "research/claims/C116.md",
+        "research/claims/C117.md",
+        "research/claims/C118.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2486,7 +2490,8 @@
         "reviews/point-paths.md",
         "reviews/point-erasure.md",
         "reviews/point-persistence.md",
-        "reviews/point-extensionality.md"
+        "reviews/point-extensionality.md",
+        "reviews/point-widths.md"
       ]
     },
     {
@@ -3525,12 +3530,104 @@
       ]
     },
     {
+      "id": "C115",
+      "title": "Probes for arbitrary finite expansion depths",
+      "path": "research/claims/C115.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Allow the candidate as a parameter of a probed argument.",
+      "depends_on": [
+        "C080",
+        "C085",
+        "C088"
+      ],
+      "evidence": [
+        "research/claims/C115.md",
+        "notes/2026-12-14-point-widths.md",
+        "experiments/point_widths.py",
+        "tests/test_point_widths.py"
+      ],
+      "reviews": [
+        "reviews/point-widths.md"
+      ]
+    },
+    {
+      "id": "C116",
+      "title": "Simultaneous substitution laws admit finite propagation up to any prescribed orders",
+      "path": "research/claims/C116.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check leading lambdas in the substituted tuples.",
+      "depends_on": [
+        "C085",
+        "C115"
+      ],
+      "evidence": [
+        "research/claims/C116.md",
+        "notes/2026-12-14-point-widths.md",
+        "experiments/point_widths.py",
+        "tests/test_point_widths.py"
+      ],
+      "reviews": [
+        "reviews/point-widths.md"
+      ]
+    },
+    {
+      "id": "C117",
+      "title": "Deciding all passive consequences of neutral substitutions at recoverable candidates",
+      "path": "research/claims/C117.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Remove the order limit in the witnessing candidate.",
+      "depends_on": [
+        "C046",
+        "C071",
+        "C074",
+        "C080",
+        "C087",
+        "C115",
+        "C116"
+      ],
+      "evidence": [
+        "research/claims/C117.md",
+        "notes/2026-12-14-point-widths.md",
+        "experiments/point_widths.py",
+        "tests/test_point_widths.py"
+      ],
+      "reviews": [
+        "reviews/point-widths.md"
+      ]
+    },
+    {
+      "id": "C118",
+      "title": "Deciding all common normal consequences of finite neutral switch laws",
+      "path": "research/claims/C118.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test a positive system changing data fields too.",
+      "depends_on": [
+        "C046",
+        "C080",
+        "C116",
+        "C117"
+      ],
+      "evidence": [
+        "research/claims/C118.md",
+        "notes/2026-12-14-point-widths.md",
+        "experiments/point_widths.py",
+        "tests/test_point_widths.py"
+      ],
+      "reviews": [
+        "reviews/point-widths.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Can several related calls test every closed argument at all solutions, while a Simple solution still fails on an open argument?",
+      "next_step": "Can the switch-law reader cover all comparisons at once and accommodate different data on the two sides?",
       "depends_on": [
         "C080",
         "C081"
@@ -3567,7 +3664,11 @@
         "research/claims/C111.md",
         "research/claims/C112.md",
         "research/claims/C113.md",
-        "research/claims/C114.md"
+        "research/claims/C114.md",
+        "research/claims/C115.md",
+        "research/claims/C116.md",
+        "research/claims/C117.md",
+        "research/claims/C118.md"
       ],
       "reviews": []
     }
