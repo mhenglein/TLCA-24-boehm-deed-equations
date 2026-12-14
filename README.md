@@ -2,6 +2,8 @@
 
 [Read the paper (PDF)](output/pdf/tlca24.pdf) · [Editable LaTeX](paper/tlca24.tex) · [Download all sources (ZIP)](https://raw.githubusercontent.com/mhenglein/TLCA-24-boehm-deed-equations/main/output/latex/tlca24-source.zip) · [Lean proof](formal/FrontierResearch.lean) · [Verification](docs/reproduction.md)
 
+[One rigid output](research/claims/C130.md) records equality at each numeral for two arbitrary programs, including open terms. The [review](reviews/point-binary.md) distinguishes the Lean theorem from the extension to enumerable systems of laws.
+
 **[Böhm’s question](https://tlca.di.unito.it/opltlca/problem24.pdf).** What can the solutions of the encoded equation D(F) S =β D(G) S tell us about the solutions of F X =β G X?
 
 **Answer for closed solution sets.** Fix the ordered positive arities and shared [admissible markers](formal/FrontierResearch/Normal.lean#L21). Take closed beta-normal inputs. With no further restriction, the entire encoded solution set determines the original set exactly when both arities are one. If the bodies have no eta redexes, recovery holds exactly when the arities match.

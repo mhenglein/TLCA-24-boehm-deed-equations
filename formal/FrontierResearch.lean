@@ -33,6 +33,10 @@ import FrontierResearch.Hierarchy.PointPackedErase
 import FrontierResearch.Hierarchy.PointNeedTwo
 import FrontierResearch.Hierarchy.PointCountable
 import FrontierResearch.Hierarchy.PointSound
+import FrontierResearch.Hierarchy.PointLook
+import FrontierResearch.Hierarchy.PointSharing
+import FrontierResearch.Hierarchy.PointCubeTest
+import FrontierResearch.Hierarchy.PointRigidRow
 
 /-!
 ## Reading the results
@@ -91,4 +95,16 @@ use n+2, and count the first argument among the prefix variables.
   PointEquate.lean realizes an exact quotient for open stream
   arguments. PointCountable.lean expresses agreement at some
   numeral by one equation in two arbitrary programs.
+  PointSound.lean gives an exact deed for the common
+  consequences of an open law with a saturated inner call.
+  PointRotationEta.lean tests its periodicity construction
+  through a one-step expansion. PointLook.lean tests both
+  representatives of a conditionally merged class.
+  PointColors.lean characterizes independent renamings of
+  rigid arguments. PointSharing.lean deduces the alternative
+  between arbitrary parameters and an erased final slot.
+  PointCubeTest.lean tests each numeral comparison using
+  only the numeral and a single rigid output.
+  PointRigidRow.lean gives one exact deed retaining any
+  closed rigid first reading on all normal comparisons.
 -/

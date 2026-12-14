@@ -86,7 +86,15 @@ This plan records priorities, not assignments. Current ownership belongs in
   requirements inside recoverable candidates. [C123](claims/C123.md)
   and [C124](claims/C124.md) give a rigid solution with one
   exact deed for a self-call. [C125](claims/C125.md) treats
-  a recursive grammar. Can different calls share parameters?
+  a recursive grammar. [C126](claims/C126.md) and
+  [C127](claims/C127.md) test independence of rigid
+  arguments. [C128](claims/C128.md) and [C129](claims/C129.md)
+  handle two distinct calls with shared parameters in a
+  system requiring two tests. [C130](claims/C130.md) gives
+  independent comparisons at every numeral on one rigid
+  output. [C131](claims/C131.md) and [C132](claims/C132.md)
+  give an application and a limitation. Which tests can
+  already be performed by normal comparison contexts?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 
