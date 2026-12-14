@@ -816,6 +816,62 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Examine several projections or a repeated retained parameter.
 
+- [C173: One closed quotient for a relation given by separate projections](../research/claims/C173.md) (established)
+  - Owner: Unassigned
+  - Next: Check a moving block of ordinary arguments at each forward transition.
+
+- [C174: Propagation through arbitrarily many compatible tuples of active fields](../research/claims/C174.md) (established)
+  - Owner: Unassigned
+  - Next: Propagate varying literal layouts across more than one arbitrary junction.
+
+- [C175: All finite projected systems of neutral fields and single laws with separate projections](../research/claims/C175.md) (established)
+  - Owner: Unassigned
+  - Next: Treat several unrelated projection vectors.
+
+- [C176: Restoring dead field positions inside arbitrary node arguments](../research/claims/C176.md) (established)
+  - Owner: Unassigned
+  - Next: Determine whether variable tuple lengths admit the same raw observation.
+
+- [C177: Transfer for any one equal-length tuple law of neutral expressions without projections](../research/claims/C177.md) (established)
+  - Owner: Unassigned
+  - Next: Handle systems of simultaneous neutral laws with separate projections.
+
+- [C178: Simultaneous laws on variables in any order with arbitrary repetitions](../research/claims/C178.md) (established)
+  - Owner: Unassigned
+  - Next: Find a marking that commutes with composite fields.
+
+- [C179: Transfer for a curried law on arbitrary neutral arguments](../research/claims/C179.md) (established)
+  - Owner: Unassigned
+  - Next: Handle unequal numbers of curried neutral arguments.
+
+- [C180: Transfer for a single law between neutral tuples of unequal lengths](../research/claims/C180.md) (established)
+  - Owner: Unassigned
+  - Next: Test whether the row can be chosen independently of the negative list.
+
+- [C181: Exact reversible paths with a changing block of ordinary arguments](../research/claims/C181.md) (established)
+  - Owner: Unassigned
+  - Next: Analyze interactions of several changing blocks.
+
+- [C182: Finite-order solutions to an unequal curried law have an infinite sequence of projections](../research/claims/C182.md) (established)
+  - Owner: Unassigned
+  - Next: Study simultaneous projection sequences from different open laws.
+
+- [C183: Transfer at every finite-order Simple solution to one unequal curried neutral law](../research/claims/C183.md) (established)
+  - Owner: Unassigned
+  - Next: Determine whether multiple laws can share the same moving block.
+
+- [C184: Well-founded comparison when a distinguished head exposes infinitely many lambdas](../research/claims/C184.md) (established)
+  - Owner: Unassigned
+  - Next: Check comparisons of multiple infinite-order transformations.
+
+- [C185: Transfer for unequal curried neutral laws at infinite order](../research/claims/C185.md) (established)
+  - Owner: Unassigned
+  - Next: Analyze several laws with different periods and projections.
+
+- [C186: One curried law on neutral arguments transfers at every length](../research/claims/C186.md) (established)
+  - Owner: Unassigned
+  - Next: Handle simultaneous neutral laws or arguments with internal candidate occurrences.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -858,4 +914,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Investigate invisible fields at junctions in systems of projected laws with arbitrary proper overlaps.
+  - Next: Can unrelated projections in a system of simultaneous neutral laws defeat transfer at a Simple solution?

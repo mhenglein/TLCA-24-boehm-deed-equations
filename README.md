@@ -2,6 +2,8 @@
 
 [Read the paper (PDF)](output/pdf/tlca24.pdf) · [Editable LaTeX](paper/tlca24.tex) · [Download all sources (ZIP)](https://raw.githubusercontent.com/mhenglein/TLCA-24-boehm-deed-equations/main/output/latex/tlca24-source.zip) · [Lean proof](formal/FrontierResearch.lean) · [Verification](docs/reproduction.md)
 
+[One open law with unequal numbers of arguments](research/claims/C186.md) admits a transfer for closed Simple solutions when the arguments are neutral β-normal terms on the external parameters. The [proof](reviews/point-tails.md) is written. Lean verifies a [separate reversible construction](research/claims/C173.md). The complexity of individual recovery remains open.
+
 [Equality of encoded solution sets with one fixed equation](research/claims/C164.md) is Π⁰₂-complete at every positive common arity under the stated syntax and marker assumptions. Lean checks the reduction. The complexity argument is on paper. Individual recovery remains open.
 
 [One deed decides all common consequences of finite shared continuation laws](research/claims/C147.md). The [induction criterion](research/claims/C152.md) works at any finite expansion depth. A [further extension](research/claims/C153.md) allows normal unary arguments under the stated guard hypotheses.

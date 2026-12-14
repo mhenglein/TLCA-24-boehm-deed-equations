@@ -247,6 +247,25 @@ admit a decision procedure for common normal
 consequences at Simple solutions. These are ordinary
 proofs.
 
+[C173](research/claims/C173.md) gives a checked
+quotient for reversible transitions. The ordinary
+arguments of [C174](research/claims/C174.md) and
+[C175](research/claims/C175.md) give transfer for
+arbitrary neutral fields in a finite system with
+common projections. For a single law between
+neutral tuples, [C176](research/claims/C176.md),
+[C177](research/claims/C177.md) and
+[C180](research/claims/C180.md) dispense with
+projections, even for different internal tuple
+lengths. [C178](research/claims/C178.md) treats
+simultaneous variable laws. [C179](research/claims/C179.md)
+covers direct application to neutral fields at
+equal lengths. [C186](research/claims/C186.md)
+allows **any two lengths** in one such law,
+using [forced projections](research/claims/C182.md)
+at finite order and [periodic live positions](research/claims/C185.md)
+at infinite order. The actual input arities stay equal.
+
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 
