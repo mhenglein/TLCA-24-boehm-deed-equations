@@ -644,6 +644,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Combine automatic erasure with further constraints under local binders.
 
+- [C130: All numeral comparisons are independently testable on one rigid output](../research/claims/C130.md) (established)
+  - Owner: Unassigned
+  - Next: Study independence under β-normal observations of rigid outputs.
+
+- [C131: One deed for enumerable systems of nested switch laws with countably many states](../research/claims/C131.md) (established)
+  - Owner: Unassigned
+  - Next: Seek more general interactions between sibling calls sharing parameters.
+
+- [C132: The equations observable on privately marked outputs have exactly finite positive evidence](../research/claims/C132.md) (established)
+  - Owner: Unassigned
+  - Next: Contrast arbitrary contexts on a private output with the β-normal contexts in the problem.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -686,4 +698,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Which one-sided presentations for overlapping arguments can a closed replacement preserve? Can one rigid output carry all equality tests of two open streams?
+  - Next: Determine the normal comparison theory of a finite list of rigid terms and the effect of adding an active operation.

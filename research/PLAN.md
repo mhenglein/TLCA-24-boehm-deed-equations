@@ -90,8 +90,11 @@ This plan records priorities, not assignments. Current ownership belongs in
   [C127](claims/C127.md) test independence of rigid
   arguments. [C128](claims/C128.md) and [C129](claims/C129.md)
   handle two distinct calls with shared parameters in a
-  system requiring two tests. Can a single rigid output
-  expose an infinite list of independent comparisons?
+  system requiring two tests. [C130](claims/C130.md) gives
+  independent comparisons at every numeral on one rigid
+  output. [C131](claims/C131.md) and [C132](claims/C132.md)
+  give an application and a limitation. Which tests can
+  already be performed by normal comparison contexts?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

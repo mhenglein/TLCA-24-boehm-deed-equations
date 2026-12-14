@@ -142,6 +142,14 @@ expansion. These results are checked in Lean.
 [C129](research/claims/C129.md) gives an ordinary proof
 that exactly two probes test all common consequences of
 three such laws, with an [algorithm](experiments/point_sharing.py).
+
+[C130](research/claims/C130.md) proves in Lean that a
+single rigid output supports separate tests for the
+agreement of two open programs at every numeral.
+[C131](research/claims/C131.md) allows countably many
+child states in the nested systems. [C132](research/claims/C132.md)
+characterizes what a single equation can observe on
+privately marked outputs. The last two proofs are ordinary.
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 

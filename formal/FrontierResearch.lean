@@ -35,6 +35,7 @@ import FrontierResearch.Hierarchy.PointCountable
 import FrontierResearch.Hierarchy.PointSound
 import FrontierResearch.Hierarchy.PointLook
 import FrontierResearch.Hierarchy.PointSharing
+import FrontierResearch.Hierarchy.PointCubeTest
 
 /-!
 ## Reading the results
@@ -101,4 +102,6 @@ use n+2, and count the first argument among the prefix variables.
   PointColors.lean characterizes independent renamings of
   rigid arguments. PointSharing.lean deduces the alternative
   between arbitrary parameters and an erased final slot.
+  PointCubeTest.lean tests each numeral comparison using
+  only the numeral and a single rigid output.
 -/
