@@ -2484,6 +2484,18 @@
         "research/claims/C130.md",
         "research/claims/C131.md",
         "research/claims/C132.md",
+        "research/claims/C133.md",
+        "research/claims/C134.md",
+        "research/claims/C135.md",
+        "research/claims/C136.md",
+        "research/claims/C137.md",
+        "research/claims/C138.md",
+        "research/claims/C139.md",
+        "research/claims/C140.md",
+        "research/claims/C141.md",
+        "research/claims/C142.md",
+        "research/claims/C143.md",
+        "research/claims/C144.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2509,7 +2521,9 @@
         "reviews/point-countable.md",
         "reviews/point-periods.md",
         "reviews/point-sharing.md",
-        "reviews/point-binary.md"
+        "reviews/point-binary.md",
+        "reviews/point-stock.md",
+        "reviews/point-generators.md"
       ]
     },
     {
@@ -3987,12 +4001,276 @@
       ]
     },
     {
+      "id": "C133",
+      "title": "One exact deed retaining any closed rigid candidate",
+      "path": "research/claims/C133.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Find exact rows for active candidates beyond the finite stock condition.",
+      "depends_on": [
+        "C046",
+        "C052",
+        "C107",
+        "C119"
+      ],
+      "evidence": [
+        "research/claims/C133.md",
+        "notes/2026-12-14-point-stock.md",
+        "formal/FrontierResearch/Hierarchy/PointPebble.lean",
+        "formal/FrontierResearch/Hierarchy/PointStock.lean",
+        "formal/FrontierResearch/Hierarchy/PointShelter.lean",
+        "formal/FrontierResearch/Hierarchy/PointFresh.lean",
+        "formal/FrontierResearch/Hierarchy/PointRigidRow.lean",
+        "formal/FrontierResearch/Hierarchy/PointCoverRow.lean"
+      ],
+      "reviews": [
+        "reviews/point-stock.md"
+      ]
+    },
+    {
+      "id": "C134",
+      "title": "Choosing an exact retaining probe for rigid inputs has the degree requirement of diagonal avoidance",
+      "path": "research/claims/C134.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Separate the selection costs for more active promises.",
+      "depends_on": [
+        "C108",
+        "C109",
+        "C133"
+      ],
+      "evidence": [
+        "research/claims/C134.md",
+        "notes/2026-12-14-point-stock.md"
+      ],
+      "reviews": [
+        "reviews/point-stock.md"
+      ]
+    },
+    {
+      "id": "C135",
+      "title": "The normal theory of any finite family of rigid terms has a finite ground basis",
+      "path": "research/claims/C135.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine how much of the finite presentation survives active parameters.",
+      "depends_on": [
+        "C025",
+        "C067",
+        "C126",
+        "C134"
+      ],
+      "evidence": [
+        "research/claims/C135.md",
+        "notes/2026-12-14-point-stock.md"
+      ],
+      "reviews": [
+        "reviews/point-stock.md"
+      ]
+    },
+    {
+      "id": "C136",
+      "title": "Finite systems of normal equations and inequations on rigid readings are decidable",
+      "path": "research/claims/C136.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test extensions with mixed orders and fixed application constraints.",
+      "depends_on": [
+        "C025",
+        "C046",
+        "C135"
+      ],
+      "evidence": [
+        "research/claims/C136.md",
+        "experiments/point_stock.py",
+        "tests/test_point_stock.py"
+      ],
+      "reviews": [
+        "reviews/point-stock.md"
+      ]
+    },
+    {
+      "id": "C137",
+      "title": "A single active reading makes the hidden tests available on normal inputs",
+      "path": "research/claims/C137.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Separate positive laws with active readings from finite rigid systems.",
+      "depends_on": [
+        "C046",
+        "C067",
+        "C074",
+        "C119",
+        "C121",
+        "C126",
+        "C130",
+        "C131",
+        "C135",
+        "C136"
+      ],
+      "evidence": [
+        "research/claims/C137.md",
+        "notes/2026-12-14-point-stock.md"
+      ],
+      "reviews": [
+        "reviews/point-stock.md"
+      ]
+    },
+    {
+      "id": "C138",
+      "title": "Equational application induction with active parameters preserves partial markings",
+      "path": "research/claims/C138.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check simultaneous coverage by common refinement.",
+      "depends_on": [
+        "C007",
+        "C080"
+      ],
+      "evidence": [
+        "research/claims/C138.md",
+        "notes/2026-12-14-point-generators.md"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
+      "id": "C139",
+      "title": "Application induction through one active argument implies free truth at a Simple candidate",
+      "path": "research/claims/C139.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Compare to the second marking for more parameters.",
+      "depends_on": [
+        "C138",
+        "C126"
+      ],
+      "evidence": [
+        "research/claims/C139.md",
+        "notes/2026-12-14-point-generators.md"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
+      "id": "C140",
+      "title": "A second marking proves free truth for arbitrary parameter lists",
+      "path": "research/claims/C140.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine whether several distinct guarding parameters can be used.",
+      "depends_on": [
+        "C138",
+        "C126"
+      ],
+      "evidence": [
+        "research/claims/C140.md",
+        "notes/2026-12-14-point-generators.md"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
+      "id": "C141",
+      "title": "Long applications prevent equational generation through any finite number of passive slots",
+      "path": "research/claims/C141.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test parameters activated by substitutions under binders.",
+      "depends_on": [
+        "C007",
+        "C126",
+        "C140"
+      ],
+      "evidence": [
+        "research/claims/C141.md",
+        "notes/2026-12-14-point-generators.md"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
+      "id": "C142",
+      "title": "Closed truth without equational induction at one fixed decidable normal theory",
+      "path": "research/claims/C142.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test finite probe requirements with this same theory.",
+      "depends_on": [
+        "C046",
+        "C074",
+        "C117",
+        "C119",
+        "C139",
+        "C140"
+      ],
+      "evidence": [
+        "research/claims/C142.md",
+        "notes/2026-12-14-point-generators.md",
+        "experiments/point_generators.py",
+        "tests/test_point_generators.py"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
+      "id": "C143",
+      "title": "Three levels of probe availability within a single decidable comparison theory",
+      "path": "research/claims/C143.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Compare with retaining probe counts when the theory varies.",
+      "depends_on": [
+        "C046",
+        "C084",
+        "C142"
+      ],
+      "evidence": [
+        "research/claims/C143.md",
+        "notes/2026-12-14-point-generators.md",
+        "experiments/point_generators.py",
+        "tests/test_point_generators.py"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
+      "id": "C144",
+      "title": "One or finitely many retaining probes is Σ⁰₃-complete even with eventual agreement",
+      "path": "research/claims/C144.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check how much one can impose on the first reading without affecting the unrestricted problem.",
+      "depends_on": [
+        "C046",
+        "C074",
+        "C119",
+        "C142",
+        "C143"
+      ],
+      "evidence": [
+        "research/claims/C144.md",
+        "notes/2026-12-14-point-generators.md",
+        "experiments/point_generators.py",
+        "tests/test_point_generators.py"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Determine the normal comparison theory of a finite list of rigid terms and the effect of adding an active operation.",
+      "next_step": "Allow arbitrary other calls of the guarding parameters in the induction obstruction.",
       "depends_on": [
         "C080",
         "C081"
@@ -4047,7 +4325,19 @@
         "research/claims/C129.md",
         "research/claims/C130.md",
         "research/claims/C131.md",
-        "research/claims/C132.md"
+        "research/claims/C132.md",
+        "research/claims/C133.md",
+        "research/claims/C134.md",
+        "research/claims/C135.md",
+        "research/claims/C136.md",
+        "research/claims/C137.md",
+        "research/claims/C138.md",
+        "research/claims/C139.md",
+        "research/claims/C140.md",
+        "research/claims/C141.md",
+        "research/claims/C142.md",
+        "research/claims/C143.md",
+        "research/claims/C144.md"
       ],
       "reviews": []
     }

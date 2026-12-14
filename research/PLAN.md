@@ -93,8 +93,17 @@ This plan records priorities, not assignments. Current ownership belongs in
   system requiring two tests. [C130](claims/C130.md) gives
   independent comparisons at every numeral on one rigid
   output. [C131](claims/C131.md) and [C132](claims/C132.md)
-  give an application and a limitation. Which tests can
-  already be performed by normal comparison contexts?
+  give an application and a limitation. [C133](claims/C133.md)
+  and [C134](claims/C134.md) distinguish existence from
+  uniform choice of one rigid retaining probe. [C135](claims/C135.md)
+  and [C136](claims/C136.md) decide finite constraints on
+  rigid rows. [C137](claims/C137.md) needs an active reading.
+  [C138](claims/C138.md) through [C141](claims/C141.md)
+  obstruct equational application induction at rigid cores.
+  [C142](claims/C142.md) through [C144](claims/C144.md)
+  separate closed truth and finite retaining probes from
+  unrestricted recovery. Can the active parameter be used
+  as an operator at other positions in the induction test?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

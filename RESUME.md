@@ -1,12 +1,12 @@
 # TLCA 24 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/dce9862743e2acd4331b63dfa2faa7c0e7a5c75d) · [Research issue](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84) · [Previous snapshot](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/b4891c1be45b6c601b15f20a8e187bf038aced67)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/0f24af566f5257ae3341faa280bfc30ca449fb0b) · [Research issue](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84) · [Previous snapshot](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/eb49213224c09920d2dd9529b27412fd39e16543)
 
-Main includes the verified work through `f85f88a98b9c1d1375aa9f0b4fbebe526b8e4281` and supersedes the earlier draft for those results. This snapshot uses research revision `f85f88a98b9c1d1375aa9f0b4fbebe526b8e4281`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `2cfe64e8d766e9314340b6bc7261dde519009bab` and supersedes the earlier draft for those results. This snapshot uses research revision `2cfe64e8d766e9314340b6bc7261dde519009bab`. This draft now matches the published research. Earlier work is preserved in the branch history.
 
 ## Where to resume
 
-Test the limits of normal comparisons on finite lists of rigid terms. Validate the stock of fresh probes and the proposed diagonal avoidance argument, then rerun the formal and experiment checks. Individual complexity remains open.
+The finite retaining probe criterion is on main. Separate the complexity of this test from the remaining individual recovery question. Check the hypotheses on fixed arity and promised inputs before using the classification.
 
 ## Verification
 
@@ -20,14 +20,4 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `formal/FrontierResearch.lean`
-- `formal/FrontierResearch/Hierarchy/PointCoverRow.lean`
-- `formal/FrontierResearch/Hierarchy/PointFresh.lean`
-- `formal/FrontierResearch/Hierarchy/PointPebble.lean`
-- `formal/FrontierResearch/Hierarchy/PointRigidRow.lean`
-- `formal/FrontierResearch/Hierarchy/PointShelter.lean`
-- `formal/FrontierResearch/Hierarchy/PointStock.lean`
-- `formal/audit.json`
-- `notes/2026-12-14-point-stock.md`
-- `research/claims/C133.md`
-- `research/claims/C134.md`
+The previous draft is superseded by main. Only this resumption note differs.

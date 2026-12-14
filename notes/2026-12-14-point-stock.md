@@ -50,3 +50,36 @@ leaves by narrow steps must give formal expansions only.
 Check parse uniqueness where one side is a command
 and the other an application, before using the model
 for a decision procedure on finite constraints.
+
+## Outcome
+
+Use node count for the minimality argument. A proper replacement
+can leave the height unchanged on another branch.
+[C135](../research/claims/C135.md) gives finite ground
+bases and stabilization. A rotator of period 2ʳ shows
+the length before stabilization has no uniform bound.
+[C136](../research/claims/C136.md) gives realizability,
+a decision procedure for finite constraints, and
+compactness at fixed finite width. [C133](../research/claims/C133.md)
+is the Lean result on single retaining deeds.
+[C134](../research/claims/C134.md) separates two
+selector tasks by diagonal avoidance. The remaining
+claims are ordinary proofs. In [C137](../research/claims/C137.md)
+a fixed active X makes the comparison test available
+in the promised syntax for one stored rigid output.
+The guard can refer to an arbitrary computation
+because only reduction to I has to transfer. An
+unrestricted comparison of two computations at the
+tag could merge distinct open terms by C006.
+
+C136 answers all signed constraints on rigid rows.
+For arbitrary X, Simple allows saturated outputs to
+depend actively on their arguments as in C137.
+Even a computable method that found finitely many
+rigid readings separately for each finite query would
+still need to implement them by a single active
+operator on the related open arguments. This is an
+issue for a positive law that encodes induction under
+application. Can its instances force all closed arguments
+without forcing the free instance? The complexity of
+individual recovery remains open.
