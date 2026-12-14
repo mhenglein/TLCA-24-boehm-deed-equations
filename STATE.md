@@ -85,6 +85,17 @@ of a class of erasure laws by choosing a recoverable solution
 for each finite list. [C104](research/claims/C104.md) embeds
 the full problem among candidates solving any finite list
 of these laws. The latter two arguments are ordinary proofs.
+
+If a false comparison is lost, [C105](research/claims/C105.md)
+through [C107](research/claims/C107.md) show in Lean that
+each residual must retain every frozen term eventually and
+generate every closed literal after any reduction.
+[C108](research/claims/C108.md) gives a stronger interpolation
+on closed arguments. [C109](research/claims/C109.md) gives
+joint tests for finite lists and rules out a computable choice.
+[C110](research/claims/C110.md) gives two fixed deed tests
+when some residual omits any of those terms. These last
+three proofs are ordinary mathematics.
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 

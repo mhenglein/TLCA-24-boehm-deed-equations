@@ -30,6 +30,7 @@ import FrontierResearch.Hierarchy.PointPositive
 import FrontierResearch.Hierarchy.PointDepend
 import FrontierResearch.Hierarchy.PointSpill
 import FrontierResearch.Hierarchy.PointPackedErase
+import FrontierResearch.Hierarchy.PointNeedTwo
 
 /-!
 ## Reading the results
@@ -80,4 +81,9 @@ use n+2, and count the first argument among the prefix variables.
   open term model. PointUniformErase.lean and PointTerminalEta.lean
   handle changes of syntax and erasure of a final marked argument.
   PointPackedErase.lean treats the corresponding encoded tests.
+  PointTwins.lean derives persistence of every frozen subterm
+  on both sides of a lost comparison. PointLiteral.lean forces
+  every reduct of both terms to generate all closed terms.
+  PointNeedTwo.lean shows why two probes may be necessary
+  when only the left residual has an omission guarantee.
 -/
