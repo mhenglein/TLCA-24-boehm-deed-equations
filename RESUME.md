@@ -1,27 +1,23 @@
 # TLCA 24 · Research checkpoint
 
-14 December 2026 · [Verified baseline](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/dda297c001881a1a4b7a307abafcfcb35c2cb41c) · [Coordination issue](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84) · [Previous draft](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/40525eabdd809bd2810c13f47eea9e9bb7275a86)
+14 December 2026 · [Main baseline](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/f17d5857075e6e697db51eea791ea22276703865) · [Coordination issue](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84) · [Previous snapshot](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/810ff75104fa0e638b0daaa10ce7f0e98207b478)
 
-Main is at `dda297c001881a1a4b7a307abafcfcb35c2cb41c`. The research checkout was at `dda297c001881a1a4b7a307abafcfcb35c2cb41c` when these files were selected. Use main for citations. Treat any additions below as provisional.
+Main now includes work through `7896c789b7faa01f1532ad46059f01a55f07636b` and supersedes the earlier snapshot for that work. This draft uses source revision `7896c789b7faa01f1532ad46059f01a55f07636b` and selected files listed below. Cite the published results on main. Treat later additions as provisional.
 
 ## Where to resume
 
-Check the proposed root arity test against the remaining lower orders in C093. Compare C094 and C095 with the point syntax tests and complete their independent review before relying on either proof.
+C097 is on main. Check guarded open laws and nested arguments against the two typed reader restrictions. The obstruction only concerns those classes. The exact complexity of individual recovery remains open.
 
 ## Verification
 
-Read the issue for current ownership and later checks before resuming. Run the following from a clean checkout with the pinned tools.
+Check the latest issue, ownership and main before editing. Start with the pinned tools in a clean checkout.
 
 ```sh
 python3 -B scripts/check.py && python3 -B scripts/check_formal.py
 ```
 
-The published baseline has its own checks. This snapshot has been checked for file integrity only. New files may lack imports, registration, tests or review. Confirm the relevant results independently and carry only verified changes to a fresh branch from main. Keep this file off main.
+The baseline was checked separately. This draft was checked for file integrity only. Check for missing imports, ledger entries and tests. Verify the exact hypotheses and complete the relevant replay or proof review before integration. Carry only reviewed changes to a fresh branch from main and keep RESUME.md off main.
 
 ## Differences from main
 
-- `experiments/point_syntax.py`
-- `notes/2026-12-14-point-syntax.md`
-- `research/claims/C094.md`
-- `research/claims/C095.md`
-- `tests/test_point_syntax.py`
+No additional proof files. Only this resumption note differs from main.

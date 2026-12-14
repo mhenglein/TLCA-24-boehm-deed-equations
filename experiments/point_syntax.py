@@ -91,14 +91,21 @@ def _weight(t):
     return count, size, t
 
 
-def follows(arity, premise, conclusion):
-    """Decide implication for assignments exposing the premise's root arities.
+def follows(arity, premise, conclusion, *, widths=None):
+    """Decide implication above the root arities or other allowed widths.
 
-    False refutes unrestricted encoded inclusion. True leaves lower
-    orders untested unless the required arities are all zero.
+    Both premise roots must be saturated and at least one must have
+    no extra arguments. False refutes unrestricted encoded inclusion.
+    True leaves lower orders untested unless all widths are zero.
     """
     _check_equations(arity, premise, conclusion)
-    lengths = profile(premise)
+    lengths = profile(premise) if widths is None else widths
+    for h, n in lengths.items():
+        if type(h) is not int or not 0 <= h < arity or type(n) is not int or n < 0:
+            raise ValueError("Expected a profile of natural widths in the given arity")
+    extras = [len(args) - lengths.get(h, 0) for h, args in map(_spine, premise)]
+    if min(extras) != 0:
+        raise ValueError("Both roots must be saturated and one exact")
     small, large = sorted((pad(t, lengths) for t in premise), key=_weight)
 
     def normal(t):
@@ -154,6 +161,10 @@ def minimum(arity, equation):
 def viable(arity, first, second):
     """Also check agreement of reflexivity at all expansion profiles.
 
-    A failure rules out equality. A pass still requires the lower orders.
+    A failure rules out equality. With distinct roots this decides
+    unrestricted equality. Other passes may still require lower orders.
     """
+    _check_equations(arity, first, second)
+    if len(profile(first)) == 2 or len(profile(second)) == 2:
+        return first == second or first == second[::-1]
     return compatible(arity, first, second) and minimum(arity, first) == minimum(arity, second)

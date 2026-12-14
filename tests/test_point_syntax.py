@@ -104,6 +104,10 @@ class PointSyntaxTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 syntax.follows(arity, (0, bad), (0, 0))
 
+        for w in [{}, {0: 2}, {-1: 0}, {1: -1}, {2: 1}, {1: True}]:
+            with self.assertRaises(ValueError):
+                syntax.follows(2, ((0, 0), (1, 1)), (0, 1), widths=w)
+
     def test_expansion(self):
         for size in range(1, 7):
             for body in terms(2, size, root=True):
@@ -120,6 +124,12 @@ class PointSyntaxTests(unittest.TestCase):
             x, y, p, q = (reference(t, w) for t in (*a, *b))
             test = syntax.follows(2, a, b)
             self.assertEqual(test, closure(x, y, p, q), (a, b))
+            if len(w) == 2:
+                for h, n in w.items():
+                    x0, y0, p0, q0 = (reference(t, {h: n}) for t in (*a, *b))
+                    actual = syntax.follows(2, a, b, widths={h: n})
+                    self.assertEqual(actual, closure(x0, y0, p0, q0))
+                self.assertEqual(syntax.viable(2, a, b), a == b or a == b[::-1])
             if not test or not syntax.viable(2, a, b):
                 continue
             z = syntax.profile(b)
@@ -163,6 +173,13 @@ class PointSyntaxTests(unittest.TestCase):
         self.assertFalse(syntax.follows(2, f, e))
         # Distinct root letters and an additional common suffix.
         self.assertTrue(syntax.follows(2, ((h, i), g), (((h, i), g), (g, g))))
+        # Each equation expands to the other at their common root profile.
+        # Expanding g alone leaves a distinction, so they are inequivalent.
+        x = ((h, h), (g, g))
+        y = ((h, ((2, 0),)), (g, g))
+        self.assertTrue(syntax.compatible(2, x, y))
+        self.assertFalse(syntax.follows(2, x, y, widths={g: 1}))
+        self.assertFalse(syntax.viable(2, x, y))
         # A lower-order assignment remains to be checked. At h=g=Ω,
         # the first pair is reflexive, the second fails by cancellation.
         eta = ((2, 0),)

@@ -46,8 +46,18 @@ This plan records priorities, not assignments. Current ownership belongs in
   corresponding packed equations. [C091](claims/C091.md) gives
   a single test for common consequences. [C092](claims/C092.md)
   and [C093](claims/C093.md) handle different argument counts
-  at a common head above a threshold. Below it consider the
-  whole system of constraints obtained by cancelling arguments.
+  at a common head above a threshold. [C094](claims/C094.md)
+  decides implication there and [C095](claims/C095.md) restricts
+  the possible equations in a failure of recovery. Below the
+  threshold consider the whole system of constraints obtained by
+  cancelling arguments. Can one reduce every failure to changing
+  one tail from a variable to its first η-expansion?
+  [C096](claims/C096.md) proves an erasure alternative under a
+  local binder. Test whether it propagates through longer
+  chains without assuming that their parameters are closed.
+  [C097](claims/C097.md) rules out using only the two typed
+  reader constructions. Seek implementations that can apply
+  two general arguments under a guard.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

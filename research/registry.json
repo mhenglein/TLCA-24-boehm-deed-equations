@@ -2445,6 +2445,10 @@
         "research/claims/C091.md",
         "research/claims/C092.md",
         "research/claims/C093.md",
+        "research/claims/C094.md",
+        "research/claims/C095.md",
+        "research/claims/C096.md",
+        "research/claims/C097.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2458,7 +2462,10 @@
         "reviews/point-splitting.md",
         "reviews/point-applications.md",
         "reviews/point-open-laws.md",
-        "reviews/point-spines.md"
+        "reviews/point-spines.md",
+        "reviews/point-syntax.md",
+        "reviews/point-nested.md",
+        "reviews/point-untyped.md"
       ]
     },
     {
@@ -2867,10 +2874,13 @@
       ],
       "evidence": [
         "research/claims/C087.md",
-        "formal/FrontierResearch/Hierarchy/PointMerge.lean"
+        "formal/FrontierResearch/Hierarchy/PointMerge.lean",
+        "formal/FrontierResearch/Hierarchy/PointAccept.lean",
+        "formal/FrontierResearch/Hierarchy/PointObstruct.lean"
       ],
       "reviews": [
-        "reviews/point-applications.md"
+        "reviews/point-applications.md",
+        "reviews/point-untyped.md"
       ]
     },
     {
@@ -3005,12 +3015,117 @@
       ]
     },
     {
+      "id": "C094",
+      "title": "Ground congruence decides implication at the root arities",
+      "path": "research/claims/C094.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine which simultaneous constraints with trailing arguments can be realized at smaller orders.",
+      "depends_on": [
+        "C025",
+        "C092",
+        "C093"
+      ],
+      "evidence": [
+        "research/claims/C094.md",
+        "experiments/point_syntax.py",
+        "tests/test_point_syntax.py",
+        "formal/FrontierResearch/Hierarchy/PointWindow.lean"
+      ],
+      "reviews": [
+        "reviews/point-syntax.md"
+      ]
+    },
+    {
+      "id": "C095",
+      "title": "Two possible syntactic relations between equivalent equations",
+      "path": "research/claims/C095.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether a loss can always be reduced to a single change of expansion at a free tail.",
+      "depends_on": [
+        "C068",
+        "C094"
+      ],
+      "evidence": [
+        "research/claims/C095.md",
+        "experiments/point_syntax.py",
+        "tests/test_point_syntax.py"
+      ],
+      "reviews": [
+        "reviews/point-syntax.md"
+      ]
+    },
+    {
+      "id": "C096",
+      "title": "A call hidden under a local binder forces independence or erasure",
+      "path": "research/claims/C096.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check overlapping or alternating uses of a call under several local binders.",
+      "depends_on": [
+        "C080",
+        "C085",
+        "C086",
+        "C087"
+      ],
+      "evidence": [
+        "research/claims/C096.md",
+        "formal/FrontierResearch/Hierarchy/PointExamine.lean",
+        "formal/FrontierResearch/Hierarchy/PointNesting.lean",
+        "formal/FrontierResearch/Hierarchy/PointOuter.lean",
+        "formal/FrontierResearch/Hierarchy/PointSelect.lean",
+        "formal/FrontierResearch/Hierarchy/PointInner.lean",
+        "formal/FrontierResearch/Hierarchy/PointHidden.lean",
+        "formal/FrontierResearch/Hierarchy/PointErase.lean",
+        "formal/FrontierResearch/Hierarchy/PointDepend.lean"
+      ],
+      "reviews": [
+        "reviews/point-nested.md"
+      ]
+    },
+    {
+      "id": "C097",
+      "title": "A recoverable candidate requires a probe outside both typed reader classes",
+      "path": "research/claims/C097.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Try guarded applications of data in implementations of open laws.",
+      "depends_on": [
+        "C025",
+        "C074",
+        "C080",
+        "C087",
+        "C088",
+        "C092"
+      ],
+      "evidence": [
+        "research/claims/C097.md",
+        "notes/2026-12-14-point-untyped.md",
+        "formal/FrontierResearch/Hierarchy/PointPacket.lean",
+        "formal/FrontierResearch/Hierarchy/PointClean.lean",
+        "formal/FrontierResearch/Hierarchy/PointClass.lean",
+        "formal/FrontierResearch/Hierarchy/PointBar.lean",
+        "formal/FrontierResearch/Hierarchy/PointMixed.lean",
+        "formal/FrontierResearch/Hierarchy/PointToken.lean",
+        "formal/FrontierResearch/Hierarchy/PointDisplay.lean",
+        "formal/FrontierResearch/Hierarchy/PointCover.lean",
+        "formal/FrontierResearch/Hierarchy/PointReflect.lean",
+        "formal/FrontierResearch/Hierarchy/PointAccept.lean",
+        "formal/FrontierResearch/Hierarchy/PointObstruct.lean",
+        "formal/FrontierResearch/Hierarchy/PointSpill.lean"
+      ],
+      "reviews": [
+        "reviews/point-untyped.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Determine whether the lower-order comparisons in C093 always admit separating assignments for Simple X.",
+      "next_step": "Test the sufficiency of guarded implementations at patterns involving active parameters and nested local calls.",
       "depends_on": [
         "C080",
         "C081"
@@ -3026,7 +3141,11 @@
         "research/claims/C090.md",
         "research/claims/C091.md",
         "research/claims/C092.md",
-        "research/claims/C093.md"
+        "research/claims/C093.md",
+        "research/claims/C094.md",
+        "research/claims/C095.md",
+        "research/claims/C096.md",
+        "research/claims/C097.md"
       ],
       "reviews": []
     }

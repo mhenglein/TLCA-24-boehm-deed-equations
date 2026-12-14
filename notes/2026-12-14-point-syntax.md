@@ -84,7 +84,10 @@ specified larger bodies with η-expansion or longer applications.
 Use all 136 unordered pairs with repetition as premises and
 conclusions. For all 18,496 comparisons the oriented rewrite test
 agreed with repeated merging and saturation on subterms in the
-ungrouped named representation after expansion. Check the two
+ungrouped named representation after expansion. For 63 premises
+with two different heads also check each of the two single-head
+profiles against every conclusion, an additional 17,136 cases
+including any repetitions of profiles with width zero. Check the two
 alternatives of C095 on the cases passing the necessary tests.
 Additional fixtures cover invalid scope, wrong arity, internal
 redexes, distinct roots, extra applications and the pattern of
@@ -149,6 +152,13 @@ and in the second their corresponding roots agree.
   other bit. Only expansion choices at or above j can differ
   at X. The preceding true comparison by itself would transfer
   by C093. A theorem for the **conjunction** is needed.
+
+For two distinct root letters, a stronger ordinary argument in
+C095 rules out a difference for **every** X. Use each of the
+two assignments suggested by C094, saturating one head at its
+root length and giving the other width zero. The latter head
+can still have a trailing block. Apply the least-profile result
+to corresponding sides.
 
 In particular if X has infinite order, a positive equation
 in a loss witness must have head b. If the other equation has
