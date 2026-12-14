@@ -52,6 +52,9 @@ This plan records priorities, not assignments. Current ownership belongs in
   threshold consider the whole system of constraints obtained by
   cancelling arguments. Can one reduce every failure to changing
   one tail from a variable to its first η-expansion?
+  [C096](claims/C096.md) proves an erasure alternative under a
+  local binder. Test whether it propagates through longer
+  chains without assuming that their parameters are closed.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

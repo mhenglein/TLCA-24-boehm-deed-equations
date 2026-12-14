@@ -8,7 +8,7 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 2,126 declarations across 195 modules, counting the aggregate and proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+The audit covers 2,199 declarations across 203 modules, counting the aggregate and proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
 
 ## Existence, reuse and recognition
 
@@ -34,6 +34,7 @@ Here `n+2` is the actual arity. Original solutions are always closed.
 | What if the arguments are built from repeated free names? | [Normal data contexts](FrontierResearch/Hierarchy/PointPair.lean#L60), [independence at abstractions](FrontierResearch/Hierarchy/PointForest.lean#L177) |
 | Which open laws have a common reflecting solution? | [Reader](FrontierResearch/Hierarchy/PointTransfer.lean#L77), [projected laws](FrontierResearch/Hierarchy/PointEdges.lean#L159), [packed inclusion](FrontierResearch/Hierarchy/PointLaw.lean#L108), [common consequences](FrontierResearch/Hierarchy/PointInitial.lean#L54) |
 | What if the heads agree but the argument counts differ? | [Common solutions](FrontierResearch/Hierarchy/PointPositive.lean#L16), [lower orders](FrontierResearch/Hierarchy/PointPositive.lean#L22), [single deed](FrontierResearch/Hierarchy/PointPositive.lean#L46), [transfer](FrontierResearch/Hierarchy/PointPositive.lean#L65) |
+| Can a call be hidden under a local lambda? | [Data slots](FrontierResearch/Hierarchy/PointInner.lean#L10), [two alternatives](FrontierResearch/Hierarchy/PointDepend.lean#L51), [erasure](FrontierResearch/Hierarchy/PointErase.lean#L126), [constancy example](FrontierResearch/Hierarchy/PointHidden.lean#L40) |
 | Can a program recognize just one side? | [Candidates](FrontierResearch/Semidecision/Diagonal.lean#L35), [sufficiency](FrontierResearch/Semidecision/Probes.lean#L22), [insufficiency](FrontierResearch/Semidecision/Answer.lean#L21), [both failures at I](FrontierResearch/Observations.lean#L39) |
 
 [The verifier](FrontierResearch/Semidecision/Verify.lean#L114) checks a finite

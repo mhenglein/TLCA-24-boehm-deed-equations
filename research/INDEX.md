@@ -508,6 +508,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Test whether a loss can always be reduced to a single change of expansion at a free tail.
 
+- [C096: A call hidden under a local binder forces independence or erasure](../research/claims/C096.md) (established)
+  - Owner: Unassigned
+  - Next: Check overlapping or alternating uses of a call under several local binders.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -550,4 +554,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Can a closed assignment realize a positive system left by lower-order cancellation while separating a change of expansion?
+  - Next: Can one eliminate unsafe dependencies under several local binders, then build a closed solution for the remaining identities?

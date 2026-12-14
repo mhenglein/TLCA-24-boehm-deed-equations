@@ -61,8 +61,13 @@ rule, also allowing distinct root letters. [C095](research/claims/C095.md)
 shows that equivalent equations either become reflexive on expanding
 one root letter or have identical expanded sides up to swapping.
 With different heads the original sides already agree. These
-two new arguments are ordinary proofs. The exact complexity
-with all probes remains open. Work continues under the paths
+two new arguments are ordinary proofs.
+
+[C096](research/claims/C096.md) treats a call under a local
+binder. Either the outer comparison holds independently of
+that call at every abstraction or the inner expression ignores
+its result for arbitrary arguments. The exact complexity with
+all probes remains open. Work continues under the paths
 reserved in the issue.
 
 ## Article and supplement

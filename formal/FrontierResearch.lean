@@ -27,6 +27,7 @@ import FrontierResearch.Hierarchy.PointForest
 import FrontierResearch.Hierarchy.PointLaw
 import FrontierResearch.Hierarchy.PointInitial
 import FrontierResearch.Hierarchy.PointPositive
+import FrontierResearch.Hierarchy.PointDepend
 
 /-!
 ## Reading the results
@@ -69,4 +70,6 @@ use n+2, and count the first argument among the prefix variables.
   PointInitial.lean tests their common consequences at one reader.
   PointPositive.lean tests consequences at or above the shorter
   root length, including equations with unequal numbers of arguments.
+  PointDepend.lean follows a call under a local binder. It proves
+  either independence outside or erasure at the inner expression.
 -/
