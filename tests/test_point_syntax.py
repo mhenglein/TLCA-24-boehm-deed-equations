@@ -133,6 +133,27 @@ class PointSyntaxTests(unittest.TestCase):
                 self.assertEqual(w, z)
                 self.assertEqual({x, y}, {p, q})
 
+    def test_minimum(self):
+        widths = list(product(range(4), repeat=2))
+        names = [t for size in range(1, 7) for t in terms(2, size, root=True)]
+        values = {t: [reference(t, {0: i, 1: j}) for i, j in widths] for t in names}
+        for a, b in combinations_with_replacement(names, 2):
+            bound = syntax.minimum(2, (a, b))
+            for (i, j), x, y in zip(widths, values[a], values[b]):
+                expected = bound is not None and i >= bound.get(0, 0) and j >= bound.get(1, 0)
+                self.assertEqual(x == y, expected, (a, b, bound, i, j))
+
+        # The root profile by itself misses a change visible on expanding g.
+        h = 1
+        packed = (((0, 1), 2),)
+        changed = (((0, ((2, 0),)), ((3, 0),)),)
+        half = (((0, ((2, 0),)), 2),)
+        a, b = ((h, packed), (h, changed)), ((h, packed), (h, half))
+        self.assertTrue(syntax.compatible(2, a, b))
+        self.assertEqual(syntax.minimum(2, a), {0: 1, 1: 1})
+        self.assertEqual(syntax.minimum(2, b), {0: 1})
+        self.assertFalse(syntax.viable(2, a, b))
+
     def test_cases(self):
         # h = h I entails h I = h I I. A rigid head is allowed.
         i, h, g = (0,), 1, 0

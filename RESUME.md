@@ -1,29 +1,27 @@
-# Draft · TLCA 24 · Individual recovery with a fixed reading
+# TLCA 24 · Research checkpoint
 
-14 Dec 2026, 13:28 UTC · [Coordination issue #84](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84) · [Published results](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/main)
+14 December 2026 · [Verified baseline](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/dda297c001881a1a4b7a307abafcfcb35c2cb41c) · [Coordination issue](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84) · [Previous draft](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/40525eabdd809bd2810c13f47eea9e9bb7275a86)
 
-**Work in progress.** The last reviewed research commit is `dda297c001881a1a4b7a307abafcfcb35c2cb41c`. This snapshot uses `dda297c001881a1a4b7a307abafcfcb35c2cb41c` plus the working changes listed below, if any. Treat all additions as provisional. Use the published results for citations.
+Main is at `dda297c001881a1a4b7a307abafcfcb35c2cb41c`. The research checkout was at `dda297c001881a1a4b7a307abafcfcb35c2cb41c` when these files were selected. Use main for citations. Treat any additions below as provisional.
 
 ## Where to resume
 
-Read reviews/point-spines.md and the point-syntax experiment. Test the lower-order cases left by the common-head reduction. Distinguish a necessary condition from a decision procedure on all normal inputs.
-
-Read the latest issue comments and check ownership before editing. Compare with the latest main branch and any subsequent drafts. Work on a fresh branch. Carry forward only the intended changes.
+Check the proposed root arity test against the remaining lower orders in C093. Compare C094 and C095 with the point syntax tests and complete their independent review before relying on either proof.
 
 ## Verification
 
-Run from the repository root with the project's pinned toolchain.
+Read the issue for current ownership and later checks before resuming. Run the following from a clean checkout with the pinned tools.
 
 ```sh
 python3 -B scripts/check.py && python3 -B scripts/check_formal.py
 ```
 
-These are the starting checks. Include any new modules in the relevant audit and replay them before publication. Verify the exact theorem hypotheses, record independent review and update the issue with evidence and limitations. A successful test of the base does not validate unfinished additions.
+The published baseline has its own checks. This snapshot has been checked for file integrity only. New files may lack imports, registration, tests or review. Confirm the relevant results independently and carry only verified changes to a fresh branch from main. Keep this file off main.
 
-## Snapshot contents
-
-The following files differ from the last reviewed research commit. Some modules may be incomplete or missing imports, audit entries or tests.
+## Differences from main
 
 - `experiments/point_syntax.py`
 - `notes/2026-12-14-point-syntax.md`
+- `research/claims/C094.md`
+- `research/claims/C095.md`
 - `tests/test_point_syntax.py`

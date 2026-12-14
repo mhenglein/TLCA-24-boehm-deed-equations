@@ -114,20 +114,46 @@ def compatible(arity, first, second):
     """Necessary condition only for equality on all closed probes."""
     return follows(arity, first, second) and follows(arity, second, first)
 
+
+def minimum(arity, equation):
+    """Least profile making the two expansions identical, or None.
+
+    A missing entry means width zero. Each coordinate can be minimized
+    independently because the set of successful profiles is principal.
+    """
+    _check_equations(arity, equation)
+    widths = {}
+
+    def collect(t, depth):
+        if isinstance(t, tuple) and len(t) == 1:
+            collect(t[0], depth + 1)
+            return
+        h, args = _spine(t)
+        if h >= depth:
+            i = h - depth
+            widths[i] = max(widths.get(i, 0), len(args))
+        for x in args:
+            collect(x, depth)
+
+    p, q = equation
+    collect(p, 0)
+    collect(q, 0)
+    if pad(p, widths) != pad(q, widths):
+        return None
+    result = {}
+    for h, n in widths.items():
+        for j in range(n + 1):
+            w = {**widths, h: j}
+            if pad(p, w) == pad(q, w):
+                if j:
+                    result[h] = j
+                break
+    return result
+
+
 def viable(arity, first, second):
-    """Also check reflexivity on each single-letter profile through its root bound.
+    """Also check agreement of reflexivity at all expansion profiles.
 
     A failure rules out equality. A pass still requires the lower orders.
     """
-    if not compatible(arity, first, second):
-        return False
-    for lengths in (profile(first), profile(second)):
-        p, q, r, s = (pad(t, lengths) for t in (*first, *second))
-        if (p == q) != (r == s):
-            return False
-        for h, n in lengths.items():
-            for j in range(n + 1):
-                p, q, r, s = (pad(t, {h: j}) for t in (*first, *second))
-                if (p == q) != (r == s):
-                    return False
-    return True
+    return compatible(arity, first, second) and minimum(arity, first) == minimum(arity, second)

@@ -50,3 +50,108 @@ The finite number of syntactic choices in an expansion alone
 does not eliminate the final universal quantifier on closed
 assignments. Compare [C068](../research/claims/C068.md), which
 must survive as a lower-order case.
+
+## Outcome and checks
+
+[C094](../research/claims/C094.md) uses the ground construction
+with distinct rigid tags for vertices and a separate tag for
+cells. Its first-order result is an ordinary proof. On a
+single common head it decides the [checked test](../research/claims/C092.md)
+by equivalence with the same semantic property. The earlier
+single-join result and its proof remain unchanged. [C095](../research/claims/C095.md)
+restricts equivalence between equations. It does not turn the
+underlying decision into an unrestricted procedure.
+
+Run the direct checks with
+
+```sh
+python3 -m unittest discover -s tests -p 'test_point_syntax.py' -v
+```
+
+These are deterministic unit checks of the new finite function.
+The [tests](../tests/test_point_syntax.py) compare grouped syntax
+with the result of actual named substitution and β-reduction using
+the existing [named reducer](../experiments/open-inputs/check.py).
+In the two-name scope, enumerate all neutral normal bodies of
+sizes 1 through 6, counting each index, application and abstraction
+as one. This gives 2, 0, 4, 6, 24 and 64 bodies. Check each at
+the sixteen pairs of widths from 0 through 3. All 1,600 results
+agreed. The limit is 100 steps per reference evaluation. Reaching
+it would fail the test as inconclusive.
+
+For implications take the twelve bodies through size 4 and four
+specified larger bodies with η-expansion or longer applications.
+Use all 136 unordered pairs with repetition as premises and
+conclusions. For all 18,496 comparisons the oriented rewrite test
+agreed with repeated merging and saturation on subterms in the
+ungrouped named representation after expansion. Check the two
+alternatives of C095 on the cases passing the necessary tests.
+Additional fixtures cover invalid scope, wrong arity, internal
+redexes, distinct roots, extra applications and the pattern of
+[C068](../research/claims/C068.md). The latter is a shape test.
+No test here decides a negative by trying arbitrary closed terms.
+
+### Failed strengthening and repair
+
+An initial check asked the two implication tests at the root
+profiles alone to imply agreement of reflexivity at all lower
+depths. It failed at
+
+    h h = h h        versus        h h = h (λw.h w).
+
+The two restricted implications hold, but at h=Ω only the first
+equation holds. Also, if the two implications have different
+premise profiles, each conclusion can become reflexive despite
+a nonreflexive premise. For example take
+
+    h (g g) = h (g (λw.g w))
+    g (h h) = g (h (λw.h w)).
+
+These refute the proposed inference from restricted implications.
+C095 uses equality on **all closed assignments**. In particular
+it permits independent rigid-tag tests at every profile, including
+the two root profiles and smaller single-letter profiles. The
+function `viable` checks reflexivity agreement at every profile
+by computing the least one when it exists. A prior version
+checked only whole root profiles and single letters up to their
+root depths. For the pairs h [g,h] = h [ηg,ηh] and
+h [g,h] = h [ηg,h], expanding g alone makes only the second
+reflexive. Here [s,t] = λj.j s t. The prior version missed it.
+The final check rejects this pair. Independent comparison with
+named substitution on the 5,050 unordered pairs with repetition
+through size 6 agreed at all sixteen tested profiles per pair.
+The counterexamples remain fixtures. A pass is only a necessary
+condition for unrestricted equality.
+
+## Consequence for individual recovery
+
+Use [C072](../research/claims/C072.md) to consider a,b. At a
+closed X with a head normal form, [C051](../research/claims/C051.md)
+already gives failure. Exclude these X. An application of X
+to any finite argument list has no head normal form. This follows
+by the head computation, since exposing a head variable after
+supplying arguments would first have to expose a variable or
+the corresponding formal parameter in X. Therefore in a true
+original equation the roots are both a or both b. In the first
+alternative of C095 both equations have common heads internally
+and in the second their corresponding roots agree.
+
+* At a free head b, cancellation leaves equalities on entire
+  lists of arguments, possibly including comparisons under local
+  binders. With k=0 there is no loss.
+* At head a any loss requires X to expose j<k lambdas and no
+  more by C093. Excluding rigid X, j is positive. For an X
+  without a head normal form, X applied to the first j arguments
+  is then rigid. Cancel the last k−j arguments on both sides.
+  There remains a true comparison of root lengths j and j+r,
+  together with k−j comparisons of arguments. In the second
+  alternative of C095 the same cancellation describes the
+  other bit. Only expansion choices at or above j can differ
+  at X. The preceding true comparison by itself would transfer
+  by C093. A theorem for the **conjunction** is needed.
+
+In particular if X has infinite order, a positive equation
+in a loss witness must have head b. If the other equation has
+head a the two equations must fall in the reflexive alternative.
+The next question is which constraints survive on the whole
+list after the outer cancellation.
