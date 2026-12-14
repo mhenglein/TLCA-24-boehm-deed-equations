@@ -43,7 +43,7 @@
 
 \title{Sharp recovery and loss in deed equations}
 \author{}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -61,6 +61,10 @@ equation matches every finite run with an equation having a unique
 solution class. We give mathematical proofs and a Lean formalization.
 For a candidate and probe supplied as syntax, checking whether that
 probe suffices is $\Pi^0_2$-complete at common arity at least two.
+A different comparison, equality of encoded solution sets with
+one fixed equation, is $\Pi^0_2$-complete at every positive common
+arity. For this comparison Lean checks the reduction and the
+complexity classification uses a written argument.
 \end{abstract}
 
 \section{What information determines a solution?}\label{sec:results}
@@ -3551,6 +3555,51 @@ reachability make these maps computable in the ordinary sense.
 The reduction varies $X$. It leaves open the exact level at a
 specified candidate such as $I$, as well as the exact level of
 individual recovery on unrestricted inputs.
+
+\subsection{Equality with one fixed encoded equation}
+Do not confuse the problem for a given candidate with the following
+comparison. Fix a positive common arity and a shared admissible
+marker list. For an equation $E$ between closed $\beta$-normal forms
+of that exact arity, let $S(E)$ be the set of closed probes solving
+its encoding up to $\beta$-conversion. There is a fixed $E_1$
+for which deciding $S(E_1)=S(F)$ from $F$ is
+$\Pi^0_2$-complete. The
+\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/11b68114a4d8226aca4d71691de96cc774f2a787/research/claims/C164.md}{comparison proof}
+also works for normalized codes and when probes are restricted
+to $\eta$-free deeds. In the reduction every prefix binder occurs.
+The two equations together have two internal $\eta$-redexes.
+
+For inclusion, quantify universally over a closed probe and a finite
+join witnessing the first equality. Require a join on the other side.
+A proposed join has a finite check. Taking both inclusions gives the
+upper bound for equality. For hardness start with a primitive recursive
+matrix $f$ and the question whether
+$\forall j\,\exists k\; f(e,j,k)=0$. The
+\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/11b68114a4d8226aca4d71691de96cc774f2a787/formal/FrontierResearch/Hierarchy/PointOneReduction.lean\#L31}{Lean reduction}
+constructs a varying equation $F_e$. The reverse inclusion
+$S(F_e)\subseteq S(E_1)$ holds throughout. The forward inclusion
+holds exactly when the search succeeds for every $j$. The passage
+from the represented transformations to computable many-one
+reductions is a paper argument.
+
+At arity at least two, a
+\href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/11b68114a4d8226aca4d71691de96cc774f2a787/research/claims/C165.md}{further paper argument}
+allows any prescribed nonempty finite list of closed candidates
+with head normal forms. One can choose the fixed equation true
+at every listed candidate and every varying equation false at
+all of them before encoding, while equality after encoding still
+expresses totality. This does not settle the exact complexity of
+individual recovery.
+
+Two other written results concern restricted tests.
+The \href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/11b68114a4d8226aca4d71691de96cc774f2a787/research/claims/C147.md}{continuation construction}
+uses a single deed for common consequences of finite shared
+continuation laws under its grammar and availability hypotheses.
+In the \href{https://github.com/mhenglein/TLCA-24-boehm-deed-equations/blob/11b68114a4d8226aca4d71691de96cc774f2a787/research/claims/C153.md}{guarded induction argument},
+a guard may receive a normal expression with exactly the tested
+variable free. The argument still requires a closed simple candidate,
+the three base tests and an equational application step at fresh
+constants.
 
 \section{Formal verification and reproducibility}\label{app:T}
 
