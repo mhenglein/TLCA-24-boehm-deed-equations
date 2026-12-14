@@ -2466,6 +2466,17 @@
         "research/claims/C112.md",
         "research/claims/C113.md",
         "research/claims/C114.md",
+        "research/claims/C115.md",
+        "research/claims/C116.md",
+        "research/claims/C117.md",
+        "research/claims/C118.md",
+        "research/claims/C119.md",
+        "research/claims/C120.md",
+        "research/claims/C121.md",
+        "research/claims/C122.md",
+        "research/claims/C123.md",
+        "research/claims/C124.md",
+        "research/claims/C125.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2486,7 +2497,10 @@
         "reviews/point-paths.md",
         "reviews/point-erasure.md",
         "reviews/point-persistence.md",
-        "reviews/point-extensionality.md"
+        "reviews/point-extensionality.md",
+        "reviews/point-widths.md",
+        "reviews/point-countable.md",
+        "reviews/point-periods.md"
       ]
     },
     {
@@ -3525,12 +3539,282 @@
       ]
     },
     {
+      "id": "C115",
+      "title": "Probes for arbitrary finite expansion depths",
+      "path": "research/claims/C115.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Allow the candidate as a parameter of a probed argument.",
+      "depends_on": [
+        "C080",
+        "C085",
+        "C088"
+      ],
+      "evidence": [
+        "research/claims/C115.md",
+        "notes/2026-12-14-point-widths.md",
+        "experiments/point_widths.py",
+        "tests/test_point_widths.py"
+      ],
+      "reviews": [
+        "reviews/point-widths.md"
+      ]
+    },
+    {
+      "id": "C116",
+      "title": "Simultaneous substitution laws admit finite propagation up to any prescribed orders",
+      "path": "research/claims/C116.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check leading lambdas in the substituted tuples.",
+      "depends_on": [
+        "C085",
+        "C115"
+      ],
+      "evidence": [
+        "research/claims/C116.md",
+        "notes/2026-12-14-point-widths.md",
+        "experiments/point_widths.py",
+        "tests/test_point_widths.py"
+      ],
+      "reviews": [
+        "reviews/point-widths.md"
+      ]
+    },
+    {
+      "id": "C117",
+      "title": "Deciding all passive consequences of neutral substitutions at recoverable candidates",
+      "path": "research/claims/C117.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Remove the order limit in the witnessing candidate.",
+      "depends_on": [
+        "C046",
+        "C071",
+        "C074",
+        "C080",
+        "C087",
+        "C115",
+        "C116"
+      ],
+      "evidence": [
+        "research/claims/C117.md",
+        "notes/2026-12-14-point-widths.md",
+        "experiments/point_widths.py",
+        "tests/test_point_widths.py"
+      ],
+      "reviews": [
+        "reviews/point-widths.md"
+      ]
+    },
+    {
+      "id": "C118",
+      "title": "Deciding all common normal consequences of finite neutral switch laws",
+      "path": "research/claims/C118.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test a positive system changing data fields too.",
+      "depends_on": [
+        "C046",
+        "C080",
+        "C116",
+        "C117"
+      ],
+      "evidence": [
+        "research/claims/C118.md",
+        "notes/2026-12-14-point-widths.md",
+        "experiments/point_widths.py",
+        "tests/test_point_widths.py"
+      ],
+      "reviews": [
+        "reviews/point-widths.md"
+      ]
+    },
+    {
+      "id": "C119",
+      "title": "One β-equation for agreement at some numeral on arbitrary open programs",
+      "path": "research/claims/C119.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test guarded equivalence relations with parameters that cannot be extracted.",
+      "depends_on": [
+        "C007",
+        "C025",
+        "C026",
+        "C032",
+        "C070",
+        "C109"
+      ],
+      "evidence": [
+        "research/claims/C119.md",
+        "notes/2026-12-14-point-countable.md",
+        "formal/FrontierResearch/Hierarchy/PointParam.lean",
+        "formal/FrontierResearch/Hierarchy/PointBalance.lean",
+        "formal/FrontierResearch/Hierarchy/PointEquate.lean",
+        "formal/FrontierResearch/Hierarchy/PointIndices.lean",
+        "formal/FrontierResearch/Hierarchy/PointChoice.lean",
+        "formal/FrontierResearch/Hierarchy/PointCountable.lean"
+      ],
+      "reviews": [
+        "reviews/point-countable.md"
+      ]
+    },
+    {
+      "id": "C120",
+      "title": "One deed for all common consequences of enumerable neutral switch systems",
+      "path": "research/claims/C120.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Allow the candidate inside the positive data fields.",
+      "depends_on": [
+        "C046",
+        "C074",
+        "C080",
+        "C116",
+        "C117",
+        "C118",
+        "C119"
+      ],
+      "evidence": [
+        "research/claims/C120.md",
+        "notes/2026-12-14-point-countable.md"
+      ],
+      "reviews": [
+        "reviews/point-countable.md"
+      ]
+    },
+    {
+      "id": "C121",
+      "title": "One binary reader and one translated query for all enumerable systems",
+      "path": "research/claims/C121.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test the limits of one binary operation for arbitrary open laws.",
+      "depends_on": [
+        "C067",
+        "C117",
+        "C119",
+        "C120"
+      ],
+      "evidence": [
+        "research/claims/C121.md",
+        "notes/2026-12-14-point-countable.md",
+        "experiments/point_countable.py",
+        "tests/test_point_countable.py"
+      ],
+      "reviews": [
+        "reviews/point-countable.md"
+      ]
+    },
+    {
+      "id": "C122",
+      "title": "A recoverable family whose individual comparisons are exactly finite membership tests",
+      "path": "research/claims/C122.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Seek theories sensitive to the actual presentation of the enumeration.",
+      "depends_on": [
+        "C061",
+        "C067",
+        "C113",
+        "C116",
+        "C120",
+        "C121"
+      ],
+      "evidence": [
+        "research/claims/C122.md",
+        "notes/2026-12-14-point-countable.md",
+        "experiments/point_countable.py",
+        "tests/test_point_countable.py"
+      ],
+      "reviews": [
+        "reviews/point-countable.md"
+      ]
+    },
+    {
+      "id": "C123",
+      "title": "An exact test on the orbits of two open programs",
+      "path": "research/claims/C123.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether more general interactions can be read through rigid outputs.",
+      "depends_on": [
+        "C025"
+      ],
+      "evidence": [
+        "research/claims/C123.md",
+        "notes/2026-12-14-point-periods.md",
+        "formal/FrontierResearch/Hierarchy/PointRotor.lean",
+        "formal/FrontierResearch/Hierarchy/PointOrbit.lean",
+        "formal/FrontierResearch/Hierarchy/PointPeriodic.lean"
+      ],
+      "reviews": [
+        "reviews/point-periods.md"
+      ]
+    },
+    {
+      "id": "C124",
+      "title": "One exact deed for all consequences of an open self-call",
+      "path": "research/claims/C124.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Extend the single positive test to genuinely different calls sharing a hidden argument.",
+      "depends_on": [
+        "C046",
+        "C074",
+        "C123"
+      ],
+      "evidence": [
+        "research/claims/C124.md",
+        "notes/2026-12-14-point-periods.md",
+        "formal/FrontierResearch/Hierarchy/PointSignal.lean",
+        "formal/FrontierResearch/Hierarchy/PointPlayback.lean",
+        "formal/FrontierResearch/Hierarchy/PointReverse.lean",
+        "formal/FrontierResearch/Hierarchy/PointListening.lean",
+        "formal/FrontierResearch/Hierarchy/PointSound.lean"
+      ],
+      "reviews": [
+        "reviews/point-periods.md"
+      ]
+    },
+    {
+      "id": "C125",
+      "title": "A decision procedure for recursive families of nested switch laws",
+      "path": "research/claims/C125.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine when a nested law can use a common parameter in two different calls.",
+      "depends_on": [
+        "C046",
+        "C051",
+        "C074",
+        "C080",
+        "C085",
+        "C116",
+        "C117",
+        "C118",
+        "C119",
+        "C120",
+        "C123",
+        "C124"
+      ],
+      "evidence": [
+        "research/claims/C125.md",
+        "notes/2026-12-14-point-periods.md",
+        "experiments/point_periods.py",
+        "tests/test_point_periods.py"
+      ],
+      "reviews": [
+        "reviews/point-periods.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Can several related calls test every closed argument at all solutions, while a Simple solution still fails on an open argument?",
+      "next_step": "Can an exact replacement preserve the effect of shared parameters in different nested calls, including selective erasure?",
       "depends_on": [
         "C080",
         "C081"
@@ -3567,7 +3851,18 @@
         "research/claims/C111.md",
         "research/claims/C112.md",
         "research/claims/C113.md",
-        "research/claims/C114.md"
+        "research/claims/C114.md",
+        "research/claims/C115.md",
+        "research/claims/C116.md",
+        "research/claims/C117.md",
+        "research/claims/C118.md",
+        "research/claims/C119.md",
+        "research/claims/C120.md",
+        "research/claims/C121.md",
+        "research/claims/C122.md",
+        "research/claims/C123.md",
+        "research/claims/C124.md",
+        "research/claims/C125.md"
       ],
       "reviews": []
     }
