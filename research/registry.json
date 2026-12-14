@@ -2410,7 +2410,7 @@
       "path": "research/approaches/A030.md",
       "status": "active",
       "owner": "TLCA-24-point",
-      "next_step": "Test the third-block reduction against unintended candidate failures.",
+      "next_step": "Test the coupled rule on arbitrary normal inputs at arity two.",
       "depends_on": [
         "C006",
         "C050",
@@ -2422,11 +2422,14 @@
         "research/claims/C068.md",
         "research/claims/C069.md",
         "research/claims/C070.md",
-        "research/claims/C071.md"
+        "research/claims/C071.md",
+        "research/claims/C072.md",
+        "research/claims/C073.md"
       ],
       "reviews": [
         "reviews/point-comparison.md",
-        "reviews/point-slot.md"
+        "reviews/point-slot.md",
+        "reviews/point-guard.md"
       ]
     },
     {
@@ -2508,6 +2511,44 @@
       ],
       "reviews": [
         "reviews/point-slot.md"
+      ]
+    },
+    {
+      "id": "C072",
+      "title": "All common arities above one have the same recoverable candidates",
+      "path": "research/claims/C072.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Study the candidate predicate at arity two.",
+      "depends_on": [
+        "A030",
+        "C046",
+        "C050"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointArity.lean"
+      ],
+      "reviews": [
+        "reviews/point-guard.md"
+      ]
+    },
+    {
+      "id": "C073",
+      "title": "A visible test of arbitrary delayed evaluation prevents recovery",
+      "path": "research/claims/C073.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test the coupled terminal law in the lower-bound attempt.",
+      "depends_on": [
+        "C006",
+        "C046",
+        "C072"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointGuard.lean"
+      ],
+      "reviews": [
+        "reviews/point-guard.md"
       ]
     }
   ]

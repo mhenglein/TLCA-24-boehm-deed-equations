@@ -124,7 +124,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A030: Elimination and hardness for individual recovery](../research/approaches/A030.md) (active)
   - Owner: TLCA-24-point
-  - Next: Test the third-block reduction against unintended candidate failures.
+  - Next: Test the coupled rule on arbitrary normal inputs at arity two.
 
 ## Claims
 
@@ -411,6 +411,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C071: A recoverable candidate can require a different first reading](../research/claims/C071.md) (established)
   - Owner: Unassigned
   - Next: Check finite constraints with a freely chosen first entry.
+
+- [C072: All common arities above one have the same recoverable candidates](../research/claims/C072.md) (established)
+  - Owner: Unassigned
+  - Next: Study the candidate predicate at arity two.
+
+- [C073: A visible test of arbitrary delayed evaluation prevents recovery](../research/claims/C073.md) (established)
+  - Owner: Unassigned
+  - Next: Test the coupled terminal law in the lower-bound attempt.
 
 ## Experiments
 

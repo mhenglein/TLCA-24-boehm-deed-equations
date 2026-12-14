@@ -23,8 +23,10 @@ This plan records priorities, not assignments. Current ownership belongs in
   implication separately. [C071](claims/C071.md) shows that keeping
   the first reading fixed at X can lose information. Try allowing it
   to vary with a finite system of equations and one disequality.
-  A Π⁰₃ lower bound needs a reduction to X
-  alone, with a positive proof on all normal inputs.
+  By [C072](claims/C072.md) the binary case suffices. A Π⁰₃ lower
+  bound needs a reduction to X alone, with a positive proof on all
+  normal inputs. [C073](claims/C073.md) rules out an uncoupled
+  comparison against an arbitrary delayed program.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

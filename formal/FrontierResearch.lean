@@ -19,6 +19,7 @@ import FrontierResearch.Certificate.Genuine
 import FrontierResearch.Hierarchy.Bounds
 import FrontierResearch.Hierarchy.PointComparison
 import FrontierResearch.Hierarchy.PointSlot
+import FrontierResearch.Hierarchy.PointGuard
 
 /-!
 ## Reading the results
@@ -39,4 +40,6 @@ use n+2, and count the first argument among the prefix variables.
   recovery at X from the entire solution set. PointComparison.lean
   isolates the complexity of a single premise of that test.
   PointSlot.lean separates recovery from keeping the first entry.
+  PointArity.lean reduces all higher arities to two. PointGuard.lean
+  excludes exact tests of unguarded thunk evaluation.
 -/
