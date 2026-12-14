@@ -97,3 +97,133 @@ is implied by hard examples. A reduction of one
 problem with a fixed positive law to halting need
 not give a decision procedure or imply hardness
 for individual recovery.
+
+## Two assignments for an unsafe application
+
+An independent proposal uses the finite overlap
+conjunction itself in the C117 construction.
+Keep two rows whose outer node and tail labels
+are all different frozen Ω W. Compare a display
+in one position to an arbitrary expression in
+the other. In the second position an arbitrary
+calculation can produce the exact first label,
+but a **literal** forged label would remain the
+same in the second assignment. Thus a matching
+label must come from the intended symbolic atom
+or node. Transfer the guard by taking the simpler
+expanded field first in each overlap. Its number
+of nodes is strictly smaller. A crossing with I,L
+must occur at both rows since a reduction to these
+normal forms erases the rigid marked values.
+Test the resulting c.e. upper bound on **all**
+solutions separately from common consequences
+over just Simple or recoverable solutions.
+
+The earlier proposal on the five-field tuple
+omitted the possibility Q=ηQ. From P Z_C and Q
+one obtains initially only η(P Z_C)=ηQ. If Q is
+rigid and P Z_C is rigid then cancel. Otherwise
+add the escape Q=ηQ or use P Z_C=ηQ at a lambda.
+Test R Y L=I by lifting through the tail tags.
+A solution forced by the overlap presentation
+need not itself have an exact tagged row.
+
+## Actual encoded inclusion
+
+Packing a law as b U(a)=b V(a) with U,V free of b
+is not a logical equivalence between common truth
+of laws and unrestricted encoded inclusion. There
+is a row with b a one-argument merger and a rigid.
+A second with b rigid and a an unconditional switch
+may suffice to decide all inclusions from this
+positive. Check the root lengths, partial calls,
+extra arguments and common profile restrictions
+of C094–C095. Look for a proof working even if
+the argument list itself contains b.
+
+## Fixed positive encoded inclusion
+
+To retain the undecidability in the *encoded*
+comparison problem change the terminal switch arms
+from I,L to b,ηb, keeping b as outer head. Thus
+an exposed b satisfies the premise and target
+automatically. At rigid b a solution must expose
+all slots, since the terminal arms differ. The
+two labels now test for a crossing against these
+two tails, first at a display and then at an
+arbitrary symbolic expression. Try comparing with
+the literal atom or its expansion recursively.
+In the halting reduction the countermodel can
+simply merge the two terminal arms conditionally,
+without having to be Simple. For equality pack
+the premise and conclusion together on the right
+comparison. Check Σ⁰₁ membership for an arbitrary
+negative against this *one* fixed positive, and
+whether an analogous test applies to equality.
+For several laws the rows may pick different
+guards. A bound growing exponentially with the
+node count should leave enough matching rows
+to apply the induction one level down.
+
+## A fixed positive with a harder inclusion problem
+
+An independent construction on a pair [y,y I]
+compared with [y,y L] uses both argument programs.
+C119 gives equality of U_e(b),V_e(b) at every closed
+b precisely on totality. Encode a pair of arbitrary
+programs by a normal t with two specializations t I
+and t L. At h use data comparing b,ηb and a second
+controlled occurrence at t. Check the nesting and
+the crossed direction of the merger, and whether
+the positive comparison can actually hold at a
+Simple X that rejects the negative. For a fixed
+positive E not reflexive at its expanded profile,
+C095 leaves only finitely many candidates for equal
+solution sets. For equality hardness with E fixed
+look for two laws whose only difference is b vs
+ηb when the head b is rigid. A single such width
+overlap law is limited by the two-row upper bound.
+
+## One variable and fixed equality
+
+Independent exploration supplied a different fixed
+positive with one η at *each* equation, including
+at unary arity. Set r=b (λw.Δ) Δ a₁…a_(k−1), d=b r,
+and feed b a two-binder handler ignoring its first
+argument. In the interesting branch b=λx.x W(x)
+and d is rigid. Read the closed enumeration index
+at b I and test membership using the conditional
+merger. At d exposing a lambda the expansion need
+not be distinguished. Recheck j=0 and j>1 separately.
+
+For fixed clean inclusion replace the second d in
+the fixed comparison by I. For the common-left
+single η equality put the clean guard and the new
+second field at the same d, varying the premise.
+C095 suggests a matching minimality statement for
+equality with fixed first equation. If either side
+of a nontrivial equivalence has no body η-redex
+it cannot collapse after completing a single head.
+Check the common-expansion profile and the
+nonuniformity of hardwiring finitely many pairs.
+This concerns comparing sets of encoded solutions.
+In particular the usual unary recovery principle
+remains true.
+
+## Results on overlaps and fixed inputs
+
+[C159](../research/claims/C159.md) gives the finite
+presentation. [C160](../research/claims/C160.md) verifies
+the test using g^n+1 labelled rows at node depth n.
+The number two suffices for one law but fails for
+two laws in this construction. [C161](../research/claims/C161.md)
+uses the repaired disjunction to show halting
+hardness even for one law, with one recoverable
+countermodel to all the negative instances.
+[C162](../research/claims/C162.md) distinguishes
+open-law consequences from the actual fixed
+positive inclusions. [C163](../research/claims/C163.md)
+establishes the harder inclusion with a shared
+pair coordinate and the obstruction at Simple.
+Consider whether any fixed-positive construction
+can still force a loss at a Simple X.

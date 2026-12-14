@@ -740,6 +740,54 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Check second arguments and calls inside candidate occurrences.
 
+- [C154: Which head profiles can remain at a free call?](../research/claims/C154.md) (established)
+  - Owner: Unassigned
+  - Next: Investigate selected rather than all surviving copies.
+
+- [C155: Independent values at exact closed normal arguments](../research/claims/C155.md) (established)
+  - Owner: Unassigned
+  - Next: Allow a parameter exposing one lambda in an operand.
+
+- [C156: Application induction with overlapping sequences of arguments](../research/claims/C156.md) (established)
+  - Owner: Unassigned
+  - Next: Try p q x for another outer parameter q.
+
+- [C157: Separating a call on an expanded parameter under arbitrary other uses](../research/claims/C157.md) (established)
+  - Owner: Unassigned
+  - Next: Investigate packets depending on ambient binders.
+
+- [C158: Application induction through arbitrary words of outer parameters](../research/claims/C158.md) (established)
+  - Owner: Unassigned
+  - Next: Consider fields formed by application of individual parameters.
+
+- [C159: A finite presentation for overlapping applications at mixed expansion depths](../research/claims/C159.md) (established)
+  - Owner: Unassigned
+  - Next: Consider other prefixes with local binders.
+
+- [C160: Finitely many closed assignments test common truth at mixed depths](../research/claims/C160.md) (established)
+  - Owner: Unassigned
+  - Next: Check if the finite list can be replaced by a single solution.
+
+- [C161: One fixed mixed-depth law has undecidable normal consequences](../research/claims/C161.md) (established)
+  - Owner: Unassigned
+  - Next: Find an upper bound on the restricted quantifiers.
+
+- [C162: Decidable and Σ⁰₁-complete inclusions from fixed switch equations](../research/claims/C162.md) (established)
+  - Owner: Unassigned
+  - Next: Investigate fixed-premise equality.
+
+- [C163: Π⁰₂-complete encoded inclusion from one fixed pair comparison](../research/claims/C163.md) (established)
+  - Owner: Unassigned
+  - Next: Check whether the reduction can use only one letter.
+
+- [C164: Π⁰₂-complete equality with a fixed equation at every positive arity](../research/claims/C164.md) (established)
+  - Owner: Unassigned
+  - Next: Compare inclusion with both a fixed positive and a fixed common left side.
+
+- [C165: A fixed true equation and a finite family of fixed candidates in the local lower bound](../research/claims/C165.md) (established)
+  - Owner: Unassigned
+  - Next: Look for an obstruction whose informative branch works at unsolvables.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -782,4 +830,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: What fixed applications can survive at unguarded occurrences of a free name in a normal template at Simple X?
+  - Next: Test all normal negatives at Simple solutions of laws on tuples of overlapping words of closed arguments.

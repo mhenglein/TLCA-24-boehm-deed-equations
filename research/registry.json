@@ -2505,6 +2505,18 @@
         "research/claims/C151.md",
         "research/claims/C152.md",
         "research/claims/C153.md",
+        "research/claims/C154.md",
+        "research/claims/C155.md",
+        "research/claims/C156.md",
+        "research/claims/C157.md",
+        "research/claims/C158.md",
+        "research/claims/C159.md",
+        "research/claims/C160.md",
+        "research/claims/C161.md",
+        "research/claims/C162.md",
+        "research/claims/C163.md",
+        "research/claims/C164.md",
+        "research/claims/C165.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2535,7 +2547,11 @@
         "reviews/point-generators.md",
         "reviews/point-callbacks.md",
         "reviews/point-release.md",
-        "reviews/point-saturation.md"
+        "reviews/point-saturation.md",
+        "reviews/point-calls.md",
+        "reviews/point-open-fields.md",
+        "reviews/point-overlap.md",
+        "reviews/point-one-name.md"
       ]
     },
     {
@@ -4475,12 +4491,286 @@
       ]
     },
     {
+      "id": "C154",
+      "title": "Which head profiles can remain at a free call?",
+      "path": "research/claims/C154.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Investigate selected rather than all surviving copies.",
+      "depends_on": [
+        "C051",
+        "C085",
+        "C151"
+      ],
+      "evidence": [
+        "research/claims/C154.md",
+        "notes/2026-12-14-point-calls.md",
+        "tests/test_point_calls.py"
+      ],
+      "reviews": [
+        "reviews/point-calls.md"
+      ]
+    },
+    {
+      "id": "C155",
+      "title": "Independent values at exact closed normal arguments",
+      "path": "research/claims/C155.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Allow a parameter exposing one lambda in an operand.",
+      "depends_on": [
+        "C085",
+        "C126",
+        "C154"
+      ],
+      "evidence": [
+        "research/claims/C155.md",
+        "tests/test_point_calls.py"
+      ],
+      "reviews": [
+        "reviews/point-calls.md"
+      ]
+    },
+    {
+      "id": "C156",
+      "title": "Application induction with overlapping sequences of arguments",
+      "path": "research/claims/C156.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Try p q x for another outer parameter q.",
+      "depends_on": [
+        "C150",
+        "C152",
+        "C153",
+        "C155"
+      ],
+      "evidence": [
+        "research/claims/C156.md",
+        "notes/2026-12-14-point-calls.md",
+        "tests/test_point_calls.py"
+      ],
+      "reviews": [
+        "reviews/point-calls.md"
+      ]
+    },
+    {
+      "id": "C157",
+      "title": "Separating a call on an expanded parameter under arbitrary other uses",
+      "path": "research/claims/C157.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Investigate packets depending on ambient binders.",
+      "depends_on": [
+        "C074",
+        "C117",
+        "C155"
+      ],
+      "evidence": [
+        "research/claims/C157.md",
+        "tests/test_point_open_fields.py"
+      ],
+      "reviews": [
+        "reviews/point-open-fields.md"
+      ]
+    },
+    {
+      "id": "C158",
+      "title": "Application induction through arbitrary words of outer parameters",
+      "path": "research/claims/C158.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Consider fields formed by application of individual parameters.",
+      "depends_on": [
+        "C102",
+        "C116",
+        "C117",
+        "C126",
+        "C152",
+        "C153",
+        "C156",
+        "C157"
+      ],
+      "evidence": [
+        "research/claims/C158.md",
+        "notes/2026-12-14-point-open-fields.md",
+        "tests/test_point_open_fields.py"
+      ],
+      "reviews": [
+        "reviews/point-open-fields.md"
+      ]
+    },
+    {
+      "id": "C159",
+      "title": "A finite presentation for overlapping applications at mixed expansion depths",
+      "path": "research/claims/C159.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Consider other prefixes with local binders.",
+      "depends_on": [
+        "C126"
+      ],
+      "evidence": [
+        "research/claims/C159.md",
+        "notes/2026-12-14-point-overlap.md"
+      ],
+      "reviews": [
+        "reviews/point-overlap.md"
+      ]
+    },
+    {
+      "id": "C160",
+      "title": "Finitely many closed assignments test common truth at mixed depths",
+      "path": "research/claims/C160.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check if the finite list can be replaced by a single solution.",
+      "depends_on": [
+        "C074",
+        "C117",
+        "C126",
+        "C138",
+        "C159"
+      ],
+      "evidence": [
+        "research/claims/C160.md",
+        "tests/test_point_overlap.py"
+      ],
+      "reviews": [
+        "reviews/point-overlap.md"
+      ]
+    },
+    {
+      "id": "C161",
+      "title": "One fixed mixed-depth law has undecidable normal consequences",
+      "path": "research/claims/C161.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Find an upper bound on the restricted quantifiers.",
+      "depends_on": [
+        "C046",
+        "C067",
+        "C117",
+        "C159",
+        "C160"
+      ],
+      "evidence": [
+        "research/claims/C161.md",
+        "tests/test_point_overlap.py"
+      ],
+      "reviews": [
+        "reviews/point-overlap.md"
+      ]
+    },
+    {
+      "id": "C162",
+      "title": "Decidable and Σ⁰₁-complete inclusions from fixed switch equations",
+      "path": "research/claims/C162.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Investigate fixed-premise equality.",
+      "depends_on": [
+        "C046",
+        "C067",
+        "C074",
+        "C094",
+        "C095",
+        "C160"
+      ],
+      "evidence": [
+        "research/claims/C162.md",
+        "tests/test_point_overlap.py"
+      ],
+      "reviews": [
+        "reviews/point-overlap.md"
+      ]
+    },
+    {
+      "id": "C163",
+      "title": "Π⁰₂-complete encoded inclusion from one fixed pair comparison",
+      "path": "research/claims/C163.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check whether the reduction can use only one letter.",
+      "depends_on": [
+        "C046",
+        "C067",
+        "C068",
+        "C074",
+        "C102",
+        "C119",
+        "C155"
+      ],
+      "evidence": [
+        "research/claims/C163.md",
+        "notes/2026-12-14-point-overlap.md",
+        "tests/test_point_overlap.py"
+      ],
+      "reviews": [
+        "reviews/point-overlap.md"
+      ]
+    },
+    {
+      "id": "C164",
+      "title": "Π⁰₂-complete equality with a fixed equation at every positive arity",
+      "path": "research/claims/C164.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Compare inclusion with both a fixed positive and a fixed common left side.",
+      "depends_on": [
+        "C023",
+        "C046",
+        "C067",
+        "C068",
+        "C074",
+        "C095",
+        "C119"
+      ],
+      "evidence": [
+        "research/claims/C164.md",
+        "notes/2026-12-14-point-one-name.md",
+        "formal/FrontierResearch/Hierarchy/PointArms.lean",
+        "formal/FrontierResearch/Hierarchy/PointHandler.lean",
+        "formal/FrontierResearch/Hierarchy/PointFixedRows.lean",
+        "formal/FrontierResearch/Hierarchy/PointOneName.lean",
+        "formal/FrontierResearch/Hierarchy/PointOneShape.lean",
+        "formal/FrontierResearch/Hierarchy/PointOneTest.lean",
+        "formal/FrontierResearch/Hierarchy/PointOnePrograms.lean",
+        "formal/FrontierResearch/Hierarchy/PointOneReduction.lean"
+      ],
+      "reviews": [
+        "reviews/point-one-name.md"
+      ]
+    },
+    {
+      "id": "C165",
+      "title": "A fixed true equation and a finite family of fixed candidates in the local lower bound",
+      "path": "research/claims/C165.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Look for an obstruction whose informative branch works at unsolvables.",
+      "depends_on": [
+        "C051",
+        "C069",
+        "C125",
+        "C164"
+      ],
+      "evidence": [
+        "research/claims/C165.md",
+        "notes/2026-12-14-point-one-name.md",
+        "formal/FrontierResearch/Hierarchy/PointOneTest.lean",
+        "formal/FrontierResearch/Hierarchy/PointFixedRows.lean"
+      ],
+      "reviews": [
+        "reviews/point-one-name.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "What fixed applications can survive at unguarded occurrences of a free name in a normal template at Simple X?",
+      "next_step": "Test all normal negatives at Simple solutions of laws on tuples of overlapping words of closed arguments.",
       "depends_on": [
         "C080",
         "C081"
@@ -4556,7 +4846,19 @@
         "research/claims/C150.md",
         "research/claims/C151.md",
         "research/claims/C152.md",
-        "research/claims/C153.md"
+        "research/claims/C153.md",
+        "research/claims/C154.md",
+        "research/claims/C155.md",
+        "research/claims/C156.md",
+        "research/claims/C157.md",
+        "research/claims/C158.md",
+        "research/claims/C159.md",
+        "research/claims/C160.md",
+        "research/claims/C161.md",
+        "research/claims/C162.md",
+        "research/claims/C163.md",
+        "research/claims/C164.md",
+        "research/claims/C165.md"
       ],
       "reviews": []
     }

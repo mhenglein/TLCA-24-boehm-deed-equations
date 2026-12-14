@@ -161,3 +161,26 @@ to enough η to expose a lambda. Check carefully
 that dormant uses do not change and that no
 unmarked literal collides with a distinguished
 word. Test the words (x), (x,I,ηx) and (I,x).
+
+## Outcome
+
+[C154](../research/claims/C154.md) and
+[C155](../research/claims/C155.md) give the two tests.
+A single marker and exact packet comparison suffice.
+The profile test sees only a bound head. At λz.z b
+it succeeds for the profile (1,0) but the closedness
+test must fail. A profile test alone cannot implement
+the precise packet extraction. [C156](../research/claims/C156.md)
+applies the second test along whole spines. An exit
+at a shorter word can traverse additional closed
+edges. Reapply those arguments in the βη comparison.
+
+These tests concern **all** surviving occurrences.
+In particular they do not address erasing a single
+selected use of h I in a term which also keeps a
+bare h. Nor do they assume that parameters inserted
+by a derivation are normal. At arbitrary such values
+an originally open field can become closed. Can one
+allow an external variable in an earlier field,
+for example p q x, while preserving the mixed
+substitutions when p is applied to other arguments?

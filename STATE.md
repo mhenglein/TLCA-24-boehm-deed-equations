@@ -196,6 +196,42 @@ gives a sufficient condition on the expanded assumptions.
 proof for all pᵢ R(x) with x alone free in each normal R.
 The same guard can take both x and ηx.
 
+[C154](research/claims/C154.md) and [C155](research/claims/C155.md)
+test whether a free name can survive only on a given
+set of head profiles or closed normal operands. In a
+true normal comparison at Simple X one can assign
+independent values to the exact closed calls, expanding
+other bare uses once. [C156](research/claims/C156.md)
+therefore handles overlapping words of closed and unary
+arguments on the same guard in the induction theorem.
+[C157](research/claims/C157.md) separates calls on
+permuted expansions of another parameter, including
+the same name. [C158](research/claims/C158.md)
+admits any outer parameter as an earlier argument.
+An application in that position can defeat the
+intermediate replacement step.
+
+[C159](research/claims/C159.md) presents the equations
+of overlapping neutral prefixes expanded to different
+depths. [C160](research/claims/C160.md) tests all solutions
+of one such switch law by two closed assignments.
+[C161](research/claims/C161.md) gives undecidable common
+truth. For actual encoded inclusion a **fixed premise**
+can give a decidable problem, a Σ⁰₁-complete problem
+([C162](research/claims/C162.md)) or a Π⁰₂-complete
+problem ([C163](research/claims/C163.md)). The last
+construction cannot cause a loss at Simple.
+
+[C164](research/claims/C164.md) gives Π⁰₂-complete
+equality of encoded sets with one equation fixed at
+**every** positive arity. This includes arity one,
+where individual recovery always holds. With both
+equations varying, one η-redex still suffices.
+[C165](research/claims/C165.md) fixes the positive
+equation and a finite list of solvable candidates in
+the local lower bound for arities at least two. Its
+witnesses cannot separate the bits at any unsolvable X.
+
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 
