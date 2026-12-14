@@ -132,6 +132,16 @@ X (X y I) I = X (X y I) (λw.I). Both are checked in Lean.
 [C125](research/claims/C125.md) gives an ordinary proof and
 [algorithm](experiments/point_periods.py) for finite grammars
 of nested calls at Simple solutions of the stated order.
+
+[C126](research/claims/C126.md) characterizes when
+rigid terms can receive independent substitutions in
+all λ-contexts. [C127](research/claims/C127.md) derives
+an erasure alternative for calls with a shared parameter.
+[C128](research/claims/C128.md) tests a return after
+expansion. These results are checked in Lean.
+[C129](research/claims/C129.md) gives an ordinary proof
+that exactly two probes test all common consequences of
+three such laws, with an [algorithm](experiments/point_sharing.py).
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 

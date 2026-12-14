@@ -628,6 +628,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Determine when a nested law can use a common parameter in two different calls.
 
+- [C126: An exact criterion for separating shared parameters in rigid terms](../research/claims/C126.md) (established)
+  - Owner: Unassigned
+  - Next: Test whether one-sided presentations can be realized by a closed replacement at the chosen candidate.
+
+- [C127: Independent copies or an erased control in two arbitrary contexts](../research/claims/C127.md) (established)
+  - Owner: Unassigned
+  - Next: Analyze placements of differently shaped but overlapping copies.
+
+- [C128: Testing a return through an expansion and a conditional identification](../research/claims/C128.md) (established)
+  - Owner: Unassigned
+  - Next: Extend independent rigid tests to an infinite sequence.
+
+- [C129: Exactly two deeds for the common consequences of three laws with a shared parameter](../research/claims/C129.md) (established)
+  - Owner: Unassigned
+  - Next: Combine automatic erasure with further constraints under local binders.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -670,4 +686,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Can an exact replacement preserve the effect of shared parameters in different nested calls, including selective erasure?
+  - Next: Which one-sided presentations for overlapping arguments can a closed replacement preserve? Can one rigid output carry all equality tests of two open streams?

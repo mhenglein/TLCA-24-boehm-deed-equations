@@ -2477,6 +2477,10 @@
         "research/claims/C123.md",
         "research/claims/C124.md",
         "research/claims/C125.md",
+        "research/claims/C126.md",
+        "research/claims/C127.md",
+        "research/claims/C128.md",
+        "research/claims/C129.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2500,7 +2504,8 @@
         "reviews/point-extensionality.md",
         "reviews/point-widths.md",
         "reviews/point-countable.md",
-        "reviews/point-periods.md"
+        "reviews/point-periods.md",
+        "reviews/point-sharing.md"
       ]
     },
     {
@@ -3809,12 +3814,104 @@
       ]
     },
     {
+      "id": "C126",
+      "title": "An exact criterion for separating shared parameters in rigid terms",
+      "path": "research/claims/C126.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether one-sided presentations can be realized by a closed replacement at the chosen candidate.",
+      "depends_on": [],
+      "evidence": [
+        "research/claims/C126.md",
+        "notes/2026-12-14-point-sharing.md",
+        "formal/FrontierResearch/Hierarchy/PointSeeds.lean",
+        "formal/FrontierResearch/Hierarchy/PointPresent.lean",
+        "formal/FrontierResearch/Hierarchy/PointSupport.lean",
+        "formal/FrontierResearch/Hierarchy/PointColors.lean"
+      ],
+      "reviews": [
+        "reviews/point-sharing.md"
+      ]
+    },
+    {
+      "id": "C127",
+      "title": "Independent copies or an erased control in two arbitrary contexts",
+      "path": "research/claims/C127.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Analyze placements of differently shaped but overlapping copies.",
+      "depends_on": [
+        "C074",
+        "C124",
+        "C126"
+      ],
+      "evidence": [
+        "research/claims/C127.md",
+        "notes/2026-12-14-point-sharing.md",
+        "formal/FrontierResearch/Hierarchy/PointCopies.lean",
+        "formal/FrontierResearch/Hierarchy/PointSharing.lean"
+      ],
+      "reviews": [
+        "reviews/point-sharing.md"
+      ]
+    },
+    {
+      "id": "C128",
+      "title": "Testing a return through an expansion and a conditional identification",
+      "path": "research/claims/C128.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Extend independent rigid tests to an infinite sequence.",
+      "depends_on": [
+        "C025",
+        "C074",
+        "C123",
+        "C125"
+      ],
+      "evidence": [
+        "research/claims/C128.md",
+        "notes/2026-12-14-point-sharing.md",
+        "formal/FrontierResearch/Hierarchy/PointSleeve.lean",
+        "formal/FrontierResearch/Hierarchy/PointRotationEta.lean",
+        "formal/FrontierResearch/Hierarchy/PointLook.lean"
+      ],
+      "reviews": [
+        "reviews/point-sharing.md"
+      ]
+    },
+    {
+      "id": "C129",
+      "title": "Exactly two deeds for the common consequences of three laws with a shared parameter",
+      "path": "research/claims/C129.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Combine automatic erasure with further constraints under local binders.",
+      "depends_on": [
+        "C046",
+        "C074",
+        "C118",
+        "C123",
+        "C124",
+        "C127",
+        "C128"
+      ],
+      "evidence": [
+        "research/claims/C129.md",
+        "notes/2026-12-14-point-sharing.md",
+        "experiments/point_sharing.py",
+        "tests/test_point_sharing.py"
+      ],
+      "reviews": [
+        "reviews/point-sharing.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Can an exact replacement preserve the effect of shared parameters in different nested calls, including selective erasure?",
+      "next_step": "Which one-sided presentations for overlapping arguments can a closed replacement preserve? Can one rigid output carry all equality tests of two open streams?",
       "depends_on": [
         "C080",
         "C081"
@@ -3862,7 +3959,11 @@
         "research/claims/C122.md",
         "research/claims/C123.md",
         "research/claims/C124.md",
-        "research/claims/C125.md"
+        "research/claims/C125.md",
+        "research/claims/C126.md",
+        "research/claims/C127.md",
+        "research/claims/C128.md",
+        "research/claims/C129.md"
       ],
       "reviews": []
     }
