@@ -2408,9 +2408,9 @@
       "id": "A030",
       "title": "Elimination and hardness for individual recovery",
       "path": "research/approaches/A030.md",
-      "status": "active",
-      "owner": "TLCA-24-point",
-      "next_step": "Investigate sufficiency of the normal-context rule in Q008 and search for a hardness construction.",
+      "status": "completed",
+      "owner": "Unassigned",
+      "next_step": "The investigation is handed off. The classification is open. Test C197 at Q008.",
       "depends_on": [
         "C006",
         "C050",
@@ -2549,7 +2549,9 @@
         "research/claims/C195.md",
         "research/claims/C196.md",
         "research/claims/C197.md",
-        "research/questions/Q008.md"
+        "research/questions/Q008.md",
+        "notes/2026-12-14-point-handoff.md",
+        "results/point-2026-12-14.json"
       ],
       "reviews": [
         "reviews/point-comparison.md",
@@ -5538,7 +5540,7 @@
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
-      "owner": "TLCA-24-point",
+      "owner": "Unassigned",
       "next_step": "Does the three-field system of C197 admit transfer without any finite permutation of projected data?",
       "depends_on": [
         "C080",
@@ -5659,7 +5661,9 @@
         "research/claims/C194.md",
         "research/claims/C195.md",
         "research/claims/C196.md",
-        "research/claims/C197.md"
+        "research/claims/C197.md",
+        "notes/2026-12-14-point-handoff.md",
+        "results/point-2026-12-14.json"
       ],
       "reviews": []
     }

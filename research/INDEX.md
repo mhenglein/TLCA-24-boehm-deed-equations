@@ -122,9 +122,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Human review and publication decisions remain open.
 
-- [A030: Elimination and hardness for individual recovery](../research/approaches/A030.md) (active)
-  - Owner: TLCA-24-point
-  - Next: Investigate sufficiency of the normal-context rule in Q008 and search for a hardness construction.
+- [A030: Elimination and hardness for individual recovery](../research/approaches/A030.md) (completed)
+  - Owner: Unassigned
+  - Next: The investigation is handed off. The classification is open. Test C197 at Q008.
 
 ## Claims
 
@@ -957,5 +957,5 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Resolved negatively. Classify which negatives have finite certificates.
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
-  - Owner: TLCA-24-point
+  - Owner: Unassigned
   - Next: Does the three-field system of C197 admit transfer without any finite permutation of projected data?
