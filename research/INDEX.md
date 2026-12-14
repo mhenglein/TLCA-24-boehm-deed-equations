@@ -500,6 +500,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Analyze all comparisons at the lower orders after cancellation.
 
+- [C094: Ground congruence decides implication at the root arities](../research/claims/C094.md) (established)
+  - Owner: Unassigned
+  - Next: Determine which simultaneous constraints with trailing arguments can be realized at smaller orders.
+
+- [C095: Two possible syntactic relations between equivalent equations](../research/claims/C095.md) (established)
+  - Owner: Unassigned
+  - Next: Test whether a loss can always be reduced to a single change of expansion at a free tail.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -542,4 +550,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Determine whether the lower-order comparisons in C093 always admit separating assignments for Simple X.
+  - Next: Can a closed assignment realize a positive system left by lower-order cancellation while separating a change of expansion?

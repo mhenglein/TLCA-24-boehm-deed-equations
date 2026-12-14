@@ -2445,6 +2445,8 @@
         "research/claims/C091.md",
         "research/claims/C092.md",
         "research/claims/C093.md",
+        "research/claims/C094.md",
+        "research/claims/C095.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2458,7 +2460,8 @@
         "reviews/point-splitting.md",
         "reviews/point-applications.md",
         "reviews/point-open-laws.md",
-        "reviews/point-spines.md"
+        "reviews/point-spines.md",
+        "reviews/point-syntax.md"
       ]
     },
     {
@@ -3005,12 +3008,54 @@
       ]
     },
     {
+      "id": "C094",
+      "title": "Ground congruence decides implication at the root arities",
+      "path": "research/claims/C094.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine which simultaneous constraints with trailing arguments can be realized at smaller orders.",
+      "depends_on": [
+        "C025",
+        "C092",
+        "C093"
+      ],
+      "evidence": [
+        "research/claims/C094.md",
+        "experiments/point_syntax.py",
+        "tests/test_point_syntax.py",
+        "formal/FrontierResearch/Hierarchy/PointWindow.lean"
+      ],
+      "reviews": [
+        "reviews/point-syntax.md"
+      ]
+    },
+    {
+      "id": "C095",
+      "title": "Two possible syntactic relations between equivalent equations",
+      "path": "research/claims/C095.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether a loss can always be reduced to a single change of expansion at a free tail.",
+      "depends_on": [
+        "C068",
+        "C094"
+      ],
+      "evidence": [
+        "research/claims/C095.md",
+        "experiments/point_syntax.py",
+        "tests/test_point_syntax.py"
+      ],
+      "reviews": [
+        "reviews/point-syntax.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Determine whether the lower-order comparisons in C093 always admit separating assignments for Simple X.",
+      "next_step": "Can a closed assignment realize a positive system left by lower-order cancellation while separating a change of expansion?",
       "depends_on": [
         "C080",
         "C081"
@@ -3026,7 +3071,9 @@
         "research/claims/C090.md",
         "research/claims/C091.md",
         "research/claims/C092.md",
-        "research/claims/C093.md"
+        "research/claims/C093.md",
+        "research/claims/C094.md",
+        "research/claims/C095.md"
       ],
       "reviews": []
     }

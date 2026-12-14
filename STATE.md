@@ -55,9 +55,15 @@ every normal equation with the same head on both sides. It
 tests common consequences at all substitutions where the head
 exposes at least as many lambdas as the shorter side has arguments.
 [C093](research/claims/C093.md) isolates the remaining lower
-orders in the encoded inclusion problem. The exact
-complexity with all probes remains open. Work continues under the
-paths reserved in the issue.
+orders in the encoded inclusion problem. [C094](research/claims/C094.md)
+decides the test above the threshold by a single ground rewrite
+rule, also allowing distinct root letters. [C095](research/claims/C095.md)
+shows that equivalent equations either become reflexive on expanding
+one root letter or have identical expanded sides up to swapping.
+With different heads the original sides already agree. These
+two new arguments are ordinary proofs. The exact complexity
+with all probes remains open. Work continues under the paths
+reserved in the issue.
 
 ## Article and supplement
 
