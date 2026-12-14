@@ -61,7 +61,11 @@ This plan records priorities, not assignments. Current ownership belongs in
   and [C099](claims/C099.md) give path criteria. [C100](claims/C100.md)
   uses one for a finite list with recognizable patterns.
   [C101](claims/C101.md) obstructs a fixed finite test for an
-  erasure law. Try solutions chosen for the given comparison.
+  erasure law. [C102](claims/C102.md) and [C103](claims/C103.md)
+  handle finite lists chosen in advance for one class of laws.
+  [C104](claims/C104.md) embeds the original problem among
+  solutions. What does a negative comparison force about
+  generation of permanent closed subterms at X?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 
