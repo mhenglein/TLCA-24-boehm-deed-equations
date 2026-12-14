@@ -476,6 +476,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Determine which occurrences can retain their bare names.
 
+- [C088: Reflection by a typed recursive reader](../research/claims/C088.md) (established)
+  - Owner: Unassigned
+  - Next: Generalize the main opening to small recursive results.
+
+- [C089: Simultaneous realization of open laws with a shared projection](../research/claims/C089.md) (established)
+  - Owner: Unassigned
+  - Next: Try laws without a common parameter extraction.
+
+- [C090: Inclusion transfer for a finite system packed under a rigid head](../research/claims/C090.md) (established)
+  - Owner: Unassigned
+  - Next: Determine which other positive equations transfer inclusion.
+
+- [C091: One reader tests common normal consequences of the finite laws](../research/claims/C091.md) (established)
+  - Owner: Unassigned
+  - Next: Test whether other open systems admit a single model of their common consequences.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -518,4 +534,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Check the role of local bound variables in preserving a positive equation.
+  - Next: Seek a realization of general positive equations of a Simple candidate or an obstruction using recursive computations.

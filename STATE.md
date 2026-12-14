@@ -41,7 +41,14 @@ even among these recoverable candidates. [C085](research/claims/C085.md)
 gives the equivalent rule for splitting applications in normal
 identities. [C086](research/claims/C086.md) makes all distinct
 application trees independent at abstraction values. The restriction
-is [necessary](research/claims/C087.md) in general. The exact
+is [necessary](research/claims/C087.md) in general.
+
+[C088](research/claims/C088.md) gives a reflecting reader.
+[C089](research/claims/C089.md) realizes finite systems with
+a shared projection. [C090](research/claims/C090.md) transfers
+inclusion for equations packing such laws under binders.
+[C091](research/claims/C091.md) tests their common consequences
+at abstraction-valued solutions with one closed term. The exact
 complexity with all probes remains open. Work continues under the
 paths reserved in the issue.
 

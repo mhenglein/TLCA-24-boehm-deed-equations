@@ -2439,6 +2439,10 @@
         "research/claims/C085.md",
         "research/claims/C086.md",
         "research/claims/C087.md",
+        "research/claims/C088.md",
+        "research/claims/C089.md",
+        "research/claims/C090.md",
+        "research/claims/C091.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2450,7 +2454,8 @@
         "reviews/point-contexts.md",
         "reviews/point-ground.md",
         "reviews/point-splitting.md",
-        "reviews/point-applications.md"
+        "reviews/point-applications.md",
+        "reviews/point-open-laws.md"
       ]
     },
     {
@@ -2866,12 +2871,93 @@
       ]
     },
     {
+      "id": "C088",
+      "title": "Reflection by a typed recursive reader",
+      "path": "research/claims/C088.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Generalize the main opening to small recursive results.",
+      "depends_on": [
+        "C074",
+        "C082"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointMachine.lean",
+        "formal/FrontierResearch/Hierarchy/PointTyped.lean",
+        "formal/FrontierResearch/Hierarchy/PointDistinct.lean",
+        "formal/FrontierResearch/Hierarchy/PointSubstitution.lean",
+        "formal/FrontierResearch/Hierarchy/PointRestore.lean",
+        "formal/FrontierResearch/Hierarchy/PointTransfer.lean"
+      ],
+      "reviews": [
+        "reviews/point-open-laws.md"
+      ]
+    },
+    {
+      "id": "C089",
+      "title": "Simultaneous realization of open laws with a shared projection",
+      "path": "research/claims/C089.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Try laws without a common parameter extraction.",
+      "depends_on": [
+        "C074",
+        "C088"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointPorts.lean",
+        "formal/FrontierResearch/Hierarchy/PointEdges.lean",
+        "formal/FrontierResearch/Hierarchy/PointShared.lean"
+      ],
+      "reviews": [
+        "reviews/point-open-laws.md"
+      ]
+    },
+    {
+      "id": "C090",
+      "title": "Inclusion transfer for a finite system packed under a rigid head",
+      "path": "research/claims/C090.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine which other positive equations transfer inclusion.",
+      "depends_on": [
+        "C052",
+        "C089"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointLaw.lean"
+      ],
+      "reviews": [
+        "reviews/point-open-laws.md"
+      ]
+    },
+    {
+      "id": "C091",
+      "title": "One reader tests common normal consequences of the finite laws",
+      "path": "research/claims/C091.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether other open systems admit a single model of their common consequences.",
+      "depends_on": [
+        "C088",
+        "C089",
+        "C090"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointInitial.lean",
+        "research/claims/C091.md"
+      ],
+      "reviews": [
+        "reviews/point-open-laws.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Check the role of local bound variables in preserving a positive equation.",
+      "next_step": "Seek a realization of general positive equations of a Simple candidate or an obstruction using recursive computations.",
       "depends_on": [
         "C080",
         "C081"
@@ -2881,7 +2967,11 @@
         "research/claims/C081.md",
         "research/claims/C085.md",
         "research/claims/C086.md",
-        "research/claims/C087.md"
+        "research/claims/C087.md",
+        "research/claims/C088.md",
+        "research/claims/C089.md",
+        "research/claims/C090.md",
+        "research/claims/C091.md"
       ],
       "reviews": []
     }

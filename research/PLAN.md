@@ -40,6 +40,12 @@ This plan records priorities, not assignments. Current ownership belongs in
   argument has its own head binder. For distinct application
   trees [C086](claims/C086.md) permits independent abstraction
   values. [C087](claims/C087.md) limits this conclusion.
+  [C088](claims/C088.md) and [C089](claims/C089.md) produce a
+  reflecting assignment for certain finite laws with a local
+  name. [C090](claims/C090.md) transfers inclusion for the
+  corresponding packed equations. [C091](claims/C091.md) gives
+  a single test for common consequences. Can recursive assignments
+  also handle changes of application depth?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 
