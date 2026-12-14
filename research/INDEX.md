@@ -114,6 +114,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-genuine
   - Next: Check the combined proofs, review and replay
 
+- [A028: Totality and recognition](../research/approaches/A028.md) (active)
+  - Owner: TLCA-24-hierarchy
+  - Next: Check the combined proofs, review and replay
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -374,6 +378,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C065: No adaptive decision even with termination only on genuine equations](../research/claims/C065.md) (supported)
   - Owner: TLCA-24-genuine
+  - Next: Check the combined proofs, review and replay
+
+- [C066: A uniform reduction from totality](../research/claims/C066.md) (supported)
+  - Owner: TLCA-24-hierarchy
+  - Next: Check the combined proofs, review and replay
+
+- [C067: Joint sufficiency is Π⁰₂-complete](../research/claims/C067.md) (supported)
+  - Owner: TLCA-24-hierarchy
   - Next: Check the combined proofs, review and replay
 
 ## Experiments

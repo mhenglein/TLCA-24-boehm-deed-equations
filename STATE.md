@@ -7,13 +7,18 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
+## Totality and recognition
+
+[A028](research/approaches/A028.md) · TLCA-24-hierarchy · [Issue 82](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/82).
+[C066](research/claims/C066.md) reduces every primitive recursive totality test to two problems. [C067](research/claims/C067.md) proves joint sufficiency Π⁰₂-complete. Individual recovery is Π⁰₂-hard and in Π⁰₃. Its exact level and the lower bound for a prescribed X remain separate questions.
+
 ## Certificates and the adaptive question
 
-[A026](research/approaches/A026.md) · [Issue 79](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/79) · active on the two-test family.
+[A026](research/approaches/A026.md) · [Issue 79](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/79) · [C062](research/claims/C062.md) and [C063](research/claims/C063.md) prove optimality of two probes for the stated family.
 [A027](research/approaches/A027.md) · TLCA-24-genuine · [Issue 78](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/78).
 [C064](research/claims/C064.md) classifies solutions by divisibility.
 [C065](research/claims/C065.md) rules out termination even on genuine
-hidden equations at every common arity ≥ 2. Pending independent review.
+hidden equations at every common arity ≥ 2. See [independent readings](reviews/certificates.md).
 
 ## Existence, reuse and semidecision
 
@@ -41,7 +46,7 @@ uses the raw D of the sheet for the first three statements.
 
 A022–A025 release their paths. [Issue 77](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/77)
 records the integrated main revision and hosted checks.
-[Issue 78](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/78) tracks the open case separately.
+[Issue 78](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/78) records the stronger result in C065.
 
 ## Work after Q006
 

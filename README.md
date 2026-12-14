@@ -12,6 +12,8 @@
 
 Some negative instances do admit finite certificates. For b against any clean neutral P in the preceding variables, [two η-free deeds suffice and one probe cannot](research/claims/C063.md). The classification of all negatives with finite certificates remains open.
 
+**How hard is it to check a probe?** When both the candidate and the probe are given, sufficiency is [Π⁰₂-complete](research/claims/C067.md) at each common arity ≥ 2. For recovery from the whole set at a given candidate on unrestricted inputs, the exact level between Π⁰₂-hard and Π⁰₃ remains open.
+
 **Scope and credit.** This AI-assisted working paper follows [Barendregt’s Coda, p. 27](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27). It builds on finite separation by Böhm and coauthors, Plotkin’s ω-incompleteness result, work of Statman and Barendregt and Scott’s undecidability theorem. [Sources and prior work](sources/README.md) give exact dependencies. The original question is open-ended. We make no claim of priority or of covering every interpretation. An open input gives an open code. At arity zero there is no closed beta-normal input. Human review remains open.
 
 ## How to read the result

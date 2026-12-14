@@ -2164,7 +2164,9 @@
         "formal/FrontierResearch/Certificate/Genuine.lean",
         "research/claims/C065.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/certificates.md"
+      ]
     },
     {
       "id": "A026",
@@ -2180,7 +2182,9 @@
         "C058"
       ],
       "evidence": [],
-      "reviews": []
+      "reviews": [
+        "reviews/certificates.md"
+      ]
     },
     {
       "id": "C062",
@@ -2196,7 +2200,9 @@
       "evidence": [
         "formal/FrontierResearch/Certificate/Lower.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/certificates.md"
+      ]
     },
     {
       "id": "C063",
@@ -2217,7 +2223,9 @@
         "formal/FrontierResearch/Certificate/Identify.lean",
         "formal/FrontierResearch/Certificate/Answer.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/certificates.md"
+      ]
     },
     {
       "id": "A027",
@@ -2232,7 +2240,9 @@
         "C063"
       ],
       "evidence": [],
-      "reviews": []
+      "reviews": [
+        "reviews/certificates.md"
+      ]
     },
     {
       "id": "C064",
@@ -2255,7 +2265,9 @@
         "formal/FrontierResearch/Certificate/Guard.lean",
         "formal/FrontierResearch/Certificate/Tags.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/certificates.md"
+      ]
     },
     {
       "id": "C065",
@@ -2272,6 +2284,63 @@
         "formal/FrontierResearch/Certificate/Genuine.lean",
         "formal/FrontierResearch/Certificate/Protocol.lean",
         "formal/FrontierResearch/Certificate/Returns.lean"
+      ],
+      "reviews": [
+        "reviews/certificates.md"
+      ]
+    },
+    {
+      "id": "A028",
+      "title": "Totality and recognition",
+      "path": "research/approaches/A028.md",
+      "status": "active",
+      "owner": "TLCA-24-hierarchy",
+      "next_step": "Check the combined proofs, review and replay",
+      "depends_on": [
+        "C050",
+        "C052",
+        "C060",
+        "C061",
+        "C064"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C066",
+      "title": "A uniform reduction from totality",
+      "path": "research/claims/C066.md",
+      "status": "supported",
+      "owner": "TLCA-24-hierarchy",
+      "next_step": "Check the combined proofs, review and replay",
+      "depends_on": [
+        "A028"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/Reduction.lean",
+        "formal/FrontierResearch/Hierarchy/Stages.lean",
+        "formal/FrontierResearch/Hierarchy/Failure.lean",
+        "formal/FrontierResearch/Hierarchy/Joint.lean",
+        "formal/FrontierResearch/Hierarchy/Program.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C067",
+      "title": "Joint sufficiency is Π⁰₂-complete",
+      "path": "research/claims/C067.md",
+      "status": "supported",
+      "owner": "TLCA-24-hierarchy",
+      "next_step": "Check the combined proofs, review and replay",
+      "depends_on": [
+        "C066",
+        "C061"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/Bounds.lean",
+        "formal/FrontierResearch/Hierarchy/Primitive.lean",
+        "formal/FrontierResearch/Hierarchy/Weak.lean",
+        "formal/FrontierResearch/Hierarchy/Search.lean"
       ],
       "reviews": []
     }

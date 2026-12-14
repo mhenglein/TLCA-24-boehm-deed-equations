@@ -267,6 +267,10 @@ numerals, cycles and weak fixed points did not establish priority for
 the combination. The arithmetic of returns is elementary. No priority
 claim is intended.
 
+## Totality and computability
+
+Checked 13 December 2026. Walter Dean, [Recursive Functions](https://plato.stanford.edu/entries/recursive-functions/), Stanford Encyclopedia of Philosophy, §2.2.2 Theorem 2.3 on Kleene's normal form, Proposition 3.9 and Definition 3.15 on computable enumeration, quantifier classes and the example TOT. These supply standard background for [C067](../research/claims/C067.md). The bounded simulation and syntax interpretation there are ordinary mathematics. The [Lean reduction](../formal/FrontierResearch/Hierarchy/Reduction.lean#L19) starts with a primitive recursive matrix. The source does not treat the deed problems or supply that reduction. We make no priority claim.
+
 ## Source fingerprints
 
 SHA-256 over the PDF responses fetched on the date above, without local archiving.
