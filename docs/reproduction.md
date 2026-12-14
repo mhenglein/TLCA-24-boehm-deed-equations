@@ -56,7 +56,7 @@ each PDF with Poppler and inspect every page before integrating. For example,
 `pdftoppm -scale-to 1200 -png output/pdf/tlca24.pdf "$out/page"` renders
 the main article. This edition used Tectonic 0.17.0 with Poppler
 26.11.0 for `pdftoppm` and `pdfinfo`, and 26.06.0 for `pdftotext` and
-`pdffonts`. The [current receipt](../results/observations.json) lists the
+`pdffonts`. The [current receipt](../results/adaptive.json) lists the
 proof and publication revisions, file digests and checks. The
 [earlier edition receipt](../results/typesetting.json) records the
 original typesetting review.

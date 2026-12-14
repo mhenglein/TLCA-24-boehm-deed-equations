@@ -2154,63 +2154,72 @@
       "title": "Can adaptive tests decide existence when required to stop only on genuine equations?",
       "status": "resolved",
       "path": "research/questions/Q007.md",
-      "owner": "TLCA-24-genuine",
-      "next_step": "Review the exact statement and verify the combined proof",
+      "owner": "Unassigned",
+      "next_step": "Resolved negatively. Classify which negatives have finite certificates.",
       "depends_on": [
         "A027",
         "C065"
       ],
       "evidence": [
         "formal/FrontierResearch/Certificate/Genuine.lean",
-        "research/claims/C065.md"
+        "research/claims/C065.md",
+        "results/adaptive.json"
       ],
       "reviews": [
-        "reviews/certificates.md"
+        "reviews/certificates.md",
+        "reviews/adaptive.md"
       ]
     },
     {
       "id": "A026",
       "title": "Negative certificates on the full clean class",
       "path": "research/approaches/A026.md",
-      "status": "active",
-      "owner": "TLCA-24-certificates",
-      "next_step": "Check the combined proofs, review and replay",
+      "status": "completed",
+      "owner": "Unassigned",
+      "next_step": "Consider pairs with neither side a bare variable.",
       "depends_on": [
         "C046",
         "C052",
         "C057",
         "C058"
       ],
-      "evidence": [],
+      "evidence": [
+        "research/claims/C062.md",
+        "research/claims/C063.md",
+        "results/adaptive.json"
+      ],
       "reviews": [
-        "reviews/certificates.md"
+        "reviews/certificates.md",
+        "reviews/adaptive.md"
       ]
     },
     {
       "id": "C062",
       "title": "One answer never certifies failure on the full clean domain",
       "path": "research/claims/C062.md",
-      "status": "supported",
-      "owner": "TLCA-24-certificates",
-      "next_step": "Check the combined proofs, review and replay",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "The lower bound uses the full clean domain.",
       "depends_on": [
         "A026",
         "C057"
       ],
       "evidence": [
-        "formal/FrontierResearch/Certificate/Lower.lean"
+        "formal/FrontierResearch/Certificate/Lower.lean",
+        "results/adaptive.json"
       ],
       "reviews": [
-        "reviews/certificates.md"
+        "reviews/certificates.md",
+        "reviews/adaptive.md"
       ]
     },
     {
       "id": "C063",
       "title": "Two clean deeds identify a family of negative equations",
       "path": "research/claims/C063.md",
-      "status": "supported",
-      "owner": "TLCA-24-certificates",
-      "next_step": "Check the combined proofs, review and replay",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check whether two tests can identify pairs with neither side a bare variable.",
       "depends_on": [
         "A026",
         "C062",
@@ -2221,36 +2230,43 @@
         "formal/FrontierResearch/Certificate/Constant.lean",
         "formal/FrontierResearch/Certificate/Bare.lean",
         "formal/FrontierResearch/Certificate/Identify.lean",
-        "formal/FrontierResearch/Certificate/Answer.lean"
+        "formal/FrontierResearch/Certificate/Answer.lean",
+        "results/adaptive.json"
       ],
       "reviews": [
-        "reviews/certificates.md"
+        "reviews/certificates.md",
+        "reviews/adaptive.md"
       ]
     },
     {
       "id": "A027",
       "title": "Return periods on genuine inputs",
       "path": "research/approaches/A027.md",
-      "status": "active",
-      "owner": "TLCA-24-genuine",
-      "next_step": "Check the combined proofs, review and replay",
+      "status": "completed",
+      "owner": "Unassigned",
+      "next_step": "Keep the one-class promise separate from the full class.",
       "depends_on": [
         "C057",
         "C062",
         "C063"
       ],
-      "evidence": [],
+      "evidence": [
+        "research/claims/C064.md",
+        "research/claims/C065.md",
+        "results/adaptive.json"
+      ],
       "reviews": [
-        "reviews/certificates.md"
+        "reviews/certificates.md",
+        "reviews/adaptive.md"
       ]
     },
     {
       "id": "C064",
       "title": "A clean equation with a prescribed set of divisor witnesses",
       "path": "research/claims/C064.md",
-      "status": "supported",
-      "owner": "TLCA-24-genuine",
-      "next_step": "Check the combined proofs, review and replay",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Retain the copy constraint when varying the tag test.",
       "depends_on": [
         "A027"
       ],
@@ -2263,19 +2279,21 @@
         "formal/FrontierResearch/Certificate/ReturnDvd.lean",
         "formal/FrontierResearch/Certificate/Family.lean",
         "formal/FrontierResearch/Certificate/Guard.lean",
-        "formal/FrontierResearch/Certificate/Tags.lean"
+        "formal/FrontierResearch/Certificate/Tags.lean",
+        "results/adaptive.json"
       ],
       "reviews": [
-        "reviews/certificates.md"
+        "reviews/certificates.md",
+        "reviews/adaptive.md"
       ]
     },
     {
       "id": "C065",
       "title": "No adaptive decision even with termination only on genuine equations",
       "path": "research/claims/C065.md",
-      "status": "supported",
-      "owner": "TLCA-24-genuine",
-      "next_step": "Check the combined proofs, review and replay",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Separate genuine stopping from access to input syntax.",
       "depends_on": [
         "C064",
         "C057"
@@ -2283,19 +2301,21 @@
       "evidence": [
         "formal/FrontierResearch/Certificate/Genuine.lean",
         "formal/FrontierResearch/Certificate/Protocol.lean",
-        "formal/FrontierResearch/Certificate/Returns.lean"
+        "formal/FrontierResearch/Certificate/Returns.lean",
+        "results/adaptive.json"
       ],
       "reviews": [
-        "reviews/certificates.md"
+        "reviews/certificates.md",
+        "reviews/adaptive.md"
       ]
     },
     {
       "id": "A028",
       "title": "Totality and recognition",
       "path": "research/approaches/A028.md",
-      "status": "active",
-      "owner": "TLCA-24-hierarchy",
-      "next_step": "Check the combined proofs, review and replay",
+      "status": "completed",
+      "owner": "Unassigned",
+      "next_step": "The exact level of individual recovery remains open.",
       "depends_on": [
         "C050",
         "C052",
@@ -2303,16 +2323,22 @@
         "C061",
         "C064"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/claims/C066.md",
+        "research/claims/C067.md",
+        "results/adaptive.json"
+      ],
+      "reviews": [
+        "reviews/adaptive.md"
+      ]
     },
     {
       "id": "C066",
       "title": "A uniform reduction from totality",
       "path": "research/claims/C066.md",
-      "status": "supported",
-      "owner": "TLCA-24-hierarchy",
-      "next_step": "Check the combined proofs, review and replay",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether the candidate can be kept equal to the identity.",
       "depends_on": [
         "A028"
       ],
@@ -2321,17 +2347,20 @@
         "formal/FrontierResearch/Hierarchy/Stages.lean",
         "formal/FrontierResearch/Hierarchy/Failure.lean",
         "formal/FrontierResearch/Hierarchy/Joint.lean",
-        "formal/FrontierResearch/Hierarchy/Program.lean"
+        "formal/FrontierResearch/Hierarchy/Program.lean",
+        "results/adaptive.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/adaptive.md"
+      ]
     },
     {
       "id": "C067",
       "title": "Joint sufficiency is Π⁰₂-complete",
       "path": "research/claims/C067.md",
-      "status": "supported",
-      "owner": "TLCA-24-hierarchy",
-      "next_step": "Check the combined proofs, review and replay",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine whether the last universal block for point recovery is needed.",
       "depends_on": [
         "C066",
         "C061"
@@ -2340,17 +2369,20 @@
         "formal/FrontierResearch/Hierarchy/Bounds.lean",
         "formal/FrontierResearch/Hierarchy/Primitive.lean",
         "formal/FrontierResearch/Hierarchy/Weak.lean",
-        "formal/FrontierResearch/Hierarchy/Search.lean"
+        "formal/FrontierResearch/Hierarchy/Search.lean",
+        "results/adaptive.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/adaptive.md"
+      ]
     },
     {
       "id": "A029",
       "title": "A short article and technical supplement",
       "path": "research/approaches/A029.md",
-      "status": "active",
-      "owner": "TLCA-24-article",
-      "next_step": "Check the combined proofs, review and replay",
+      "status": "completed",
+      "owner": "Unassigned",
+      "next_step": "Human review and publication decisions remain open.",
       "depends_on": [
         "C062",
         "C063",
@@ -2359,8 +2391,18 @@
         "C066",
         "C067"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/FrontierResearch.lean",
+        "formal/audit.json",
+        "paper/tlca24.tex",
+        "output/pdf/tlca24.pdf",
+        "output/latex/tlca24-source.zip",
+        "docs/reproduction.md",
+        "results/adaptive.json"
+      ],
+      "reviews": [
+        "reviews/adaptive.md"
+      ]
     }
   ]
 }

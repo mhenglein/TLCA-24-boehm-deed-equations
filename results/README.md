@@ -1,5 +1,41 @@
 # Verification evidence
 
+## Adaptive search, certificates and complexity
+
+[Receipt](adaptive.json) · [First readings](../reviews/certificates.md) ·
+[Article and formal review](../reviews/adaptive.md) ·
+[Reproduction](../docs/reproduction.md) ·
+[Integration SHA and hosted checks](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/83)
+
+The [two-test proof](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/bf7da6f405739a0a165198eb1f9818e2ce7fcb4e),
+[adaptive obstruction](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/26dcb500a81bca56f584c795ecbbe5bc65891707) and
+[totality reduction](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/d2d043b9acf1d8c1421627d3cfc36b4f15e7592d)
+are combined at [fc9b371](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/fc9b371feba3b0d355c96eac09f3ac9300aeae6f).
+A clean clone passed the 45 tests and both registered fixture suites.
+E001 has 91 positive and 165 negative cases. E002 has 116 joins,
+37 distinct normal forms and one expected unknown. These bounded
+checks do not prove any impossibility or completeness claim.
+
+The modular audit covers 1,383 declarations across 137 modules including
+the aggregate. The previous 1,225 exact dependency sets are unchanged.
+Of the 158 additions, 14 need no axioms, seven need only `propext`,
+86 also use `Quot.sound` and 51 use those two with `Classical.choice`.
+The [inventory](../formal/audit.json) contains no project axioms. The
+clean modular replay and separate 17,476-line standalone replay passed
+on Lean 4.33.1. The first combined single-file run failed when two
+unqualified calls to `single` resolved to another declaration. Explicit
+`HeadEval.single` fixed it. Only the corrected revision counts as a pass.
+
+The [publication checkout](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/a86ee88d49407f08d824f90b72beeba53b145aa6)
+rebuilt all three articles from the source ZIP. Text, links and rendered
+pages matched, all fonts were embedded and all 66 pages were inspected.
+The main manuscript has 54 pages. Its 305 targets include all 268 older
+links and 287 Lean declaration links. Across the package the eight
+proof revisions account for 137 versioned Lean files, checked against
+GitHub objects. All 19 distinct web targets outside GitHub file links
+returned HTTP 200. The two historical PDFs are byte-for-byte unchanged.
+[External review](../docs/external-review.md) remains a separate step.
+
 ## Existence, reuse and recognition
 
 [Receipt](observations.json) · [Readings](../reviews/observations.md) ·

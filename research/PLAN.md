@@ -8,9 +8,22 @@ This plan records priorities, not assignments. Current ownership belongs in
 1. [A026](approaches/A026.md) establishes the sharp two-test bound for [a negative family](claims/C063.md) on the full clean class.
 2. [A027](approaches/A027.md) resolves [Q007](questions/Q007.md) on genuine equations using [a fixed negative](claims/C065.md).
 3. [A028](approaches/A028.md) establishes the [joint complexity classification](claims/C067.md) and separates the machine argument from the Lean reduction.
-4. [A029](approaches/A029.md) prepares a short editable LaTeX article, a technical supplement, a
-   Lean entry point and independent review. Preserve the existing
-   publication links and human decisions on external review.
+4. [A029](approaches/A029.md) combines the [article and supplement](../output/pdf/tlca24.pdf),
+   [Lean entry point](../formal/FrontierResearch.lean), [review](../reviews/adaptive.md)
+   and [reproduction record](../results/adaptive.json).
+
+### Open questions after these results
+
+- Which unsolvable equations have finite certificates on the full clean
+  domain? Start with two nontrivial neutral bodies, neither a bare variable.
+  A criterion must distinguish C063 from C065 without assuming a query bound.
+- Does individual recovery admit a Π⁰₂ test? Try eliminating the last
+  universal block in C067. A Π⁰₃ lower bound would instead have to
+  encode a condition on every later stage after the chosen witness.
+- What is the exact complexity of sufficiency at I? A lower bound there
+  needs a fixed target. The first-failure argument of C066 varies X.
+
+These are follow-ups. No external review or submission is implied.
 
 ## Existence and reuse
 

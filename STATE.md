@@ -10,12 +10,17 @@ closed solutions of the encoded equation from the terms on its two sides.
 ## Article and supplement
 
 [A029](research/approaches/A029.md) · TLCA-24-article · [Issue 83](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/83).
-Integrate the proof notes, current manuscript, independent readings and checks.
+[The article](output/pdf/tlca24.pdf) includes the proof against adaptive
+termination in Section 5. [Independent readings](reviews/adaptive.md) and
+[clean checks](results/adaptive.json) cover C062–C067. The
+[next questions](research/PLAN.md#open-questions-after-these-results)
+separate finite certificates, point recovery and sufficiency at I.
+A026–A029 release their paths. Issue 83 records the final main SHA and CI.
 
 ## Totality and recognition
 
 [A028](research/approaches/A028.md) · TLCA-24-hierarchy · [Issue 82](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/82).
-[C066](research/claims/C066.md) reduces every primitive recursive totality test to two problems. [C067](research/claims/C067.md) proves joint sufficiency Π⁰₂-complete. Individual recovery is Π⁰₂-hard and in Π⁰₃. Its exact level and the lower bound for a prescribed X remain separate questions.
+[C066](research/claims/C066.md) reduces the predicate ∀i ∃k f(e,i,k) = 0 for any primitive recursive f to two problems. [C067](research/claims/C067.md) proves joint sufficiency Π⁰₂-complete. Individual recovery is Π⁰₂-hard and in Π⁰₃. Its exact level and the lower bound for a prescribed X remain separate questions.
 
 ## Certificates and the adaptive question
 
@@ -84,7 +89,7 @@ completeness open.
 [Q006](research/questions/Q006.md) has a negative answer. At every common
 arity ≥ 2 and every admissible shared marker list, two η-free deeds
 suffice by OR. Neither suffices alone, even for wholly η-free inputs.
-[Theorem 9](output/pdf/tlca24.pdf#page=37) transfers the two probes
+[Theorem 9](output/pdf/tlca24.pdf#page=38) transfers the two probes
 below. [C046](research/claims/C046.md) reproduces any closed probe on
 the fixed markers. A single deed cannot in general match the program
 on all closed βη-normal arguments. [C047](research/claims/C047.md)

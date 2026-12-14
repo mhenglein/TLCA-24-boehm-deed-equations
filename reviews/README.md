@@ -1,5 +1,11 @@
 # Independent reviews
 
+[Adaptive search and complexity](adaptive.md) covers the current paper
+and the independent Lean reading of the totality reduction.
+[Certificates and genuine inputs](certificates.md) records the first
+objections and how the proofs of the guard, numeral and cycle were
+expanded. These are internal AI reviews. Human review is pending.
+
 [Existence, reuse and recognition](observations.md) covers Theorems
 14–16. It separates the paper-only reconstruction from the formal
 definition review and identifies the remaining adaptive question.

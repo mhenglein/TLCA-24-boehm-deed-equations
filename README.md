@@ -16,7 +16,7 @@ Some negative instances do admit finite certificates. For b against any clean ne
 
 **Scope and credit.** This AI-assisted working paper follows [Barendregt’s Coda, p. 27](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27). It builds on finite separation by Böhm and coauthors, Plotkin’s ω-incompleteness result, work of Statman and Barendregt and Scott’s undecidability theorem. [Sources and prior work](sources/README.md) give exact dependencies. The original question is open-ended. We make no claim of priority or of covering every interpretation. An open input gives an open code. At arity zero there is no closed beta-normal input. Human review remains open.
 
-The article occupies pages 1–10. Jump to the [classification](output/pdf/tlca24.pdf#page=2), [adaptive proof](output/pdf/tlca24.pdf#page=6), [technical supplement](output/pdf/tlca24.pdf#page=10), [two-test optimum](output/pdf/tlca24.pdf#page=45) or [complexity bounds](output/pdf/tlca24.pdf#page=48).
+The article occupies pages 1–10. Jump to the [classification](output/pdf/tlca24.pdf#page=2), [adaptive proof](output/pdf/tlca24.pdf#page=7), [technical supplement](output/pdf/tlca24.pdf#page=10), [two-test optimum](output/pdf/tlca24.pdf#page=45) or [complexity bounds](output/pdf/tlca24.pdf#page=49).
 
 ## How to read the result
 
@@ -30,7 +30,7 @@ At a common arity, choose a closed term T before seeing F, G or X. For all such 
 
 | What the observer has | What follows |
 | --- | --- |
-| One encoded solution | It can pass even when the original has no solution. See the [example with K and J](output/pdf/tlca24.pdf#page=2). |
+| One encoded solution | It can pass even when the original has no solution. See the [example with K and J](output/pdf/tlca24.pdf#page=3). |
 | All closed answers on unrestricted inputs | At any common arity above one the [loss construction](formal/FrontierResearch/Universal.lean#L195) can hide every packed solution against the empty set. |
 | Four clean bodies at equal arity | [Lean decides inclusion and equality](formal/README.md#run-the-inclusion-test) of the encoded sets. An individual test still asks about beta conversion. |
 | Both encoded terms and their lengths | A [left inverse](research/claims/C019.md) recovers both inputs. Missing lengths allow unused trailing binders. |
@@ -39,9 +39,9 @@ At a common arity, choose a closed term T before seeing F, G or X. For all such 
 
 ## Reuse and recognition
 
-At fixed markers, [η-free deeds preserve all closed answers](output/pdf/tlca24.pdf#page=39).
+At fixed markers, [η-free deeds preserve all closed answers](output/pdf/tlca24.pdf#page=40).
 One free occurrence restores recovery at equal arities. For a single X,
-[Theorems 11–12](output/pdf/tlca24.pdf#page=40) give the exact criterion
+[Theorems 11–12](output/pdf/tlca24.pdf#page=41) give the exact criterion
 and explain why divergence alone does not decide recovery.
 
 At a common arity ≥ 2 on all β-normal inputs, **X can serve as its own
@@ -59,7 +59,7 @@ At I neither side works. [Theorem 16](output/pdf/tlca24.pdf#page=47) ·
 
 **Which tests work?** [Theorems 5–7](output/pdf/tlca24.pdf#page=32) characterize every single probe and every indexed family on the clean fragments at a fixed candidate and common positive arity. At the identity and arity two or more, one probe works exactly when its readings give a faithful map on terms that respects slots, application and abstraction arguments. Distinguishing every clean body can still give the wrong equality bit. The bodies `y` and `a(a y)` differ as syntax but agree when `a` is the identity.
 
-**Must one member work alone?** No. At the identity and every common arity above one, two eta-free deeds can recover the answer by OR. Neither alone suffices, even on wholly eta-free inputs. The [four examples](output/pdf/tlca24.pdf#page=35) for [closed probes](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) still work because a deed can [match any closed probe on the fixed markers](research/claims/C046.md). [Theorem 9](output/pdf/tlca24.pdf#page=37) · [Lean proof](formal/FrontierResearch/DeedProbe/Answer.lean#L38) · [Issue 68](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/68).
+**Must one member work alone?** No. At the identity and every common arity above one, two eta-free deeds can recover the answer by OR. Neither alone suffices, even on wholly eta-free inputs. The [four examples](output/pdf/tlca24.pdf#page=35) for [closed probes](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/60) still work because a deed can [match any closed probe on the fixed markers](research/claims/C046.md). [Theorem 9](output/pdf/tlca24.pdf#page=38) · [Lean proof](formal/FrontierResearch/DeedProbe/Answer.lean#L38) · [Issue 68](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/68).
 
 ## Two separate variants
 
@@ -87,4 +87,4 @@ python3 scripts/standalone.py --check
 python3 scripts/check_paper.py --pinned --rebuild
 ```
 
-[Current receipt](results/observations.json) · [Independent readings](reviews/observations.md) · [Clean checkout and PDF checks](docs/reproduction.md) · [External review guide](docs/external-review.md) · [Claims](research/INDEX.md) · [State](STATE.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Cite](CITATION.cff)
+[Current receipt](results/adaptive.json) · [Independent readings](reviews/adaptive.md) · [Clean checkout and PDF checks](docs/reproduction.md) · [External review guide](docs/external-review.md) · [Claims](research/INDEX.md) · [State](STATE.md) · [Reviews](reviews/README.md) · [Evidence](results/README.md) · [Cite](CITATION.cff)

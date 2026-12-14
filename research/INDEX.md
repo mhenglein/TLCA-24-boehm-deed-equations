@@ -106,21 +106,21 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [A026: Negative certificates on the full clean class](../research/approaches/A026.md) (active)
-  - Owner: TLCA-24-certificates
-  - Next: Check the combined proofs, review and replay
+- [A026: Negative certificates on the full clean class](../research/approaches/A026.md) (completed)
+  - Owner: Unassigned
+  - Next: Consider pairs with neither side a bare variable.
 
-- [A027: Return periods on genuine inputs](../research/approaches/A027.md) (active)
-  - Owner: TLCA-24-genuine
-  - Next: Check the combined proofs, review and replay
+- [A027: Return periods on genuine inputs](../research/approaches/A027.md) (completed)
+  - Owner: Unassigned
+  - Next: Keep the one-class promise separate from the full class.
 
-- [A028: Totality and recognition](../research/approaches/A028.md) (active)
-  - Owner: TLCA-24-hierarchy
-  - Next: Check the combined proofs, review and replay
+- [A028: Totality and recognition](../research/approaches/A028.md) (completed)
+  - Owner: Unassigned
+  - Next: The exact level of individual recovery remains open.
 
-- [A029: A short article and technical supplement](../research/approaches/A029.md) (active)
-  - Owner: TLCA-24-article
-  - Next: Check the combined proofs, review and replay
+- [A029: A short article and technical supplement](../research/approaches/A029.md) (completed)
+  - Owner: Unassigned
+  - Next: Human review and publication decisions remain open.
 
 ## Claims
 
@@ -368,29 +368,29 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
-- [C062: One answer never certifies failure on the full clean domain](../research/claims/C062.md) (supported)
-  - Owner: TLCA-24-certificates
-  - Next: Check the combined proofs, review and replay
+- [C062: One answer never certifies failure on the full clean domain](../research/claims/C062.md) (established)
+  - Owner: Unassigned
+  - Next: The lower bound uses the full clean domain.
 
-- [C063: Two clean deeds identify a family of negative equations](../research/claims/C063.md) (supported)
-  - Owner: TLCA-24-certificates
-  - Next: Check the combined proofs, review and replay
+- [C063: Two clean deeds identify a family of negative equations](../research/claims/C063.md) (established)
+  - Owner: Unassigned
+  - Next: Check whether two tests can identify pairs with neither side a bare variable.
 
-- [C064: A clean equation with a prescribed set of divisor witnesses](../research/claims/C064.md) (supported)
-  - Owner: TLCA-24-genuine
-  - Next: Check the combined proofs, review and replay
+- [C064: A clean equation with a prescribed set of divisor witnesses](../research/claims/C064.md) (established)
+  - Owner: Unassigned
+  - Next: Retain the copy constraint when varying the tag test.
 
-- [C065: No adaptive decision even with termination only on genuine equations](../research/claims/C065.md) (supported)
-  - Owner: TLCA-24-genuine
-  - Next: Check the combined proofs, review and replay
+- [C065: No adaptive decision even with termination only on genuine equations](../research/claims/C065.md) (established)
+  - Owner: Unassigned
+  - Next: Separate genuine stopping from access to input syntax.
 
-- [C066: A uniform reduction from totality](../research/claims/C066.md) (supported)
-  - Owner: TLCA-24-hierarchy
-  - Next: Check the combined proofs, review and replay
+- [C066: A uniform reduction from totality](../research/claims/C066.md) (established)
+  - Owner: Unassigned
+  - Next: Test whether the candidate can be kept equal to the identity.
 
-- [C067: Joint sufficiency is Π⁰₂-complete](../research/claims/C067.md) (supported)
-  - Owner: TLCA-24-hierarchy
-  - Next: Check the combined proofs, review and replay
+- [C067: Joint sufficiency is Π⁰₂-complete](../research/claims/C067.md) (established)
+  - Owner: Unassigned
+  - Next: Determine whether the last universal block for point recovery is needed.
 
 ## Experiments
 
@@ -429,5 +429,5 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Recheck if definitions, hypotheses, proofs or checks change
 
 - [Q007: Can adaptive tests decide existence when required to stop only on genuine equations?](../research/questions/Q007.md) (resolved)
-  - Owner: TLCA-24-genuine
-  - Next: Review the exact statement and verify the combined proof
+  - Owner: Unassigned
+  - Next: Resolved negatively. Classify which negatives have finite certificates.
