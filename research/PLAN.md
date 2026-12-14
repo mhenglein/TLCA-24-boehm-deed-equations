@@ -57,7 +57,11 @@ This plan records priorities, not assignments. Current ownership belongs in
   chains without assuming that their parameters are closed.
   [C097](claims/C097.md) rules out using only the two typed
   reader constructions. Seek implementations that can apply
-  two general arguments under a guard.
+  two general arguments under a guard. [C098](claims/C098.md)
+  and [C099](claims/C099.md) give path criteria. [C100](claims/C100.md)
+  uses one for a finite list with recognizable patterns.
+  [C101](claims/C101.md) obstructs a fixed finite test for an
+  erasure law. Try solutions chosen for the given comparison.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

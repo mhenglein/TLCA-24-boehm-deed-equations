@@ -516,6 +516,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Try guarded applications of data in implementations of open laws.
 
+- [C098: Independence or erasure along a path of nested calls](../research/claims/C098.md) (established)
+  - Owner: Unassigned
+  - Next: Test systems in which several paths reach a shared terminal.
+
+- [C099: Separating an active argument by following first children](../research/claims/C099.md) (established)
+  - Owner: Unassigned
+  - Next: Study simultaneous active expressions with shared parameters.
+
+- [C100: A single closed test for two passive patterns with one active substitution](../research/claims/C100.md) (established)
+  - Owner: Unassigned
+  - Next: Test several edge types without common classifiers.
+
+- [C101: One erased parameter can prevent every finite test of common consequences](../research/claims/C101.md) (established)
+  - Owner: Unassigned
+  - Next: Can a finite set of consequences be tested by one solution tailored to that set?
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -558,4 +574,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Test the sufficiency of guarded implementations at patterns involving active parameters and nested local calls.
+  - Next: Can comparison-dependent closed solutions realize the remaining open laws, especially those erasing parameters?

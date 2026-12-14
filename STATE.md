@@ -68,7 +68,15 @@ binder. Either the outer comparison holds independently of
 that call at every abstraction or the inner expression ignores
 its result for arbitrary arguments. [C097](research/claims/C097.md)
 gives a candidate with one exact deed where a specific separation
-requires going outside both typed reader classes. The exact complexity with
+requires going outside both typed reader classes.
+
+[C098](research/claims/C098.md) and [C099](research/claims/C099.md)
+extend independence to certain paths through applications.
+[C100](research/claims/C100.md) implements a law on two
+patterns with separate projections and one active substitution.
+[C101](research/claims/C101.md) shows that erasing a parameter
+can preclude every fixed finite test of all common consequences.
+These four results are ordinary proofs. The exact complexity with
 all probes remains open. Work continues under the paths
 reserved in the issue.
 

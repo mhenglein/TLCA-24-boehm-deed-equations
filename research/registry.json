@@ -2449,6 +2449,10 @@
         "research/claims/C095.md",
         "research/claims/C096.md",
         "research/claims/C097.md",
+        "research/claims/C098.md",
+        "research/claims/C099.md",
+        "research/claims/C100.md",
+        "research/claims/C101.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2465,7 +2469,8 @@
         "reviews/point-spines.md",
         "reviews/point-syntax.md",
         "reviews/point-nested.md",
-        "reviews/point-untyped.md"
+        "reviews/point-untyped.md",
+        "reviews/point-paths.md"
       ]
     },
     {
@@ -3120,12 +3125,98 @@
       ]
     },
     {
+      "id": "C098",
+      "title": "Independence or erasure along a path of nested calls",
+      "path": "research/claims/C098.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test systems in which several paths reach a shared terminal.",
+      "depends_on": [
+        "C025",
+        "C080",
+        "C085",
+        "C088",
+        "C096"
+      ],
+      "evidence": [
+        "research/claims/C098.md",
+        "notes/2026-12-14-point-paths.md"
+      ],
+      "reviews": [
+        "reviews/point-paths.md"
+      ]
+    },
+    {
+      "id": "C099",
+      "title": "Separating an active argument by following first children",
+      "path": "research/claims/C099.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Study simultaneous active expressions with shared parameters.",
+      "depends_on": [
+        "C080",
+        "C085",
+        "C097"
+      ],
+      "evidence": [
+        "research/claims/C099.md",
+        "notes/2026-12-14-point-paths.md"
+      ],
+      "reviews": [
+        "reviews/point-paths.md"
+      ]
+    },
+    {
+      "id": "C100",
+      "title": "A single closed test for two passive patterns with one active substitution",
+      "path": "research/claims/C100.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test several edge types without common classifiers.",
+      "depends_on": [
+        "C025",
+        "C046",
+        "C074",
+        "C080",
+        "C082",
+        "C092",
+        "C099"
+      ],
+      "evidence": [
+        "research/claims/C100.md",
+        "notes/2026-12-14-point-paths.md"
+      ],
+      "reviews": [
+        "reviews/point-paths.md"
+      ]
+    },
+    {
+      "id": "C101",
+      "title": "One erased parameter can prevent every finite test of common consequences",
+      "path": "research/claims/C101.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Can a finite set of consequences be tested by one solution tailored to that set?",
+      "depends_on": [
+        "C074",
+        "C088",
+        "C091"
+      ],
+      "evidence": [
+        "research/claims/C101.md",
+        "notes/2026-12-14-point-paths.md"
+      ],
+      "reviews": [
+        "reviews/point-paths.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Test the sufficiency of guarded implementations at patterns involving active parameters and nested local calls.",
+      "next_step": "Can comparison-dependent closed solutions realize the remaining open laws, especially those erasing parameters?",
       "depends_on": [
         "C080",
         "C081"
@@ -3145,7 +3236,11 @@
         "research/claims/C094.md",
         "research/claims/C095.md",
         "research/claims/C096.md",
-        "research/claims/C097.md"
+        "research/claims/C097.md",
+        "research/claims/C098.md",
+        "research/claims/C099.md",
+        "research/claims/C100.md",
+        "research/claims/C101.md"
       ],
       "reviews": []
     }
