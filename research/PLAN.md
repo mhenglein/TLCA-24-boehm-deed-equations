@@ -104,6 +104,9 @@ This plan records priorities, not assignments. Current ownership belongs in
   separate closed truth and finite retaining probes from
   unrestricted recovery. Can the active parameter be used
   as an operator at other positions in the induction test?
+  [C145](claims/C145.md) through [C147](claims/C147.md)
+  allow continuation arguments in switch laws. Test
+  whether these arguments can be neutral applications.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

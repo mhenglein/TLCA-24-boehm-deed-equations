@@ -174,6 +174,13 @@ many sufficient retaining probes with variable theory.
 These are ordinary proofs. All these examples admit
 one unrestricted exact deed at each candidate.
 
+[C145](research/claims/C145.md) and [C146](research/claims/C146.md)
+test the image of patterns such as λz.y (z y) by
+finite equations. [C147](research/claims/C147.md)
+extends the consequence procedure to the corresponding
+switch laws. These are ordinary proofs with
+[executable checks](experiments/point_callbacks.py).
+
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 

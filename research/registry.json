@@ -2496,6 +2496,9 @@
         "research/claims/C142.md",
         "research/claims/C143.md",
         "research/claims/C144.md",
+        "research/claims/C145.md",
+        "research/claims/C146.md",
+        "research/claims/C147.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2523,7 +2526,8 @@
         "reviews/point-sharing.md",
         "reviews/point-binary.md",
         "reviews/point-stock.md",
-        "reviews/point-generators.md"
+        "reviews/point-generators.md",
+        "reviews/point-callbacks.md"
       ]
     },
     {
@@ -4265,12 +4269,78 @@
       ]
     },
     {
+      "id": "C145",
+      "title": "A finite equational image test for shared parameters under leading lambdas",
+      "path": "research/claims/C145.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test applications in place of bare parameter lists.",
+      "depends_on": [
+        "C126"
+      ],
+      "evidence": [
+        "research/claims/C145.md",
+        "notes/2026-12-14-point-callbacks.md",
+        "tests/test_point_callbacks.py"
+      ],
+      "reviews": [
+        "reviews/point-callbacks.md"
+      ]
+    },
+    {
+      "id": "C146",
+      "title": "Pair tests suffice for the shared patterns and yield display witnesses",
+      "path": "research/claims/C146.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Characterize which other equational tests supply display witnesses.",
+      "depends_on": [
+        "C117",
+        "C142",
+        "C145"
+      ],
+      "evidence": [
+        "research/claims/C146.md",
+        "notes/2026-12-14-point-callbacks.md",
+        "experiments/point_callbacks.py",
+        "tests/test_point_callbacks.py"
+      ],
+      "reviews": [
+        "reviews/point-callbacks.md"
+      ]
+    },
+    {
+      "id": "C147",
+      "title": "One deed decides all common consequences of finite shared continuation laws",
+      "path": "research/claims/C147.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Allow neutral substitution blocks inside the continuation arguments.",
+      "depends_on": [
+        "C046",
+        "C116",
+        "C119",
+        "C125",
+        "C131",
+        "C146"
+      ],
+      "evidence": [
+        "research/claims/C147.md",
+        "notes/2026-12-14-point-callbacks.md",
+        "experiments/point_callbacks.py",
+        "tests/test_point_callbacks.py"
+      ],
+      "reviews": [
+        "reviews/point-callbacks.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Allow arbitrary other calls of the guarding parameters in the induction obstruction.",
+      "next_step": "Resolve the multiple-guard induction question and test richer continuation arguments.",
       "depends_on": [
         "C080",
         "C081"
@@ -4337,7 +4407,10 @@
         "research/claims/C141.md",
         "research/claims/C142.md",
         "research/claims/C143.md",
-        "research/claims/C144.md"
+        "research/claims/C144.md",
+        "research/claims/C145.md",
+        "research/claims/C146.md",
+        "research/claims/C147.md"
       ],
       "reviews": []
     }

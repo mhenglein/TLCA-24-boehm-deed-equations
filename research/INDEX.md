@@ -704,6 +704,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Check how much one can impose on the first reading without affecting the unrestricted problem.
 
+- [C145: A finite equational image test for shared parameters under leading lambdas](../research/claims/C145.md) (established)
+  - Owner: Unassigned
+  - Next: Test applications in place of bare parameter lists.
+
+- [C146: Pair tests suffice for the shared patterns and yield display witnesses](../research/claims/C146.md) (established)
+  - Owner: Unassigned
+  - Next: Characterize which other equational tests supply display witnesses.
+
+- [C147: One deed decides all common consequences of finite shared continuation laws](../research/claims/C147.md) (established)
+  - Owner: Unassigned
+  - Next: Allow neutral substitution blocks inside the continuation arguments.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -746,4 +758,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Allow arbitrary other calls of the guarding parameters in the induction obstruction.
+  - Next: Resolve the multiple-guard induction question and test richer continuation arguments.
