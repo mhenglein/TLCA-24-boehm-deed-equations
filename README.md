@@ -2,6 +2,8 @@
 
 [Read the paper (PDF)](output/pdf/tlca24.pdf) · [Editable LaTeX](paper/tlca24.tex) · [Download all sources (ZIP)](https://raw.githubusercontent.com/mhenglein/TLCA-24-boehm-deed-equations/main/output/latex/tlca24-source.zip) · [Lean proof](formal/FrontierResearch.lean) · [Verification](docs/reproduction.md)
 
+[Equality of encoded solution sets with one fixed equation](research/claims/C164.md) is Π⁰₂-complete at every positive common arity under the stated syntax and marker assumptions. Lean checks the reduction. The complexity argument is on paper. Individual recovery remains open.
+
 [One deed decides all common consequences of finite shared continuation laws](research/claims/C147.md). The [induction criterion](research/claims/C152.md) works at any finite expansion depth. A [further extension](research/claims/C153.md) allows normal unary arguments under the stated guard hypotheses.
 
 [Finite systems of normal equations and inequations](research/claims/C136.md) are decidable on rigid readings. The [review](reviews/point-stock.md) separates the formal and ordinary arguments. The [existence of a finite retaining family](research/claims/C144.md) is Σ⁰₃-complete under the stated assumptions. This is an ordinary proof. The exact complexity of individual recovery remains open.
@@ -28,7 +30,7 @@ Some negative instances do admit finite certificates. For b against any clean ne
 
 **How hard is it to check a probe?** When both the candidate and the probe are given, sufficiency is [Π⁰₂-complete](research/claims/C067.md) at each common arity ≥ 2. [One fixed candidate with decidable original bits](research/claims/C122.md) already gives this hardness. Recovering one candidate’s answer from the whole set on unrestricted inputs is Π⁰₂-hard and in Π⁰₃. [The same candidates work at every common arity ≥ 2](research/claims/C072.md). The exact level remains open, as does the corresponding lower bound for probe sufficiency at a fixed identity candidate. A [necessary rule on normal equations](research/claims/C080.md) is [Π⁰₂-complete](research/claims/C081.md). Whether it [suffices](research/questions/Q008.md) remains open.
 
-**How hard is it to compare two encoded sets?** With no internal η-redex the comparison is decidable. At common arity ≥ 2, [one such redex makes inclusion and equality Π⁰₂-complete](research/claims/C068.md). This holds with a shared left side and all prefix variables used. [Checking one proposed failure of recovery](research/claims/C069.md) has the same complexity. These results extend the paper.
+**How hard is it to compare two encoded sets?** With no internal η-redex, inclusion and equality are [decidable](research/claims/C023.md). At every common positive arity, including one, [a single redex makes both Π⁰₂-complete](research/claims/C164.md), even with a shared left side. With one equation fixed, equality needs two redexes for this hardness. At arity ≥ 2 [checking one proposed failure of recovery](research/claims/C165.md) can be Π⁰₂-complete even with the candidate and the true equation fixed.
 
 **Can the first marker always be sent to X?** [No](research/claims/C071.md). One closed X admits a single exact η-free deed at every common arity ≥ 2. Yet even all closed probes sending the first marker to X up to β can miss an answer. Recovery with this restriction is [Π⁰₃-complete](research/claims/C084.md), even among candidates that admit an exact deed when the restriction is lifted.
 

@@ -39,6 +39,7 @@ import FrontierResearch.Hierarchy.PointCubeTest
 import FrontierResearch.Hierarchy.PointRigidRow
 import FrontierResearch.Hierarchy.PointContextErase
 import FrontierResearch.Hierarchy.PointSpineErasure
+import FrontierResearch.Hierarchy.PointOneReduction
 
 /-!
 ## Reading the results
@@ -115,4 +116,7 @@ use n+2, and count the first argument among the prefix variables.
   PointUndoPad.lean reflects a long expansion at a prescribed
   spine. PointSpineErasure.lean checks the corresponding
   criterion for equations at that depth.
+  PointOneReduction.lean reduces totality to inclusion and
+  equality of solution sets with one fixed equation, including
+  inputs with a single prefix binder.
 -/
