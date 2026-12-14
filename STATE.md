@@ -189,6 +189,13 @@ ordinary proof excluding application induction for
 multiple guards pᵢ x without any order assumption on
 the intermediate terms or on the bodies after substitution.
 
+[C151](research/claims/C151.md) reflects η-expansion
+at a prescribed spine under β and [C152](research/claims/C152.md)
+gives a sufficient condition on the expanded assumptions.
+[C153](research/claims/C153.md) applies this in an ordinary
+proof for all pᵢ R(x) with x alone free in each normal R.
+The same guard can take both x and ηx.
+
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 

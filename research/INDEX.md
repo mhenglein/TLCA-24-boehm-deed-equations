@@ -728,6 +728,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Check separate payloads at the same guard.
 
+- [C151: Reflecting finite expansions at a prescribed list of arguments](../research/claims/C151.md) (established)
+  - Owner: Unassigned
+  - Next: Consider prescriptions with nonidentical arguments.
+
+- [C152: A criterion for equational induction at any expansion depth](../research/claims/C152.md) (established)
+  - Owner: Unassigned
+  - Next: Test uses with more than one parameter in a designated argument.
+
+- [C153: One guard may receive arbitrary normal expressions on the tested variable](../research/claims/C153.md) (established)
+  - Owner: Unassigned
+  - Next: Check second arguments and calls inside candidate occurrences.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -770,4 +782,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Can induction use both p x and p (λz.x z) at the same guard?
+  - Next: What fixed applications can survive at unguarded occurrences of a free name in a normal template at Simple X?

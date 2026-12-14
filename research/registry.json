@@ -2502,6 +2502,9 @@
         "research/claims/C148.md",
         "research/claims/C149.md",
         "research/claims/C150.md",
+        "research/claims/C151.md",
+        "research/claims/C152.md",
+        "research/claims/C153.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2531,7 +2534,8 @@
         "reviews/point-stock.md",
         "reviews/point-generators.md",
         "reviews/point-callbacks.md",
-        "reviews/point-release.md"
+        "reviews/point-release.md",
+        "reviews/point-saturation.md"
       ]
     },
     {
@@ -4402,12 +4406,81 @@
       ]
     },
     {
+      "id": "C151",
+      "title": "Reflecting finite expansions at a prescribed list of arguments",
+      "path": "research/claims/C151.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Consider prescriptions with nonidentical arguments.",
+      "depends_on": [],
+      "evidence": [
+        "research/claims/C151.md",
+        "notes/2026-12-14-point-saturation.md",
+        "formal/FrontierResearch/Hierarchy/PointShortHead.lean",
+        "formal/FrontierResearch/Hierarchy/PointHeadSpread.lean",
+        "formal/FrontierResearch/Hierarchy/PointSpinePack.lean",
+        "formal/FrontierResearch/Hierarchy/PointUndoPad.lean"
+      ],
+      "reviews": [
+        "reviews/point-saturation.md"
+      ]
+    },
+    {
+      "id": "C152",
+      "title": "A criterion for equational induction at any expansion depth",
+      "path": "research/claims/C152.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test uses with more than one parameter in a designated argument.",
+      "depends_on": [
+        "C102",
+        "C105",
+        "C126",
+        "C148",
+        "C151"
+      ],
+      "evidence": [
+        "research/claims/C152.md",
+        "notes/2026-12-14-point-saturation.md",
+        "formal/FrontierResearch/Hierarchy/PointSpineRegion.lean",
+        "formal/FrontierResearch/Hierarchy/PointAtDepth.lean",
+        "formal/FrontierResearch/Hierarchy/PointObstructed.lean",
+        "formal/FrontierResearch/Hierarchy/PointSpineErasure.lean"
+      ],
+      "reviews": [
+        "reviews/point-saturation.md"
+      ]
+    },
+    {
+      "id": "C153",
+      "title": "One guard may receive arbitrary normal expressions on the tested variable",
+      "path": "research/claims/C153.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check second arguments and calls inside candidate occurrences.",
+      "depends_on": [
+        "C007",
+        "C080",
+        "C085",
+        "C150",
+        "C151",
+        "C152"
+      ],
+      "evidence": [
+        "research/claims/C153.md",
+        "notes/2026-12-14-point-saturation.md"
+      ],
+      "reviews": [
+        "reviews/point-saturation.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Can induction use both p x and p (λz.x z) at the same guard?",
+      "next_step": "What fixed applications can survive at unguarded occurrences of a free name in a normal template at Simple X?",
       "depends_on": [
         "C080",
         "C081"
@@ -4480,7 +4553,10 @@
         "research/claims/C147.md",
         "research/claims/C148.md",
         "research/claims/C149.md",
-        "research/claims/C150.md"
+        "research/claims/C150.md",
+        "research/claims/C151.md",
+        "research/claims/C152.md",
+        "research/claims/C153.md"
       ],
       "reviews": []
     }

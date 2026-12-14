@@ -38,6 +38,7 @@ import FrontierResearch.Hierarchy.PointSharing
 import FrontierResearch.Hierarchy.PointCubeTest
 import FrontierResearch.Hierarchy.PointRigidRow
 import FrontierResearch.Hierarchy.PointContextErase
+import FrontierResearch.Hierarchy.PointSpineErasure
 
 /-!
 ## Reading the results
@@ -111,4 +112,7 @@ use n+2, and count the first argument among the prefix variables.
   PointContextProof.lean reduces a context test to extra
   applications of each axiom. PointContextErase.lean checks
   the erasure criterion at an applied free name.
+  PointUndoPad.lean reflects a long expansion at a prescribed
+  spine. PointSpineErasure.lean checks the corresponding
+  criterion for equations at that depth.
 -/
