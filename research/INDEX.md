@@ -616,6 +616,46 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Seek theories sensitive to the actual presentation of the enumeration.
 
+- [C123: An exact test on the orbits of two open programs](../research/claims/C123.md) (established)
+  - Owner: Unassigned
+  - Next: Test whether more general interactions can be read through rigid outputs.
+
+- [C124: One exact deed for all consequences of an open self-call](../research/claims/C124.md) (established)
+  - Owner: Unassigned
+  - Next: Extend the single positive test to genuinely different calls sharing a hidden argument.
+
+- [C125: A decision procedure for recursive families of nested switch laws](../research/claims/C125.md) (established)
+  - Owner: Unassigned
+  - Next: Determine when a nested law can use a common parameter in two different calls.
+
+- [C126: An exact criterion for separating shared parameters in rigid terms](../research/claims/C126.md) (established)
+  - Owner: Unassigned
+  - Next: Test whether one-sided presentations can be realized by a closed replacement at the chosen candidate.
+
+- [C127: Independent copies or an erased control in two arbitrary contexts](../research/claims/C127.md) (established)
+  - Owner: Unassigned
+  - Next: Analyze placements of differently shaped but overlapping copies.
+
+- [C128: Testing a return through an expansion and a conditional identification](../research/claims/C128.md) (established)
+  - Owner: Unassigned
+  - Next: Extend independent rigid tests to an infinite sequence.
+
+- [C129: Exactly two deeds for the common consequences of three laws with a shared parameter](../research/claims/C129.md) (established)
+  - Owner: Unassigned
+  - Next: Combine automatic erasure with further constraints under local binders.
+
+- [C130: All numeral comparisons are independently testable on one rigid output](../research/claims/C130.md) (established)
+  - Owner: Unassigned
+  - Next: Study independence under β-normal observations of rigid outputs.
+
+- [C131: One deed for enumerable systems of nested switch laws with countably many states](../research/claims/C131.md) (established)
+  - Owner: Unassigned
+  - Next: Seek more general interactions between sibling calls sharing parameters.
+
+- [C132: The equations observable on privately marked outputs have exactly finite positive evidence](../research/claims/C132.md) (established)
+  - Owner: Unassigned
+  - Next: Contrast arbitrary contexts on a private output with the β-normal contexts in the problem.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -658,4 +698,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Can a finite separating family handle X (X y I) I = X (X y I) L and related identities with hidden parameters?
+  - Next: Determine the normal comparison theory of a finite list of rigid terms and the effect of adding an active operation.

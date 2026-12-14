@@ -2474,6 +2474,16 @@
         "research/claims/C120.md",
         "research/claims/C121.md",
         "research/claims/C122.md",
+        "research/claims/C123.md",
+        "research/claims/C124.md",
+        "research/claims/C125.md",
+        "research/claims/C126.md",
+        "research/claims/C127.md",
+        "research/claims/C128.md",
+        "research/claims/C129.md",
+        "research/claims/C130.md",
+        "research/claims/C131.md",
+        "research/claims/C132.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2496,7 +2506,10 @@
         "reviews/point-persistence.md",
         "reviews/point-extensionality.md",
         "reviews/point-widths.md",
-        "reviews/point-countable.md"
+        "reviews/point-countable.md",
+        "reviews/point-periods.md",
+        "reviews/point-sharing.md",
+        "reviews/point-binary.md"
       ]
     },
     {
@@ -3728,12 +3741,258 @@
       ]
     },
     {
+      "id": "C123",
+      "title": "An exact test on the orbits of two open programs",
+      "path": "research/claims/C123.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether more general interactions can be read through rigid outputs.",
+      "depends_on": [
+        "C025"
+      ],
+      "evidence": [
+        "research/claims/C123.md",
+        "notes/2026-12-14-point-periods.md",
+        "formal/FrontierResearch/Hierarchy/PointRotor.lean",
+        "formal/FrontierResearch/Hierarchy/PointOrbit.lean",
+        "formal/FrontierResearch/Hierarchy/PointPeriodic.lean"
+      ],
+      "reviews": [
+        "reviews/point-periods.md"
+      ]
+    },
+    {
+      "id": "C124",
+      "title": "One exact deed for all consequences of an open self-call",
+      "path": "research/claims/C124.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Extend the single positive test to genuinely different calls sharing a hidden argument.",
+      "depends_on": [
+        "C046",
+        "C074",
+        "C123"
+      ],
+      "evidence": [
+        "research/claims/C124.md",
+        "notes/2026-12-14-point-periods.md",
+        "formal/FrontierResearch/Hierarchy/PointSignal.lean",
+        "formal/FrontierResearch/Hierarchy/PointPlayback.lean",
+        "formal/FrontierResearch/Hierarchy/PointReverse.lean",
+        "formal/FrontierResearch/Hierarchy/PointListening.lean",
+        "formal/FrontierResearch/Hierarchy/PointSound.lean"
+      ],
+      "reviews": [
+        "reviews/point-periods.md"
+      ]
+    },
+    {
+      "id": "C125",
+      "title": "A decision procedure for recursive families of nested switch laws",
+      "path": "research/claims/C125.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine when a nested law can use a common parameter in two different calls.",
+      "depends_on": [
+        "C046",
+        "C051",
+        "C074",
+        "C080",
+        "C085",
+        "C116",
+        "C117",
+        "C118",
+        "C119",
+        "C120",
+        "C123",
+        "C124"
+      ],
+      "evidence": [
+        "research/claims/C125.md",
+        "notes/2026-12-14-point-periods.md",
+        "experiments/point_periods.py",
+        "tests/test_point_periods.py"
+      ],
+      "reviews": [
+        "reviews/point-periods.md"
+      ]
+    },
+    {
+      "id": "C126",
+      "title": "An exact criterion for separating shared parameters in rigid terms",
+      "path": "research/claims/C126.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether one-sided presentations can be realized by a closed replacement at the chosen candidate.",
+      "depends_on": [],
+      "evidence": [
+        "research/claims/C126.md",
+        "notes/2026-12-14-point-sharing.md",
+        "formal/FrontierResearch/Hierarchy/PointSeeds.lean",
+        "formal/FrontierResearch/Hierarchy/PointPresent.lean",
+        "formal/FrontierResearch/Hierarchy/PointSupport.lean",
+        "formal/FrontierResearch/Hierarchy/PointColors.lean"
+      ],
+      "reviews": [
+        "reviews/point-sharing.md"
+      ]
+    },
+    {
+      "id": "C127",
+      "title": "Independent copies or an erased control in two arbitrary contexts",
+      "path": "research/claims/C127.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Analyze placements of differently shaped but overlapping copies.",
+      "depends_on": [
+        "C074",
+        "C124",
+        "C126"
+      ],
+      "evidence": [
+        "research/claims/C127.md",
+        "notes/2026-12-14-point-sharing.md",
+        "formal/FrontierResearch/Hierarchy/PointCopies.lean",
+        "formal/FrontierResearch/Hierarchy/PointSharing.lean"
+      ],
+      "reviews": [
+        "reviews/point-sharing.md"
+      ]
+    },
+    {
+      "id": "C128",
+      "title": "Testing a return through an expansion and a conditional identification",
+      "path": "research/claims/C128.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Extend independent rigid tests to an infinite sequence.",
+      "depends_on": [
+        "C025",
+        "C074",
+        "C123",
+        "C125"
+      ],
+      "evidence": [
+        "research/claims/C128.md",
+        "notes/2026-12-14-point-sharing.md",
+        "formal/FrontierResearch/Hierarchy/PointSleeve.lean",
+        "formal/FrontierResearch/Hierarchy/PointRotationEta.lean",
+        "formal/FrontierResearch/Hierarchy/PointLook.lean"
+      ],
+      "reviews": [
+        "reviews/point-sharing.md"
+      ]
+    },
+    {
+      "id": "C129",
+      "title": "Exactly two deeds for the common consequences of three laws with a shared parameter",
+      "path": "research/claims/C129.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Combine automatic erasure with further constraints under local binders.",
+      "depends_on": [
+        "C046",
+        "C074",
+        "C118",
+        "C123",
+        "C124",
+        "C127",
+        "C128"
+      ],
+      "evidence": [
+        "research/claims/C129.md",
+        "notes/2026-12-14-point-sharing.md",
+        "experiments/point_sharing.py",
+        "tests/test_point_sharing.py"
+      ],
+      "reviews": [
+        "reviews/point-sharing.md"
+      ]
+    },
+    {
+      "id": "C130",
+      "title": "All numeral comparisons are independently testable on one rigid output",
+      "path": "research/claims/C130.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Study independence under β-normal observations of rigid outputs.",
+      "depends_on": [
+        "C025",
+        "C123"
+      ],
+      "evidence": [
+        "research/claims/C130.md",
+        "notes/2026-12-14-point-binary.md",
+        "formal/FrontierResearch/Hierarchy/PointCube.lean",
+        "formal/FrontierResearch/Hierarchy/PointCorners.lean",
+        "formal/FrontierResearch/Hierarchy/PointPacking.lean",
+        "formal/FrontierResearch/Hierarchy/PointMaterial.lean",
+        "formal/FrontierResearch/Hierarchy/PointEmitCube.lean",
+        "formal/FrontierResearch/Hierarchy/PointDispatchCube.lean",
+        "formal/FrontierResearch/Hierarchy/PointLaunch.lean",
+        "formal/FrontierResearch/Hierarchy/PointMovement.lean",
+        "formal/FrontierResearch/Hierarchy/PointAssemble.lean",
+        "formal/FrontierResearch/Hierarchy/PointShade.lean",
+        "formal/FrontierResearch/Hierarchy/PointReadCube.lean",
+        "formal/FrontierResearch/Hierarchy/PointRebuild.lean",
+        "formal/FrontierResearch/Hierarchy/PointCubeTest.lean"
+      ],
+      "reviews": [
+        "reviews/point-binary.md"
+      ]
+    },
+    {
+      "id": "C131",
+      "title": "One deed for enumerable systems of nested switch laws with countably many states",
+      "path": "research/claims/C131.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Seek more general interactions between sibling calls sharing parameters.",
+      "depends_on": [
+        "C074",
+        "C119",
+        "C120",
+        "C125",
+        "C130"
+      ],
+      "evidence": [
+        "research/claims/C131.md",
+        "notes/2026-12-14-point-binary.md",
+        "formal/FrontierResearch/Hierarchy/PointCubeTest.lean"
+      ],
+      "reviews": [
+        "reviews/point-binary.md"
+      ]
+    },
+    {
+      "id": "C132",
+      "title": "The equations observable on privately marked outputs have exactly finite positive evidence",
+      "path": "research/claims/C132.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Contrast arbitrary contexts on a private output with the β-normal contexts in the problem.",
+      "depends_on": [
+        "C025",
+        "C119",
+        "C130"
+      ],
+      "evidence": [
+        "research/claims/C132.md",
+        "notes/2026-12-14-point-binary.md",
+        "formal/FrontierResearch/Hierarchy/PointReadCube.lean",
+        "formal/FrontierResearch/Hierarchy/PointRebuild.lean"
+      ],
+      "reviews": [
+        "reviews/point-binary.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Can a finite separating family handle X (X y I) I = X (X y I) L and related identities with hidden parameters?",
+      "next_step": "Determine the normal comparison theory of a finite list of rigid terms and the effect of adding an active operation.",
       "depends_on": [
         "C080",
         "C081"
@@ -3778,7 +4037,17 @@
         "research/claims/C119.md",
         "research/claims/C120.md",
         "research/claims/C121.md",
-        "research/claims/C122.md"
+        "research/claims/C122.md",
+        "research/claims/C123.md",
+        "research/claims/C124.md",
+        "research/claims/C125.md",
+        "research/claims/C126.md",
+        "research/claims/C127.md",
+        "research/claims/C128.md",
+        "research/claims/C129.md",
+        "research/claims/C130.md",
+        "research/claims/C131.md",
+        "research/claims/C132.md"
       ],
       "reviews": []
     }
