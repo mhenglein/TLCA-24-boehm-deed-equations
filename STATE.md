@@ -174,6 +174,28 @@ many sufficient retaining probes with variable theory.
 These are ordinary proofs. All these examples admit
 one unrestricted exact deed at each candidate.
 
+[C145](research/claims/C145.md) and [C146](research/claims/C146.md)
+test the image of patterns such as λz.y (z y) by
+finite equations. [C147](research/claims/C147.md)
+extends the consequence procedure to the corresponding
+switch laws. These are ordinary proofs with
+[executable checks](experiments/point_callbacks.py).
+
+[C148](research/claims/C148.md) tests equational reasoning by
+applying the assumptions to arbitrary extra arguments.
+[C149](research/claims/C149.md) gives an erasure criterion
+in Lean. [C150](research/claims/C150.md) uses both in an
+ordinary proof excluding application induction for
+multiple guards pᵢ x without any order assumption on
+the intermediate terms or on the bodies after substitution.
+
+[C151](research/claims/C151.md) reflects η-expansion
+at a prescribed spine under β and [C152](research/claims/C152.md)
+gives a sufficient condition on the expanded assumptions.
+[C153](research/claims/C153.md) applies this in an ordinary
+proof for all pᵢ R(x) with x alone free in each normal R.
+The same guard can take both x and ηx.
+
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 

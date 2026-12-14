@@ -104,6 +104,18 @@ This plan records priorities, not assignments. Current ownership belongs in
   separate closed truth and finite retaining probes from
   unrestricted recovery. Can the active parameter be used
   as an operator at other positions in the induction test?
+  [C145](claims/C145.md) through [C147](claims/C147.md)
+  allow continuation arguments in switch laws. Test
+  whether these arguments can be neutral applications.
+  [C148](claims/C148.md) and [C149](claims/C149.md) give
+  a context criterion and sufficient erasures.
+  [C150](claims/C150.md) allows each guard pᵢ to occur
+  also at other calls. Can pᵢ receive several different
+  expressions on x? [C151](claims/C151.md) through
+  [C153](claims/C153.md) allow this even for arguments
+  coinciding on every abstraction. Test whether use of
+  x directly inside X can still produce a long fixed
+  application on a surviving copy.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 
