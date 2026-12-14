@@ -124,7 +124,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A030: Elimination and hardness for individual recovery](../research/approaches/A030.md) (active)
   - Owner: TLCA-24-point
-  - Next: Test the coupled rule on arbitrary normal inputs at arity two.
+  - Next: Test the law independently of the implementation via interpolation of a common reduct.
 
 ## Claims
 
@@ -419,6 +419,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C073: A visible test of arbitrary delayed evaluation prevents recovery](../research/claims/C073.md) (established)
   - Owner: Unassigned
   - Next: Test the coupled terminal law in the lower-bound attempt.
+
+- [C074: Merging a pair of open parameters and testing an equality](../research/claims/C074.md) (established)
+  - Owner: Unassigned
+  - Next: Test the conditional identification in a concrete reader.
+
+- [C075: A coupled test with no single exact probe](../research/claims/C075.md) (established)
+  - Owner: Unassigned
+  - Next: Compare the diagonal conclusion with the full-set obstruction in C077.
+
+- [C076: One normal identity pins a nontrivial reading](../research/claims/C076.md) (established)
+  - Owner: Unassigned
+  - Next: Extend the fresh-head calculation to open references.
+
+- [C077: The coupled reader fails even with all closed probes](../research/claims/C077.md) (established)
+  - Owner: Unassigned
+  - Next: Remove the use of stored references from the reader obstruction.
 
 ## Experiments
 

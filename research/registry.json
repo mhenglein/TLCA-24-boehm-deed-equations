@@ -2410,7 +2410,7 @@
       "path": "research/approaches/A030.md",
       "status": "active",
       "owner": "TLCA-24-point",
-      "next_step": "Test the coupled rule on arbitrary normal inputs at arity two.",
+      "next_step": "Test the law independently of the implementation via interpolation of a common reduct.",
       "depends_on": [
         "C006",
         "C050",
@@ -2424,12 +2424,17 @@
         "research/claims/C070.md",
         "research/claims/C071.md",
         "research/claims/C072.md",
-        "research/claims/C073.md"
+        "research/claims/C073.md",
+        "research/claims/C074.md",
+        "research/claims/C075.md",
+        "research/claims/C076.md",
+        "research/claims/C077.md"
       ],
       "reviews": [
         "reviews/point-comparison.md",
         "reviews/point-slot.md",
-        "reviews/point-guard.md"
+        "reviews/point-guard.md",
+        "reviews/point-coupled.md"
       ]
     },
     {
@@ -2549,6 +2554,83 @@
       ],
       "reviews": [
         "reviews/point-guard.md"
+      ]
+    },
+    {
+      "id": "C074",
+      "title": "Merging a pair of open parameters and testing an equality",
+      "path": "research/claims/C074.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test the conditional identification in a concrete reader.",
+      "depends_on": [
+        "C025",
+        "C070"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointMerge.lean"
+      ],
+      "reviews": [
+        "reviews/point-coupled.md"
+      ]
+    },
+    {
+      "id": "C075",
+      "title": "A coupled test with no single exact probe",
+      "path": "research/claims/C075.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Compare the diagonal conclusion with the full-set obstruction in C077.",
+      "depends_on": [
+        "C046",
+        "C070",
+        "C072",
+        "C074"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointCoupled.lean"
+      ],
+      "reviews": [
+        "reviews/point-coupled.md"
+      ]
+    },
+    {
+      "id": "C076",
+      "title": "One normal identity pins a nontrivial reading",
+      "path": "research/claims/C076.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Extend the fresh-head calculation to open references.",
+      "depends_on": [
+        "C046"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointColour.lean",
+        "formal/FrontierResearch/Hierarchy/PointPin.lean"
+      ],
+      "reviews": [
+        "reviews/point-coupled.md"
+      ]
+    },
+    {
+      "id": "C077",
+      "title": "The coupled reader fails even with all closed probes",
+      "path": "research/claims/C077.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Remove the use of stored references from the reader obstruction.",
+      "depends_on": [
+        "C006",
+        "C072",
+        "C075",
+        "C076"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointLaws.lean",
+        "formal/FrontierResearch/Hierarchy/PointPin.lean"
+      ],
+      "reviews": [
+        "reviews/point-coupled.md"
       ]
     }
   ]

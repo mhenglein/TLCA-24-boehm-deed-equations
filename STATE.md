@@ -19,7 +19,12 @@ to show that recovery can require changing the first marker reading,
 even if one exact deed suffices. [C072](research/claims/C072.md) reduces
 the problem at every common arity ≥ 2 to arity two with the same X.
 [C073](research/claims/C073.md) excludes a proposed test of arbitrary
-delayed programs. Recognition from X alone remains open.
+delayed programs. [C074](research/claims/C074.md) and
+[C075](research/claims/C075.md) give a reader with a more restricted
+comparison. [C076](research/claims/C076.md) pins the first reading
+by one normal identity up to a universal exception.
+[C077](research/claims/C077.md) uses it to rule out that reader
+against all closed probes. Recognition from X alone remains open.
 Work continues on the third-block reduction under the paths reserved
 in the issue.
 

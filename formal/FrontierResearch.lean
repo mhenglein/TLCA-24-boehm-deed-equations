@@ -20,6 +20,7 @@ import FrontierResearch.Hierarchy.Bounds
 import FrontierResearch.Hierarchy.PointComparison
 import FrontierResearch.Hierarchy.PointSlot
 import FrontierResearch.Hierarchy.PointGuard
+import FrontierResearch.Hierarchy.PointPin
 
 /-!
 ## Reading the results
@@ -41,5 +42,8 @@ use n+2, and count the first argument among the prefix variables.
   isolates the complexity of a single premise of that test.
   PointSlot.lean separates recovery from keeping the first entry.
   PointArity.lean reduces all higher arities to two. PointGuard.lean
-  excludes exact tests of unguarded thunk evaluation.
+  excludes exact tests of unguarded thunk evaluation. PointMerge.lean
+  and PointCoupled.lean realize a conditional law. PointColour.lean
+  and PointPin.lean use a single identity to rule out recovery at
+  this reader for all closed probes.
 -/

@@ -26,7 +26,10 @@ This plan records priorities, not assignments. Current ownership belongs in
   By [C072](claims/C072.md) the binary case suffices. A Π⁰₃ lower
   bound needs a reduction to X alone, with a positive proof on all
   normal inputs. [C073](claims/C073.md) rules out an uncoupled
-  comparison against an arbitrary delayed program.
+  comparison against an arbitrary delayed program. The
+  [coupled example](claims/C077.md) fails as well. Test whether
+  [the law](claims/C076.md) alone forces any recoverable reading
+  to accept all comparisons at abstractions.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 
