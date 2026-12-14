@@ -2515,6 +2515,8 @@
         "research/claims/C161.md",
         "research/claims/C162.md",
         "research/claims/C163.md",
+        "research/claims/C164.md",
+        "research/claims/C165.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2548,7 +2550,8 @@
         "reviews/point-saturation.md",
         "reviews/point-calls.md",
         "reviews/point-open-fields.md",
-        "reviews/point-overlap.md"
+        "reviews/point-overlap.md",
+        "reviews/point-one-name.md"
       ]
     },
     {
@@ -4707,12 +4710,67 @@
       ]
     },
     {
+      "id": "C164",
+      "title": "Π⁰₂-complete equality with a fixed equation at every positive arity",
+      "path": "research/claims/C164.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Compare inclusion with both a fixed positive and a fixed common left side.",
+      "depends_on": [
+        "C023",
+        "C046",
+        "C067",
+        "C068",
+        "C074",
+        "C095",
+        "C119"
+      ],
+      "evidence": [
+        "research/claims/C164.md",
+        "notes/2026-12-14-point-one-name.md",
+        "formal/FrontierResearch/Hierarchy/PointArms.lean",
+        "formal/FrontierResearch/Hierarchy/PointHandler.lean",
+        "formal/FrontierResearch/Hierarchy/PointFixedRows.lean",
+        "formal/FrontierResearch/Hierarchy/PointOneName.lean",
+        "formal/FrontierResearch/Hierarchy/PointOneShape.lean",
+        "formal/FrontierResearch/Hierarchy/PointOneTest.lean",
+        "formal/FrontierResearch/Hierarchy/PointOnePrograms.lean",
+        "formal/FrontierResearch/Hierarchy/PointOneReduction.lean"
+      ],
+      "reviews": [
+        "reviews/point-one-name.md"
+      ]
+    },
+    {
+      "id": "C165",
+      "title": "A fixed true equation and a finite family of fixed candidates in the local lower bound",
+      "path": "research/claims/C165.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Look for an obstruction whose informative branch works at unsolvables.",
+      "depends_on": [
+        "C051",
+        "C069",
+        "C125",
+        "C164"
+      ],
+      "evidence": [
+        "research/claims/C165.md",
+        "notes/2026-12-14-point-one-name.md",
+        "formal/FrontierResearch/Hierarchy/PointOneTest.lean",
+        "formal/FrontierResearch/Hierarchy/PointFixedRows.lean"
+      ],
+      "reviews": [
+        "reviews/point-one-name.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Can a fixed positive with Π⁰₂-complete inclusion yield a disagreement at Simple?",
+      "next_step": "Test all normal negatives at Simple solutions of laws on tuples of overlapping words of closed arguments.",
       "depends_on": [
         "C080",
         "C081"
@@ -4798,7 +4856,9 @@
         "research/claims/C160.md",
         "research/claims/C161.md",
         "research/claims/C162.md",
-        "research/claims/C163.md"
+        "research/claims/C163.md",
+        "research/claims/C164.md",
+        "research/claims/C165.md"
       ],
       "reviews": []
     }

@@ -124,9 +124,12 @@ This plan records priorities, not assignments. Current ownership belongs in
   show where deciding common normal consequences at
   mixed expansion depths fails. [C162](claims/C162.md)
   and [C163](claims/C163.md) distinguish the actual
-  inclusion problems with a fixed premise. Can a
-  fixed-positive equality problem also be Π⁰₂-complete?
-  Check the necessary conditions of C095 first.
+  inclusion problems with a fixed premise. [C164](claims/C164.md)
+  answers the analogous hardness question for equality
+  even at arity one. [C165](claims/C165.md) exhibits
+  fixed positives with hard comparisons that require
+  solvability for a loss. Can one transfer every negative
+  from the corresponding open laws to Simple solutions?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

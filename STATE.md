@@ -222,6 +222,16 @@ can give a decidable problem, a Σ⁰₁-complete problem
 problem ([C163](research/claims/C163.md)). The last
 construction cannot cause a loss at Simple.
 
+[C164](research/claims/C164.md) gives Π⁰₂-complete
+equality of encoded sets with one equation fixed at
+**every** positive arity. This includes arity one,
+where individual recovery always holds. With both
+equations varying, one η-redex still suffices.
+[C165](research/claims/C165.md) fixes the positive
+equation and a finite list of solvable candidates in
+the local lower bound for arities at least two. Its
+witnesses cannot separate the bits at any unsolvable X.
+
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 

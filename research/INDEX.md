@@ -780,6 +780,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Check whether the reduction can use only one letter.
 
+- [C164: Π⁰₂-complete equality with a fixed equation at every positive arity](../research/claims/C164.md) (established)
+  - Owner: Unassigned
+  - Next: Compare inclusion with both a fixed positive and a fixed common left side.
+
+- [C165: A fixed true equation and a finite family of fixed candidates in the local lower bound](../research/claims/C165.md) (established)
+  - Owner: Unassigned
+  - Next: Look for an obstruction whose informative branch works at unsolvables.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -822,4 +830,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Can a fixed positive with Π⁰₂-complete inclusion yield a disagreement at Simple?
+  - Next: Test all normal negatives at Simple solutions of laws on tuples of overlapping words of closed arguments.
