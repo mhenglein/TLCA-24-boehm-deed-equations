@@ -7,6 +7,15 @@ beta-normal inputs with fixed positive lengths and a common source marker
 sequence. Use beta conversion, including under lambdas. Distinguish the
 closed solutions of the encoded equation from the terms on its two sides.
 
+## Individual recovery
+
+[A030](research/approaches/A030.md) · TLCA-24-point · [Issue 84](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84).
+[C068](research/claims/C068.md) proves Π⁰₂-completeness of encoded
+inclusion and equality with one internal η-redex. [C069](research/claims/C069.md)
+rules out eliminating the last universal block for each quadruple
+separately. Recognition from X alone remains open. Work continues
+on the third-block reduction under the paths reserved in the issue.
+
 ## Article and supplement
 
 [A029](research/approaches/A029.md) · TLCA-24-article · [Issue 83](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/83).

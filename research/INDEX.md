@@ -122,6 +122,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Human review and publication decisions remain open.
 
+- [A030: Elimination and hardness for individual recovery](../research/approaches/A030.md) (active)
+  - Owner: TLCA-24-point
+  - Next: Test the third-block reduction against unintended candidate failures.
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -391,6 +395,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C067: Joint sufficiency is Π⁰₂-complete](../research/claims/C067.md) (established)
   - Owner: Unassigned
   - Next: Determine whether the last universal block for point recovery is needed.
+
+- [C068: One internal η-redex makes encoded inclusion and equality Π⁰₂-complete](../research/claims/C068.md) (established)
+  - Owner: Unassigned
+  - Next: Test the role of the full normal input promise.
+
+- [C069: A single recovery implication is Σ⁰₂-complete](../research/claims/C069.md) (established)
+  - Owner: Unassigned
+  - Next: Can a different witness detect the same global failure?
 
 ## Experiments
 

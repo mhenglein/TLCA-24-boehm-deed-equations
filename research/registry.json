@@ -2403,6 +2403,68 @@
       "reviews": [
         "reviews/adaptive.md"
       ]
+    },
+    {
+      "id": "A030",
+      "title": "Elimination and hardness for individual recovery",
+      "path": "research/approaches/A030.md",
+      "status": "active",
+      "owner": "TLCA-24-point",
+      "next_step": "Test the third-block reduction against unintended candidate failures.",
+      "depends_on": [
+        "C006",
+        "C050",
+        "C064",
+        "C066",
+        "C067"
+      ],
+      "evidence": [
+        "research/claims/C068.md",
+        "research/claims/C069.md"
+      ],
+      "reviews": [
+        "reviews/point-comparison.md"
+      ]
+    },
+    {
+      "id": "C068",
+      "title": "One internal η-redex makes encoded inclusion and equality Π⁰₂-complete",
+      "path": "research/claims/C068.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test the role of the full normal input promise.",
+      "depends_on": [
+        "A030",
+        "C023",
+        "C046",
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointComparison.lean"
+      ],
+      "reviews": [
+        "reviews/point-comparison.md"
+      ]
+    },
+    {
+      "id": "C069",
+      "title": "A single recovery implication is Σ⁰₂-complete",
+      "path": "research/claims/C069.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Can a different witness detect the same global failure?",
+      "depends_on": [
+        "C068",
+        "C051",
+        "C061"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointComparison.lean",
+        "research/claims/C068.md"
+      ],
+      "reviews": [
+        "reviews/point-comparison.md"
+      ]
     }
   ]
 }

@@ -8,7 +8,7 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 1,383 declarations across 137 modules including the aggregate, including proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+The audit covers 1,402 declarations across 138 modules, counting the aggregate and proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
 
 ## Existence, reuse and recognition
 
@@ -22,6 +22,7 @@ Here `n+2` is the actual arity. Original solutions are always closed.
 | What if the next test depends on the replies? | [Finite trees](FrontierResearch/Existence/Adaptive.lean#L80), [all replies](FrontierResearch/Observations.lean#L19), [certificate criterion](FrontierResearch/Existence/Certificates.lean#L65), [genuine inputs](FrontierResearch/Certificate/Genuine.lean#L45) |
 | When can X serve as its own test? | [Equivalence](FrontierResearch/Reuse/Answer.lean#L74), [different marker lists and lengths](FrontierResearch/Observations.lean#L33), [rigid counterexample](FrontierResearch/Reuse/Controls.lean#L60) |
 | How hard is checking a candidate and probe together? | [Totality reduction](FrontierResearch/Hierarchy/Reduction.lean#L19), [point bound](FrontierResearch/Hierarchy/Bounds.lean#L53), [stage tests](FrontierResearch/Hierarchy/Primitive.lean#L47), [machine interpretation](../research/claims/C067.md) |
+| How hard is comparing two sets of encoded solutions? | [One η-redex](FrontierResearch/Hierarchy/PointComparison.lean#L33), [totality reduction](FrontierResearch/Hierarchy/PointComparison.lean#L253), [ordinary interpretation](../research/claims/C068.md) |
 | Can a program recognize just one side? | [Candidates](FrontierResearch/Semidecision/Diagonal.lean#L35), [sufficiency](FrontierResearch/Semidecision/Probes.lean#L22), [insufficiency](FrontierResearch/Semidecision/Answer.lean#L21), [both failures at I](FrontierResearch/Observations.lean#L39) |
 
 [The verifier](FrontierResearch/Semidecision/Verify.lean#L114) checks a finite

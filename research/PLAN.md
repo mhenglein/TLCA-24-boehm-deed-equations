@@ -18,8 +18,10 @@ This plan records priorities, not assignments. Current ownership belongs in
   domain? Start with two nontrivial neutral bodies, neither a bare variable.
   A criterion must distinguish C063 from C065 without assuming a query bound.
 - Does individual recovery admit a Π⁰₂ test? Try eliminating the last
-  universal block in C067. A Π⁰₃ lower bound would instead have to
-  encode a condition on every later stage after the chosen witness.
+  universal block in C067 by replacing failure witnesses globally.
+  [C069](claims/C069.md) rules out a Π⁰₂ test equivalent to each local
+  implication separately. A Π⁰₃ lower bound needs a reduction to X
+  alone, with a positive proof on all normal inputs.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

@@ -14,6 +14,8 @@ Some negative instances do admit finite certificates. For b against any clean ne
 
 **How hard is it to check a probe?** When both the candidate and the probe are given, sufficiency is [Π⁰₂-complete](research/claims/C067.md) at each common arity ≥ 2. Recovering one candidate’s answer from the whole set on unrestricted inputs is Π⁰₂-hard and in Π⁰₃. Its exact level remains open, as does the corresponding lower bound for probe sufficiency at a fixed identity candidate.
 
+**How hard is it to compare two encoded sets?** With no internal η-redex the comparison is decidable. At common arity ≥ 2, [one such redex makes inclusion and equality Π⁰₂-complete](research/claims/C068.md). This holds with a shared left side and all prefix variables used. [Checking one proposed failure of recovery](research/claims/C069.md) has the same complexity. These results extend the paper.
+
 **Scope and credit.** This AI-assisted working paper follows [Barendregt’s Coda, p. 27](https://www.cs.ru.nl/~henk/CBM.v2.pdf#page=27). It builds on finite separation by Böhm and coauthors, Plotkin’s ω-incompleteness result, work of Statman and Barendregt and Scott’s undecidability theorem. [Sources and prior work](sources/README.md) give exact dependencies. The original question is open-ended. We make no claim of priority or of covering every interpretation. An open input gives an open code. At arity zero there is no closed beta-normal input. Human review remains open.
 
 The article occupies pages 1–10. Jump to the [classification](output/pdf/tlca24.pdf#page=2), [adaptive proof](output/pdf/tlca24.pdf#page=7), [technical supplement](output/pdf/tlca24.pdf#page=10), [two-test optimum](output/pdf/tlca24.pdf#page=45) or [complexity bounds](output/pdf/tlca24.pdf#page=49).

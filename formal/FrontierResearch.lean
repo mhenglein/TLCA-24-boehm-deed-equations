@@ -17,6 +17,7 @@ import FrontierResearch.Observations
 import FrontierResearch.Certificate.Answer
 import FrontierResearch.Certificate.Genuine
 import FrontierResearch.Hierarchy.Bounds
+import FrontierResearch.Hierarchy.PointComparison
 
 /-!
 ## Reading the results
@@ -34,5 +35,6 @@ use n+2, and count the first argument among the prefix variables.
   termination on the smaller zero-or-one-class promise.
 * Hierarchy/Reduction.lean reduces totality with X and the probe
   both varying. Hierarchy/Bounds.lean gives the quantifiers for
-  recovery at X from the entire solution set.
+  recovery at X from the entire solution set. PointComparison.lean
+  isolates the complexity of a single premise of that test.
 -/
