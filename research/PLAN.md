@@ -120,6 +120,13 @@ This plan records priorities, not assignments. Current ownership belongs in
   and [C158](claims/C158.md) also allow earlier outer
   parameters. Test whether applications of parameters
   can be admitted via a stronger erasure argument.
+- [C159](claims/C159.md) through [C161](claims/C161.md)
+  show where deciding common normal consequences at
+  mixed expansion depths fails. [C162](claims/C162.md)
+  and [C163](claims/C163.md) distinguish the actual
+  inclusion problems with a fixed premise. Can a
+  fixed-positive equality problem also be Π⁰₂-complete?
+  Check the necessary conditions of C095 first.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

@@ -211,6 +211,17 @@ admits any outer parameter as an earlier argument.
 An application in that position can defeat the
 intermediate replacement step.
 
+[C159](research/claims/C159.md) presents the equations
+of overlapping neutral prefixes expanded to different
+depths. [C160](research/claims/C160.md) tests all solutions
+of one such switch law by two closed assignments.
+[C161](research/claims/C161.md) gives undecidable common
+truth. For actual encoded inclusion a **fixed premise**
+can give a decidable problem, a Σ⁰₁-complete problem
+([C162](research/claims/C162.md)) or a Π⁰₂-complete
+problem ([C163](research/claims/C163.md)). The last
+construction cannot cause a loss at Simple.
+
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 

@@ -2510,6 +2510,11 @@
         "research/claims/C156.md",
         "research/claims/C157.md",
         "research/claims/C158.md",
+        "research/claims/C159.md",
+        "research/claims/C160.md",
+        "research/claims/C161.md",
+        "research/claims/C162.md",
+        "research/claims/C163.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2542,7 +2547,8 @@
         "reviews/point-release.md",
         "reviews/point-saturation.md",
         "reviews/point-calls.md",
-        "reviews/point-open-fields.md"
+        "reviews/point-open-fields.md",
+        "reviews/point-overlap.md"
       ]
     },
     {
@@ -4591,12 +4597,122 @@
       ]
     },
     {
+      "id": "C159",
+      "title": "A finite presentation for overlapping applications at mixed expansion depths",
+      "path": "research/claims/C159.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Consider other prefixes with local binders.",
+      "depends_on": [
+        "C126"
+      ],
+      "evidence": [
+        "research/claims/C159.md",
+        "notes/2026-12-14-point-overlap.md"
+      ],
+      "reviews": [
+        "reviews/point-overlap.md"
+      ]
+    },
+    {
+      "id": "C160",
+      "title": "Finitely many closed assignments test common truth at mixed depths",
+      "path": "research/claims/C160.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check if the finite list can be replaced by a single solution.",
+      "depends_on": [
+        "C074",
+        "C117",
+        "C126",
+        "C138",
+        "C159"
+      ],
+      "evidence": [
+        "research/claims/C160.md",
+        "tests/test_point_overlap.py"
+      ],
+      "reviews": [
+        "reviews/point-overlap.md"
+      ]
+    },
+    {
+      "id": "C161",
+      "title": "One fixed mixed-depth law has undecidable normal consequences",
+      "path": "research/claims/C161.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Find an upper bound on the restricted quantifiers.",
+      "depends_on": [
+        "C046",
+        "C067",
+        "C117",
+        "C159",
+        "C160"
+      ],
+      "evidence": [
+        "research/claims/C161.md",
+        "tests/test_point_overlap.py"
+      ],
+      "reviews": [
+        "reviews/point-overlap.md"
+      ]
+    },
+    {
+      "id": "C162",
+      "title": "Decidable and Σ⁰₁-complete inclusions from fixed switch equations",
+      "path": "research/claims/C162.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Investigate fixed-premise equality.",
+      "depends_on": [
+        "C046",
+        "C067",
+        "C074",
+        "C094",
+        "C095",
+        "C160"
+      ],
+      "evidence": [
+        "research/claims/C162.md",
+        "tests/test_point_overlap.py"
+      ],
+      "reviews": [
+        "reviews/point-overlap.md"
+      ]
+    },
+    {
+      "id": "C163",
+      "title": "Π⁰₂-complete encoded inclusion from one fixed pair comparison",
+      "path": "research/claims/C163.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check whether the reduction can use only one letter.",
+      "depends_on": [
+        "C046",
+        "C067",
+        "C068",
+        "C074",
+        "C102",
+        "C119",
+        "C155"
+      ],
+      "evidence": [
+        "research/claims/C163.md",
+        "notes/2026-12-14-point-overlap.md",
+        "tests/test_point_overlap.py"
+      ],
+      "reviews": [
+        "reviews/point-overlap.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Can a rigid obstruction be detected after reducing an earlier application in a guard?",
+      "next_step": "Can a fixed positive with Π⁰₂-complete inclusion yield a disagreement at Simple?",
       "depends_on": [
         "C080",
         "C081"
@@ -4677,7 +4793,12 @@
         "research/claims/C155.md",
         "research/claims/C156.md",
         "research/claims/C157.md",
-        "research/claims/C158.md"
+        "research/claims/C158.md",
+        "research/claims/C159.md",
+        "research/claims/C160.md",
+        "research/claims/C161.md",
+        "research/claims/C162.md",
+        "research/claims/C163.md"
       ],
       "reviews": []
     }

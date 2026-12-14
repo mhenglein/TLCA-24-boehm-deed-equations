@@ -760,6 +760,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Consider fields formed by application of individual parameters.
 
+- [C159: A finite presentation for overlapping applications at mixed expansion depths](../research/claims/C159.md) (established)
+  - Owner: Unassigned
+  - Next: Consider other prefixes with local binders.
+
+- [C160: Finitely many closed assignments test common truth at mixed depths](../research/claims/C160.md) (established)
+  - Owner: Unassigned
+  - Next: Check if the finite list can be replaced by a single solution.
+
+- [C161: One fixed mixed-depth law has undecidable normal consequences](../research/claims/C161.md) (established)
+  - Owner: Unassigned
+  - Next: Find an upper bound on the restricted quantifiers.
+
+- [C162: Decidable and Σ⁰₁-complete inclusions from fixed switch equations](../research/claims/C162.md) (established)
+  - Owner: Unassigned
+  - Next: Investigate fixed-premise equality.
+
+- [C163: Π⁰₂-complete encoded inclusion from one fixed pair comparison](../research/claims/C163.md) (established)
+  - Owner: Unassigned
+  - Next: Check whether the reduction can use only one letter.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -802,4 +822,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Can a rigid obstruction be detected after reducing an earlier application in a guard?
+  - Next: Can a fixed positive with Π⁰₂-complete inclusion yield a disagreement at Simple?
