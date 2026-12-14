@@ -2343,6 +2343,24 @@
         "formal/FrontierResearch/Hierarchy/Search.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "A029",
+      "title": "A short article and technical supplement",
+      "path": "research/approaches/A029.md",
+      "status": "active",
+      "owner": "TLCA-24-article",
+      "next_step": "Check the combined proofs, review and replay",
+      "depends_on": [
+        "C062",
+        "C063",
+        "C064",
+        "C065",
+        "C066",
+        "C067"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

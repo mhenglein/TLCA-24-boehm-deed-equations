@@ -118,6 +118,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-hierarchy
   - Next: Check the combined proofs, review and replay
 
+- [A029: A short article and technical supplement](../research/approaches/A029.md) (active)
+  - Owner: TLCA-24-article
+  - Next: Check the combined proofs, review and replay
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)

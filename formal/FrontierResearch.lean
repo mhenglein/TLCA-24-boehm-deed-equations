@@ -17,3 +17,22 @@ import FrontierResearch.Observations
 import FrontierResearch.Certificate.Answer
 import FrontierResearch.Certificate.Genuine
 import FrontierResearch.Hierarchy.Bounds
+
+/-!
+## Reading the results
+
+Read the statements before following their proof dependencies.
+The arities in Classification are m+1 and n+1. The later lower bounds
+use n+2, and count the first argument among the prefix variables.
+
+* Classification.lean and Translator.lean give the boundary and the
+  uniform translator. Universal.lean builds the loss example.
+* Reading.lean and Observations.lean distinguish recovery at one X,
+  reusing X itself, and deciding whether any solution exists.
+* Certificate/Answer.lean proves the two-test optimum on the full
+  clean class. Certificate/Genuine.lean rules out even adaptive
+  termination on the smaller zero-or-one-class promise.
+* Hierarchy/Reduction.lean reduces totality with X and the probe
+  both varying. Hierarchy/Bounds.lean gives the quantifiers for
+  recovery at X from the entire solution set.
+-/

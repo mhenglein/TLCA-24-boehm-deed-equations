@@ -30,10 +30,10 @@ theorem backward {p q n xs ys m} (f : Weight p q n) (a : Args xs ys) (e : Halts 
         | pop g =>
           cases a with
           | cons u r =>
-            obtain ⟨_,j⟩ := outer _ (Nat.lt_succ_self _) (single h u) r g
+            obtain ⟨_,j⟩ := outer _ (Nat.lt_succ_self _) (HeadEval.single h u) r g
             exact ⟨_,.pop j⟩
       | beta h u =>
-        obtain ⟨_,j⟩ := inner _ (by omega) (single h u) a e
+        obtain ⟨_,j⟩ := inner _ (by omega) (HeadEval.single h u) a e
         exact ⟨_,.push (.pop j)⟩
 
 theorem reachesLam {p q} (h : p ≈β lam q) : ∃ n, Halts p [] n := by
