@@ -116,8 +116,10 @@ This plan records priorities, not assignments. Current ownership belongs in
   coinciding on every abstraction. [C154](claims/C154.md)
   and [C155](claims/C155.md) test all surviving first
   arguments at once. [C156](claims/C156.md) allows
-  overlapping sequences at each guard. Can an earlier
-  argument be another outer parameter?
+  overlapping sequences at each guard. [C157](claims/C157.md)
+  and [C158](claims/C158.md) also allow earlier outer
+  parameters. Test whether applications of parameters
+  can be admitted via a stronger erasure argument.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

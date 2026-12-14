@@ -752,6 +752,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Try p q x for another outer parameter q.
 
+- [C157: Separating a call on an expanded parameter under arbitrary other uses](../research/claims/C157.md) (established)
+  - Owner: Unassigned
+  - Next: Investigate packets depending on ambient binders.
+
+- [C158: Application induction through arbitrary words of outer parameters](../research/claims/C158.md) (established)
+  - Owner: Unassigned
+  - Next: Consider fields formed by application of individual parameters.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -794,4 +802,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Can the overlapping call argument admit an earlier open field such as p q x?
+  - Next: Can a rigid obstruction be detected after reducing an earlier application in a guard?

@@ -204,6 +204,12 @@ independent values to the exact closed calls, expanding
 other bare uses once. [C156](research/claims/C156.md)
 therefore handles overlapping words of closed and unary
 arguments on the same guard in the induction theorem.
+[C157](research/claims/C157.md) separates calls on
+permuted expansions of another parameter, including
+the same name. [C158](research/claims/C158.md)
+admits any outer parameter as an earlier argument.
+An application in that position can defeat the
+intermediate replacement step.
 
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.

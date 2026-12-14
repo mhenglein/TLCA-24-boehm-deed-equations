@@ -2508,6 +2508,8 @@
         "research/claims/C154.md",
         "research/claims/C155.md",
         "research/claims/C156.md",
+        "research/claims/C157.md",
+        "research/claims/C158.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2539,7 +2541,8 @@
         "reviews/point-callbacks.md",
         "reviews/point-release.md",
         "reviews/point-saturation.md",
-        "reviews/point-calls.md"
+        "reviews/point-calls.md",
+        "reviews/point-open-fields.md"
       ]
     },
     {
@@ -4542,12 +4545,58 @@
       ]
     },
     {
+      "id": "C157",
+      "title": "Separating a call on an expanded parameter under arbitrary other uses",
+      "path": "research/claims/C157.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Investigate packets depending on ambient binders.",
+      "depends_on": [
+        "C074",
+        "C117",
+        "C155"
+      ],
+      "evidence": [
+        "research/claims/C157.md",
+        "tests/test_point_open_fields.py"
+      ],
+      "reviews": [
+        "reviews/point-open-fields.md"
+      ]
+    },
+    {
+      "id": "C158",
+      "title": "Application induction through arbitrary words of outer parameters",
+      "path": "research/claims/C158.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Consider fields formed by application of individual parameters.",
+      "depends_on": [
+        "C102",
+        "C116",
+        "C117",
+        "C126",
+        "C152",
+        "C153",
+        "C156",
+        "C157"
+      ],
+      "evidence": [
+        "research/claims/C158.md",
+        "notes/2026-12-14-point-open-fields.md",
+        "tests/test_point_open_fields.py"
+      ],
+      "reviews": [
+        "reviews/point-open-fields.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Can the overlapping call argument admit an earlier open field such as p q x?",
+      "next_step": "Can a rigid obstruction be detected after reducing an earlier application in a guard?",
       "depends_on": [
         "C080",
         "C081"
@@ -4626,7 +4675,9 @@
         "research/claims/C153.md",
         "research/claims/C154.md",
         "research/claims/C155.md",
-        "research/claims/C156.md"
+        "research/claims/C156.md",
+        "research/claims/C157.md",
+        "research/claims/C158.md"
       ],
       "reviews": []
     }
