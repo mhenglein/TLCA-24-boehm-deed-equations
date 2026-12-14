@@ -1,12 +1,12 @@
 # TLCA 24 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/776290cba12c3d5b884b74a00a8853bc2ce9ae50) · [Research issue](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84) · [Previous snapshot](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/2e2d8213901d34afc035b632c21bd5768a51f361)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/eb0578fbe10e165818fd7f384f31739520b78c2a) · [Research issue](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84) · [Previous snapshot](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/tree/12c7d1d8f9f2236806aeb502b8d192a535f88d38)
 
-Main includes the verified work through `b48848b1915295b2aec025a736961200d1ddaee0` and supersedes the earlier draft for those results. This snapshot uses research revision `b48848b1915295b2aec025a736961200d1ddaee0` and selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `402a12ded5d5be54051cbcc12f0bc1cbefde1bcb` and supersedes the earlier draft for those results. This snapshot uses research revision `402a12ded5d5be54051cbcc12f0bc1cbefde1bcb`. This draft now matches the published research. Earlier work is preserved in the branch history.
 
 ## Where to resume
 
-Main includes C102 and the ordinary arguments for C103 and C104. Test which parts of a free variable must persist to witness disagreement in the non-erasing case. Exact complexity for individual recovery remains open.
+The residual conditions of C111 and C112 can vary within one recoverable comparison theory. To address Q008, test several simultaneous calls with related arguments. Individual recovery complexity remains unresolved.
 
 ## Verification
 
@@ -20,4 +20,4 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `notes/2026-12-14-point-persistence.md`
+The previous draft is superseded by main. Only this resumption note differs.
