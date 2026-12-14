@@ -2499,6 +2499,9 @@
         "research/claims/C145.md",
         "research/claims/C146.md",
         "research/claims/C147.md",
+        "research/claims/C148.md",
+        "research/claims/C149.md",
+        "research/claims/C150.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2527,7 +2530,8 @@
         "reviews/point-binary.md",
         "reviews/point-stock.md",
         "reviews/point-generators.md",
-        "reviews/point-callbacks.md"
+        "reviews/point-callbacks.md",
+        "reviews/point-release.md"
       ]
     },
     {
@@ -4335,12 +4339,75 @@
       ]
     },
     {
+      "id": "C148",
+      "title": "A context criterion by extra application of each assumption",
+      "path": "research/claims/C148.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test a region with a prescribed argument list.",
+      "depends_on": [],
+      "evidence": [
+        "research/claims/C148.md",
+        "notes/2026-12-14-point-release.md",
+        "formal/FrontierResearch/Hierarchy/PointContextStep.lean",
+        "formal/FrontierResearch/Hierarchy/PointContextProof.lean"
+      ],
+      "reviews": [
+        "reviews/point-release.md"
+      ]
+    },
+    {
+      "id": "C149",
+      "title": "Erasure certificates for an applied free name",
+      "path": "research/claims/C149.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Allow multiple packets at a fixed head.",
+      "depends_on": [
+        "C102",
+        "C126",
+        "C148"
+      ],
+      "evidence": [
+        "research/claims/C149.md",
+        "notes/2026-12-14-point-release.md",
+        "formal/FrontierResearch/Hierarchy/PointAppliedName.lean",
+        "formal/FrontierResearch/Hierarchy/PointContextGuard.lean",
+        "formal/FrontierResearch/Hierarchy/PointContextErase.lean"
+      ],
+      "reviews": [
+        "reviews/point-release.md"
+      ]
+    },
+    {
+      "id": "C150",
+      "title": "Application induction with several guards forces free truth",
+      "path": "research/claims/C150.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check separate payloads at the same guard.",
+      "depends_on": [
+        "C007",
+        "C080",
+        "C085",
+        "C148",
+        "C149"
+      ],
+      "evidence": [
+        "research/claims/C150.md",
+        "notes/2026-12-14-point-release.md"
+      ],
+      "reviews": [
+        "reviews/point-release.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Resolve the multiple-guard induction question and test richer continuation arguments.",
+      "next_step": "Can induction use both p x and p (λz.x z) at the same guard?",
       "depends_on": [
         "C080",
         "C081"
@@ -4410,7 +4477,10 @@
         "research/claims/C144.md",
         "research/claims/C145.md",
         "research/claims/C146.md",
-        "research/claims/C147.md"
+        "research/claims/C147.md",
+        "research/claims/C148.md",
+        "research/claims/C149.md",
+        "research/claims/C150.md"
       ],
       "reviews": []
     }

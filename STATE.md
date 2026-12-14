@@ -181,6 +181,14 @@ extends the consequence procedure to the corresponding
 switch laws. These are ordinary proofs with
 [executable checks](experiments/point_callbacks.py).
 
+[C148](research/claims/C148.md) tests equational reasoning by
+applying the assumptions to arbitrary extra arguments.
+[C149](research/claims/C149.md) gives an erasure criterion
+in Lean. [C150](research/claims/C150.md) uses both in an
+ordinary proof excluding application induction for
+multiple guards pᵢ x without any order assumption on
+the intermediate terms or on the bodies after substitution.
+
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 

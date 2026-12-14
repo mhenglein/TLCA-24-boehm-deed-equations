@@ -716,6 +716,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Allow neutral substitution blocks inside the continuation arguments.
 
+- [C148: A context criterion by extra application of each assumption](../research/claims/C148.md) (established)
+  - Owner: Unassigned
+  - Next: Test a region with a prescribed argument list.
+
+- [C149: Erasure certificates for an applied free name](../research/claims/C149.md) (established)
+  - Owner: Unassigned
+  - Next: Allow multiple packets at a fixed head.
+
+- [C150: Application induction with several guards forces free truth](../research/claims/C150.md) (established)
+  - Owner: Unassigned
+  - Next: Check separate payloads at the same guard.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -758,4 +770,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Resolve the multiple-guard induction question and test richer continuation arguments.
+  - Next: Can induction use both p x and p (λz.x z) at the same guard?
