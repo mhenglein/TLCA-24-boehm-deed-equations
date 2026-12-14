@@ -39,8 +39,11 @@ readers identifying only closed classes. [C084](research/claims/C084.md)
 proves Π⁰₃-completeness when the first reading must equal X up to β,
 even among these recoverable candidates. [C085](research/claims/C085.md)
 gives the equivalent rule for splitting applications in normal
-identities. The exact complexity with all probes remains open. Work continues under the paths reserved
-in the issue.
+identities. [C086](research/claims/C086.md) makes all distinct
+application trees independent at abstraction values. The restriction
+is [necessary](research/claims/C087.md) in general. The exact
+complexity with all probes remains open. Work continues under the
+paths reserved in the issue.
 
 ## Article and supplement
 

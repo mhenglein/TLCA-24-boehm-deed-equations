@@ -17,6 +17,9 @@ inductive Read : Nat → T → T → Prop where
   | second {n p q} : Read n p q →
       Read n (v n ⬝ p ⬝ v (n+1)) (v (n+1) ⬝ q)
 
+  | labelled {n p q r s} : Read n p q → Read n r s →
+      Read n (v n ⬝ p ⬝ (v (n+1) ⬝ r)) (v (n+1) ⬝ s)
+
 variable {n m i : Nat} {p q r s t : T} {σ τ : Env}
 
 theorem Read.partialHead (h : Read n (v n ⬝ p) q) : False := by
@@ -26,6 +29,10 @@ theorem Read.partialHead (h : Read n (v n ⬝ p) q) : False := by
 theorem Read.bare (h : Read n (v (n+1)) q) : False := by
   cases h with | name k => exact k.2 rfl
 
+theorem Read.signal (h : Read n (v (n+1) ⬝ p) q) : False := by
+  cases h with
+  | app a _ => exact a.bare
+
 theorem Read.unique (a : Read n p q) (b : Read n p r) : q = r := by
   induction a generalizing r with
   | name => cases b; rfl
@@ -33,17 +40,23 @@ theorem Read.unique (a : Read n p q) (b : Read n p r) : q = r := by
   | app f _ l r =>
     cases b with
     | app u w => rw [l u,r w]
-    | first | second => exact f.partialHead.elim
+    | first | second | labelled => exact f.partialHead.elim
   | first _ g ih _ =>
     cases b with
     | app f _ => exact f.partialHead.elim
     | first y _ => rw [ih y]
     | second => exact g.bare.elim
+    | labelled => exact g.signal.elim
   | second _ ih =>
     cases b with
     | app f _ => exact f.partialHead.elim
     | first _ g => exact g.bare.elim
     | second y => rw [ih y]
+  | labelled _ _ _ ih =>
+    cases b with
+    | app f _ => exact f.partialHead.elim
+    | first _ g => exact g.signal.elim
+    | labelled _ y => rw [ih y]
 
 theorem Read.rename (a : Read n p q) {f : Nat → Nat} (j : f n = m)
     (k : f (n+1) = m+1) (o : ∀ i, Ordinary n i → Ordinary m (f i)) :
@@ -64,6 +77,9 @@ theorem Read.rename (a : Read n p q) {f : Nat → Nat} (j : f n = m)
   | second _ l =>
     simp only [ren,j,k]
     exact .second (l j k o)
+  | labelled _ _ l r =>
+    simp only [ren,j,k]
+    exact .labelled (l j k o) (r j k o)
 
 theorem Read.rise (a : Read n p q) : Read (n+1) (wk p) (wk q) :=
   a.rename rfl rfl (fun _ h => by simpa [Ordinary] using h)
@@ -88,6 +104,9 @@ theorem Read.subst (a : Read n p q) (j : σ n = v m) (k : σ (n+1) = v (m+1))
   | second _ l =>
     simp only [sub,j,k,w]
     exact .second (l j k u w o)
+  | labelled _ _ l r =>
+    simp only [sub,j,k,w]
+    exact .labelled (l j k u w o) (r j k u w o)
 
 theorem Read.beta (a : Read (n+1) p q) (b : Read n r s) :
     Read n (sub (one r) p) (sub (one s) q) := by
@@ -135,6 +154,18 @@ theorem Read.step (a : Read n p q) (b : Par p r) : ∃ s, Read n r s ∧ Par q s
         cases x
         obtain ⟨_,c,d⟩ := l y
         exact ⟨_,.second c,.app (.var _) d⟩
+  | labelled _ _ l r =>
+    cases b with
+    | app g h =>
+      cases g with
+      | app x y =>
+        cases x
+        cases h with
+        | app u v =>
+          cases u
+          obtain ⟨_,a,_⟩ := l y
+          obtain ⟨_,c,d⟩ := r v
+          exact ⟨_,.labelled a c,.app (.var _) d⟩
 
 theorem Read.run (a : Read n p q) (b : Run i p r) : ∃ s, Read n r s ∧ Run i q s := by
   induction b generalizing q with

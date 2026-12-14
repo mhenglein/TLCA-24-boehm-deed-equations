@@ -468,6 +468,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Analyze nested free calls and unselected arguments.
 
+- [C086: Independent abstraction values for distinct application trees](../research/claims/C086.md) (established)
+  - Owner: Unassigned
+  - Next: Study calls whose arguments may also use the candidate or local names.
+
+- [C087: Independence at bare names can fail for nested applications](../research/claims/C087.md) (established)
+  - Owner: Unassigned
+  - Next: Determine which occurrences can retain their bare names.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)

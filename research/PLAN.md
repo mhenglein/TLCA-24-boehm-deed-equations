@@ -37,7 +37,9 @@ This plan records priorities, not assignments. Current ownership belongs in
   problem](claims/C084.md) is Π⁰₃-complete. Look for a positive
   comparison using local binders that defeats changing the first slot.
   [C085](claims/C085.md) allows separation of calls whose first
-  argument has its own head binder.
+  argument has its own head binder. For distinct application
+  trees [C086](claims/C086.md) permits independent abstraction
+  values. [C087](claims/C087.md) limits this conclusion.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

@@ -2437,6 +2437,8 @@
         "research/claims/C083.md",
         "research/claims/C084.md",
         "research/claims/C085.md",
+        "research/claims/C086.md",
+        "research/claims/C087.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2447,7 +2449,8 @@
         "reviews/point-terminal.md",
         "reviews/point-contexts.md",
         "reviews/point-ground.md",
-        "reviews/point-splitting.md"
+        "reviews/point-splitting.md",
+        "reviews/point-applications.md"
       ]
     },
     {
@@ -2823,6 +2826,46 @@
       ]
     },
     {
+      "id": "C086",
+      "title": "Independent abstraction values for distinct application trees",
+      "path": "research/claims/C086.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Study calls whose arguments may also use the candidate or local names.",
+      "depends_on": [
+        "C085"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointFork.lean",
+        "formal/FrontierResearch/Hierarchy/PointTree.lean",
+        "formal/FrontierResearch/Hierarchy/PointPair.lean",
+        "formal/FrontierResearch/Hierarchy/PointForest.lean"
+      ],
+      "reviews": [
+        "reviews/point-applications.md"
+      ]
+    },
+    {
+      "id": "C087",
+      "title": "Independence at bare names can fail for nested applications",
+      "path": "research/claims/C087.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine which occurrences can retain their bare names.",
+      "depends_on": [
+        "C071",
+        "C074",
+        "C086"
+      ],
+      "evidence": [
+        "research/claims/C087.md",
+        "formal/FrontierResearch/Hierarchy/PointMerge.lean"
+      ],
+      "reviews": [
+        "reviews/point-applications.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
@@ -2836,7 +2879,9 @@
       "evidence": [
         "research/claims/C080.md",
         "research/claims/C081.md",
-        "research/claims/C085.md"
+        "research/claims/C085.md",
+        "research/claims/C086.md",
+        "research/claims/C087.md"
       ],
       "reviews": []
     }

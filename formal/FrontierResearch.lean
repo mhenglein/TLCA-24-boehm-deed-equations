@@ -23,6 +23,7 @@ import FrontierResearch.Hierarchy.PointGuard
 import FrontierResearch.Hierarchy.PointCriterion
 import FrontierResearch.Hierarchy.PointSchedule
 import FrontierResearch.Hierarchy.PointSplit
+import FrontierResearch.Hierarchy.PointForest
 
 /-!
 ## Reading the results
@@ -57,5 +58,6 @@ use n+2, and count the first argument among the prefix variables.
   PointSchedule.lean reduces boundedness of every column to recovery
   when the probes must retain X in the first slot. PointSplit.lean
   gives an equivalent syntactic form of the necessary condition,
-  separating calls by the head of their first argument.
+  separating calls by the head of their first argument. PointForest.lean
+  makes distinct application trees independent at abstraction values.
 -/
