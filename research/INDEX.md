@@ -704,6 +704,42 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Check how much one can impose on the first reading without affecting the unrestricted problem.
 
+- [C145: A finite equational image test for shared parameters under leading lambdas](../research/claims/C145.md) (established)
+  - Owner: Unassigned
+  - Next: Test applications in place of bare parameter lists.
+
+- [C146: Pair tests suffice for the shared patterns and yield display witnesses](../research/claims/C146.md) (established)
+  - Owner: Unassigned
+  - Next: Characterize which other equational tests supply display witnesses.
+
+- [C147: One deed decides all common consequences of finite shared continuation laws](../research/claims/C147.md) (established)
+  - Owner: Unassigned
+  - Next: Allow neutral substitution blocks inside the continuation arguments.
+
+- [C148: A context criterion by extra application of each assumption](../research/claims/C148.md) (established)
+  - Owner: Unassigned
+  - Next: Test a region with a prescribed argument list.
+
+- [C149: Erasure certificates for an applied free name](../research/claims/C149.md) (established)
+  - Owner: Unassigned
+  - Next: Allow multiple packets at a fixed head.
+
+- [C150: Application induction with several guards forces free truth](../research/claims/C150.md) (established)
+  - Owner: Unassigned
+  - Next: Check separate payloads at the same guard.
+
+- [C151: Reflecting finite expansions at a prescribed list of arguments](../research/claims/C151.md) (established)
+  - Owner: Unassigned
+  - Next: Consider prescriptions with nonidentical arguments.
+
+- [C152: A criterion for equational induction at any expansion depth](../research/claims/C152.md) (established)
+  - Owner: Unassigned
+  - Next: Test uses with more than one parameter in a designated argument.
+
+- [C153: One guard may receive arbitrary normal expressions on the tested variable](../research/claims/C153.md) (established)
+  - Owner: Unassigned
+  - Next: Check second arguments and calls inside candidate occurrences.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -746,4 +782,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Allow arbitrary other calls of the guarding parameters in the induction obstruction.
+  - Next: What fixed applications can survive at unguarded occurrences of a free name in a normal template at Simple X?
