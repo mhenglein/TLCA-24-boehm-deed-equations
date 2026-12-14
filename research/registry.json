@@ -2524,6 +2524,14 @@
         "research/claims/C170.md",
         "research/claims/C171.md",
         "research/claims/C172.md",
+        "research/claims/C173.md",
+        "research/claims/C174.md",
+        "research/claims/C175.md",
+        "research/claims/C176.md",
+        "research/claims/C177.md",
+        "research/claims/C178.md",
+        "research/claims/C179.md",
+        "research/claims/C180.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2559,7 +2567,8 @@
         "reviews/point-open-fields.md",
         "reviews/point-overlap.md",
         "reviews/point-one-name.md",
-        "reviews/point-endpoints.md"
+        "reviews/point-endpoints.md",
+        "reviews/point-turns.md"
       ]
     },
     {
@@ -4928,12 +4937,200 @@
       ]
     },
     {
+      "id": "C173",
+      "title": "One closed quotient for a relation given by separate projections",
+      "path": "research/claims/C173.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check a moving block of ordinary arguments at each forward transition.",
+      "depends_on": [
+        "C025",
+        "C074",
+        "C092",
+        "C119"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointReversible.lean",
+        "notes/2026-12-14-point-turns.md",
+        "tests/test_point_turns.py"
+      ],
+      "reviews": [
+        "reviews/point-turns.md"
+      ]
+    },
+    {
+      "id": "C174",
+      "title": "Propagation through arbitrarily many compatible tuples of active fields",
+      "path": "research/claims/C174.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Propagate varying literal layouts across more than one arbitrary junction.",
+      "depends_on": [
+        "C080",
+        "C102",
+        "C116",
+        "C168",
+        "C171"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-turns.md",
+        "tests/test_point_turns.py"
+      ],
+      "reviews": [
+        "reviews/point-turns.md"
+      ]
+    },
+    {
+      "id": "C175",
+      "title": "All finite projected systems of neutral fields and single laws with separate projections",
+      "path": "research/claims/C175.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Treat several unrelated projection vectors.",
+      "depends_on": [
+        "C046",
+        "C166",
+        "C167",
+        "C168",
+        "C173",
+        "C174"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-turns.md",
+        "tests/test_point_turns.py"
+      ],
+      "reviews": [
+        "reviews/point-turns.md"
+      ]
+    },
+    {
+      "id": "C176",
+      "title": "Restoring dead field positions inside arbitrary node arguments",
+      "path": "research/claims/C176.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine whether variable tuple lengths admit the same raw observation.",
+      "depends_on": [
+        "C102",
+        "C126",
+        "C168",
+        "C172",
+        "C174"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-turns.md",
+        "tests/test_point_turns.py"
+      ],
+      "reviews": [
+        "reviews/point-turns.md"
+      ]
+    },
+    {
+      "id": "C177",
+      "title": "Transfer for any one equal-length tuple law of neutral expressions without projections",
+      "path": "research/claims/C177.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Handle systems of simultaneous neutral laws with separate projections.",
+      "depends_on": [
+        "C046",
+        "C116",
+        "C168",
+        "C173",
+        "C174",
+        "C176"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-turns.md",
+        "tests/test_point_turns.py"
+      ],
+      "reviews": [
+        "reviews/point-turns.md"
+      ]
+    },
+    {
+      "id": "C178",
+      "title": "Simultaneous laws on variables in any order with arbitrary repetitions",
+      "path": "research/claims/C178.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Find a marking that commutes with composite fields.",
+      "depends_on": [
+        "C102",
+        "C103",
+        "C126",
+        "C172",
+        "C174",
+        "C176"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-turns.md",
+        "tests/test_point_turns.py"
+      ],
+      "reviews": [
+        "reviews/point-turns.md"
+      ]
+    },
+    {
+      "id": "C179",
+      "title": "Transfer for a curried law on arbitrary neutral arguments",
+      "path": "research/claims/C179.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Handle unequal numbers of curried neutral arguments.",
+      "depends_on": [
+        "C116",
+        "C118",
+        "C125",
+        "C168",
+        "C173",
+        "C174",
+        "C176",
+        "C177",
+        "C178"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-turns.md",
+        "tests/test_point_turns.py"
+      ],
+      "reviews": [
+        "reviews/point-turns.md"
+      ]
+    },
+    {
+      "id": "C180",
+      "title": "Transfer for a single law between neutral tuples of unequal lengths",
+      "path": "research/claims/C180.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether the row can be chosen independently of the negative list.",
+      "depends_on": [
+        "C102",
+        "C103",
+        "C116",
+        "C168",
+        "C172",
+        "C173",
+        "C174",
+        "C176",
+        "C177",
+        "C178"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-turns.md",
+        "tests/test_point_turns.py"
+      ],
+      "reviews": [
+        "reviews/point-turns.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Investigate invisible fields at junctions in systems of projected laws with arbitrary proper overlaps.",
+      "next_step": "Does Simple suffice for simultaneous laws on neutral arguments without a common projection or equal lengths?",
       "depends_on": [
         "C080",
         "C081"
@@ -5028,7 +5225,15 @@
         "research/claims/C169.md",
         "research/claims/C170.md",
         "research/claims/C171.md",
-        "research/claims/C172.md"
+        "research/claims/C172.md",
+        "research/claims/C173.md",
+        "research/claims/C174.md",
+        "research/claims/C175.md",
+        "research/claims/C176.md",
+        "research/claims/C177.md",
+        "research/claims/C178.md",
+        "research/claims/C179.md",
+        "research/claims/C180.md"
       ],
       "reviews": []
     }

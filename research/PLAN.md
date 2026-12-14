@@ -134,8 +134,13 @@ This plan records priorities, not assignments. Current ownership belongs in
   any one projected law on neutral fields.
   [C170](claims/C170.md) and [C172](claims/C172.md)
   decide common consequences at Simple solutions for
-  one extra field. Can we handle arbitrary systems
-  of projected laws with several overlapping fields?
+  one extra field. [C173](claims/C173.md) through
+  [C175](claims/C175.md) handle arbitrary neutral
+  fields with a common projection. [C176](claims/C176.md)
+  through [C180](claims/C180.md) remove the projection
+  in several cases, including one law between neutral
+  tuples. Can one do this for a simultaneous family
+  with active fields?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

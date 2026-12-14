@@ -816,6 +816,38 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Examine several projections or a repeated retained parameter.
 
+- [C173: One closed quotient for a relation given by separate projections](../research/claims/C173.md) (established)
+  - Owner: Unassigned
+  - Next: Check a moving block of ordinary arguments at each forward transition.
+
+- [C174: Propagation through arbitrarily many compatible tuples of active fields](../research/claims/C174.md) (established)
+  - Owner: Unassigned
+  - Next: Propagate varying literal layouts across more than one arbitrary junction.
+
+- [C175: All finite projected systems of neutral fields and single laws with separate projections](../research/claims/C175.md) (established)
+  - Owner: Unassigned
+  - Next: Treat several unrelated projection vectors.
+
+- [C176: Restoring dead field positions inside arbitrary node arguments](../research/claims/C176.md) (established)
+  - Owner: Unassigned
+  - Next: Determine whether variable tuple lengths admit the same raw observation.
+
+- [C177: Transfer for any one equal-length tuple law of neutral expressions without projections](../research/claims/C177.md) (established)
+  - Owner: Unassigned
+  - Next: Handle systems of simultaneous neutral laws with separate projections.
+
+- [C178: Simultaneous laws on variables in any order with arbitrary repetitions](../research/claims/C178.md) (established)
+  - Owner: Unassigned
+  - Next: Find a marking that commutes with composite fields.
+
+- [C179: Transfer for a curried law on arbitrary neutral arguments](../research/claims/C179.md) (established)
+  - Owner: Unassigned
+  - Next: Handle unequal numbers of curried neutral arguments.
+
+- [C180: Transfer for a single law between neutral tuples of unequal lengths](../research/claims/C180.md) (established)
+  - Owner: Unassigned
+  - Next: Test whether the row can be chosen independently of the negative list.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -858,4 +890,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Investigate invisible fields at junctions in systems of projected laws with arbitrary proper overlaps.
+  - Next: Does Simple suffice for simultaneous laws on neutral arguments without a common projection or equal lengths?
