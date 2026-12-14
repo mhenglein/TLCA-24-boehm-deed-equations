@@ -98,8 +98,12 @@ This plan records priorities, not assignments. Current ownership belongs in
   uniform choice of one rigid retaining probe. [C135](claims/C135.md)
   and [C136](claims/C136.md) decide finite constraints on
   rigid rows. [C137](claims/C137.md) needs an active reading.
-  Can an active reading satisfy open laws forcing equality
-  on all closed terms by induction without the free case?
+  [C138](claims/C138.md) through [C141](claims/C141.md)
+  obstruct equational application induction at rigid cores.
+  [C142](claims/C142.md) through [C144](claims/C144.md)
+  separate closed truth and finite retaining probes from
+  unrestricted recovery. Can the active parameter be used
+  as an operator at other positions in the induction test?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

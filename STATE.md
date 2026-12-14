@@ -161,6 +161,19 @@ compactness for normal comparisons on finitely many rigid
 readings. [C137](research/claims/C137.md) makes a sequence
 of tests available on one rigid argument by adding one
 active reading whose own recovery has an exact deed.
+
+[C138](research/claims/C138.md) through [C141](research/claims/C141.md)
+rule out equational application induction for certain
+active and passive tests. [C142](research/claims/C142.md)
+separates this from truth on all closed instances.
+When the first reading is required to equal X up to β,
+[C143](research/claims/C143.md) gives Π⁰₃-completeness
+even within one decidable original theory. [C144](research/claims/C144.md)
+gives Σ⁰₃-completeness for existence of one or finitely
+many sufficient retaining probes with variable theory.
+These are ordinary proofs. All these examples admit
+one unrestricted exact deed at each candidate.
+
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 
