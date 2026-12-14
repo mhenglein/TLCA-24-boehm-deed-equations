@@ -79,8 +79,12 @@ This plan records priorities, not assignments. Current ownership belongs in
   simultaneous calls at arbitrary widths. [C117](claims/C117.md)
   decides all passive consequences and [C118](claims/C118.md)
   handles every normal conclusion for neutral switch laws.
-  Can a single reader test the entire family, with no
-  limit on the widths? Can the two tuples differ as well?
+  [C119](claims/C119.md) and [C120](claims/C120.md)
+  remove the width limit by a countable disjunction on open
+  programs. [C121](claims/C121.md) gives a single translated
+  test. [C122](claims/C122.md) realizes all finite membership
+  requirements inside recoverable candidates. Can we handle
+  positive laws with the candidate inside the data?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

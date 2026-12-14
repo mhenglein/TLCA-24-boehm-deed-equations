@@ -2470,6 +2470,10 @@
         "research/claims/C116.md",
         "research/claims/C117.md",
         "research/claims/C118.md",
+        "research/claims/C119.md",
+        "research/claims/C120.md",
+        "research/claims/C121.md",
+        "research/claims/C122.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2491,7 +2495,8 @@
         "reviews/point-erasure.md",
         "reviews/point-persistence.md",
         "reviews/point-extensionality.md",
-        "reviews/point-widths.md"
+        "reviews/point-widths.md",
+        "reviews/point-countable.md"
       ]
     },
     {
@@ -3622,12 +3627,113 @@
       ]
     },
     {
+      "id": "C119",
+      "title": "One β-equation for agreement at some numeral on arbitrary open programs",
+      "path": "research/claims/C119.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test guarded equivalence relations with parameters that cannot be extracted.",
+      "depends_on": [
+        "C007",
+        "C025",
+        "C026",
+        "C032",
+        "C070",
+        "C109"
+      ],
+      "evidence": [
+        "research/claims/C119.md",
+        "notes/2026-12-14-point-countable.md",
+        "formal/FrontierResearch/Hierarchy/PointParam.lean",
+        "formal/FrontierResearch/Hierarchy/PointBalance.lean",
+        "formal/FrontierResearch/Hierarchy/PointEquate.lean",
+        "formal/FrontierResearch/Hierarchy/PointIndices.lean",
+        "formal/FrontierResearch/Hierarchy/PointChoice.lean",
+        "formal/FrontierResearch/Hierarchy/PointCountable.lean"
+      ],
+      "reviews": [
+        "reviews/point-countable.md"
+      ]
+    },
+    {
+      "id": "C120",
+      "title": "One deed for all common consequences of enumerable neutral switch systems",
+      "path": "research/claims/C120.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Allow the candidate inside the positive data fields.",
+      "depends_on": [
+        "C046",
+        "C074",
+        "C080",
+        "C116",
+        "C117",
+        "C118",
+        "C119"
+      ],
+      "evidence": [
+        "research/claims/C120.md",
+        "notes/2026-12-14-point-countable.md"
+      ],
+      "reviews": [
+        "reviews/point-countable.md"
+      ]
+    },
+    {
+      "id": "C121",
+      "title": "One binary reader and one translated query for all enumerable systems",
+      "path": "research/claims/C121.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test the limits of one binary operation for arbitrary open laws.",
+      "depends_on": [
+        "C067",
+        "C117",
+        "C119",
+        "C120"
+      ],
+      "evidence": [
+        "research/claims/C121.md",
+        "notes/2026-12-14-point-countable.md",
+        "experiments/point_countable.py",
+        "tests/test_point_countable.py"
+      ],
+      "reviews": [
+        "reviews/point-countable.md"
+      ]
+    },
+    {
+      "id": "C122",
+      "title": "A recoverable family whose individual comparisons are exactly finite membership tests",
+      "path": "research/claims/C122.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Seek theories sensitive to the actual presentation of the enumeration.",
+      "depends_on": [
+        "C061",
+        "C067",
+        "C113",
+        "C116",
+        "C120",
+        "C121"
+      ],
+      "evidence": [
+        "research/claims/C122.md",
+        "notes/2026-12-14-point-countable.md",
+        "experiments/point_countable.py",
+        "tests/test_point_countable.py"
+      ],
+      "reviews": [
+        "reviews/point-countable.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Can the switch-law reader cover all comparisons at once and accommodate different data on the two sides?",
+      "next_step": "Can a finite separating family handle X (X y I) I = X (X y I) L and related identities with hidden parameters?",
       "depends_on": [
         "C080",
         "C081"
@@ -3668,7 +3774,11 @@
         "research/claims/C115.md",
         "research/claims/C116.md",
         "research/claims/C117.md",
-        "research/claims/C118.md"
+        "research/claims/C118.md",
+        "research/claims/C119.md",
+        "research/claims/C120.md",
+        "research/claims/C121.md",
+        "research/claims/C122.md"
       ],
       "reviews": []
     }

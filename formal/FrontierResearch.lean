@@ -31,6 +31,7 @@ import FrontierResearch.Hierarchy.PointDepend
 import FrontierResearch.Hierarchy.PointSpill
 import FrontierResearch.Hierarchy.PointPackedErase
 import FrontierResearch.Hierarchy.PointNeedTwo
+import FrontierResearch.Hierarchy.PointCountable
 
 /-!
 ## Reading the results
@@ -86,4 +87,7 @@ use n+2, and count the first argument among the prefix variables.
   every reduct of both terms to generate all closed terms.
   PointNeedTwo.lean shows why two probes may be necessary
   when only the left residual has an omission guarantee.
+  PointEquate.lean realizes an exact quotient for open stream
+  arguments. PointCountable.lean expresses agreement at some
+  numeral by one equation in two arbitrary programs.
 -/

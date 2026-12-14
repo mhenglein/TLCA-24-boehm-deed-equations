@@ -600,6 +600,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Test a positive system changing data fields too.
 
+- [C119: One β-equation for agreement at some numeral on arbitrary open programs](../research/claims/C119.md) (established)
+  - Owner: Unassigned
+  - Next: Test guarded equivalence relations with parameters that cannot be extracted.
+
+- [C120: One deed for all common consequences of enumerable neutral switch systems](../research/claims/C120.md) (established)
+  - Owner: Unassigned
+  - Next: Allow the candidate inside the positive data fields.
+
+- [C121: One binary reader and one translated query for all enumerable systems](../research/claims/C121.md) (established)
+  - Owner: Unassigned
+  - Next: Test the limits of one binary operation for arbitrary open laws.
+
+- [C122: A recoverable family whose individual comparisons are exactly finite membership tests](../research/claims/C122.md) (established)
+  - Owner: Unassigned
+  - Next: Seek theories sensitive to the actual presentation of the enumeration.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -642,4 +658,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Can the switch-law reader cover all comparisons at once and accommodate different data on the two sides?
+  - Next: Can a finite separating family handle X (X y I) I = X (X y I) L and related identities with hidden parameters?
