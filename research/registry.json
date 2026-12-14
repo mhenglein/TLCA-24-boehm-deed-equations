@@ -2505,6 +2505,9 @@
         "research/claims/C151.md",
         "research/claims/C152.md",
         "research/claims/C153.md",
+        "research/claims/C154.md",
+        "research/claims/C155.md",
+        "research/claims/C156.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2535,7 +2538,8 @@
         "reviews/point-generators.md",
         "reviews/point-callbacks.md",
         "reviews/point-release.md",
-        "reviews/point-saturation.md"
+        "reviews/point-saturation.md",
+        "reviews/point-calls.md"
       ]
     },
     {
@@ -4475,12 +4479,75 @@
       ]
     },
     {
+      "id": "C154",
+      "title": "Which head profiles can remain at a free call?",
+      "path": "research/claims/C154.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Investigate selected rather than all surviving copies.",
+      "depends_on": [
+        "C051",
+        "C085",
+        "C151"
+      ],
+      "evidence": [
+        "research/claims/C154.md",
+        "notes/2026-12-14-point-calls.md",
+        "tests/test_point_calls.py"
+      ],
+      "reviews": [
+        "reviews/point-calls.md"
+      ]
+    },
+    {
+      "id": "C155",
+      "title": "Independent values at exact closed normal arguments",
+      "path": "research/claims/C155.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Allow a parameter exposing one lambda in an operand.",
+      "depends_on": [
+        "C085",
+        "C126",
+        "C154"
+      ],
+      "evidence": [
+        "research/claims/C155.md",
+        "tests/test_point_calls.py"
+      ],
+      "reviews": [
+        "reviews/point-calls.md"
+      ]
+    },
+    {
+      "id": "C156",
+      "title": "Application induction with overlapping sequences of arguments",
+      "path": "research/claims/C156.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Try p q x for another outer parameter q.",
+      "depends_on": [
+        "C150",
+        "C152",
+        "C153",
+        "C155"
+      ],
+      "evidence": [
+        "research/claims/C156.md",
+        "notes/2026-12-14-point-calls.md",
+        "tests/test_point_calls.py"
+      ],
+      "reviews": [
+        "reviews/point-calls.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "What fixed applications can survive at unguarded occurrences of a free name in a normal template at Simple X?",
+      "next_step": "Can the overlapping call argument admit an earlier open field such as p q x?",
       "depends_on": [
         "C080",
         "C081"
@@ -4556,7 +4623,10 @@
         "research/claims/C150.md",
         "research/claims/C151.md",
         "research/claims/C152.md",
-        "research/claims/C153.md"
+        "research/claims/C153.md",
+        "research/claims/C154.md",
+        "research/claims/C155.md",
+        "research/claims/C156.md"
       ],
       "reviews": []
     }

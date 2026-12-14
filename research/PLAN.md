@@ -113,9 +113,11 @@ This plan records priorities, not assignments. Current ownership belongs in
   also at other calls. Can pᵢ receive several different
   expressions on x? [C151](claims/C151.md) through
   [C153](claims/C153.md) allow this even for arguments
-  coinciding on every abstraction. Test whether use of
-  x directly inside X can still produce a long fixed
-  application on a surviving copy.
+  coinciding on every abstraction. [C154](claims/C154.md)
+  and [C155](claims/C155.md) test all surviving first
+  arguments at once. [C156](claims/C156.md) allows
+  overlapping sequences at each guard. Can an earlier
+  argument be another outer parameter?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

@@ -740,6 +740,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Check second arguments and calls inside candidate occurrences.
 
+- [C154: Which head profiles can remain at a free call?](../research/claims/C154.md) (established)
+  - Owner: Unassigned
+  - Next: Investigate selected rather than all surviving copies.
+
+- [C155: Independent values at exact closed normal arguments](../research/claims/C155.md) (established)
+  - Owner: Unassigned
+  - Next: Allow a parameter exposing one lambda in an operand.
+
+- [C156: Application induction with overlapping sequences of arguments](../research/claims/C156.md) (established)
+  - Owner: Unassigned
+  - Next: Try p q x for another outer parameter q.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -782,4 +794,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: What fixed applications can survive at unguarded occurrences of a free name in a normal template at Simple X?
+  - Next: Can the overlapping call argument admit an earlier open field such as p q x?

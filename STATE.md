@@ -196,6 +196,15 @@ gives a sufficient condition on the expanded assumptions.
 proof for all pᵢ R(x) with x alone free in each normal R.
 The same guard can take both x and ηx.
 
+[C154](research/claims/C154.md) and [C155](research/claims/C155.md)
+test whether a free name can survive only on a given
+set of head profiles or closed normal operands. In a
+true normal comparison at Simple X one can assign
+independent values to the exact closed calls, expanding
+other bare uses once. [C156](research/claims/C156.md)
+therefore handles overlapping words of closed and unary
+arguments on the same guard in the induction theorem.
+
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 
