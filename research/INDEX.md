@@ -676,6 +676,34 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Separate positive laws with active readings from finite rigid systems.
 
+- [C138: Equational application induction with active parameters preserves partial markings](../research/claims/C138.md) (established)
+  - Owner: Unassigned
+  - Next: Check simultaneous coverage by common refinement.
+
+- [C139: Application induction through one active argument implies free truth at a Simple candidate](../research/claims/C139.md) (established)
+  - Owner: Unassigned
+  - Next: Compare to the second marking for more parameters.
+
+- [C140: A second marking proves free truth for arbitrary parameter lists](../research/claims/C140.md) (established)
+  - Owner: Unassigned
+  - Next: Determine whether several distinct guarding parameters can be used.
+
+- [C141: Long applications prevent equational generation through any finite number of passive slots](../research/claims/C141.md) (established)
+  - Owner: Unassigned
+  - Next: Test parameters activated by substitutions under binders.
+
+- [C142: Closed truth without equational induction at one fixed decidable normal theory](../research/claims/C142.md) (established)
+  - Owner: Unassigned
+  - Next: Test finite probe requirements with this same theory.
+
+- [C143: Three levels of probe availability within a single decidable comparison theory](../research/claims/C143.md) (established)
+  - Owner: Unassigned
+  - Next: Compare with retaining probe counts when the theory varies.
+
+- [C144: One or finitely many retaining probes is Σ⁰₃-complete even with eventual agreement](../research/claims/C144.md) (established)
+  - Owner: Unassigned
+  - Next: Check how much one can impose on the first reading without affecting the unrestricted problem.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -718,4 +746,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-point
-  - Next: Can active laws propagate equality from closed generators through application without the free instance?
+  - Next: Allow arbitrary other calls of the guarding parameters in the induction obstruction.

@@ -2489,6 +2489,13 @@
         "research/claims/C135.md",
         "research/claims/C136.md",
         "research/claims/C137.md",
+        "research/claims/C138.md",
+        "research/claims/C139.md",
+        "research/claims/C140.md",
+        "research/claims/C141.md",
+        "research/claims/C142.md",
+        "research/claims/C143.md",
+        "research/claims/C144.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2515,7 +2522,8 @@
         "reviews/point-periods.md",
         "reviews/point-sharing.md",
         "reviews/point-binary.md",
-        "reviews/point-stock.md"
+        "reviews/point-stock.md",
+        "reviews/point-generators.md"
       ]
     },
     {
@@ -4109,12 +4117,160 @@
       ]
     },
     {
+      "id": "C138",
+      "title": "Equational application induction with active parameters preserves partial markings",
+      "path": "research/claims/C138.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check simultaneous coverage by common refinement.",
+      "depends_on": [
+        "C007",
+        "C080"
+      ],
+      "evidence": [
+        "research/claims/C138.md",
+        "notes/2026-12-14-point-generators.md"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
+      "id": "C139",
+      "title": "Application induction through one active argument implies free truth at a Simple candidate",
+      "path": "research/claims/C139.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Compare to the second marking for more parameters.",
+      "depends_on": [
+        "C138",
+        "C126"
+      ],
+      "evidence": [
+        "research/claims/C139.md",
+        "notes/2026-12-14-point-generators.md"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
+      "id": "C140",
+      "title": "A second marking proves free truth for arbitrary parameter lists",
+      "path": "research/claims/C140.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine whether several distinct guarding parameters can be used.",
+      "depends_on": [
+        "C138",
+        "C126"
+      ],
+      "evidence": [
+        "research/claims/C140.md",
+        "notes/2026-12-14-point-generators.md"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
+      "id": "C141",
+      "title": "Long applications prevent equational generation through any finite number of passive slots",
+      "path": "research/claims/C141.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test parameters activated by substitutions under binders.",
+      "depends_on": [
+        "C007",
+        "C126",
+        "C140"
+      ],
+      "evidence": [
+        "research/claims/C141.md",
+        "notes/2026-12-14-point-generators.md"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
+      "id": "C142",
+      "title": "Closed truth without equational induction at one fixed decidable normal theory",
+      "path": "research/claims/C142.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test finite probe requirements with this same theory.",
+      "depends_on": [
+        "C046",
+        "C074",
+        "C117",
+        "C119",
+        "C139",
+        "C140"
+      ],
+      "evidence": [
+        "research/claims/C142.md",
+        "notes/2026-12-14-point-generators.md",
+        "experiments/point_generators.py",
+        "tests/test_point_generators.py"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
+      "id": "C143",
+      "title": "Three levels of probe availability within a single decidable comparison theory",
+      "path": "research/claims/C143.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Compare with retaining probe counts when the theory varies.",
+      "depends_on": [
+        "C046",
+        "C084",
+        "C142"
+      ],
+      "evidence": [
+        "research/claims/C143.md",
+        "notes/2026-12-14-point-generators.md",
+        "experiments/point_generators.py",
+        "tests/test_point_generators.py"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
+      "id": "C144",
+      "title": "One or finitely many retaining probes is Σ⁰₃-complete even with eventual agreement",
+      "path": "research/claims/C144.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Check how much one can impose on the first reading without affecting the unrestricted problem.",
+      "depends_on": [
+        "C046",
+        "C074",
+        "C119",
+        "C142",
+        "C143"
+      ],
+      "evidence": [
+        "research/claims/C144.md",
+        "notes/2026-12-14-point-generators.md",
+        "experiments/point_generators.py",
+        "tests/test_point_generators.py"
+      ],
+      "reviews": [
+        "reviews/point-generators.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Can active laws propagate equality from closed generators through application without the free instance?",
+      "next_step": "Allow arbitrary other calls of the guarding parameters in the induction obstruction.",
       "depends_on": [
         "C080",
         "C081"
@@ -4174,7 +4330,14 @@
         "research/claims/C134.md",
         "research/claims/C135.md",
         "research/claims/C136.md",
-        "research/claims/C137.md"
+        "research/claims/C137.md",
+        "research/claims/C138.md",
+        "research/claims/C139.md",
+        "research/claims/C140.md",
+        "research/claims/C141.md",
+        "research/claims/C142.md",
+        "research/claims/C143.md",
+        "research/claims/C144.md"
       ],
       "reviews": []
     }

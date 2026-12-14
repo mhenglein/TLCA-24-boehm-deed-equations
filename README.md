@@ -2,7 +2,7 @@
 
 [Read the paper (PDF)](output/pdf/tlca24.pdf) · [Editable LaTeX](paper/tlca24.tex) · [Download all sources (ZIP)](https://raw.githubusercontent.com/mhenglein/TLCA-24-boehm-deed-equations/main/output/latex/tlca24-source.zip) · [Lean proof](formal/FrontierResearch.lean) · [Verification](docs/reproduction.md)
 
-[Finite systems of normal equations and inequations](research/claims/C136.md) are decidable on rigid readings. The [review](reviews/point-stock.md) separates the formal and ordinary arguments. The exact complexity of individual recovery remains open.
+[Finite systems of normal equations and inequations](research/claims/C136.md) are decidable on rigid readings. The [review](reviews/point-stock.md) separates the formal and ordinary arguments. The [existence of a finite retaining family](research/claims/C144.md) is Σ⁰₃-complete under the stated assumptions. This is an ordinary proof. The exact complexity of individual recovery remains open.
 
 [One rigid output](research/claims/C130.md) records equality at each numeral for two arbitrary programs, including open terms. The [review](reviews/point-binary.md) distinguishes the Lean theorem from the extension to enumerable systems of laws.
 
