@@ -29,6 +29,7 @@ import FrontierResearch.Hierarchy.PointInitial
 import FrontierResearch.Hierarchy.PointPositive
 import FrontierResearch.Hierarchy.PointDepend
 import FrontierResearch.Hierarchy.PointSpill
+import FrontierResearch.Hierarchy.PointPackedErase
 
 /-!
 ## Reading the results
@@ -75,4 +76,8 @@ use n+2, and count the first argument among the prefix variables.
   either independence outside or erasure at the inner expression.
   PointSpill.lean shows that even at a recoverable candidate some
   separations require going beyond both typed reader grammars.
+  PointPerpendicular.lean verifies simultaneous erasure in the
+  open term model. PointUniformErase.lean and PointTerminalEta.lean
+  handle changes of syntax and erasure of a final marked argument.
+  PointPackedErase.lean treats the corresponding encoded tests.
 -/
