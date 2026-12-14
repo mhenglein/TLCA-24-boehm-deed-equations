@@ -2436,6 +2436,7 @@
         "research/claims/C082.md",
         "research/claims/C083.md",
         "research/claims/C084.md",
+        "research/claims/C085.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2445,7 +2446,8 @@
         "reviews/point-coupled.md",
         "reviews/point-terminal.md",
         "reviews/point-contexts.md",
-        "reviews/point-ground.md"
+        "reviews/point-ground.md",
+        "reviews/point-splitting.md"
       ]
     },
     {
@@ -2799,6 +2801,28 @@
       ]
     },
     {
+      "id": "C085",
+      "title": "Splitting calls by the head of their first argument",
+      "path": "research/claims/C085.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Analyze nested free calls and unselected arguments.",
+      "depends_on": [
+        "C051",
+        "C080",
+        "C081"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointFork.lean",
+        "formal/FrontierResearch/Hierarchy/PointReset.lean",
+        "formal/FrontierResearch/Hierarchy/PointRoute.lean",
+        "formal/FrontierResearch/Hierarchy/PointSplit.lean"
+      ],
+      "reviews": [
+        "reviews/point-splitting.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
@@ -2811,7 +2835,8 @@
       ],
       "evidence": [
         "research/claims/C080.md",
-        "research/claims/C081.md"
+        "research/claims/C081.md",
+        "research/claims/C085.md"
       ],
       "reviews": []
     }

@@ -36,6 +36,8 @@ This plan records priorities, not assignments. Current ownership belongs in
   [permits recovery](claims/C083.md) even when [the fixed-first
   problem](claims/C084.md) is Π⁰₃-complete. Look for a positive
   comparison using local binders that defeats changing the first slot.
+  [C085](claims/C085.md) allows separation of calls whose first
+  argument has its own head binder.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

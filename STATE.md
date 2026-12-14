@@ -37,8 +37,9 @@ open.
 form a U = a V. [C083](research/claims/C083.md) gives recovery for
 readers identifying only closed classes. [C084](research/claims/C084.md)
 proves Π⁰₃-completeness when the first reading must equal X up to β,
-even among these recoverable candidates. The exact complexity with
-all probes remains open. Work continues under the paths reserved
+even among these recoverable candidates. [C085](research/claims/C085.md)
+gives the equivalent rule for splitting applications in normal
+identities. The exact complexity with all probes remains open. Work continues under the paths reserved
 in the issue.
 
 ## Article and supplement

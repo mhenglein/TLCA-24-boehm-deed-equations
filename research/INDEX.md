@@ -464,6 +464,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Test whether a local identity can force an analogous obstruction on every closed probe.
 
+- [C085: Splitting calls by the head of their first argument](../research/claims/C085.md) (established)
+  - Owner: Unassigned
+  - Next: Analyze nested free calls and unselected arguments.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)

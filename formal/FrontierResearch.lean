@@ -22,6 +22,7 @@ import FrontierResearch.Hierarchy.PointSlot
 import FrontierResearch.Hierarchy.PointGuard
 import FrontierResearch.Hierarchy.PointCriterion
 import FrontierResearch.Hierarchy.PointSchedule
+import FrontierResearch.Hierarchy.PointSplit
 
 /-!
 ## Reading the results
@@ -54,5 +55,7 @@ use n+2, and count the first argument among the prefix variables.
   PointGround.lean transfers node comparisons with no outer locals.
   PointGroundReader.lean gives full recovery for closed sample streams.
   PointSchedule.lean reduces boundedness of every column to recovery
-  when the probes must retain X in the first slot.
+  when the probes must retain X in the first slot. PointSplit.lean
+  gives an equivalent syntactic form of the necessary condition,
+  separating calls by the head of their first argument.
 -/
