@@ -8,6 +8,8 @@
 
 **What this work adds.** At equal arities one fixed translator turns each closed candidate into an exact closed test on the restricted class. At arity two and above, even one internal eta redex can hide the solutions of an arbitrary equation. [See the classification](research/claims/C018.md).
 
+[Repeated generation](research/claims/C111.md) is Π⁰₂-complete and [persistence of all frozen terms](research/claims/C112.md) is Π⁰₃-complete even among recoverable candidates. These ordinary proofs leave the complexity of individual recovery open. [Scope and review](reviews/point-extensionality.md)
+
 [Common consequences of fixed-head erasures](research/claims/C103.md) are decidable under the stated independence conditions. Even a finite list of these laws [still admits the full recovery problem](research/claims/C104.md). Both are ordinary proofs using the [checked erasure argument](research/claims/C102.md).
 
 **A limit on typed probes.** At each arity from two up, [one recoverable candidate](research/claims/C097.md) requires a first reading outside both typed classes for a particular pair of equations. [Proof and review](reviews/point-untyped.md)

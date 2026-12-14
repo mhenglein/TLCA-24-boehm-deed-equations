@@ -2456,6 +2456,16 @@
         "research/claims/C102.md",
         "research/claims/C103.md",
         "research/claims/C104.md",
+        "research/claims/C105.md",
+        "research/claims/C106.md",
+        "research/claims/C107.md",
+        "research/claims/C108.md",
+        "research/claims/C109.md",
+        "research/claims/C110.md",
+        "research/claims/C111.md",
+        "research/claims/C112.md",
+        "research/claims/C113.md",
+        "research/claims/C114.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2474,7 +2484,9 @@
         "reviews/point-nested.md",
         "reviews/point-untyped.md",
         "reviews/point-paths.md",
-        "reviews/point-erasure.md"
+        "reviews/point-erasure.md",
+        "reviews/point-persistence.md",
+        "reviews/point-extensionality.md"
       ]
     },
     {
@@ -3293,12 +3305,232 @@
       ]
     },
     {
+      "id": "C105",
+      "title": "Permanent subterms in an open disagreement",
+      "path": "research/claims/C105.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine when a family of persistent frozen literals can be detected from constraints on a positive comparison.",
+      "depends_on": [],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointFrozen.lean",
+        "formal/FrontierResearch/Hierarchy/PointStamp.lean",
+        "formal/FrontierResearch/Hierarchy/PointPersistence.lean",
+        "formal/FrontierResearch/Hierarchy/PointUbiquity.lean",
+        "notes/2026-12-14-point-persistence.md"
+      ],
+      "reviews": [
+        "reviews/point-persistence.md"
+      ]
+    },
+    {
+      "id": "C106",
+      "title": "Both residuals must generate every closed literal after every reduction",
+      "path": "research/claims/C106.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether repeated generation can occur in redundant fields at a recoverable candidate.",
+      "depends_on": [
+        "C046",
+        "C105"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointRecur.lean",
+        "formal/FrontierResearch/Hierarchy/PointReturn.lean",
+        "formal/FrontierResearch/Hierarchy/PointCircuit.lean",
+        "notes/2026-12-14-point-persistence.md"
+      ],
+      "reviews": [
+        "reviews/point-persistence.md"
+      ]
+    },
+    {
+      "id": "C107",
+      "title": "One or two deed tests under an omission hypothesis",
+      "path": "research/claims/C107.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Seek replacement first readings with a missing literal on the false comparison.",
+      "depends_on": [
+        "C046",
+        "C105",
+        "C106"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointFan.lean",
+        "formal/FrontierResearch/Hierarchy/PointOpposed.lean",
+        "formal/FrontierResearch/Hierarchy/PointTwins.lean",
+        "formal/FrontierResearch/Hierarchy/PointLiteral.lean",
+        "formal/FrontierResearch/Hierarchy/PointNeedTwo.lean",
+        "notes/2026-12-14-point-persistence.md"
+      ],
+      "reviews": [
+        "reviews/point-persistence.md"
+      ]
+    },
+    {
+      "id": "C108",
+      "title": "Interpolation on closed arguments and essential occurrences",
+      "path": "research/claims/C108.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Can a positive system of normal equations force the template condition at every closed solution?",
+      "depends_on": [
+        "C046",
+        "C067",
+        "C105"
+      ],
+      "evidence": [
+        "research/claims/C108.md",
+        "notes/2026-12-14-point-persistence.md"
+      ],
+      "reviews": [
+        "reviews/point-persistence.md"
+      ]
+    },
+    {
+      "id": "C109",
+      "title": "Joint finite tests exist without a computable choice of witness",
+      "path": "research/claims/C109.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine whether any simultaneous realization principle survives changes of first reading.",
+      "depends_on": [
+        "C007",
+        "C107",
+        "C108"
+      ],
+      "evidence": [
+        "research/claims/C109.md",
+        "notes/2026-12-14-point-persistence.md"
+      ],
+      "reviews": [
+        "reviews/point-persistence.md"
+      ]
+    },
+    {
+      "id": "C110",
+      "title": "The same two deeds test all omitted terms",
+      "path": "research/claims/C110.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Try to construct reflecting assignments with a missing literal, or characterize their obstructions.",
+      "depends_on": [
+        "C007",
+        "C067",
+        "C107",
+        "C108",
+        "C109"
+      ],
+      "evidence": [
+        "research/claims/C110.md",
+        "notes/2026-12-14-point-persistence.md"
+      ],
+      "reviews": [
+        "reviews/point-persistence.md"
+      ]
+    },
+    {
+      "id": "C111",
+      "title": "Repeated generation is Π⁰₂-complete inside one recoverable comparison theory",
+      "path": "research/claims/C111.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine which generating fields must affect the comparison theory.",
+      "depends_on": [
+        "C007",
+        "C046",
+        "C067",
+        "C071",
+        "C080",
+        "C106",
+        "C108"
+      ],
+      "evidence": [
+        "research/claims/C111.md",
+        "notes/2026-12-14-point-extensionality.md"
+      ],
+      "reviews": [
+        "reviews/point-extensionality.md"
+      ]
+    },
+    {
+      "id": "C112",
+      "title": "Persistence of every frozen term is Π⁰₃-complete even with repeated generation",
+      "path": "research/claims/C112.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Separate essential persistence from arbitrary stored tags.",
+      "depends_on": [
+        "C067",
+        "C084",
+        "C105",
+        "C106",
+        "C108",
+        "C109",
+        "C110",
+        "C111"
+      ],
+      "evidence": [
+        "research/claims/C112.md",
+        "notes/2026-12-14-point-extensionality.md"
+      ],
+      "reviews": [
+        "reviews/point-extensionality.md"
+      ]
+    },
+    {
+      "id": "C113",
+      "title": "Hardness requires discrepancies sensitive to the timing of the source",
+      "path": "research/claims/C113.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Try implementing a timing-sensitive family at Simple solutions.",
+      "depends_on": [
+        "C050",
+        "C067",
+        "C068",
+        "C081",
+        "C084"
+      ],
+      "evidence": [
+        "research/claims/C113.md",
+        "notes/2026-12-14-point-extensionality.md"
+      ],
+      "reviews": [
+        "reviews/point-extensionality.md"
+      ]
+    },
+    {
+      "id": "C114",
+      "title": "A common rigid argument escapes every normal program at exposed environments",
+      "path": "research/claims/C114.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test relational presentations of closed membership without a discriminator.",
+      "depends_on": [
+        "C051",
+        "C080",
+        "C085",
+        "C108",
+        "C109",
+        "C113"
+      ],
+      "evidence": [
+        "research/claims/C114.md",
+        "notes/2026-12-14-point-extensionality.md"
+      ],
+      "reviews": [
+        "reviews/point-extensionality.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Determine what permanent closed syntax must be generated by a Simple counterexample, and whether it can be removed while preserving an open law.",
+      "next_step": "Can several related calls test every closed argument at all solutions, while a Simple solution still fails on an open argument?",
       "depends_on": [
         "C080",
         "C081"
@@ -3325,7 +3557,17 @@
         "research/claims/C101.md",
         "research/claims/C102.md",
         "research/claims/C103.md",
-        "research/claims/C104.md"
+        "research/claims/C104.md",
+        "research/claims/C105.md",
+        "research/claims/C106.md",
+        "research/claims/C107.md",
+        "research/claims/C108.md",
+        "research/claims/C109.md",
+        "research/claims/C110.md",
+        "research/claims/C111.md",
+        "research/claims/C112.md",
+        "research/claims/C113.md",
+        "research/claims/C114.md"
       ],
       "reviews": []
     }
