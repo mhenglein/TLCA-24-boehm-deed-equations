@@ -8,6 +8,8 @@
 
 **What this work adds.** At equal arities one fixed translator turns each closed candidate into an exact closed test on the restricted class. At arity two and above, even one internal eta redex can hide the solutions of an arbitrary equation. [See the classification](research/claims/C018.md).
 
+[Common consequences of fixed-head erasures](research/claims/C103.md) are decidable under the stated independence conditions. Even a finite list of these laws [still admits the full recovery problem](research/claims/C104.md). Both are ordinary proofs using the [checked erasure argument](research/claims/C102.md).
+
 **A limit on typed probes.** At each arity from two up, [one recoverable candidate](research/claims/C097.md) requires a first reading outside both typed classes for a particular pair of equations. [Proof and review](reviews/point-untyped.md)
 
 **Can adaptive probes decide existence?** No. At each common arity ≥ 2, take one fixed unsolvable equation. For every finite run on it, some equation with a unique solution up to β gives the same replies. The two equations share their left side. All inputs can be wholly η-free and use every binder in the prefix. The strategy need only stop on genuine equations. [Proof](research/claims/C065.md) · [Lean](formal/FrontierResearch/Certificate/Genuine.lean#L45) · [Issue 78](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/78).

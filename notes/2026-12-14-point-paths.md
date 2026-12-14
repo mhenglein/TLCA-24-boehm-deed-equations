@@ -83,8 +83,8 @@ independently before recording a result.
 
 ## Two retractions and a tape
 
-Rather than require the same decoder on both endpoints, try
-any normal patterns P(p,r),Q(p,r) with both variables present
+Try separate decoders for the two endpoints, using
+normal patterns P(p,r),Q(p,r) with both variables present
 passively. Each pattern can recover its parameters by applying
 it to sufficiently wide tuples and then selecting subterms.
 The projections need not agree on the two patterns. A naive
@@ -109,3 +109,46 @@ This would permit arbitrary finite paths and transposition
 of two coordinates, beyond the single common projection.
 Check separately what happens when an endpoint omits a
 parameter.
+
+## Missing parameter
+
+Try the law A(P(y)) = A(P(I)) at P(y) = λk.k y.
+An erasure proof is finite. Test whether the same reduction
+can erase y if P(y) is padded by enough binders, inserting
+a final I in place of the last parameter. If so, every
+finite list of solutions implies a common equation at
+some padding length. To disprove a finite test for all
+common normal consequences, find for each length a typed
+reader that exposes the special final I and keeps y only
+there. Check separately the two notions of testing with
+one reader at a given candidate and with a fixed finite
+family for an entire class of solutions.
+
+## Outcomes and next test
+
+The two routes give [C098](../research/claims/C098.md),
+[C099](../research/claims/C099.md) and
+[C100](../research/claims/C100.md). Each is an ordinary
+argument. C100 extends to a list with separate classifiers
+for its two sides. The missing parameter behaves
+differently. [C101](../research/claims/C101.md) proves
+the obstruction by padding and identifies all possible
+finite sets of failures on the given sequence.
+
+The failure of a fixed finite list suggests a more local
+question. Given finitely many pairs of normal bodies,
+can one solution test their common truth at all solutions
+of the erasure law? The construction may now depend on
+the syntax of those comparisons, with no uniform bound
+on their depths. Try marking the first argument of
+λk.k y as a place whose value will be erased. Compare
+its remaining structure against the proposed arguments
+by supplying tuple constructors down one path at a time.
+
+For background on equality below binders the discussion
+of [free variables as indeterminates](https://www.mscs.dal.ca/~selinger/papers/combinatory-2up.pdf)
+explains a related issue in algebraic models. The claims
+here concern finite substitutions in the β term model.
+A limited further search on free algebras and the ω-rule
+did not identify a general elimination result for these
+constrained normal laws. No priority claim is made.

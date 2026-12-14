@@ -68,9 +68,25 @@ binder. Either the outer comparison holds independently of
 that call at every abstraction or the inner expression ignores
 its result for arbitrary arguments. [C097](research/claims/C097.md)
 gives a candidate with one exact deed where a specific separation
-requires going outside both typed reader classes. The exact complexity with
-all probes remains open. Work continues under the paths
-reserved in the issue.
+requires going outside both typed reader classes.
+
+[C098](research/claims/C098.md) and [C099](research/claims/C099.md)
+extend independence to certain paths through applications.
+[C100](research/claims/C100.md) implements a law on two
+patterns with separate projections and one active substitution.
+[C101](research/claims/C101.md) shows that erasing a parameter
+can preclude every fixed finite test of all common consequences.
+These four results are ordinary proofs.
+
+[C102](research/claims/C102.md) verifies simultaneous
+erasure and the effect of a final erased argument in Lean.
+[C103](research/claims/C103.md) decides common consequences
+of a class of erasure laws by choosing a recoverable solution
+for each finite list. [C104](research/claims/C104.md) embeds
+the full problem among candidates solving any finite list
+of these laws. The latter two arguments are ordinary proofs.
+The exact complexity with all probes remains open. Work
+continues under the paths reserved in the issue.
 
 ## Article and supplement
 

@@ -2449,6 +2449,13 @@
         "research/claims/C095.md",
         "research/claims/C096.md",
         "research/claims/C097.md",
+        "research/claims/C098.md",
+        "research/claims/C099.md",
+        "research/claims/C100.md",
+        "research/claims/C101.md",
+        "research/claims/C102.md",
+        "research/claims/C103.md",
+        "research/claims/C104.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2465,7 +2472,9 @@
         "reviews/point-spines.md",
         "reviews/point-syntax.md",
         "reviews/point-nested.md",
-        "reviews/point-untyped.md"
+        "reviews/point-untyped.md",
+        "reviews/point-paths.md",
+        "reviews/point-erasure.md"
       ]
     },
     {
@@ -3120,12 +3129,176 @@
       ]
     },
     {
+      "id": "C098",
+      "title": "Independence or erasure along a path of nested calls",
+      "path": "research/claims/C098.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test systems in which several paths reach a shared terminal.",
+      "depends_on": [
+        "C025",
+        "C080",
+        "C085",
+        "C088",
+        "C096"
+      ],
+      "evidence": [
+        "research/claims/C098.md",
+        "notes/2026-12-14-point-paths.md"
+      ],
+      "reviews": [
+        "reviews/point-paths.md"
+      ]
+    },
+    {
+      "id": "C099",
+      "title": "Separating an active argument by following first children",
+      "path": "research/claims/C099.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Study simultaneous active expressions with shared parameters.",
+      "depends_on": [
+        "C080",
+        "C085",
+        "C097"
+      ],
+      "evidence": [
+        "research/claims/C099.md",
+        "notes/2026-12-14-point-paths.md"
+      ],
+      "reviews": [
+        "reviews/point-paths.md"
+      ]
+    },
+    {
+      "id": "C100",
+      "title": "A single closed test for two passive patterns with one active substitution",
+      "path": "research/claims/C100.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test several edge types without common classifiers.",
+      "depends_on": [
+        "C025",
+        "C046",
+        "C074",
+        "C080",
+        "C082",
+        "C092",
+        "C099"
+      ],
+      "evidence": [
+        "research/claims/C100.md",
+        "notes/2026-12-14-point-paths.md"
+      ],
+      "reviews": [
+        "reviews/point-paths.md"
+      ]
+    },
+    {
+      "id": "C101",
+      "title": "One erased parameter can prevent every finite test of common consequences",
+      "path": "research/claims/C101.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Can a finite set of consequences be tested by one solution tailored to that set?",
+      "depends_on": [
+        "C074",
+        "C088",
+        "C091"
+      ],
+      "evidence": [
+        "research/claims/C101.md",
+        "notes/2026-12-14-point-paths.md"
+      ],
+      "reviews": [
+        "reviews/point-paths.md"
+      ]
+    },
+    {
+      "id": "C102",
+      "title": "Simultaneous erasure and deletion of final arguments",
+      "path": "research/claims/C102.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Use the erasure criterion at aligned arguments even when fixed fields use the head binder.",
+      "depends_on": [
+        "C085",
+        "C096",
+        "C101"
+      ],
+      "evidence": [
+        "research/claims/C102.md",
+        "formal/FrontierResearch/Hierarchy/PointPending.lean",
+        "formal/FrontierResearch/Hierarchy/PointPreserve.lean",
+        "formal/FrontierResearch/Hierarchy/PointTerminalEta.lean",
+        "formal/FrontierResearch/Hierarchy/PointSpread.lean",
+        "formal/FrontierResearch/Hierarchy/PointDisappear.lean",
+        "formal/FrontierResearch/Hierarchy/PointFilling.lean",
+        "formal/FrontierResearch/Hierarchy/PointPerpendicular.lean",
+        "formal/FrontierResearch/Hierarchy/PointUniformErase.lean",
+        "formal/FrontierResearch/Hierarchy/PointPackedErase.lean",
+        "notes/2026-12-14-point-erasure.md"
+      ],
+      "reviews": [
+        "reviews/point-erasure.md"
+      ]
+    },
+    {
+      "id": "C103",
+      "title": "Deciding common consequences for erasure at a fixed head",
+      "path": "research/claims/C103.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Investigate finite synthesis for laws that retain an arbitrary parameter.",
+      "depends_on": [
+        "C046",
+        "C071",
+        "C082",
+        "C088",
+        "C091",
+        "C101",
+        "C102"
+      ],
+      "evidence": [
+        "research/claims/C103.md",
+        "experiments/point_erasure.py",
+        "tests/test_point_erasure.py",
+        "notes/2026-12-14-point-erasure.md"
+      ],
+      "reviews": [
+        "reviews/point-erasure.md"
+      ]
+    },
+    {
+      "id": "C104",
+      "title": "The full problem embeds among solutions of finitely many erasures",
+      "path": "research/claims/C104.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether all typed normal substitutions preserve recovery without a bound on their leading binders.",
+      "depends_on": [
+        "C052",
+        "C072",
+        "C080",
+        "C085",
+        "C095",
+        "C101"
+      ],
+      "evidence": [
+        "research/claims/C104.md",
+        "notes/2026-12-14-point-erasure.md"
+      ],
+      "reviews": [
+        "reviews/point-erasure.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Test the sufficiency of guarded implementations at patterns involving active parameters and nested local calls.",
+      "next_step": "Determine what permanent closed syntax must be generated by a Simple counterexample, and whether it can be removed while preserving an open law.",
       "depends_on": [
         "C080",
         "C081"
@@ -3145,7 +3318,14 @@
         "research/claims/C094.md",
         "research/claims/C095.md",
         "research/claims/C096.md",
-        "research/claims/C097.md"
+        "research/claims/C097.md",
+        "research/claims/C098.md",
+        "research/claims/C099.md",
+        "research/claims/C100.md",
+        "research/claims/C101.md",
+        "research/claims/C102.md",
+        "research/claims/C103.md",
+        "research/claims/C104.md"
       ],
       "reviews": []
     }
