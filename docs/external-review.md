@@ -25,7 +25,7 @@ Seven proof questions deserve particular attention.
    In [Theorem 8](../output/pdf/tlca24.pdf#page=35), does the extra mark
    survive opening a state at a fresh local while disappearing at each
    sampled application? This distinction is essential for the two
-   probes. In [Theorem 9](../output/pdf/tlca24.pdf#page=37), check that
+   probes. In [Theorem 9](../output/pdf/tlca24.pdf#page=38), check that
    the same argument list works for every program at the fixed markers.
    Verify that the probe itself stays in βη-normal form even when its
    readings diverge.

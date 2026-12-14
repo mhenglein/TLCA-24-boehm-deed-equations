@@ -113,7 +113,7 @@ allows an arbitrary function of the equality bits.
 
 ### When each probe must be a deed
 
-[Theorem 9](../output/pdf/tlca24.pdf#page=37) keeps both probes in
+[Theorem 9](../output/pdf/tlca24.pdf#page=38) keeps both probes in
 βη-normal form with exactly one leading lambda. Their applications
 can still diverge.
 

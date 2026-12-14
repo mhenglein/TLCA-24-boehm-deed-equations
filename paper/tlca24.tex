@@ -49,8 +49,8 @@
 \maketitle
 
 \begin{abstract}
-What do the closed solutions of a deed equation tell us about
-the original equation? For closed $\beta$-normal inputs of known
+We study one reading of B\"ohm's question. Do the closed solutions
+of a deed equation determine the original solution set? For closed $\beta$-normal inputs of known
 positive arities and shared admissible markers, recovery holds exactly
 when both arities are one. A single internal $\eta$-redex can hide
 the solutions of any equation at equal arities above one. With
@@ -77,7 +77,8 @@ Equality $\beq$ means $\beta$-conversion, including under binders.
 A \emph{deed} is a closed $\beta$-normal form with exactly one initial
 abstraction. Let $F=\la x_1\ldots x_m.P$ be closed and $\beta$-normal
 with exactly $m\ge1$ leading lambdas, and similarly $G$ of
-arity $n$ with body $Q$. Share one sequence of distinct closed $\beta$-normal
+arity $n$ with body $Q$. Exact arity means that the bodies are
+neutral, with a variable at the head. Share one sequence of distinct closed $\beta$-normal
 markers in order. For each length $k=m,n$ require a closed $d$ with
 $d c_i\beq\la x_1\ldots x_k.x_i$ for $1\le i\le k$. Such lists are
 \emph{admissible}. $\eta$-free markers and positive Church numerals qualify
@@ -90,9 +91,14 @@ $d c_i\beq\la x_1\ldots x_k.x_i$ for $1\le i\le k$. Such lists are
  \end{aligned}
 \]
 The codes normalize to deeds. A closed test asks whether $S\in\enc(F,G)$.
-$S,X$ may diverge. A \emph{clean} term has no $\la z.Rz$ with $z$
-absent from $R$, even under binders. A wholly $\eta$-free input remains clean
-with its prefix restored.
+The probe $S$ can be any closed term. Both $S$ and $X$ may diverge.
+
+A term is \emph{clean} if it contains no $\la z.Rz$ with $z$ absent
+from the free variables of $R$. We test a \emph{clean body} after
+removing the entire prefix. A \emph{wholly clean} input must pass
+with all binders present. For example $\la a b.a\,b$ has a clean
+body $a\,b$ but an $\eta$-redex at $b$. No $\eta$ rule is used
+in the equality test.
 
 \begin{definition}[Recovery]\label{def:recovery}
 Fix $(m,n)$ and require admissibility at both
@@ -486,16 +492,78 @@ Every positive multiple of a return is a return by congruence.
 Run the strategy at $k=1$. For each query on this finite run with
 a positive return choose one such integer. Let $M$ be their product,
 or $1$ for the empty product, and take a prime $k$ dividing $M+1$.
-Every return at $1$ gives a return at $k$. Conversely, if $k$ is a
-return, this query has a chosen return dividing $M$. Hence $M$ and
-$M+1$ are both returns, and
+Every return at $1$ gives a return at $k$. Conversely suppose $k$
+is a return at a particular query. This query contributed some
+return $r$ to the product. The two divisibilities give independent equalities.
 \[
-                   t\beq f^{M+1}t\beq f t .
+ \begin{aligned}
+        r\mid M     &\quad\Longrightarrow\quad t\beq f^M t,\\
+        k\mid M+1   &\quad\Longrightarrow\quad t\beq f^{M+1}t .
+ \end{aligned}
 \]
+No relation between $r$ and $k$ is required. Applying $f$ to the
+first equality and using the second gives $t\beq f^{M+1}t\beq f t$.
 Thus all replies match. Induction along the run gives the same
 questions and verdict at the prime, a contradiction. We never
 needed to decide which queries had positive returns. A deed probe
 is the special tuple $(S c_1,\ldots,S c_m)$.
+
+\subsection{Pulling back a head computation}\label{sec:stack}
+
+The construction will test an arbitrary candidate for the action of
+a numeral. We first justify the finite computation used in that test.
+The state $(p,\Gamma)$ denotes $p$ applied to the list $\Gamma$
+in order. Its deterministic steps are
+\[
+ (p\,q,\Gamma)\longmapsto(p,q::\Gamma),\qquad
+ (\la a.p,q::\Gamma)\longmapsto(p[a:=q],\Gamma).
+\]
+Begin with empty stack and stop when neither step is available.
+Renaming binders avoids capture.
+
+\begin{claim}\label{lem:stack}
+On a term convertible to $x$, the machine reaches $(x,[])$.
+On a term convertible to an abstraction it reaches some abstraction
+with empty stack.
+\end{claim}
+\begin{proof}
+Use the indexed parallel reduction of Accattoli, Faggian and
+Guerrieri~\cite[\S3, Lemma~9]{afg}. Variables have cost zero.
+Abstraction preserves cost and application adds the costs. A parallel
+contraction with body $p\Rightarrow p'$ and argument $q\Rightarrow q'$
+of costs $i,j$ costs $1+i+rj$, where $r$ counts free occurrences of
+the bound variable in $p'$.
+
+If $\sigma,\tau$ are pointwise related by rounds of weights $w(a)$,
+a round $t\Rightarrow t'$ of cost $d$ induces one from $t\sigma$
+to $t'\tau$ of cost
+\[
+              d+\sum_a w(a)\,\#_a(t')
+\]
+where $\#_a$ counts free occurrences. Induct on the round after
+freshening binders. A variable adds its weight, application adds
+the two sums and under a binder the new variable has weight zero.
+In a contraction the fresh binder still occurs $r$ times after
+substitution. The sum on $p'$ with that binder weighted zero plus
+$r$ times the sum on $q'$ is precisely the sum on the contractum.
+This also handles erasure.
+
+Suppose the head round from $p$ to $p'$ costs $d$, the stack round
+is pointwise, and the target state reaches the specified kind of
+final state in $l$ transitions. Pull this calculation back by induction
+on $(l,d)$ in lexicographic order. If the round contracts the root,
+push and pop at the source. The formula just proved gives a head
+round of cost $d-1$ to the same target, with the same $l$. Otherwise
+the head constructor is preserved. A terminal variable or abstraction
+with empty stack is already terminal. For an application push on both
+sides, moving the argument round to the stack. For an abstraction
+with an argument pop on both sides, using substitution to relate
+the new heads. In either case $l$ decreases and the new head cost
+need not be bounded. A variable with arguments cannot lead to either
+target. Finally Church--Rosser supplies a path from the original
+term to $x$ or to a reduct of the given abstraction, itself an
+abstraction. Pull back along this finite path.
+\end{proof}
 
 \subsection{An equation whose solutions count divisors}\label{sec:divisors}
 
@@ -562,10 +630,8 @@ and for fresh $s,x$ we have
 We claim $t=N\,s\,x\beq s^j x$ for some $j$. We cannot assume
 $X$ has a normal form.
 
-Use a stack that pushes an argument when the head is an application
-and substitutes the top argument when it is an abstraction. A term
-convertible to $x$ reaches $x$ with empty stack
-(\Cref{lem:stack} below). For any state
+By \Cref{lem:stack} the computation of $t[s:=I]\beq x$ terminates
+at $x$ with empty stack. For any state
 representing $t$ with $t[x:=s\,x]\beq s\,t$, induct on the number of
 steps to $x$ after replacing $s$ by $I$ in the entire state.
 Each push or pop possible before replacement is still possible after
@@ -611,58 +677,6 @@ positive instance has a one-query certificate, obtained by translating
 one solution. The unsolvable instance at $k=1$ has no finite
 certificate. On the full clean class some negatives have a sharp
 two-query certificate (Appendix~\ref{app:existence}).
-
-\subsection{Pulling back a head computation}\label{sec:stack}
-
-\begin{claim}\label{lem:stack}
-The stack computation in \Cref{sec:divisors} reaches $(x,[])$ on
-a term convertible to $x$. On a term convertible to an abstraction
-it reaches some abstraction with empty stack.
-\end{claim}
-\begin{proof}
-The state $(p,\Gamma)$ denotes $p$ applied to the list $\Gamma$
-in order. Its deterministic steps are
-\[
- (p\,q,\Gamma)\longmapsto(p,q::\Gamma),\qquad
- (\la a.p,q::\Gamma)\longmapsto(p[a:=q],\Gamma).
-\]
-Use the indexed parallel reduction of Accattoli, Faggian and
-Guerrieri~\cite[\S3, Lemma~9]{afg}. Variables have cost zero.
-Abstraction preserves cost and application adds the costs. A parallel
-contraction with body $p\Rightarrow p'$ and argument $q\Rightarrow q'$
-of costs $i,j$ costs $1+i+rj$, where $r$ counts free occurrences of
-the bound variable in $p'$.
-
-If $\sigma,\tau$ are pointwise related by rounds of weights $w(a)$,
-a round $t\Rightarrow t'$ of cost $d$ induces one from $t\sigma$
-to $t'\tau$ of cost
-\[
-              d+\sum_a w(a)\,\#_a(t')
-\]
-where $\#_a$ counts free occurrences. Induct on the round after
-freshening binders. A variable adds its weight, application adds
-the two sums and under a binder the new variable has weight zero.
-In a contraction the fresh binder still occurs $r$ times after
-substitution. The sum on $p'$ with that binder weighted zero plus
-$r$ times the sum on $q'$ is precisely the sum on the contractum.
-This also handles erasure.
-
-Suppose the head round from $p$ to $p'$ costs $d$, the stack round
-is pointwise, and the target state reaches the specified kind of
-final state in $l$ transitions. Pull this calculation back by induction
-on $(l,d)$ in lexicographic order. If the round contracts the root,
-push and pop at the source. The formula just proved gives a head
-round of cost $d-1$ to the same target, with the same $l$. Otherwise
-the head constructor is preserved. A terminal variable or abstraction
-with empty stack is already terminal. For an application push on both
-sides, moving the argument round to the stack. For an abstraction
-with an argument pop on both sides, using substitution to relate
-the new heads. In either case $l$ decreases and the new head cost
-need not be bounded. A variable with arguments cannot lead to either
-target. Finally Church--Rosser supplies a path from the original
-term to $x$ or to a reduct of the given abstraction, itself an
-abstraction. Pull back along this finite path.
-\end{proof}
 
 \section{Scope and related work}\label{sec:context}
 
@@ -3110,14 +3124,17 @@ For the equation with bodies $b$ and $R$, two clean deeds suffice.
 They identify the pair up to order among all pairs in this class.
 \end{proposition}
 \begin{proof}
-For the lower bound link any body $P$ to the first variable $a$ by
+For the lower bound link any two bodies through the first variable $a$.
 \[
-                      P\ \longleftrightarrow\ a\,P\,P\
-                        \longleftrightarrow\ a .
+ P\ \overset{K}{\longleftrightarrow}\ a\,P\,P\
+ \overset{A}{\longleftrightarrow}\ a\
+ \overset{A}{\longleftrightarrow}\ a\,Q\,Q\
+ \overset{K}{\longleftrightarrow}\ Q .
 \]
-The first edge has solution $K$, the second an absorber $A$ with
-$A\,t\beq A$. Both copies of $P$ preserve cleanliness even when
-$P=b$. At any one probe each body has a label, its value modulo
+On the outer edges $K$ returns the first copy. On the inner edges
+use $A=(\la x z.x x)(\la x z.x x)$, which satisfies $A\,t\beq A$.
+In each bridge the two copies preserve cleanliness even when the
+copied body is the final variable $b$. At any one probe each body has a label, its value modulo
 $\beta$. Equality of labels holds on reflexive pairs. If two labels
 differ, some edge connecting them through $a$ has different labels.
 Thus every possible bit occurs on a solvable pair. This argument uses
@@ -3128,9 +3145,10 @@ the side from $R$ cannot contain the fresh $b$. Equality would
 persist on replacing $b$ by either $I$ or $K$, which is impossible.
 For instance $m=2$ and $R=a\,(a\,a)$ qualify.
 
-For the first test use the closed term $H_0$ constant on closed
-arguments with $H_0z\bn H_0I$ at fresh $z$ from the proof of
-\Cref{lem:witness}. Take $U=D D$ with $D=\la t h z.t\,t\,h$.
+For the first test take the persistent term $P$ from the proof of
+\Cref{lem:witness} as $H_0$. It is constant on closed arguments.
+Moreover $H_0z\bn H_0I$ at fresh $z$, since every reduct on the left
+retains $z$ and every reduct on the right is closed. Take $U=D D$ with $D=\la t h z.t\,t\,h$.
 Then $U\,t\,v\beq U\,t$, and $U$ reflects equality on all terms
 by the carrying relation in the proof of \Cref{th:12}. Set
 \[
@@ -3145,8 +3163,10 @@ one bare $b$.
 For the second test substitute $R$ for $b$ and tag the other
 variables with distinct $\tg_j$ as in \Cref{sec:read}. Neutral
 substitution preserves normality, since it introduces no abstraction
-in operator position. Tagging reflects literal equality of normal
-forms by the one-test argument of \Cref{th:1}. The target bit is now
+in operator position. The tags themselves contain the redex $\Omega$. Every reduct
+of each tag is the same tag. They are rigid and pairwise distinct.
+By the one-test argument of \Cref{th:1}, conversion after tagging
+therefore implies literal equality of the two untagged normal forms. The target bit is now
 positive. Thus the other body $Q$ satisfies $Q[R/b]=R$ as syntax.
 Since $Q$ is not bare $b$, any occurrence of $b$ would place a copy
 of $R$ strictly below its own root. This contradicts finite height,
@@ -3363,6 +3383,33 @@ separation at $I$. This completes the proof of \Cref{th:16}.
 
 \subsection{When the candidate and probe are both given}\label{sec:joint}
 
+A bit \emph{suffices} at $X$ if one function of that bit returns
+the correct membership answer at $X$ for every allowed equation.
+This function may depend on $X$ and $S$. Individual recovery allows
+a function of the complete set of closed answers.
+
+\begin{claim}[Uniform search]\label{lem:stage}
+For each primitive recursive $f$ there is a computable map from $e$
+to a closed term $Z_e$. For every $i$,
+\[
+ \begin{aligned}
+ \exists k\ f(e,i,k)=0&\ \Longrightarrow\ Z_e\,\underline i\beq I,\\
+ \forall k\ f(e,i,k)\ne0&\ \Longrightarrow\ Z_e\,\underline i
+                                    \text{ is rigid}.
+ \end{aligned}
+\]
+\end{claim}
+\begin{proof}
+Use the driver $H$ of the machine argument above with the stage
+test on the pair $(e,i)$. Build $Z_e$ by abstracting the numeral
+argument for $i$ and inserting the fixed code of $e$ in the pair.
+This uses only the numeral constructor and fixed syntax contexts.
+A first success selects $I$. If all tests fail, the computation to
+a lambda would have strictly decreasing length at successive calls,
+by the fresh-variable argument above. Rigidity rules out equality
+to $I$ on that branch.
+\end{proof}
+
 \begin{theorem}[Joint sufficiency]\label{th:joint}
 Fix $m\ge2$ and the admissible markers. Given closed syntax $X,S$,
 deciding whether the bit at $S$ suffices for the bit at $X$ is
@@ -3378,9 +3425,10 @@ Two finite lists of parallel rounds ending at the same term witness
 conversion. Thus agreement of two equality bits has a
 $\forall\exists$ test. Every successful script for either side
 must have a matching script on the other. A sufficient single bit
-must be exact. Reflexive pairs give a positive and the last variable
-against its self-application gives a negative at $X$. Those two
-cases force the readout. Quantifying universally over the allowed
+must be exact. A reflexive pair forces the readout at $1$ to be
+$1$. The last variable $b$ against $b\,b$ gives a negative at $X$.
+A sufficient probe must therefore return $0$ on this pair, and
+the readout at $0$ must be $0$. Quantifying universally over the allowed
 pairs therefore gives a $\Pi^0_2$ test. The syntactic restrictions
 are decidable and the first $m$ markers suffice.
 
@@ -3424,9 +3472,7 @@ success. Concatenating the finite writing routine with this fixed
 search and renaming states computes the index from $d$. Thus the
 universal witness predicate already gives the required hardness.
 
-On input $e$ construct a closed test $Z$ by the search above, specialized
-to $e$. On numeral $\underline i$ it gives $I$ if the search at $i$
-succeeds and is rigid otherwise. Put
+On input $e$ take $Z=Z_e$ from \Cref{lem:stage} and put
 \[
  \begin{aligned}
  D&=\la d n u.Z\,n\,(\la w.d\,d\,(\mathsf{succ}\,n))\,(u\,I),\\
@@ -3439,6 +3485,9 @@ is closed and rigid. Send the first variable $a$ to $X$ and the
 others to the distinct tags $\tg_j$ of \Cref{sec:read}, indexing
 from the last variable $b$ at $j=0$. Realize this assignment by
 the fixed decoder and \Cref{lem:deedprogram} to obtain $S$.
+Both $e\mapsto X$ and $e\mapsto S$ are computable syntax
+transformations. The table and wrapper use only fixed terms and
+structural recursion, so $S$ is an $\eta$-free deed even on failure.
 
 \emph{Every search succeeds.}
 After substituting $X$ for $a$ alone, each residual has, up to
@@ -3446,8 +3495,11 @@ conversion, a finite presentation by variables, closed states $X_i$,
 abstractions and applications whose operators stay rigid under
 tagging, also under binders. Indeed each neutral head is a variable
 with a spine or a state. Each argument of a state can be discarded,
-advancing the index. A variable with a spine stays rigid. This gives
-the assertion by induction on the input, keeping bound variables fresh.
+advancing the index. A variable with a spine stays rigid. In this
+case simplify every argument recursively and keep any state in
+argument position as a closed leaf. Under a binder keep the bound
+variable fixed. A state is closed, so weakening leaves it unchanged.
+This proves the assertion by induction on the input.
 
 Tagging reflects equality of these presentations. First no tagged
 presentation equals $\Omega$. Variables give bound variables or
@@ -3460,8 +3512,10 @@ A match with a variable therefore forces the same variable.
 For a state against another state there is nothing to prove, since
 both are closed. Against an abstraction unfold the state once,
 cancel the binder and compare the successor state with the smaller
-body. Induction on the opposite presentation proves this state
-comparison. Now induct on both presentations. Two applications
+body. Induct on the number of nodes of the opposite presentation,
+uniformly in the state index and binder depth. This proves the
+state comparison. Now induct on the sum of the two presentation
+sizes, counting a state as one leaf. Two applications
 cancel to their children by rigidity and confluence, and two
 abstractions cancel to their bodies. All other mixed cases are
 impossible. The reverse direction is substitution. Thus the bit
@@ -3554,7 +3608,7 @@ The links below pin each declaration to its checked proof revision.
 \subsection{Guide to the formal statements}
 \begingroup
 \small
-\setlength{\parskip}{.45\baselineskip}
+\setlength{\parskip}{.3\baselineskip}
 \raggedright
 \noindent\textit{Classification and main results} (\ref{sec:results}).\enspace \lean{Classification}{general}{66},
 \lean{Classification}{cleanBodies}{43},
@@ -3856,6 +3910,7 @@ drafting and internal review. This working paper has not undergone
 external peer review.
 
 \begin{thebibliography}{10}
+\setlength{\itemsep}{.2\baselineskip}
 
 \bibitem{afg}
 B.~Accattoli, C.~Faggian and G.~Guerrieri.
