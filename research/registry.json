@@ -2474,6 +2474,9 @@
         "research/claims/C120.md",
         "research/claims/C121.md",
         "research/claims/C122.md",
+        "research/claims/C123.md",
+        "research/claims/C124.md",
+        "research/claims/C125.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2496,7 +2499,8 @@
         "reviews/point-persistence.md",
         "reviews/point-extensionality.md",
         "reviews/point-widths.md",
-        "reviews/point-countable.md"
+        "reviews/point-countable.md",
+        "reviews/point-periods.md"
       ]
     },
     {
@@ -3728,12 +3732,89 @@
       ]
     },
     {
+      "id": "C123",
+      "title": "An exact test on the orbits of two open programs",
+      "path": "research/claims/C123.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether more general interactions can be read through rigid outputs.",
+      "depends_on": [
+        "C025"
+      ],
+      "evidence": [
+        "research/claims/C123.md",
+        "notes/2026-12-14-point-periods.md",
+        "formal/FrontierResearch/Hierarchy/PointRotor.lean",
+        "formal/FrontierResearch/Hierarchy/PointOrbit.lean",
+        "formal/FrontierResearch/Hierarchy/PointPeriodic.lean"
+      ],
+      "reviews": [
+        "reviews/point-periods.md"
+      ]
+    },
+    {
+      "id": "C124",
+      "title": "One exact deed for all consequences of an open self-call",
+      "path": "research/claims/C124.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Extend the single positive test to genuinely different calls sharing a hidden argument.",
+      "depends_on": [
+        "C046",
+        "C074",
+        "C123"
+      ],
+      "evidence": [
+        "research/claims/C124.md",
+        "notes/2026-12-14-point-periods.md",
+        "formal/FrontierResearch/Hierarchy/PointSignal.lean",
+        "formal/FrontierResearch/Hierarchy/PointPlayback.lean",
+        "formal/FrontierResearch/Hierarchy/PointReverse.lean",
+        "formal/FrontierResearch/Hierarchy/PointListening.lean",
+        "formal/FrontierResearch/Hierarchy/PointSound.lean"
+      ],
+      "reviews": [
+        "reviews/point-periods.md"
+      ]
+    },
+    {
+      "id": "C125",
+      "title": "A decision procedure for recursive families of nested switch laws",
+      "path": "research/claims/C125.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine when a nested law can use a common parameter in two different calls.",
+      "depends_on": [
+        "C046",
+        "C051",
+        "C074",
+        "C080",
+        "C085",
+        "C116",
+        "C117",
+        "C118",
+        "C119",
+        "C120",
+        "C123",
+        "C124"
+      ],
+      "evidence": [
+        "research/claims/C125.md",
+        "notes/2026-12-14-point-periods.md",
+        "experiments/point_periods.py",
+        "tests/test_point_periods.py"
+      ],
+      "reviews": [
+        "reviews/point-periods.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Can a finite separating family handle X (X y I) I = X (X y I) L and related identities with hidden parameters?",
+      "next_step": "Can an exact replacement preserve the effect of shared parameters in different nested calls, including selective erasure?",
       "depends_on": [
         "C080",
         "C081"
@@ -3778,7 +3859,10 @@
         "research/claims/C119.md",
         "research/claims/C120.md",
         "research/claims/C121.md",
-        "research/claims/C122.md"
+        "research/claims/C122.md",
+        "research/claims/C123.md",
+        "research/claims/C124.md",
+        "research/claims/C125.md"
       ],
       "reviews": []
     }

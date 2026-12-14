@@ -32,6 +32,7 @@ import FrontierResearch.Hierarchy.PointSpill
 import FrontierResearch.Hierarchy.PointPackedErase
 import FrontierResearch.Hierarchy.PointNeedTwo
 import FrontierResearch.Hierarchy.PointCountable
+import FrontierResearch.Hierarchy.PointSound
 
 /-!
 ## Reading the results

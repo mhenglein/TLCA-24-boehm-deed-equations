@@ -124,6 +124,14 @@ after translation at one binary reader. [C122](research/claims/C122.md)
 realizes finite membership tests and proves Π⁰₂-completeness
 of single-probe sufficiency even at one fixed candidate with
 decidable original bits. These three applications are ordinary proofs.
+
+[C123](research/claims/C123.md) tests agreement at a common
+iterate. [C124](research/claims/C124.md) gives one deed for
+every common normal consequence of the open self-call law
+X (X y I) I = X (X y I) (λw.I). Both are checked in Lean.
+[C125](research/claims/C125.md) gives an ordinary proof and
+[algorithm](experiments/point_periods.py) for finite grammars
+of nested calls at Simple solutions of the stated order.
 The exact complexity with all probes remains open. Work
 continues under the paths reserved in the issue.
 

@@ -83,8 +83,10 @@ This plan records priorities, not assignments. Current ownership belongs in
   remove the width limit by a countable disjunction on open
   programs. [C121](claims/C121.md) gives a single translated
   test. [C122](claims/C122.md) realizes all finite membership
-  requirements inside recoverable candidates. Can we handle
-  positive laws with the candidate inside the data?
+  requirements inside recoverable candidates. [C123](claims/C123.md)
+  and [C124](claims/C124.md) give a rigid solution with one
+  exact deed for a self-call. [C125](claims/C125.md) treats
+  a recursive grammar. Can different calls share parameters?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 
