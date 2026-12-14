@@ -128,8 +128,14 @@ This plan records priorities, not assignments. Current ownership belongs in
   answers the analogous hardness question for equality
   even at arity one. [C165](claims/C165.md) exhibits
   fixed positives with hard comparisons that require
-  solvability for a loss. Can one transfer every negative
-  from the corresponding open laws to Simple solutions?
+  solvability for a loss. [C167](claims/C167.md)
+  transfers every negative for projected words with
+  closed operands and [C171](claims/C171.md) for
+  any one projected law on neutral fields.
+  [C170](claims/C170.md) and [C172](claims/C172.md)
+  decide common consequences at Simple solutions for
+  one extra field. Can we handle arbitrary systems
+  of projected laws with several overlapping fields?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

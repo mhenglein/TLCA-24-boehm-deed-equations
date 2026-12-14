@@ -2517,6 +2517,13 @@
         "research/claims/C163.md",
         "research/claims/C164.md",
         "research/claims/C165.md",
+        "research/claims/C166.md",
+        "research/claims/C167.md",
+        "research/claims/C168.md",
+        "research/claims/C169.md",
+        "research/claims/C170.md",
+        "research/claims/C171.md",
+        "research/claims/C172.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2551,7 +2558,8 @@
         "reviews/point-calls.md",
         "reviews/point-open-fields.md",
         "reviews/point-overlap.md",
-        "reviews/point-one-name.md"
+        "reviews/point-one-name.md",
+        "reviews/point-endpoints.md"
       ]
     },
     {
@@ -4765,12 +4773,167 @@
       ]
     },
     {
+      "id": "C166",
+      "title": "Transfer for projected tuple laws on comparisons with independent nested calls",
+      "path": "research/claims/C166.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Remove the restriction on nested calls.",
+      "depends_on": [
+        "C046",
+        "C074",
+        "C082",
+        "C087",
+        "C116",
+        "C117"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-endpoints.md",
+        "research/claims/C166.md"
+      ],
+      "reviews": [
+        "reviews/point-endpoints.md"
+      ]
+    },
+    {
+      "id": "C167",
+      "title": "All normal negatives transfer for finite systems of projected words on closed arguments",
+      "path": "research/claims/C167.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Allow parameters inside the operands.",
+      "depends_on": [
+        "C155",
+        "C163",
+        "C166"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-endpoints.md",
+        "research/claims/C167.md"
+      ],
+      "reviews": [
+        "reviews/point-endpoints.md"
+      ]
+    },
+    {
+      "id": "C168",
+      "title": "Well-founded comparison through all typed computations on one tuple",
+      "path": "research/claims/C168.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Investigate obligations for fields from several tuples.",
+      "depends_on": [
+        "C115",
+        "C166"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-endpoints.md",
+        "tests/test_point_endpoints.py",
+        "research/claims/C168.md"
+      ],
+      "reviews": [
+        "reviews/point-endpoints.md"
+      ]
+    },
+    {
+      "id": "C169",
+      "title": "Transfer for several active projected laws without proper overlaps of nonvariable fields",
+      "path": "research/claims/C169.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Allow proper overlaps at hidden junctions.",
+      "depends_on": [
+        "C116",
+        "C167",
+        "C168"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-endpoints.md",
+        "research/claims/C169.md"
+      ],
+      "reviews": [
+        "reviews/point-endpoints.md"
+      ]
+    },
+    {
+      "id": "C170",
+      "title": "Deciding erasure for one additional neutral field with unrestricted overlaps",
+      "path": "research/claims/C170.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test dependencies among several extra fields.",
+      "depends_on": [
+        "C080",
+        "C102",
+        "C115",
+        "C116",
+        "C167",
+        "C168"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-endpoints.md",
+        "experiments/point_endpoints.py",
+        "tests/test_point_endpoints.py",
+        "research/claims/C170.md"
+      ],
+      "reviews": [
+        "reviews/point-endpoints.md"
+      ]
+    },
+    {
+      "id": "C171",
+      "title": "Eliminating one-sided free fields gives unrestricted transfer for one projected law",
+      "path": "research/claims/C171.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Handle a chain with hidden fields subject to surviving equations.",
+      "depends_on": [
+        "C102",
+        "C116",
+        "C166",
+        "C168",
+        "C170"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-endpoints.md",
+        "tests/test_point_endpoints.py",
+        "research/claims/C171.md"
+      ],
+      "reviews": [
+        "reviews/point-endpoints.md"
+      ]
+    },
+    {
+      "id": "C172",
+      "title": "Deciding common consequences of tuple erasure with freely retained fields",
+      "path": "research/claims/C172.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Examine several projections or a repeated retained parameter.",
+      "depends_on": [
+        "C091",
+        "C102",
+        "C103",
+        "C166",
+        "C170"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-endpoints.md",
+        "experiments/point_endpoints.py",
+        "tests/test_point_endpoints.py",
+        "research/claims/C172.md"
+      ],
+      "reviews": [
+        "reviews/point-endpoints.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
       "owner": "TLCA-24-point",
-      "next_step": "Test all normal negatives at Simple solutions of laws on tuples of overlapping words of closed arguments.",
+      "next_step": "Investigate invisible fields at junctions in systems of projected laws with arbitrary proper overlaps.",
       "depends_on": [
         "C080",
         "C081"
@@ -4858,7 +5021,14 @@
         "research/claims/C162.md",
         "research/claims/C163.md",
         "research/claims/C164.md",
-        "research/claims/C165.md"
+        "research/claims/C165.md",
+        "research/claims/C166.md",
+        "research/claims/C167.md",
+        "research/claims/C168.md",
+        "research/claims/C169.md",
+        "research/claims/C170.md",
+        "research/claims/C171.md",
+        "research/claims/C172.md"
       ],
       "reviews": []
     }
