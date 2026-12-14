@@ -8,6 +8,8 @@
 
 **What this work adds.** At equal arities one fixed translator turns each closed candidate into an exact closed test on the restricted class. At arity two and above, even one internal eta redex can hide the solutions of an arbitrary equation. [See the classification](research/claims/C018.md).
 
+**A limit on typed probes.** At each arity from two up, [one recoverable candidate](research/claims/C097.md) requires a first reading outside both typed classes for a particular pair of equations. [Proof and review](reviews/point-untyped.md)
+
 **Can adaptive probes decide existence?** No. At each common arity ≥ 2, take one fixed unsolvable equation. For every finite run on it, some equation with a unique solution up to β gives the same replies. The two equations share their left side. All inputs can be wholly η-free and use every binder in the prefix. The strategy need only stop on genuine equations. [Proof](research/claims/C065.md) · [Lean](formal/FrontierResearch/Certificate/Genuine.lean#L45) · [Issue 78](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/78).
 
 Some negative instances do admit finite certificates. For b against any clean neutral P in the preceding variables, [two η-free deeds suffice and one probe cannot](research/claims/C063.md). The classification of all negatives with finite certificates remains open.
