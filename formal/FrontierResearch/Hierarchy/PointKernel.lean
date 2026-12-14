@@ -132,16 +132,12 @@ theorem exactKernel (r : Rules s a b) (x y) :
     | symm _ l => exact l.symm
     | trans _ _ l m => exact l.trans m
 
-/-- Free variables in either enumerated tree stand for the gate of the
-resulting dispatcher. This permits literal references to the quotient. -/
-theorem makeRules (ha : Maps a) (hb : Maps b) :
-    ∃ t, Rules (alphabet t) (fun i => run (a i) (Budget.gate t)) (fun i => run (b i) (Budget.gate t)) := by
-  obtain ⟨l,hl,u⟩ := ha.given
-  obtain ⟨r,hr,w⟩ := hb.given
-  let t := Program.dispatch l r
-  have left (i) : Path 0 (invoke l (num i)) (tree (a i)) := u i _ Path.nil
-  have right (i) : Path 0 (invoke r (num i)) (tree (b i)) := w i _ Path.nil
-  refine ⟨t,?_⟩
+theorem explicitRules {l r : T} (hl : Closed l) (hr : Closed r)
+    (left : ∀ i, Path 0 (invoke l (num i)) (tree (a i)))
+    (right : ∀ i, Path 0 (invoke r (num i)) (tree (b i))) :
+    let t := Program.dispatch l r
+    Rules (alphabet t) (fun i => run (a i) (Budget.gate t)) (fun i => run (b i) (Budget.gate t)) := by
+  intro t
   constructor
   · intro i x z
     apply joinFree (dispatchPath hl hr 1 (num i) x z)
@@ -161,7 +157,13 @@ theorem makeRules (ha : Maps a) (hb : Maps b) :
     rw [makeWEq]
     exact Program.select 3 _ _ _ (by decide)
 
-
+/-- Free variables in either enumerated tree stand for the gate of the
+resulting dispatcher. This permits literal references to the quotient. -/
+theorem makeRules (ha : Maps a) (hb : Maps b) :
+    ∃ t, Rules (alphabet t) (fun i => run (a i) (Budget.gate t)) (fun i => run (b i) (Budget.gate t)) := by
+  obtain ⟨l,hl,u⟩ := ha.given
+  obtain ⟨r,hr,w⟩ := hb.given
+  exact ⟨_,explicitRules hl hr (fun i => u i _ Path.nil) (fun i => w i _ Path.nil)⟩
 
 def node (s : Alphabet) (p : T) := tag 0 ⬝ H s 0 p
 def reader (s : Alphabet) := lam (node s (v 0))
@@ -199,20 +201,9 @@ def InClass (P : T → Prop) (s : Alphabet) (x : T) :=
 def Exact (P : T → Prop) (s : Alphabet) :=
   ∀ x y, H s 0 x ≈β H s 0 y ↔ x ≈β y ∨ InClass P s x ∧ InClass P s y
 
-theorem star {P : T → Prop} (ok : P ident) {f : Env} (hf : Maps f)
-    (inP : ∀ i, P (f i)) (covers : ∀ t, P t → ∃ i, f i = t) :
-    ∃ s, Exact P s := by
-  let l (i) := run (f i) template
-  have ml : Maps l := (subMaps.comp hf).use (litTree template).const.given.const
-  obtain ⟨t,r⟩ := makeRules ml (b:=fun _ => ident) (litTree ident).const
-  let s := alphabet t
-  have h : Rules s (fun i => run (f i) (reader s)) (fun _ => ident) := by
-    have e (i) : run (l i) (Budget.gate t) = run (f i) (reader s) := by
-      unfold l
-      rw [run,run,subSub]
-      exact congrArg (fun u => run (f i) u) (templateEq _)
-    simp only [e,show run ident (Budget.gate t) = ident from rfl] at r
-    exact r
+theorem starFrom {P : T → Prop} (ok : P ident) {f : Env}
+    (inP : ∀ i, P (f i)) (covers : ∀ t, P t → ∃ i, f i = t)
+    (h : Rules s (fun i => run (f i) (reader s)) (fun _ => ident)) : Exact P s := by
   have cl : InClass P s ident := ⟨ident,ok,.refl _⟩
   have change {x y} (e : x ≈β y) : InClass P s x → InClass P s y := by
     rintro ⟨u,a,g⟩
@@ -221,7 +212,7 @@ theorem star {P : T → Prop} (ok : P ident) {f : Env} (hf : Maps f)
     rintro ⟨u,a,g⟩
     obtain ⟨i,rfl⟩ := covers u a
     exact (exactKernel h ..).mpr ((Linked.beta g).trans (.edge i))
-  refine ⟨s,fun x y => ?_⟩
+  intro x y
   constructor
   · intro e
     replace e := (exactKernel h ..).mp e
@@ -241,6 +232,22 @@ theorem star {P : T → Prop} (ok : P ident) {f : Env} (hf : Maps f)
   · rintro (g | ⟨a,b⟩)
     · exact (exactKernel h ..).mpr (.beta g)
     · exact (push a).trans (push b).symm
+
+theorem star {P : T → Prop} (ok : P ident) {f : Env} (hf : Maps f)
+    (inP : ∀ i, P (f i)) (covers : ∀ t, P t → ∃ i, f i = t) :
+    ∃ s, Exact P s := by
+  let l (i) := run (f i) template
+  have ml : Maps l := (subMaps.comp hf).use (litTree template).const.given.const
+  obtain ⟨t,r⟩ := makeRules ml (b:=fun _ => ident) (litTree ident).const
+  let s := alphabet t
+  have h : Rules s (fun i => run (f i) (reader s)) (fun _ => ident) := by
+    have e (i) : run (l i) (Budget.gate t) = run (f i) (reader s) := by
+      unfold l
+      rw [run,run,subSub]
+      exact congrArg (fun u => run (f i) u) (templateEq _)
+    simp only [e,show run ident (Budget.gate t) = ident from rfl] at r
+    exact r
+  exact ⟨s,starFrom ok inP covers h⟩
 
 def betaTest : T → Nat
   | v _ => 0

@@ -2433,6 +2433,9 @@
         "research/claims/C079.md",
         "research/claims/C080.md",
         "research/claims/C081.md",
+        "research/claims/C082.md",
+        "research/claims/C083.md",
+        "research/claims/C084.md",
         "research/questions/Q008.md"
       ],
       "reviews": [
@@ -2441,7 +2444,8 @@
         "reviews/point-guard.md",
         "reviews/point-coupled.md",
         "reviews/point-terminal.md",
-        "reviews/point-contexts.md"
+        "reviews/point-contexts.md",
+        "reviews/point-ground.md"
       ]
     },
     {
@@ -2727,6 +2731,71 @@
       ],
       "reviews": [
         "reviews/point-contexts.md"
+      ]
+    },
+    {
+      "id": "C082",
+      "title": "Transfer of one-argument comparisons",
+      "path": "research/claims/C082.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test preservation of identities with an external local binder.",
+      "depends_on": [
+        "C025",
+        "C026",
+        "C052",
+        "C070",
+        "C071"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointHistory.lean",
+        "formal/FrontierResearch/Hierarchy/PointModel.lean",
+        "formal/FrontierResearch/Hierarchy/PointGround.lean"
+      ],
+      "reviews": [
+        "reviews/point-ground.md"
+      ]
+    },
+    {
+      "id": "C083",
+      "title": "Recovery for readers with only closed identifications",
+      "path": "research/claims/C083.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Consider readers with nontrivial open identifications.",
+      "depends_on": [
+        "C046",
+        "C067",
+        "C070",
+        "C082"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointGroundReader.lean"
+      ],
+      "reviews": [
+        "reviews/point-ground.md"
+      ]
+    },
+    {
+      "id": "C084",
+      "title": "Recovery with the first reading prescribed is Π⁰₃-complete",
+      "path": "research/claims/C084.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test whether a local identity can force an analogous obstruction on every closed probe.",
+      "depends_on": [
+        "C067",
+        "C070",
+        "C083"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointHeight.lean",
+        "formal/FrontierResearch/Hierarchy/PointFixed.lean",
+        "formal/FrontierResearch/Hierarchy/PointKernel.lean",
+        "formal/FrontierResearch/Hierarchy/PointSchedule.lean"
+      ],
+      "reviews": [
+        "reviews/point-ground.md"
       ]
     },
     {

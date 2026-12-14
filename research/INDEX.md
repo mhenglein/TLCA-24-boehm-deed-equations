@@ -452,6 +452,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Separate completeness of this condition from the open classification of recovery.
 
+- [C082: Transfer of one-argument comparisons](../research/claims/C082.md) (established)
+  - Owner: Unassigned
+  - Next: Test preservation of identities with an external local binder.
+
+- [C083: Recovery for readers with only closed identifications](../research/claims/C083.md) (established)
+  - Owner: Unassigned
+  - Next: Consider readers with nontrivial open identifications.
+
+- [C084: Recovery with the first reading prescribed is Π⁰₃-complete](../research/claims/C084.md) (established)
+  - Owner: Unassigned
+  - Next: Test whether a local identity can force an analogous obstruction on every closed probe.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)

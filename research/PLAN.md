@@ -31,7 +31,11 @@ This plan records priorities, not assignments. Current ownership belongs in
   [C079](claims/C079.md) rules out the law itself whenever
   some comparison at an abstraction is rejected. [C080](claims/C080.md)
   gives a necessary rule on normal contexts. It is [Π⁰₂-complete](claims/C081.md).
-  Does it [detect every failure](questions/Q008.md)?
+  Does it [detect every failure](questions/Q008.md)? A true comparison
+  a U = a V [transfers](claims/C082.md). A closed sample stream
+  [permits recovery](claims/C083.md) even when [the fixed-first
+  problem](claims/C084.md) is Π⁰₃-complete. Look for a positive
+  comparison using local binders that defeats changing the first slot.
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

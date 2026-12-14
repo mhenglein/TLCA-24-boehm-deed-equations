@@ -31,8 +31,15 @@ even one comparison at an abstraction. [C080](research/claims/C080.md)
 extends the necessary tests to all normal equations with a data
 parameter. [C081](research/claims/C081.md) shows this condition is
 Π⁰₂-complete. Whether it [suffices](research/questions/Q008.md) is
-open. The exact complexity remains open. Work continues on both
-directions under the paths reserved in the issue.
+open.
+
+[C082](research/claims/C082.md) transfers a true comparison of the
+form a U = a V. [C083](research/claims/C083.md) gives recovery for
+readers identifying only closed classes. [C084](research/claims/C084.md)
+proves Π⁰₃-completeness when the first reading must equal X up to β,
+even among these recoverable candidates. The exact complexity with
+all probes remains open. Work continues under the paths reserved
+in the issue.
 
 ## Article and supplement
 

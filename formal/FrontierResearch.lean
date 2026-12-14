@@ -21,6 +21,7 @@ import FrontierResearch.Hierarchy.PointComparison
 import FrontierResearch.Hierarchy.PointSlot
 import FrontierResearch.Hierarchy.PointGuard
 import FrontierResearch.Hierarchy.PointCriterion
+import FrontierResearch.Hierarchy.PointSchedule
 
 /-!
 ## Reading the results
@@ -50,4 +51,8 @@ use n+2, and count the first argument among the prefix variables.
   same law on abstractions. PointContexts.lean extends this test
   to certified equations. PointCriterion.lean reduces these to
   normal contexts and proves the bounds for that necessary condition.
+  PointGround.lean transfers node comparisons with no outer locals.
+  PointGroundReader.lean gives full recovery for closed sample streams.
+  PointSchedule.lean reduces boundedness of every column to recovery
+  when the probes must retain X in the first slot.
 -/
