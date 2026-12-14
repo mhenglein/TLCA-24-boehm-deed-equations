@@ -124,7 +124,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A030: Elimination and hardness for individual recovery](../research/approaches/A030.md) (active)
   - Owner: TLCA-24-point
-  - Next: Generalize the two open tests to normal templates and test sufficiency.
+  - Next: Investigate sufficiency of the normal-context rule in Q008 and search for a hardness construction.
 
 ## Claims
 
@@ -442,7 +442,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C079: Recovery forces the coupled law to hold at every abstraction](../research/claims/C079.md) (established)
   - Owner: Unassigned
-  - Next: Test arbitrary normal templates in place of the coupled comparison.
+  - Next: See C080 for the generalization to normal contexts.
+
+- [C080: A necessary implication for every normal equation with a data parameter](../research/claims/C080.md) (established)
+  - Owner: Unassigned
+  - Next: Test the converse in Q008.
+
+- [C081: The necessary rule is Π⁰₂-complete](../research/claims/C081.md) (established)
+  - Owner: Unassigned
+  - Next: Separate completeness of this condition from the open classification of recovery.
 
 ## Experiments
 
@@ -483,3 +491,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q007: Can adaptive tests decide existence when required to stop only on genuine equations?](../research/questions/Q007.md) (resolved)
   - Owner: Unassigned
   - Next: Resolved negatively. Classify which negatives have finite certificates.
+
+- [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
+  - Owner: TLCA-24-point
+  - Next: Check the role of local bound variables in preserving a positive equation.

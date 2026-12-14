@@ -29,9 +29,9 @@ This plan records priorities, not assignments. Current ownership belongs in
   comparison against an arbitrary delayed program. The
   [coupled example](claims/C077.md) fails as well.
   [C079](claims/C079.md) rules out the law itself whenever
-  some comparison at an abstraction is rejected. Try extending
-  the two open tests to arbitrary normal templates and check
-  whether the resulting family detects every failure.
+  some comparison at an abstraction is rejected. [C080](claims/C080.md)
+  gives a necessary rule on normal contexts. It is [Π⁰₂-complete](claims/C081.md).
+  Does it [detect every failure](questions/Q008.md)?
 - What is the exact complexity of sufficiency at I? A lower bound there
   needs a fixed target. The first-failure argument of C066 varies X.
 

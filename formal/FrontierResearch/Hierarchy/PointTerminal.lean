@@ -65,12 +65,12 @@ def Alter (x p f) :=
   ¬ useTwo f (v 0) (v 0) ≈β useTwo p (v 0) x ∧
   ∀ b, Closed b → useTwo f b b ≈β useTwo f b (eta b)
 
-theorem alteration (cx : Closed x) (law : OnAbstractions x) (non : ¬ Broad x) :
+theorem alterWith (cx : Closed x) (see : ∀ {t u}, Scope 1 t → ¬ t ≈β u → Visible x t u) :
     ∃ p f, Alter x p f := by
   obtain ⟨_,_,_,hs,hn,hb,all⟩ := Programs.enumeration
   obtain ⟨h,ch,ok,bad⟩ := Plotkin.witness hs hn hb all
   have ct : Scope 1 (h ⬝ eta (v 0)) := by simp [bigger ch 1,eta,wk]
-  obtain ⟨p,f,np,s,y,n⟩ := expose cx law non ct (fun e => bad e.symm)
+  obtain ⟨p,f,np,s,y,n⟩ := see ct (fun e => bad e.symm)
   let r := useTwo f (v 0) (h ⬝ v 1)
   have change (b t) : useTwo r b t = useTwo f b (h ⬝ t) := by
     change sub (push b (one t)) r = _
@@ -84,6 +84,9 @@ theorem alteration (cx : Closed x) (law : OnAbstractions x) (non : ¬ Broad x) :
   · intro b cb
     rw [change,change]
     exact twoCongr s (.refl _) (ok _ cb)
+
+theorem alteration (cx : Closed x) (law : OnAbstractions x) (non : ¬ Broad x) :
+    ∃ p f, Alter x p f := alterWith cx (fun s n => expose cx law non s n)
 
 def box (f b t) := useTwo (Coupled.delay f) b t
 

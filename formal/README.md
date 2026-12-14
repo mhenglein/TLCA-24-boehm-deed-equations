@@ -8,7 +8,7 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 1,657 declarations across 153 modules, counting the aggregate and proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+The audit covers 1,712 declarations across 157 modules, counting the aggregate and proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
 
 ## Existence, reuse and recognition
 
@@ -26,7 +26,8 @@ Here `n+2` is the actual arity. Original solutions are always closed.
 | Can an exact probe require a different first reading? | [Exact quotient](FrontierResearch/Hierarchy/PointKernel.lean#L114), [agreement on normal inputs](FrontierResearch/Hierarchy/PointForms.lean#L386), [separation](FrontierResearch/Hierarchy/PointSlot.lean#L84) |
 | Which candidates work at all common arities ≥ 2? | [Arity transfer](FrontierResearch/Hierarchy/PointArity.lean#L102), [arbitrary evaluation obstruction](FrontierResearch/Hierarchy/PointGuard.lean#L160) |
 | Can a single normal identity restrict the first reading? | [Conditional merger](FrontierResearch/Hierarchy/PointMerge.lean#L196), [specification](FrontierResearch/Hierarchy/PointPin.lean#L102), [failure on the whole set](FrontierResearch/Hierarchy/PointPin.lean#L128) |
-| What can be ruled out by two open comparisons? | [Interpolation](FrontierResearch/Hierarchy/PointInterpolate.lean#L97), [necessary law](FrontierResearch/Hierarchy/PointTerminal.lean#L233), [two tests](FrontierResearch/Hierarchy/PointTerminal.lean#L262) |
+| What can be ruled out by two open comparisons? | [Interpolation](FrontierResearch/Hierarchy/PointInterpolate.lean#L97), [necessary law](FrontierResearch/Hierarchy/PointTerminal.lean#L236), [two tests](FrontierResearch/Hierarchy/PointTerminal.lean#L265) |
+| What about all normal contexts? | [Necessity](FrontierResearch/Hierarchy/PointContexts.lean#L110), [simplification](FrontierResearch/Hierarchy/PointCriterion.lean#L39), [bound](FrontierResearch/Hierarchy/PointCriterion.lean#L54), [reduction](FrontierResearch/Hierarchy/PointCriterion.lean#L118) |
 | Can a program recognize just one side? | [Candidates](FrontierResearch/Semidecision/Diagonal.lean#L35), [sufficiency](FrontierResearch/Semidecision/Probes.lean#L22), [insufficiency](FrontierResearch/Semidecision/Answer.lean#L21), [both failures at I](FrontierResearch/Observations.lean#L39) |
 
 [The verifier](FrontierResearch/Semidecision/Verify.lean#L114) checks a finite

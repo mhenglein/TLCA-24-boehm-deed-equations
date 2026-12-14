@@ -20,7 +20,7 @@ import FrontierResearch.Hierarchy.Bounds
 import FrontierResearch.Hierarchy.PointComparison
 import FrontierResearch.Hierarchy.PointSlot
 import FrontierResearch.Hierarchy.PointGuard
-import FrontierResearch.Hierarchy.PointTerminal
+import FrontierResearch.Hierarchy.PointCriterion
 
 /-!
 ## Reading the results
@@ -47,5 +47,7 @@ use n+2, and count the first argument among the prefix variables.
   and PointPin.lean use a single identity to rule out recovery at
   this reader for all closed probes. PointInterpolate.lean and
   PointTerminal.lean exclude any nontrivial implementation of the
-  same law on abstractions.
+  same law on abstractions. PointContexts.lean extends this test
+  to certified equations. PointCriterion.lean reduces these to
+  normal contexts and proves the bounds for that necessary condition.
 -/

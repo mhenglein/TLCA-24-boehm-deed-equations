@@ -2410,7 +2410,7 @@
       "path": "research/approaches/A030.md",
       "status": "active",
       "owner": "TLCA-24-point",
-      "next_step": "Generalize the two open tests to normal templates and test sufficiency.",
+      "next_step": "Investigate sufficiency of the normal-context rule in Q008 and search for a hardness construction.",
       "depends_on": [
         "C006",
         "C050",
@@ -2430,14 +2430,18 @@
         "research/claims/C076.md",
         "research/claims/C077.md",
         "research/claims/C078.md",
-        "research/claims/C079.md"
+        "research/claims/C079.md",
+        "research/claims/C080.md",
+        "research/claims/C081.md",
+        "research/questions/Q008.md"
       ],
       "reviews": [
         "reviews/point-comparison.md",
         "reviews/point-slot.md",
         "reviews/point-guard.md",
         "reviews/point-coupled.md",
-        "reviews/point-terminal.md"
+        "reviews/point-terminal.md",
+        "reviews/point-contexts.md"
       ]
     },
     {
@@ -2663,7 +2667,7 @@
       "path": "research/claims/C079.md",
       "status": "established",
       "owner": "Unassigned",
-      "next_step": "Test arbitrary normal templates in place of the coupled comparison.",
+      "next_step": "See C080 for the generalization to normal contexts.",
       "depends_on": [
         "C006",
         "C072",
@@ -2677,8 +2681,70 @@
         "formal/FrontierResearch/Hierarchy/PointTerminal.lean"
       ],
       "reviews": [
-        "reviews/point-terminal.md"
+        "reviews/point-terminal.md",
+        "reviews/point-contexts.md"
       ]
+    },
+    {
+      "id": "C080",
+      "title": "A necessary implication for every normal equation with a data parameter",
+      "path": "research/claims/C080.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test the converse in Q008.",
+      "depends_on": [
+        "C006",
+        "C072",
+        "C076",
+        "C078",
+        "C079"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointTemplate.lean",
+        "formal/FrontierResearch/Hierarchy/PointSeparate.lean",
+        "formal/FrontierResearch/Hierarchy/PointTerminal.lean",
+        "formal/FrontierResearch/Hierarchy/PointContexts.lean",
+        "formal/FrontierResearch/Hierarchy/PointCriterion.lean"
+      ],
+      "reviews": [
+        "reviews/point-contexts.md"
+      ]
+    },
+    {
+      "id": "C081",
+      "title": "The necessary rule is Π⁰₂-complete",
+      "path": "research/claims/C081.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Separate completeness of this condition from the open classification of recovery.",
+      "depends_on": [
+        "C066",
+        "C067",
+        "C080"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointCriterion.lean"
+      ],
+      "reviews": [
+        "reviews/point-contexts.md"
+      ]
+    },
+    {
+      "id": "Q008",
+      "title": "Does the rule on normal contexts suffice for recovery?",
+      "path": "research/questions/Q008.md",
+      "status": "open",
+      "owner": "TLCA-24-point",
+      "next_step": "Check the role of local bound variables in preserving a positive equation.",
+      "depends_on": [
+        "C080",
+        "C081"
+      ],
+      "evidence": [
+        "research/claims/C080.md",
+        "research/claims/C081.md"
+      ],
+      "reviews": []
     }
   ]
 }

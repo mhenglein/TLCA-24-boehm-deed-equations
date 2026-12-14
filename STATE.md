@@ -27,10 +27,12 @@ by one normal identity up to a universal exception.
 against all closed probes. [C078](research/claims/C078.md)
 interpolates a join at a fresh head. [C079](research/claims/C079.md)
 uses it to rule out any implementation of the law that rejects
-even one comparison at an abstraction. This supplies a pair of
-necessary open tests. Recognition from X alone remains open.
-Work continues on the third-block reduction under the paths reserved
-in the issue.
+even one comparison at an abstraction. [C080](research/claims/C080.md)
+extends the necessary tests to all normal equations with a data
+parameter. [C081](research/claims/C081.md) shows this condition is
+Π⁰₂-complete. Whether it [suffices](research/questions/Q008.md) is
+open. The exact complexity remains open. Work continues on both
+directions under the paths reserved in the issue.
 
 ## Article and supplement
 
