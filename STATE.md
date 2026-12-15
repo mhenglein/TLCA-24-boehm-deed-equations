@@ -9,13 +9,16 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Individual recovery
 
-[The general Simple test](research/approaches/A032.md) is active on
-`codex/TLCA-24-simple-general-20261215`. TLCA-24-simple-general owns
-the [scoped branch paths](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84#issuecomment-7734986636).
-[C204](research/claims/C204.md) gives a negative answer under review.
-[Lean checks Simple](formal/FrontierResearch/SimpleGeneral/Transfer.lean#L122)
-on arbitrary passive comparisons. [One closed X](formal/FrontierResearch/SimpleGeneral/Answer.lean#L29)
-fails individual recovery at every exact common arity ≥ 2.
+[A032](research/approaches/A032.md) resolves [Q008](research/questions/Q008.md)
+negatively. [C204](research/claims/C204.md) and
+[the Lean theorem](formal/FrontierResearch/SimpleGeneral/Answer.lean#L29)
+give one closed Simple X of order four with opposite original answers
+despite identical closed encoded sets for every common arity ≥ 2.
+Every prefix binder is used. The four internal η counts are 0,0,1,1.
+[Review](reviews/simple-general.md) · [Checks and handoff](notes/2026-12-15-simple-general.md)
+· [Receipt](results/simple_general.json). TLCA-24-simple-general
+releases its paths. The exact complexity in [issue 84](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84)
+remains open.
 
 [The four-site test](research/approaches/A031.md) · [15 December handoff and checks](notes/2026-12-15-simple81.md)
 

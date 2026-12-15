@@ -5539,12 +5539,13 @@
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
-      "status": "open",
-      "owner": "TLCA-24-simple-general",
-      "next_step": "Check the independent reviews and clean replay of the Q008 counterexample.",
+      "status": "resolved",
+      "owner": "Unassigned",
+      "next_step": "No by C204, even for exact arity two. Consider stronger necessary conditions in issue 84.",
       "depends_on": [
         "C080",
-        "C081"
+        "C081",
+        "C204"
       ],
       "evidence": [
         "research/claims/C080.md",
@@ -5666,9 +5667,14 @@
         "results/point-2026-12-14.json",
         "research/claims/C200.md",
         "research/claims/C203.md",
-        "research/claims/C204.md"
+        "research/claims/C204.md",
+        "formal/FrontierResearch/SimpleGeneral/Answer.lean",
+        "notes/2026-12-15-simple-general.md",
+        "results/simple_general.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/simple-general.md"
+      ]
     },
     {
       "id": "A031",
@@ -5699,9 +5705,9 @@
       "id": "A032",
       "title": "Is Simple sufficient for individual recovery?",
       "path": "research/approaches/A032.md",
-      "status": "active",
-      "owner": "TLCA-24-simple-general",
-      "next_step": "Check the independent reviews and clean replay of the Q008 counterexample.",
+      "status": "completed",
+      "owner": "Unassigned",
+      "next_step": "Hand off the verified counterexample. Leave the exact complexity of individual recovery open.",
       "depends_on": [
         "C050",
         "C072",
@@ -5710,9 +5716,14 @@
         "C200"
       ],
       "evidence": [
-        "research/claims/C204.md"
+        "research/claims/C204.md",
+        "formal/FrontierResearch/SimpleGeneral/Answer.lean",
+        "notes/2026-12-15-simple-general.md",
+        "results/simple_general.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/simple-general.md"
+      ]
     },
     {
       "id": "C198",
@@ -5887,9 +5898,9 @@
       "id": "C204",
       "title": "A Simple candidate with equal encoded sets and opposite original answers",
       "path": "research/claims/C204.md",
-      "status": "supported",
-      "owner": "TLCA-24-simple-general",
-      "next_step": "Check the independent reviews and clean replay of the Q008 counterexample.",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test any proposed replacement for Simple against both order-four controls.",
       "depends_on": [
         "C046",
         "C050",
@@ -5916,9 +5927,13 @@
         "formal/FrontierResearch/SimpleGeneral/Replay.lean",
         "formal/FrontierResearch/SimpleGeneral/Shape.lean",
         "formal/FrontierResearch/SimpleGeneral/Transfer.lean",
-        "formal/FrontierResearch/SimpleGeneral/Answer.lean"
+        "formal/FrontierResearch/SimpleGeneral/Answer.lean",
+        "notes/2026-12-15-simple-general.md",
+        "results/simple_general.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/simple-general.md"
+      ]
     },
     {
       "id": "E003",

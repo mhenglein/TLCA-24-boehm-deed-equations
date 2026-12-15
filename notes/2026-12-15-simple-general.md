@@ -88,3 +88,35 @@ lake env leanchecker --fresh FrontierResearch.SimpleGeneral.Answer
 The full command also checks the exact [axiom inventory](../formal/audit.json)
 and replays the aggregate. The targeted command alone does not audit
 the full inventory.
+
+## Verified handoff
+
+The last proof revision is [84fbeea2e2c3e197fb8e2d15e6e5de288145d54c](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/84fbeea2e2c3e197fb8e2d15e6e5de288145d54c)
+on `codex/TLCA-24-simple-general-20261215`. Its main base is
+[413332eb316a7def020d3e38ea069a82f23ef2ec](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/413332eb316a7def020d3e38ea069a82f23ef2ec). Later edits clarify
+plain comparison trees in the written argument and record the
+[internal reviews](../reviews/simple-general.md), evidence and status.
+They leave the formal sources unchanged.
+
+- A single-thread clean reproduction passed with Python 3.12.5 and
+  Lean 4.33.1. All 143 tests passed. Experiments E001–E003 passed.
+  E002 keeps its expected unknown for the termination control.
+  None of the three experiments is a proof dependency.
+- The build and fresh kernel replay passed across 346 Lean modules
+  including the aggregate. All 3,343 earlier audit records are
+  unchanged. The 13 new modules add 171 records, giving 3,514.
+  Of the new declarations, 20 use no axioms, 4 use only `propext`,
+  91 use `propext` and `Quot.sound`, and 56 also use `Classical.choice`.
+- All 840 clean checkout file hashes matched the proof commit.
+  GitHub matched the same file objects and modes. The
+  [receipt](../results/simple_general.json) pins the proof inputs,
+  selected statements and exact axiom sets. The existing length
+  warning on STATE.md remains. The branch push does not trigger
+  the main and pull request workflow.
+
+TLCA-24-simple-general releases the paths in the
+[original claim](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84#issuecomment-7734986636)
+and [link updates](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84#issuecomment-7736383898).
+This is a branch handoff. Recheck the aggregate and inventory if
+integrating alongside other changes to Lean. Q008 is resolved.
+The exact complexity question in issue 84 is still open.

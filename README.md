@@ -16,7 +16,7 @@ answers at that X. This holds for every shared admissible marker list under
 and the second has one internal η-redex per side. The exact complexity of
 individual recovery remains [open](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84).
 
-[Ordinary proof](research/claims/C204.md) · [Lean theorem](formal/FrontierResearch/SimpleGeneral/Answer.lean#L29) · [Question and history](research/questions/Q008.md)
+[Ordinary proof](research/claims/C204.md) · [Lean theorem](formal/FrontierResearch/SimpleGeneral/Answer.lean#L29) · [Question and history](research/questions/Q008.md) · [Internal review](reviews/simple-general.md) · [Reproduction](notes/2026-12-15-simple-general.md#reproduction)
 
 [Four-site equations](notes/2026-12-15-simple81.md) admit one deed per closed X that recovers its answer throughout the family. With common arity at least two, shared admissible markers and β alone, [Lean proves](formal/FrontierResearch/Simple81/Exact.lean#L57) that either inclusion against 0001 forces the same vector at arbitrary finite expansion depths. In the [81-vector table](results/simple81.json), all 80 alternatives fail both inclusions. The [reduction from other inputs](research/claims/C095.md) uses a written argument.
 

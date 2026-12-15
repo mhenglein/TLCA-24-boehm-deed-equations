@@ -130,9 +130,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Test another profile with a repeated tail name in dependent arguments.
 
-- [A032: Is Simple sufficient for individual recovery?](../research/approaches/A032.md) (active)
-  - Owner: TLCA-24-simple-general
-  - Next: Check the independent reviews and clean replay of the Q008 counterexample.
+- [A032: Is Simple sufficient for individual recovery?](../research/approaches/A032.md) (completed)
+  - Owner: Unassigned
+  - Next: Hand off the verified counterexample. Leave the exact complexity of individual recovery open.
 
 ## Claims
 
@@ -948,9 +948,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Check any other proposed root profile separately.
 
-- [C204: A Simple candidate with equal encoded sets and opposite original answers](../research/claims/C204.md) (supported)
-  - Owner: TLCA-24-simple-general
-  - Next: Check the independent reviews and clean replay of the Q008 counterexample.
+- [C204: A Simple candidate with equal encoded sets and opposite original answers](../research/claims/C204.md) (established)
+  - Owner: Unassigned
+  - Next: Test any proposed replacement for Simple against both order-four controls.
 
 ## Experiments
 
@@ -996,6 +996,6 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Resolved negatively. Classify which negatives have finite certificates.
 
-- [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
-  - Owner: TLCA-24-simple-general
-  - Next: Check the independent reviews and clean replay of the Q008 counterexample.
+- [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (resolved)
+  - Owner: Unassigned
+  - Next: No by C204, even for exact arity two. Consider stronger necessary conditions in issue 84.

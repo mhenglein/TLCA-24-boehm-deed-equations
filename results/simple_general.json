@@ -1,0 +1,168 @@
+{
+  "claim": "C204",
+  "question": "Q008",
+  "approach": "A032",
+  "issue": 84,
+  "answer": "Simple is necessary and insufficient for recovery from equality of the full sets of closed encoded solutions.",
+  "proof_revision": "84fbeea2e2c3e197fb8e2d15e6e5de288145d54c",
+  "base_revision": "413332eb316a7def020d3e38ea069a82f23ef2ec",
+  "proof_commit": "https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/84fbeea2e2c3e197fb8e2d15e6e5de288145d54c",
+  "input_scope": {
+    "common_arity": "m = n + 2, for every natural n",
+    "markers": "one shared admissible list",
+    "inputs": "four closed beta-normal terms of exact common arity, each using all prefix binders",
+    "eta_redexes_per_input": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate": "same closed term of order four for all arities and lists",
+    "equality": "unrestricted beta conversion under binders",
+    "observations": "pointwise biconditional over all closed probes, for both raw and normalized encodings"
+  },
+  "verified": {
+    "clean_reproduction": "PASS",
+    "invocation": "LEAN_NUM_THREADS=1 python3 scripts/reproduce.py --formal --output <fresh-output-outside-checkout>",
+    "runtime": {
+      "python": "3.12.5",
+      "lean": "4.33.1",
+      "system": "macOS-15.7.9-arm64-arm-64bit"
+    },
+    "created_utc": "2026-12-15T13:33:10.430725+00:00",
+    "infrastructure": "PASS",
+    "tests": 143,
+    "warnings": {
+      "state_bloat": [
+        "STATE.md is 524 lines (recommended <= 200); archive older history to notes/"
+      ]
+    },
+    "experiments": {
+      "E001": "PASS",
+      "E002": "PASS",
+      "E003": "PASS"
+    },
+    "E002_expected_unknown": "no-termination-inference",
+    "E003_against_0001": {
+      "SEPARATED": 80,
+      "IDENTICAL": 1
+    },
+    "formal": "PASS",
+    "formal_log": "formal checks: PASS (v4.33.1; 3514 audited declaration(s); fresh kernel replay)",
+    "lean_modules_including_aggregate": 346,
+    "declarations": 3514,
+    "earlier_declarations_unchanged": 3343,
+    "new_declarations": 171,
+    "new_modules": 13,
+    "added_axiom_sets": [
+      {
+        "allowed_axioms": [],
+        "count": 20
+      },
+      {
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "count": 56
+      },
+      {
+        "allowed_axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "count": 91
+      },
+      {
+        "allowed_axioms": [
+          "propext"
+        ],
+        "count": 4
+      }
+    ],
+    "theorem_axioms": {
+      "FrontierResearch.SimpleGeneral.Reader.simple": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FrontierResearch.SimpleGeneral.binary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FrontierResearch.SimpleGeneral.controls": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FrontierResearch.SimpleGeneral.counterexample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FrontierResearch.SimpleGeneral.insufficient": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FrontierResearch.SimpleGeneral.strict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FrontierResearch.SimpleGeneral.noDeed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FrontierResearch.SimpleGeneral.noHeadForm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FrontierResearch.SimpleGeneral.noNormalForm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "fresh_kernel_replay": "PASS",
+    "github_blob_matches_at_proof_revision": 840,
+    "clean_checkout_sha256_matches": 840
+  },
+  "source_sha256": {
+    "formal/AxiomAudit.lean": "418c3a35267dc3233522af4836afb96d58eecafa5f08f864fa493ac67e02a025",
+    "formal/FrontierResearch.lean": "176818db5d3e0346f3bd1e84d9693c3e12f9a46240cbd5eb7385edd265c024ca",
+    "formal/FrontierResearch/Candidates.lean": "197a0d482c0dae4e8a4f3d3fbea532585af7f0b5990fbd4f9557732a930e136e",
+    "formal/FrontierResearch/Hierarchy/PointCriterion.lean": "54ebeb84eaedce79960a30f2562c234a07b66c1cf89d0d5c0ad2e26b17efe001",
+    "formal/FrontierResearch/Hierarchy/PointTemplate.lean": "6ce78fa97a876e7507c5ee9cd562126562c0afa6dfb930584959f7f2f50762a0",
+    "formal/FrontierResearch/OneEta.lean": "277d52d9bea6fa264fe82b64f17f6993e394596de2145b83a00051e0bed2fd1a",
+    "formal/FrontierResearch/SimpleGeneral/Answer.lean": "56e9db1620e0fa32da1ae4d0c4925dada2a7e0e5dda6f1fdcf56b4180d9350e1",
+    "formal/FrontierResearch/SimpleGeneral/Build.lean": "34b166857e6ac2103ce99bcb608e09d6d1a312280a7c6e6b322e1a9449465512",
+    "formal/FrontierResearch/SimpleGeneral/Displays.lean": "28edf7f354dab08a28bfc5892f34ce4ef2dd92a082ca3f440c9a453ab915238e",
+    "formal/FrontierResearch/SimpleGeneral/Equations.lean": "75e2dd02acdd45a6e1226a0f0b2971565e55c75a2afb8ad8cabaf4d261ff4994",
+    "formal/FrontierResearch/SimpleGeneral/Literal.lean": "9a91ef98aa1fcbd04184c8c7900a04337b16a22265cec9bd708a1025fba17503",
+    "formal/FrontierResearch/SimpleGeneral/Parse.lean": "dd9137041063223b0734c8a4cf6d118dd34ff2b7c2fcf0a0d35f5895d3234023",
+    "formal/FrontierResearch/SimpleGeneral/Pin.lean": "3ed39911b4fff87e4b450ef0ae90eac761586da921d4c1d7a5b27c65e8fba334",
+    "formal/FrontierResearch/SimpleGeneral/Reader.lean": "caf28d9dd0ec8b24f1498577ea09fc278318541cd7595551ee0d36484638584b",
+    "formal/FrontierResearch/SimpleGeneral/Replay.lean": "83c8a4e6ccbb09928e7bb6c0b1a91042354394173679259f573b51e6f9d3d001",
+    "formal/FrontierResearch/SimpleGeneral/Shape.lean": "69e4c80b00aa15d06adfd330a91e5b32d3ff0f9fabfa2021e10777a1e9cf6584",
+    "formal/FrontierResearch/SimpleGeneral/Support.lean": "642a5e029416dee510d13736eb47cabf720a03d5483e12ce8e83da613c7fe982",
+    "formal/FrontierResearch/SimpleGeneral/Transfer.lean": "1d50b53eb3c6726a5903aa71a59e52a7f0822212607b0cb4b0ca24895699f889",
+    "formal/FrontierResearch/SimpleGeneral/Trial.lean": "243aed80b54d16b73bb915bc9b0d7bbf465df9c2dfafc0802eace3fcbcb6bec4",
+    "formal/FrontierResearch/Universal.lean": "dae66a5e69d6087d72e6150457b9a965bb4d3df63516f73523f9fe0b0433958d",
+    "formal/audit.json": "078806547e7e8be495705fc14bb8f2d3c06bce0a9bcd5e2c8f19f8bd6c5c4280",
+    "formal/lakefile.toml": "eb10f6e80a6077ca04fb6e85f4366227475fc2247f274ffc324cf0eef7d3f1d6",
+    "formal/lean-toolchain": "52e96a84e7ba88b3f9f74c1c621b8aa56a41de57c95c8e5a027d1366990dc5cb",
+    "scripts/check_formal.py": "103dd24513e852ed8fb3ab70d33e81e1d14af676f535495e00a27c84b231b08c",
+    "scripts/reproduce.py": "fb396059c56fe9d1b2075943a39c39668e09debf28eb60dbbe7328edc908ed05"
+  },
+  "limits": [
+    "Internal AI review only.",
+    "The proof of the counterexample does not rely on E001-E003.",
+    "No claim of minimum eta-redex count or minimum reader order.",
+    "No classification of exact arithmetical complexity or adaptive observations."
+  ]
+}
