@@ -42,6 +42,7 @@ import FrontierResearch.Hierarchy.PointSpineErasure
 import FrontierResearch.Hierarchy.PointOneReduction
 import FrontierResearch.Hierarchy.PointReversible
 import FrontierResearch.Simple81.Exact
+import FrontierResearch.SimpleGeneral.Equations
 
 /-!
 ## Reading the results
@@ -131,4 +132,6 @@ use n+2, and count the first argument among the prefix variables.
   separating probe between the four survivors. Simple81/Direct.lean
   proves that three fixed deeds isolate the reference at all depths.
   Simple81/Exact.lean settles both inclusions at the reference.
+* SimpleGeneral/Equations.lean constructs the closed candidate and
+  checks the loss of individual recovery by two normal equations.
 -/

@@ -5899,7 +5899,11 @@
         "C080"
       ],
       "evidence": [
-        "research/claims/C204.md"
+        "research/claims/C204.md",
+        "formal/FrontierResearch/SimpleGeneral/Build.lean",
+        "formal/FrontierResearch/SimpleGeneral/Equations.lean",
+        "formal/FrontierResearch/SimpleGeneral/Pin.lean",
+        "formal/FrontierResearch/SimpleGeneral/Reader.lean"
       ],
       "reviews": []
     },

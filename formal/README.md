@@ -8,7 +8,17 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 3,343 declarations across 333 modules, counting the aggregate and proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+The audit covers 3,398 declarations across 337 modules, counting the aggregate and proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+
+## The candidate in Q008
+
+[The construction](FrontierResearch/SimpleGeneral/Build.lean) gives an
+inhabited reader. [The guard](FrontierResearch/SimpleGeneral/Pin.lean)
+and [the witness](FrontierResearch/SimpleGeneral/Equations.lean#L111)
+prove both directions of encoded agreement and an original disagreement
+at this closed candidate, for every common arity of at least two.
+The [mathematical argument](../research/claims/C204.md) also claims Simple.
+Its Lean proof is pending.
 
 ## One candidate for the free-tail family
 
