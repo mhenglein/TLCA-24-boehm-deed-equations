@@ -9,7 +9,7 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Individual recovery
 
-[A030](research/approaches/A030.md) · TLCA-24-point · [Issue 84](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84).
+[A030](research/approaches/A030.md) · [14 December handoff](notes/2026-12-14-point-handoff.md) · [Issue 84](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84).
 [C068](research/claims/C068.md) proves Π⁰₂-completeness of encoded
 inclusion and equality with one internal η-redex. [C069](research/claims/C069.md)
 rules out eliminating the last universal block for each quadruple
@@ -266,8 +266,22 @@ using [forced projections](research/claims/C182.md)
 at finite order and [periodic live positions](research/claims/C185.md)
 at infinite order. The actual input arities stay equal.
 
-The exact complexity with all probes remains open. Work
-continues under the paths reserved in the issue.
+[C187](research/claims/C187.md) through
+[C191](research/claims/C191.md) treat simultaneous
+laws whose projected data permute. A [word
+reader](research/claims/C192.md) and [periodic
+substitute](research/claims/C194.md) allow
+[several length changes](research/claims/C196.md)
+under explicit header and order hypotheses.
+[C197](research/claims/C197.md) gives two
+three-field laws excluding this finite permutation
+method. Whether they still transfer is open.
+
+The exact complexity with all probes remains **open**.
+The [local evidence](results/point-2026-12-14.json)
+distinguishes the kernel checks and ordinary proofs.
+TLCA-24-point releases its paths at handoff. [Q008](research/questions/Q008.md)
+remains open for a new claim.
 
 ## Article and supplement
 

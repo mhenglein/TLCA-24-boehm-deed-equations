@@ -122,9 +122,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Human review and publication decisions remain open.
 
-- [A030: Elimination and hardness for individual recovery](../research/approaches/A030.md) (active)
-  - Owner: TLCA-24-point
-  - Next: Investigate sufficiency of the normal-context rule in Q008 and search for a hardness construction.
+- [A030: Elimination and hardness for individual recovery](../research/approaches/A030.md) (completed)
+  - Owner: Unassigned
+  - Next: The investigation is handed off. The classification is open. Test C197 at Q008.
 
 ## Claims
 
@@ -872,6 +872,50 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Handle simultaneous neutral laws or arguments with internal candidate occurrences.
 
+- [C187: Exact finite group orbits from one essential invariant program](../research/claims/C187.md) (established)
+  - Owner: Unassigned
+  - Next: Determine which finite groups admit unconditionally exact regular tests.
+
+- [C188: Merging conditional families whose projected data permute](../research/claims/C188.md) (established)
+  - Owner: Unassigned
+  - Next: Handle projected data changing by more than permutations.
+
+- [C189: A fifth position from a four-position orbit test](../research/claims/C189.md) (established)
+  - Owner: Unassigned
+  - Next: Remove the group hypothesis on the point stabilizer.
+
+- [C190: Simultaneous transfer from permuted projections in a fixed layout](../research/claims/C190.md) (established)
+  - Owner: Unassigned
+  - Next: Handle several layouts at unequal tuple lengths.
+
+- [C191: Simultaneous laws with arbitrary header orders and active fields](../research/claims/C191.md) (established)
+  - Owner: Unassigned
+  - Next: Test repeated headers beyond five positions.
+
+- [C192: A recursive reader for the right congruence of finitely many word pairs](../research/claims/C192.md) (established)
+  - Owner: Unassigned
+  - Next: Formalize the simultaneous stage invariant.
+
+- [C193: Simultaneous changes of length at infinite order with permuting projections](../research/claims/C193.md) (established)
+  - Owner: Unassigned
+  - Next: Remove the shared data vector for the word states.
+
+- [C194: A periodic substitute for joint suffix comparisons at finite order](../research/claims/C194.md) (established)
+  - Owner: Unassigned
+  - Next: Characterize recurring projection positions at multiple laws.
+
+- [C195: Simultaneous changes of length at finite order with permuting projections](../research/claims/C195.md) (established)
+  - Owner: Unassigned
+  - Next: Treat unrelated residual projections.
+
+- [C196: Permuted headers suffice across simultaneous changes of length](../research/claims/C196.md) (established)
+  - Owner: Unassigned
+  - Next: Analyze nonheader uses of bare parameter fields.
+
+- [C197: Two three-field laws exclude every finite permutation of projected data](../research/claims/C197.md) (established)
+  - Owner: Unassigned
+  - Next: Test the two packed equations without a finite projected action.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -913,5 +957,5 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Resolved negatively. Classify which negatives have finite certificates.
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
-  - Owner: TLCA-24-point
-  - Next: Can unrelated projections in a system of simultaneous neutral laws defeat transfer at a Simple solution?
+  - Owner: Unassigned
+  - Next: Test C197 for inclusion and its free-b variant in Q008 for equality of encoded sets.

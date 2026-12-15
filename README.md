@@ -6,6 +6,8 @@
 
 [Equality of encoded solution sets with one fixed equation](research/claims/C164.md) is Π⁰₂-complete at every positive common arity under the stated syntax and marker assumptions. Lean checks the reduction. The complexity argument is on paper. Individual recovery remains open.
 
+A [written argument](research/claims/C188.md) combines several laws when their parameters can be recovered and the projected data change by permutations from one finite group with an exact test on its tables. [Two three-field laws](research/claims/C197.md) show where this method fails. The [individual recovery question](notes/2026-12-14-point-handoff.md) remains open.
+
 [One deed decides all common consequences of finite shared continuation laws](research/claims/C147.md). The [induction criterion](research/claims/C152.md) works at any finite expansion depth. A [further extension](research/claims/C153.md) allows normal unary arguments under the stated guard hypotheses.
 
 [Finite systems of normal equations and inequations](research/claims/C136.md) are decidable on rigid readings. The [review](reviews/point-stock.md) separates the formal and ordinary arguments. The [existence of a finite retaining family](research/claims/C144.md) is Σ⁰₃-complete under the stated assumptions. This is an ordinary proof. The exact complexity of individual recovery remains open.

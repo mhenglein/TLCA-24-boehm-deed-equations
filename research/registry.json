@@ -2408,9 +2408,9 @@
       "id": "A030",
       "title": "Elimination and hardness for individual recovery",
       "path": "research/approaches/A030.md",
-      "status": "active",
-      "owner": "TLCA-24-point",
-      "next_step": "Investigate sufficiency of the normal-context rule in Q008 and search for a hardness construction.",
+      "status": "completed",
+      "owner": "Unassigned",
+      "next_step": "The investigation is handed off. The classification is open. Test C197 at Q008.",
       "depends_on": [
         "C006",
         "C050",
@@ -2538,7 +2538,20 @@
         "research/claims/C184.md",
         "research/claims/C185.md",
         "research/claims/C186.md",
-        "research/questions/Q008.md"
+        "research/claims/C187.md",
+        "research/claims/C188.md",
+        "research/claims/C189.md",
+        "research/claims/C190.md",
+        "research/claims/C191.md",
+        "research/claims/C192.md",
+        "research/claims/C193.md",
+        "research/claims/C194.md",
+        "research/claims/C195.md",
+        "research/claims/C196.md",
+        "research/claims/C197.md",
+        "research/questions/Q008.md",
+        "notes/2026-12-14-point-handoff.md",
+        "results/point-2026-12-14.json"
       ],
       "reviews": [
         "reviews/point-comparison.md",
@@ -2575,7 +2588,8 @@
         "reviews/point-one-name.md",
         "reviews/point-endpoints.md",
         "reviews/point-turns.md",
-        "reviews/point-tails.md"
+        "reviews/point-tails.md",
+        "reviews/point-orbits.md"
       ]
     },
     {
@@ -5272,12 +5286,262 @@
       ]
     },
     {
+      "id": "C187",
+      "title": "Exact finite group orbits from one essential invariant program",
+      "path": "research/claims/C187.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Determine which finite groups admit unconditionally exact regular tests.",
+      "depends_on": [
+        "C126",
+        "C173",
+        "C178"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-orbits.md",
+        "tests/test_point_orbits.py"
+      ],
+      "reviews": [
+        "reviews/point-orbits.md"
+      ]
+    },
+    {
+      "id": "C188",
+      "title": "Merging conditional families whose projected data permute",
+      "path": "research/claims/C188.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Handle projected data changing by more than permutations.",
+      "depends_on": [
+        "C074",
+        "C166",
+        "C187"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-orbits.md",
+        "tests/test_point_orbits.py"
+      ],
+      "reviews": [
+        "reviews/point-orbits.md"
+      ]
+    },
+    {
+      "id": "C189",
+      "title": "A fifth position from a four-position orbit test",
+      "path": "research/claims/C189.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Remove the group hypothesis on the point stabilizer.",
+      "depends_on": [
+        "C187",
+        "C188"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-orbits.md",
+        "tests/test_point_orbits.py"
+      ],
+      "reviews": [
+        "reviews/point-orbits.md"
+      ]
+    },
+    {
+      "id": "C190",
+      "title": "Simultaneous transfer from permuted projections in a fixed layout",
+      "path": "research/claims/C190.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Handle several layouts at unequal tuple lengths.",
+      "depends_on": [
+        "C046",
+        "C167",
+        "C174",
+        "C175",
+        "C176",
+        "C177",
+        "C179",
+        "C186",
+        "C188",
+        "C189"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-orbits.md",
+        "tests/test_point_orbits.py"
+      ],
+      "reviews": [
+        "reviews/point-orbits.md"
+      ]
+    },
+    {
+      "id": "C191",
+      "title": "Simultaneous laws with arbitrary header orders and active fields",
+      "path": "research/claims/C191.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test repeated headers beyond five positions.",
+      "depends_on": [
+        "C102",
+        "C116",
+        "C171",
+        "C174",
+        "C187",
+        "C188",
+        "C189",
+        "C190"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-orbits.md",
+        "tests/test_point_orbits.py"
+      ],
+      "reviews": [
+        "reviews/point-orbits.md"
+      ]
+    },
+    {
+      "id": "C192",
+      "title": "A recursive reader for the right congruence of finitely many word pairs",
+      "path": "research/claims/C192.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Formalize the simultaneous stage invariant.",
+      "depends_on": [
+        "C025",
+        "C074",
+        "C166"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hierarchy/PointMerge.lean",
+        "notes/2026-12-14-point-orbits.md",
+        "tests/test_point_orbits.py"
+      ],
+      "reviews": [
+        "reviews/point-orbits.md"
+      ]
+    },
+    {
+      "id": "C193",
+      "title": "Simultaneous changes of length at infinite order with permuting projections",
+      "path": "research/claims/C193.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Remove the shared data vector for the word states.",
+      "depends_on": [
+        "C174",
+        "C184",
+        "C185",
+        "C188",
+        "C190",
+        "C192"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-orbits.md",
+        "tests/test_point_orbits.py"
+      ],
+      "reviews": [
+        "reviews/point-orbits.md"
+      ]
+    },
+    {
+      "id": "C194",
+      "title": "A periodic substitute for joint suffix comparisons at finite order",
+      "path": "research/claims/C194.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Characterize recurring projection positions at multiple laws.",
+      "depends_on": [
+        "C116",
+        "C179",
+        "C182",
+        "C183"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-orbits.md",
+        "tests/test_point_orbits.py"
+      ],
+      "reviews": [
+        "reviews/point-orbits.md"
+      ]
+    },
+    {
+      "id": "C195",
+      "title": "Simultaneous changes of length at finite order with permuting projections",
+      "path": "research/claims/C195.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Treat unrelated residual projections.",
+      "depends_on": [
+        "C025",
+        "C168",
+        "C174",
+        "C181",
+        "C183",
+        "C187",
+        "C188",
+        "C190",
+        "C192",
+        "C193",
+        "C194"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-orbits.md",
+        "tests/test_point_orbits.py"
+      ],
+      "reviews": [
+        "reviews/point-orbits.md"
+      ]
+    },
+    {
+      "id": "C196",
+      "title": "Permuted headers suffice across simultaneous changes of length",
+      "path": "research/claims/C196.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Analyze nonheader uses of bare parameter fields.",
+      "depends_on": [
+        "C025",
+        "C102",
+        "C116",
+        "C171",
+        "C187",
+        "C190",
+        "C193",
+        "C195"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-orbits.md",
+        "tests/test_point_orbits.py"
+      ],
+      "reviews": [
+        "reviews/point-orbits.md"
+      ]
+    },
+    {
+      "id": "C197",
+      "title": "Two three-field laws exclude every finite permutation of projected data",
+      "path": "research/claims/C197.md",
+      "status": "established",
+      "owner": "Unassigned",
+      "next_step": "Test the two packed equations without a finite projected action.",
+      "depends_on": [
+        "C126",
+        "C188",
+        "C190",
+        "C191"
+      ],
+      "evidence": [
+        "notes/2026-12-14-point-orbits.md",
+        "tests/test_point_orbits.py"
+      ],
+      "reviews": [
+        "reviews/point-orbits.md"
+      ]
+    },
+    {
       "id": "Q008",
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
-      "owner": "TLCA-24-point",
-      "next_step": "Can unrelated projections in a system of simultaneous neutral laws defeat transfer at a Simple solution?",
+      "owner": "Unassigned",
+      "next_step": "Test C197 for inclusion and its free-b variant in Q008 for equality of encoded sets.",
       "depends_on": [
         "C080",
         "C081"
@@ -5386,7 +5650,20 @@
         "research/claims/C183.md",
         "research/claims/C184.md",
         "research/claims/C185.md",
-        "research/claims/C186.md"
+        "research/claims/C186.md",
+        "research/claims/C187.md",
+        "research/claims/C188.md",
+        "research/claims/C189.md",
+        "research/claims/C190.md",
+        "research/claims/C191.md",
+        "research/claims/C192.md",
+        "research/claims/C193.md",
+        "research/claims/C194.md",
+        "research/claims/C195.md",
+        "research/claims/C196.md",
+        "research/claims/C197.md",
+        "notes/2026-12-14-point-handoff.md",
+        "results/point-2026-12-14.json"
       ],
       "reviews": []
     }

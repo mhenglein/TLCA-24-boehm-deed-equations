@@ -1,0 +1,200 @@
+{
+  "scope": "Individual recovery at a fixed common arity of at least two under beta. The exact classification remains open.",
+  "issue": "https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84",
+  "reproductions": [
+    {
+      "revision": "13885d55d783563269df293cadf82d80e0a2a38e",
+      "created_utc": "2026-12-14T23:35:01.437701+00:00",
+      "python": "3.13.13",
+      "status": "PASS",
+      "infrastructure": "PASS",
+      "formal": "PASS",
+      "commands": [
+        {
+          "command": [
+            "{python}",
+            "scripts/check.py",
+            "--receipt",
+            "checks.json"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "{python}",
+            "scripts/experiments.py",
+            "--output",
+            "experiments"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "{python}",
+            "scripts/check_formal.py"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "test_count": 124,
+      "source_files": 761,
+      "manifest_sha256": "4e1eb21e4647641fcc4f462d39da6cdb43f8269aa1debb5536a758ebbcfdc37b",
+      "experiments": {
+        "E001": "PASS",
+        "E002": "PASS"
+      }
+    },
+    {
+      "revision": "8367e9894e61814dd9c4bf5ffcfd7ce46dbf2a91",
+      "created_utc": "2026-12-14T23:54:12.910738+00:00",
+      "python": "3.13.13",
+      "status": "PASS",
+      "infrastructure": "PASS",
+      "formal": "NOT_RUN",
+      "commands": [
+        {
+          "command": [
+            "{python}",
+            "scripts/check.py",
+            "--receipt",
+            "checks.json"
+          ],
+          "exit_code": 0
+        },
+        {
+          "command": [
+            "{python}",
+            "scripts/experiments.py",
+            "--output",
+            "experiments"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "test_count": 129,
+      "source_files": 775,
+      "manifest_sha256": "3bae36d294e6c419b8bd5880464f397d62874d3030ece1f9bee5ecbe4399c26d",
+      "experiments": {
+        "E001": "PASS",
+        "E002": "PASS"
+      }
+    }
+  ],
+  "manifest_algorithm": "SHA-256 of the source_sha256 dictionary serialized with Python json.dumps(sort_keys=True,separators=(',',':')), UTF-8.",
+  "lean": {
+    "version": "4.33.1",
+    "threads": 1,
+    "inventory": [
+      {
+        "revision": "7382cf5cfcd4e95e918e451640e6a83fce570751",
+        "total": 1383,
+        "unchanged": 0,
+        "additional_axiom_sets": {
+          "Classical.choice": 3,
+          "Classical.choice,Quot.sound,propext": 315,
+          "Quot.sound,propext": 313,
+          "none": 145,
+          "propext": 74,
+          "propext,Classical.choice,Quot.sound": 211,
+          "propext,Quot.sound": 322
+        }
+      },
+      {
+        "revision": "54d0b00471fd858661c5713b5ac1213975ed3e70",
+        "total": 2945,
+        "unchanged": 1383,
+        "additional_axiom_sets": {
+          "Classical.choice": 3,
+          "Classical.choice,Quot.sound,propext": 366,
+          "Quot.sound": 3,
+          "Quot.sound,propext": 913,
+          "none": 200,
+          "propext": 77
+        }
+      },
+      {
+        "revision": "02e25b62b05fa51456c980b0d0fb8c4a670a66bf",
+        "total": 3002,
+        "unchanged": 2945,
+        "additional_axiom_sets": {
+          "Classical.choice,Quot.sound,propext": 24,
+          "Quot.sound,propext": 30,
+          "none": 1,
+          "propext": 2
+        }
+      },
+      {
+        "revision": "13885d55d783563269df293cadf82d80e0a2a38e",
+        "total": 3013,
+        "unchanged": 3002,
+        "additional_axiom_sets": {
+          "Quot.sound,propext": 8,
+          "none": 3
+        }
+      },
+      {
+        "revision": "8367e9894e61814dd9c4bf5ffcfd7ce46dbf2a91",
+        "total": 3013,
+        "unchanged": 3013,
+        "additional_axiom_sets": {}
+      }
+    ],
+    "modules_including_aggregate": 300,
+    "formal_and_scripts_identical": true,
+    "standalone": "PASS on the same formal sources before the C173 commit. The standalone run is separate from reproduce.py."
+  },
+  "experiment_results": {
+    "E001": {
+      "status": "PASS",
+      "summary": "Named beta reduction on small fixtures",
+      "limit_per_side": 80,
+      "positive": 91,
+      "negative": 165,
+      "unknown": 0,
+      "failed": [],
+      "source_sha256": "6eb53ce1df966854e403d0b46f54ee7e888d9c0b67cde4218a04628fc5d56623"
+    },
+    "E002": {
+      "controls": {
+        "arity-sensitive-code": "DISTINCT_NORMAL_FORMS",
+        "different-programs": "DISTINCT_NORMAL_FORMS",
+        "divergent-code": "JOIN",
+        "divergent-erased": "JOIN",
+        "divergent-eta": "JOIN",
+        "divergent-first": "JOIN",
+        "divergent-second": "JOIN",
+        "divergent-self": "JOIN",
+        "driver-fails": "DISTINCT_NORMAL_FORMS",
+        "guard-erased": "JOIN",
+        "no-termination-inference": "UNKNOWN",
+        "one-redex-beta-identity": "DISTINCT_NORMAL_FORMS",
+        "one-redex-beta-self-application": "DISTINCT_NORMAL_FORMS",
+        "one-redex-code-identity": "JOIN",
+        "one-redex-code-self-application": "JOIN",
+        "one-redex-eta-identity": "JOIN",
+        "one-redex-eta-self-application": "JOIN"
+      },
+      "counts": {
+        "DISTINCT_NORMAL_FORMS": 37,
+        "JOIN": 116,
+        "UNKNOWN": 1
+      },
+      "fuel": 40,
+      "max_length": 5,
+      "python": "3.13.13",
+      "status": "PASS",
+      "summary": "All expected outcomes including UNKNOWN matched"
+    }
+  },
+  "selected_sources": {
+    "formal/FrontierResearch/Hierarchy/PointReversible.lean": "6c5ba34af5da8078933c9eb27b159bc63cd4d141cb8f2e5b35db7dc3d21ae4b3",
+    "formal/audit.json": "54836445573b54091e13e33d2cc1246ce25a59ca2685e1d9cbd0a21b6a6ace93",
+    "research/claims/C186.md": "532a29bda7c7fe03696aea425e26001d8cff78d1df3c79cc75f19e3572d60278",
+    "research/claims/C196.md": "c5c8002519c0c75e8fd5672e2c0f454db0db8e623f2909b707bb693d5be969bb",
+    "research/claims/C197.md": "cbcdb96b3213e994fde22ea72ecf3181c60bac7d5dec8c005720a6acd402ada2",
+    "tests/test_point_orbits.py": "e24ed4db9b2498db7eed035c4f16012a2dca7dce9a0d686871e9c15dc9e6b3d8",
+    "tests/test_point_tails.py": "639260ae066e523c36c211eadcd5d567bb3b7c7639446c810b0bad2eb29a1b3f",
+    "tests/test_point_turns.py": "39652364ce6c067928fdd4641ff1b78f556aecf165641dd89d541bc33062fdb1"
+  },
+  "limits": "Clean checkouts with installed runtimes. E002 includes one expected UNKNOWN. The new transfer theorems and obstruction C174-C197 are ordinary proofs. Independent human review pending."
+}
