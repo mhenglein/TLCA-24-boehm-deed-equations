@@ -1,8 +1,8 @@
 """E003. Symbolic lower-order tests for the four b sites in Q008.
 
 Only normalize the finite row substitutions, using inert names for the
-reader and Ω. Compare the resulting reader calls by the proved kernels
-in C198 and C199. This is not a beta-conversion decision procedure.
+reader and rigid last reading. Compare reader calls by the proved
+kernels in C198, C199 and C202. This is not a beta-conversion decision procedure.
 """
 from __future__ import annotations
 
@@ -103,6 +103,30 @@ def one_bit(calls, references):
     return left == right or {left, right} == set(map(orbit, references))
 
 
+def direct_bit(calls, chosen):
+    """C202. One left step aligns the histories at the only possible offset."""
+    u, b = 0, OMEGA+1  # here the opaque rigid term is D D from C202
+    e = expand(b, 1)
+    (x, y, z), (w, s, t) = calls
+    if (x, z, s, t) != (u, (u, b), u, (u, e)) or y not in (b, e) or w not in (b, e):
+        raise ValueError("C202 needs the two inner sites and direct depths at most one")
+    middle = ((b, b), e)
+
+    def cell(term):
+        return Counter((term, middle, normal((term, b))))
+
+    def advance(term):
+        step = normal((term, e))
+        # Use the proved unfolding B = B B E E exactly once, in reverse.
+        return b if step == (middle, e) else step
+
+    left = (x, normal(((y, b), e)), z)
+    right = (w, ((s, b), e), t)
+    return (cell(y) == cell(expand(b, chosen))
+            and Counter(left) == cell(s)
+            and Counter(map(advance, left)) == Counter(right))
+
+
 def compare(bit, a, b):
     """Record both ways to refute inclusion. A failed test proves no equality."""
     return ("1" if bit(a, a) and not bit(b, a) else "0") + (
@@ -128,15 +152,18 @@ def report():
             raise ValueError("row failed its own positive control")
         zero = compare(zero_read, REFERENCE, d)
         first = compare(one_read, REFERENCE, d)
+        direct = "--"  # outside this test's hypotheses
         if (zero, first) == ("00", "00"):
-            status = "IDENTICAL" if d == REFERENCE else "UNKNOWN"
-        else:
+            direct = compare(lambda v, owner: direct_bit(rigid[v], owner[0]), REFERENCE, d)
+        if "1" in zero + first + direct:
             status = "SEPARATED"
-        rows.append(["".join(map(str, d)), zero, first, status])
+        else:
+            status = "IDENTICAL" if d == REFERENCE else "UNKNOWN"
+        rows.append(["".join(map(str, d)), zero, first, direct, status])
     return {
         "reference": "0001",
-        "columns": ["ijkl", "rigid", "order_one", "encoded_set_equality_test"],
-        "bits": "From left: witness against reference subset, against variant subset. 0 means no witness from this test.",
+        "columns": ["ijkl", "rigid", "order_one", "direct", "encoded_set_equality_test"],
+        "bits": "From left: witness against reference subset, against variant subset. 0 means no witness from this test. -- means outside its scope.",
         "counts": dict(Counter(row[-1] for row in rows)),
         "rows": rows,
     }

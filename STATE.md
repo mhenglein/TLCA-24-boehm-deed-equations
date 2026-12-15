@@ -11,10 +11,12 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 [The four-site test](research/approaches/A031.md) compares 0001
 with all 81 expansions in Q008. [Order zero](research/claims/C198.md)
-and [order one](research/claims/C199.md) give 77 exclusions, the
-reference itself and three unresolved set equalities. See the
-[table](results/simple81.json), [Lean witnesses](formal/FrontierResearch/Simple81/Table.lean)
-and [length obstruction](research/claims/C201.md).
+and [order one](research/claims/C199.md) give 77 exclusions.
+[The shifting history](research/claims/C202.md) separates the last
+three. The [table](results/simple81.json) contains only one equal
+vector, 0001. [Three fixed deeds](formal/FrontierResearch/Simple81/Direct.lean)
+isolate it even at arbitrary finite depths. The third uses the
+unbounded growth required by [C201](research/claims/C201.md).
 [One η-free deed](formal/FrontierResearch/Simple81/Answer.lean) reproduces
 all original answers at the same closed X, for arbitrary finite depths.
 Thus none can hide a changed bit. [C200](research/claims/C200.md)

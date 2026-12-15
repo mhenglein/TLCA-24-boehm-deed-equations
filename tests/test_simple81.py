@@ -75,6 +75,15 @@ class LowerOrders(unittest.TestCase):
         for d, other in product(rows, repeat=2):
             self.assertEqual(testbed.one_bit(rows[d], rows[other]), masks[d] == masks[other])
 
+    def test_shift_and_closed_tail(self):
+        for i, k in product(range(2), repeat=2):
+            calls = named_calls((i, 0, k, 1), 0)
+            for chosen in (0, 1):
+                self.assertEqual(testbed.direct_bit(calls, chosen), i == chosen and k == 0)
+        for d in ((0, 0, 0, 0), (2, 0, 0, 1), (0, 0, 2, 1)):
+            with self.assertRaisesRegex(ValueError, "C202"):
+                testbed.direct_bit(named_calls(d, 0), 0)
+
     def test_malformed_symmetry(self):
         left, right = testbed.bodies((0, 0, 0, 1))
         for order in (0, 1):
@@ -87,15 +96,13 @@ class LowerOrders(unittest.TestCase):
         self.assertEqual(len(set(map(testbed.bodies, testbed.VECTORS))), 81)
         self.assertEqual([row[0] for row in data["rows"]],
                          ["".join(d) for d in product("012", repeat=4)])
-        self.assertEqual([key for key, _, _, result in data["rows"] if result == "UNKNOWN"],
-                         ["0011", "1001", "1011"])
-        for key, rigid, one, result in data["rows"]:
+        self.assertEqual(data["counts"], {"SEPARATED": 80, "IDENTICAL": 1})
+        reading = {"0001": "00", "0011": "10", "1001": "11", "1011": "10"}
+        for key, rigid, one, direct, result in data["rows"]:
             self.assertEqual(rigid, "00" if key[1::2] == "01" else "11")
             self.assertEqual(one, "11" if "2" in key else "00")
-            if "11" in (rigid, one):
-                self.assertEqual(result, "SEPARATED")
-            elif key == "0001":
-                self.assertEqual(result, "IDENTICAL")
+            self.assertEqual(direct, reading.get(key, "--"))
+            self.assertEqual(result, "IDENTICAL" if key == "0001" else "SEPARATED")
 
 
 if __name__ == "__main__":

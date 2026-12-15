@@ -5673,7 +5673,7 @@
       "status": "active",
       "path": "research/approaches/A031.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Verify the combined proof and collect the evidence for integration.",
+      "next_step": "Resolve the two reverse inclusions after the new rigid test.",
       "depends_on": [
         "C050",
         "C080",
@@ -5683,7 +5683,8 @@
       "evidence": [
         "experiments/records/E003.md",
         "research/claims/C200.md",
-        "research/claims/C201.md"
+        "research/claims/C201.md",
+        "research/claims/C202.md"
       ],
       "reviews": [
         "reviews/simple81.md"
@@ -5695,7 +5696,7 @@
       "status": "established",
       "path": "research/claims/C198.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Test whether a rigid row can also see the direct sites.",
+      "next_step": "Use C202 for the direct sites of the four survivors.",
       "depends_on": [
         "A031",
         "C046",
@@ -5776,10 +5777,10 @@
     {
       "id": "C201",
       "title": "A separating first reading must retain all three names at every length",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C201.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Can a divergent row with unbounded lengths distinguish the direct sites?",
+      "next_step": "Compare the necessary growth with the actual construction in C202.",
       "depends_on": [
         "A031",
         "C126",
@@ -5798,21 +5799,50 @@
       ]
     },
     {
+      "id": "C202",
+      "title": "A rigid row for the two direct positions",
+      "status": "supported",
+      "path": "research/claims/C202.md",
+      "owner": "TLCA-24-simple81",
+      "next_step": "Test the reverse inclusions for 0011 and 1011.",
+      "depends_on": [
+        "A031",
+        "C025",
+        "C198",
+        "C199"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Simple81/Endless.lean",
+        "formal/FrontierResearch/Simple81/Chronicle.lean",
+        "formal/FrontierResearch/Simple81/Machine.lean",
+        "formal/FrontierResearch/Simple81/Wheel.lean",
+        "formal/FrontierResearch/Simple81/Align.lean",
+        "formal/FrontierResearch/Simple81/Direct.lean",
+        "results/simple81.json",
+        "tests/test_simple81.py"
+      ],
+      "reviews": [
+        "reviews/simple81.md"
+      ]
+    },
+    {
       "id": "E003",
       "title": "Compare all four-site expansions at both lower orders",
       "status": "completed",
       "path": "experiments/records/E003.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Keep survival separate from agreement at all rigid rows.",
+      "next_step": "Check the two remaining reverse directions for the direct sites.",
       "depends_on": [
         "C198",
-        "C199"
+        "C199",
+        "C202"
       ],
       "evidence": [
         "experiments/simple81.py",
         "tests/test_simple81.py",
         "results/simple81.json",
-        "formal/FrontierResearch/Simple81/Table.lean"
+        "formal/FrontierResearch/Simple81/Table.lean",
+        "formal/FrontierResearch/Simple81/Direct.lean"
       ],
       "reviews": [
         "reviews/simple81.md"

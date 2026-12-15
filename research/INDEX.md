@@ -128,7 +128,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A031: Lower orders for the free-tail pair in Q008](../research/approaches/A031.md) (active)
   - Owner: TLCA-24-simple81
-  - Next: Verify the combined proof and collect the evidence for integration.
+  - Next: Resolve the two reverse inclusions after the new rigid test.
 
 ## Claims
 
@@ -922,7 +922,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C198: One rigid row reads a prescribed pair of distinct inner depths](../research/claims/C198.md) (established)
   - Owner: TLCA-24-simple81
-  - Next: Test whether a rigid row can also see the direct sites.
+  - Next: Use C202 for the direct sites of the four survivors.
 
 - [C199: The order-one rows read exactly the positions of depth two](../research/claims/C199.md) (established)
   - Owner: TLCA-24-simple81
@@ -932,9 +932,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-simple81
   - Next: Check whether other examples admit a similar translation with one data token.
 
-- [C201: A separating first reading must retain all three names at every length](../research/claims/C201.md) (supported)
+- [C201: A separating first reading must retain all three names at every length](../research/claims/C201.md) (established)
   - Owner: TLCA-24-simple81
-  - Next: Can a divergent row with unbounded lengths distinguish the direct sites?
+  - Next: Compare the necessary growth with the actual construction in C202.
+
+- [C202: A rigid row for the two direct positions](../research/claims/C202.md) (supported)
+  - Owner: TLCA-24-simple81
+  - Next: Test the reverse inclusions for 0011 and 1011.
 
 ## Experiments
 
@@ -948,7 +952,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [E003: Compare all four-site expansions at both lower orders](../experiments/records/E003.md) (completed)
   - Owner: TLCA-24-simple81
-  - Next: Keep survival separate from agreement at all rigid rows.
+  - Next: Check the two remaining reverse directions for the direct sites.
 
 ## Questions
 

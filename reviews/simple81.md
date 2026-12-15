@@ -78,3 +78,14 @@ unbounded growth alone cannot settle set equality. A suggestion
 that only infinite leading order could remain was too strong.
 The last example of C201 shows why growth by itself imposes
 no such condition. No unrestricted equality is inferred.
+
+The formal review at [5f01802](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/5f018027a2a077b86437b70a87a07acf17aa7333)
+checked the direct and packet positions, the applied expansion
+case, the use of maximal application lengths below binders and
+the step from a closed probe to its two readings. The proof uses
+a weaker invariant for closed constants than the prose, as now
+explained in C201. It uses parallel reduction. Ordinary steps
+are included by leaving the other subterms idle, and each
+parallel step is a finite sequence of ordinary steps by induction
+on its derivation. The reader confirmed the restriction concerns
+a full β-normal form. The count of occurrences remains ordinary.

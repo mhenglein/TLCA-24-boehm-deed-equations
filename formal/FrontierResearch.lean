@@ -41,7 +41,7 @@ import FrontierResearch.Hierarchy.PointContextErase
 import FrontierResearch.Hierarchy.PointSpineErasure
 import FrontierResearch.Hierarchy.PointOneReduction
 import FrontierResearch.Hierarchy.PointReversible
-import FrontierResearch.Simple81.Boundary
+import FrontierResearch.Simple81.Direct
 
 /-!
 ## Reading the results
@@ -128,5 +128,6 @@ use n+2, and count the first argument among the prefix variables.
   expansions of the free-tail example at once, at every closed X.
   Simple81/Table.lean checks the 77 two-way separations of E003.
   Simple81/Boundary.lean gives a necessary condition on every
-  separating probe between the four survivors.
+  separating probe between the four survivors. Simple81/Direct.lean
+  proves that three fixed deeds isolate the reference at all depths.
 -/
