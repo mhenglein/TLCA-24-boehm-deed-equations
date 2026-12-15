@@ -1,0 +1,69 @@
+# Independent checks of the four-site test
+
+15 December 2026 · [Issue 84](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84) · [A031](../research/approaches/A031.md)
+
+These were internal AI reviews. The readers had read-only access.
+They did not run builds. Checks from the branch owner are separate.
+There has been no external peer review.
+
+## Lower orders
+
+The first reader reconstructed the two tests from the handoff
+bodies and the ordinary arguments of [C198](../research/claims/C198.md)
+and [C199](../research/claims/C199.md). In particular the shift
+keeps the first argument of u and the unordered triples count
+multiplicity. The left and right order-one orbits have disjoint
+middle fields. The reader recovered 72 and 65 exclusions with
+the three survivors besides 0001. We made the exact-order
+assumption explicit, added the calculation of the two orientations,
+and corrected the direct reference for realizing a row to
+[Reading.realize](../formal/FrontierResearch/Reading.lean#L24).
+
+## Same candidate
+
+The first reading of [C200](../research/claims/C200.md) treated
+reflection as provisional. The reader questioned arbitrary
+environments, possible collisions of the projection terms with
+the grammar, the left path through the fixed terms, reductions
+under binders, and the use of arbitrary data in a box.
+The revised proof distinguishes syntactic preservation from
+reflection on environments with object readings. It spells out
+all four sorts, renaming and substitution, the crossing cases
+and cancellation of the two sets of local binders. Only Ω needs
+a reading as the chosen data head. The expansion calculation has
+an explicit hypothesis that the translated head is β-equal to
+a box. There is no privileged syntax for fixed λ-terms.
+
+Two readers then checked the formal definitions and proof on
+the route to [26311fd](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/26311fda5b907dc1248b7b38c58122bffd853d80).
+Both found support for the same-candidate result, including
+divergent X. The first checked the de Bruijn offsets in
+[Bodies](../formal/FrontierResearch/Simple81/Bodies.lean),
+the preservation of internal η-redexes, quantifier order,
+and the treatment of Ω and of reductions inside the half-open
+dispatcher. We corrected the prose for the first D, whose
+left path ends at k. The second reader checked the raw code
+against the normalized version and the possible preimages
+under the profile b↦2. We linked both code conventions and
+expanded the inverse calculation using the two arity counts.
+This final corollary depends on the ordinary C095. The image
+does not distinguish the three preimages at a data site.
+
+Two clarifications from the writer follow from the proof files.
+The dependency on [codeIff](../formal/FrontierResearch/Simple81/Meaning.lean)
+is real. The chain is oneDeed, rowIff, lawsIff, codeIff and
+Read.reflect. And the statement with all closed probes in
+sameCandidate can indeed be restricted to η-free deeds by
+oneDeed. The latter chooses its witness before the four depths.
+
+## The remaining three comparisons
+
+A separate pass checked [C201](../research/claims/C201.md)
+against the unchanged open equations. The reader found no
+crossing redex missing from the marked lifting. We expanded
+the base case because the reduct without bare x and the
+reduct without bare y can differ. The reader agreed that
+unbounded growth alone cannot settle set equality. A suggestion
+that only infinite leading order could remain was too strong.
+The last example of C201 shows why growth by itself imposes
+no such condition. No unrestricted equality is inferred.

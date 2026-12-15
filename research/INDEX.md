@@ -128,7 +128,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A031: Lower orders for the free-tail pair in Q008](../research/approaches/A031.md) (active)
   - Owner: TLCA-24-simple81
-  - Next: Check the proof at all depths and assess the remaining rigid set comparisons.
+  - Next: Check the persistence obstruction for the three remaining set comparisons.
 
 ## Claims
 
@@ -920,17 +920,21 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Test the two packed equations without a finite projected action.
 
-- [C198: One rigid row reads a prescribed pair of distinct inner depths](../research/claims/C198.md) (supported)
+- [C198: One rigid row reads a prescribed pair of distinct inner depths](../research/claims/C198.md) (established)
   - Owner: TLCA-24-simple81
-  - Next: Check that the shift detects the ordered inner pair even at nonnormalizing arguments.
+  - Next: Test whether a rigid row can also see the direct sites.
 
-- [C199: The order-one rows read exactly the positions of depth two](../research/claims/C199.md) (supported)
+- [C199: The order-one rows read exactly the positions of depth two](../research/claims/C199.md) (established)
   - Owner: TLCA-24-simple81
-  - Next: Check that no two masks collide at order one.
+  - Next: Only the rigid part of the common-mask comparison remains.
 
-- [C200: One rigid row reproduces all 81 original bits at the same candidate](../research/claims/C200.md) (supported)
+- [C200: One rigid row reproduces all 81 original bits at the same candidate](../research/claims/C200.md) (established)
   - Owner: TLCA-24-simple81
-  - Next: Review the grammar and replay the proof from a clean source checkout.
+  - Next: Check whether other examples admit a similar translation with one data token.
+
+- [C201: A separating first reading must retain all three names at every length](../research/claims/C201.md) (supported)
+  - Owner: TLCA-24-simple81
+  - Next: Check the marked lifting across applied eta expansions.
 
 ## Experiments
 
@@ -944,7 +948,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [E003: Compare all four-site expansions at both lower orders](../experiments/records/E003.md) (completed)
   - Owner: TLCA-24-simple81
-  - Next: Repeat the lower-order comparisons on a clean checkout.
+  - Next: Keep survival separate from agreement at all rigid rows.
 
 ## Questions
 

@@ -13,7 +13,8 @@ closed solutions of the encoded equation from the terms on its two sides.
 with all 81 expansions in Q008. [Order zero](research/claims/C198.md)
 and [order one](research/claims/C199.md) give 77 exclusions, the
 reference itself and three unresolved set equalities. See the
-[table](results/simple81.json) and [method](experiments/records/E003.md).
+[table](results/simple81.json), [Lean witnesses](formal/FrontierResearch/Simple81/Table.lean)
+and [length obstruction](research/claims/C201.md).
 [One η-free deed](formal/FrontierResearch/Simple81/Answer.lean) reproduces
 all original answers at the same closed X, for arbitrary finite depths.
 Thus none can hide a changed bit. [C200](research/claims/C200.md)

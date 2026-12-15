@@ -5673,7 +5673,7 @@
       "status": "active",
       "path": "research/approaches/A031.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Check the proof at all depths and assess the remaining rigid set comparisons.",
+      "next_step": "Check the persistence obstruction for the three remaining set comparisons.",
       "depends_on": [
         "C050",
         "C080",
@@ -5684,15 +5684,17 @@
         "experiments/records/E003.md",
         "research/claims/C200.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/simple81.md"
+      ]
     },
     {
       "id": "C198",
       "title": "One rigid row reads a prescribed pair of distinct inner depths",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C198.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Check that the shift detects the ordered inner pair even at nonnormalizing arguments.",
+      "next_step": "Test whether a rigid row can also see the direct sites.",
       "depends_on": [
         "A031",
         "C046",
@@ -5703,17 +5705,25 @@
       "evidence": [
         "experiments/simple81.py",
         "tests/test_simple81.py",
-        "results/simple81.json"
+        "results/simple81.json",
+        "formal/FrontierResearch/Simple81/Orbit.lean",
+        "formal/FrontierResearch/Simple81/Permute.lean",
+        "formal/FrontierResearch/Simple81/Shift.lean",
+        "formal/FrontierResearch/Simple81/Rigid.lean",
+        "formal/FrontierResearch/Simple81/Lower.lean",
+        "formal/FrontierResearch/Simple81/Table.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/simple81.md"
+      ]
     },
     {
       "id": "C199",
       "title": "The order-one rows read exactly the positions of depth two",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C199.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Check that no two masks collide at order one.",
+      "next_step": "Only the rigid part of the common-mask comparison remains.",
       "depends_on": [
         "A031",
         "C046",
@@ -5723,17 +5733,24 @@
       "evidence": [
         "experiments/simple81.py",
         "tests/test_simple81.py",
-        "results/simple81.json"
+        "results/simple81.json",
+        "formal/FrontierResearch/Simple81/Orbit.lean",
+        "formal/FrontierResearch/Simple81/Permute.lean",
+        "formal/FrontierResearch/Simple81/Mask.lean",
+        "formal/FrontierResearch/Simple81/Lower.lean",
+        "formal/FrontierResearch/Simple81/Table.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/simple81.md"
+      ]
     },
     {
       "id": "C200",
       "title": "One rigid row reproduces all 81 original bits at the same candidate",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C200.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Review the grammar and replay the proof from a clean source checkout.",
+      "next_step": "Check whether other examples admit a similar translation with one data token.",
       "depends_on": [
         "A031",
         "C046"
@@ -5751,7 +5768,29 @@
         "formal/FrontierResearch/Reading.lean",
         "formal/FrontierResearch/Relation.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/simple81.md"
+      ]
+    },
+    {
+      "id": "C201",
+      "title": "A separating first reading must retain all three names at every length",
+      "status": "supported",
+      "path": "research/claims/C201.md",
+      "owner": "TLCA-24-simple81",
+      "next_step": "Check the marked lifting across applied eta expansions.",
+      "depends_on": [
+        "A031",
+        "C126",
+        "C199"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Simple81/Bodies.lean",
+        "research/claims/C201.md"
+      ],
+      "reviews": [
+        "reviews/simple81.md"
+      ]
     },
     {
       "id": "E003",
@@ -5759,7 +5798,7 @@
       "status": "completed",
       "path": "experiments/records/E003.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Repeat the lower-order comparisons on a clean checkout.",
+      "next_step": "Keep survival separate from agreement at all rigid rows.",
       "depends_on": [
         "C198",
         "C199"
@@ -5767,9 +5806,12 @@
       "evidence": [
         "experiments/simple81.py",
         "tests/test_simple81.py",
-        "results/simple81.json"
+        "results/simple81.json",
+        "formal/FrontierResearch/Simple81/Table.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/simple81.md"
+      ]
     }
   ]
 }
