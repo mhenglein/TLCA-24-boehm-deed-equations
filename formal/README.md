@@ -8,7 +8,17 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 3,013 declarations across 300 modules, counting the aggregate and proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+The audit covers 3,094 declarations across 309 modules, counting the aggregate and proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+
+## One candidate for the free-tail family
+
+[Issue 84](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84) asks about recovery at a fixed candidate.
+[Simple81.oneDeed](FrontierResearch/Simple81/Answer.lean) gives a single η-free deed for any closed X and common arity n+2.
+It reproduces the original bit on all four-site expansions of the
+[specified bodies](FrontierResearch/Simple81/Bodies.lean).
+[Reflection](FrontierResearch/Simple81/Reduce.lean) works for divergent programs too.
+See [C200](../research/claims/C200.md) for the proof and limits.
+The separate [lower-order table](../experiments/records/E003.md) uses ordinary arguments.
 
 ## Existence, reuse and recognition
 

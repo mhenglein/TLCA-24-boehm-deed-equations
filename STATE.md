@@ -14,9 +14,11 @@ with all 81 expansions in Q008. [Order zero](research/claims/C198.md)
 and [order one](research/claims/C199.md) give 77 exclusions, the
 reference itself and three unresolved set equalities. See the
 [table](results/simple81.json) and [method](experiments/records/E003.md).
-The [proposed translation](research/claims/C200.md) addresses the
-same-X question even for the three survivors. Review and Lean checks
-are in progress on the TLCA-24-simple81 branch.
+[One η-free deed](formal/FrontierResearch/Simple81/Answer.lean) reproduces
+all original answers at the same closed X, for arbitrary finite depths.
+Thus none can hide a changed bit. [C200](research/claims/C200.md)
+also explains the ordinary consequence of C095 for arbitrary competitors
+to 0001. General Q008 remains open.
 
 [A030](research/approaches/A030.md) · [14 December handoff](notes/2026-12-14-point-handoff.md) · [Issue 84](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84).
 [C068](research/claims/C068.md) proves Π⁰₂-completeness of encoded

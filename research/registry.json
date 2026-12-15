@@ -5673,7 +5673,7 @@
       "status": "active",
       "path": "research/approaches/A031.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Check the translation at the same X for all three remaining comparisons.",
+      "next_step": "Check the proof at all depths and assess the remaining rigid set comparisons.",
       "depends_on": [
         "C050",
         "C080",
@@ -5733,12 +5733,22 @@
       "status": "supported",
       "path": "research/claims/C200.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Check the reading grammar and reflection of β in Lean.",
+      "next_step": "Review the grammar and replay the proof from a clean source checkout.",
       "depends_on": [
         "A031",
         "C046"
       ],
       "evidence": [
+        "formal/FrontierResearch/Simple81/Answer.lean",
+        "formal/FrontierResearch/Simple81/Bodies.lean",
+        "formal/FrontierResearch/Simple81/Laws.lean",
+        "formal/FrontierResearch/Simple81/Expand.lean",
+        "formal/FrontierResearch/Simple81/Meaning.lean",
+        "formal/FrontierResearch/Simple81/Reduce.lean",
+        "formal/FrontierResearch/Simple81/Unique.lean",
+        "formal/FrontierResearch/Simple81/Reading.lean",
+        "formal/FrontierResearch/Simple81/Translate.lean",
+        "formal/FrontierResearch/Reading.lean",
         "formal/FrontierResearch/Relation.lean"
       ],
       "reviews": []

@@ -41,6 +41,7 @@ import FrontierResearch.Hierarchy.PointContextErase
 import FrontierResearch.Hierarchy.PointSpineErasure
 import FrontierResearch.Hierarchy.PointOneReduction
 import FrontierResearch.Hierarchy.PointReversible
+import FrontierResearch.Simple81.Answer
 
 /-!
 ## Reading the results
@@ -123,4 +124,6 @@ use n+2, and count the first argument among the prefix variables.
   PointReversible.lean gives an exact quotient by reversible
   transitions between open terms, including one law with
   separate projections to its parameters.
+* Simple81/Answer.lean reproduces the original answer on all four-site
+  expansions of the free-tail example at once, at every closed X.
 -/

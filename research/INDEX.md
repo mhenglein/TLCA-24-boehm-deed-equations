@@ -128,7 +128,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A031: Lower orders for the free-tail pair in Q008](../research/approaches/A031.md) (active)
   - Owner: TLCA-24-simple81
-  - Next: Check the translation at the same X for all three remaining comparisons.
+  - Next: Check the proof at all depths and assess the remaining rigid set comparisons.
 
 ## Claims
 
@@ -930,7 +930,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C200: One rigid row reproduces all 81 original bits at the same candidate](../research/claims/C200.md) (supported)
   - Owner: TLCA-24-simple81
-  - Next: Check the reading grammar and reflection of β in Lean.
+  - Next: Review the grammar and replay the proof from a clean source checkout.
 
 ## Experiments
 
