@@ -111,3 +111,25 @@ Even when the live triples line up later, their earliest
 unequal cells remain [u E,B,u B E] and [E,u B E,u E].
 That check concerns C202 only. It motivated checking the
 replacement of the recorded cells in C203 separately.
+
+## The reverse witnesses
+
+The first reader reconstructed [C203](../research/claims/C203.md)
+from the outline and then read the new Lean proofs through
+[Exact](../formal/FrontierResearch/Simple81/Exact.lean).
+The generalized [Recorder](../formal/FrontierResearch/Simple81/Machine.lean#L9)
+assumes substitution, β-congruence and invariance under rotation
+and reversal. Both recording functions satisfy all four. The
+three-class merger recovers the **datum** outside its special
+classes. It does not require injectivity in every parameter.
+The reader checked the distinct test at right digit 1, the
+closed tail at the left digit, finite history alignment and the
+transfer to normalized codes via an η-free deed in each direction.
+
+The reader also flagged the use of classical reasoning in
+[guard](../formal/FrontierResearch/Simple81/Replace.lean#L61).
+[The inventory](../formal/audit.json) lists Classical.choice,
+Quot.sound and propext there and at Vector.comparison. The
+claim is for arbitrary natural depths in the four-site family.
+The count 80 refers only to competitors of 0001 in the finite
+table. The reader found no remaining objection at this scope.
