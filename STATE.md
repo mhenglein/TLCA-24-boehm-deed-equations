@@ -9,6 +9,12 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Individual recovery
 
+[The general Simple test](research/approaches/A032.md) is active on
+`codex/TLCA-24-simple-general-20261215`. TLCA-24-simple-general owns
+the [scoped branch paths](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84#issuecomment-7734986636).
+The [proposed negative answer](research/claims/C204.md) is under review.
+The key check is Simple on arbitrary normal comparisons.
+
 [The four-site test](research/approaches/A031.md) · [15 December handoff and checks](notes/2026-12-15-simple81.md)
 
 We compared 0001 with all 81 expansions in Q008. [Order zero](research/claims/C198.md)

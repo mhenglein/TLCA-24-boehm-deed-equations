@@ -5540,8 +5540,8 @@
       "title": "Does the rule on normal contexts suffice for recovery?",
       "path": "research/questions/Q008.md",
       "status": "open",
-      "owner": "Unassigned",
-      "next_step": "Test C197 for inclusion and its free-b variant in Q008 for equality of encoded sets.",
+      "owner": "TLCA-24-simple-general",
+      "next_step": "Use A032 to test general sufficiency after the A031 exclusions.",
       "depends_on": [
         "C080",
         "C081"
@@ -5663,7 +5663,9 @@
         "research/claims/C196.md",
         "research/claims/C197.md",
         "notes/2026-12-14-point-handoff.md",
-        "results/point-2026-12-14.json"
+        "results/point-2026-12-14.json",
+        "research/claims/C200.md",
+        "research/claims/C203.md"
       ],
       "reviews": []
     },
@@ -5691,6 +5693,25 @@
       "reviews": [
         "reviews/simple81.md"
       ]
+    },
+    {
+      "id": "A032",
+      "title": "Is Simple sufficient for individual recovery?",
+      "path": "research/approaches/A032.md",
+      "status": "active",
+      "owner": "TLCA-24-simple-general",
+      "next_step": "Verify the C204 guard and the transfer on arbitrary normal comparisons.",
+      "depends_on": [
+        "C050",
+        "C072",
+        "C080",
+        "C095",
+        "C200"
+      ],
+      "evidence": [
+        "research/claims/C204.md"
+      ],
+      "reviews": []
     },
     {
       "id": "C198",
@@ -5860,6 +5881,27 @@
       "reviews": [
         "reviews/simple81.md"
       ]
+    },
+    {
+      "id": "C204",
+      "title": "A Simple candidate with equal encoded sets and opposite original answers",
+      "path": "research/claims/C204.md",
+      "status": "supported",
+      "owner": "TLCA-24-simple-general",
+      "next_step": "Check the packet condition and the whole counterexample in Lean.",
+      "depends_on": [
+        "C046",
+        "C050",
+        "C070",
+        "C072",
+        "C074",
+        "C076",
+        "C080"
+      ],
+      "evidence": [
+        "research/claims/C204.md"
+      ],
+      "reviews": []
     },
     {
       "id": "E003",

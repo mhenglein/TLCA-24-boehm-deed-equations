@@ -3,6 +3,13 @@
 This plan records priorities, not assignments. Current ownership belongs in
 `STATE.md` and `research/registry.json`.
 
+## Individual recovery at a Simple candidate
+
+[The profile comparison](approaches/A031.md) is complete. In
+[A032](approaches/A032.md) first test the arity-two implication of
+[Q008](questions/Q008.md) and then apply [C072](claims/C072.md).
+Check all three obligations for a negative answer, including Simple.
+
 ## Certificates and the adaptive question
 
 1. [A026](approaches/A026.md) establishes the sharp two-test bound for [a negative family](claims/C063.md) on the full clean class.

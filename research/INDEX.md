@@ -130,6 +130,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Test another profile with a repeated tail name in dependent arguments.
 
+- [A032: Is Simple sufficient for individual recovery?](../research/approaches/A032.md) (active)
+  - Owner: TLCA-24-simple-general
+  - Next: Verify the C204 guard and the transfer on arbitrary normal comparisons.
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -944,6 +948,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Check any other proposed root profile separately.
 
+- [C204: A Simple candidate with equal encoded sets and opposite original answers](../research/claims/C204.md) (supported)
+  - Owner: TLCA-24-simple-general
+  - Next: Check the packet condition and the whole counterexample in Lean.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -989,5 +997,5 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Resolved negatively. Classify which negatives have finite certificates.
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
-  - Owner: Unassigned
-  - Next: Test C197 for inclusion and its free-b variant in Q008 for equality of encoded sets.
+  - Owner: TLCA-24-simple-general
+  - Next: Use A032 to test general sufficiency after the A031 exclusions.
