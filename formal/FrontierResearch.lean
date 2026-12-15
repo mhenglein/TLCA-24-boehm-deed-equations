@@ -42,9 +42,7 @@ import FrontierResearch.Hierarchy.PointSpineErasure
 import FrontierResearch.Hierarchy.PointOneReduction
 import FrontierResearch.Hierarchy.PointReversible
 import FrontierResearch.Simple81.Exact
-import FrontierResearch.SimpleGeneral.Equations
-import FrontierResearch.SimpleGeneral.Replay
-import FrontierResearch.SimpleGeneral.Support
+import FrontierResearch.SimpleGeneral.Answer
 
 /-!
 ## Reading the results
@@ -134,8 +132,8 @@ use n+2, and count the first argument among the prefix variables.
   separating probe between the four survivors. Simple81/Direct.lean
   proves that three fixed deeds isolate the reference at all depths.
   Simple81/Exact.lean settles both inclusions at the reference.
-* SimpleGeneral/Equations.lean constructs the closed candidate and
-  checks the loss of individual recovery by two normal equations.
-  Replay.lean checks the auxiliary test under the split. Support.lean
-  transports the closed-representative condition.
+* SimpleGeneral/Answer.lean refutes the converse of Contexts.twoTests
+  in its equivalent Simple form. Equations.lean constructs the witness.
+  Transfer.lean proves Simple on all passive comparisons using the
+  auxiliary test in Replay.lean and the closedness check in Support.lean.
 -/

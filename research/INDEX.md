@@ -132,7 +132,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A032: Is Simple sufficient for individual recovery?](../research/approaches/A032.md) (active)
   - Owner: TLCA-24-simple-general
-  - Next: Verify the C204 guard and the transfer on arbitrary normal comparisons.
+  - Next: Check the independent reviews and clean replay of the Q008 counterexample.
 
 ## Claims
 
@@ -950,7 +950,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C204: A Simple candidate with equal encoded sets and opposite original answers](../research/claims/C204.md) (supported)
   - Owner: TLCA-24-simple-general
-  - Next: Transfer equality through arbitrary nested displays and verify Simple.
+  - Next: Check the independent reviews and clean replay of the Q008 counterexample.
 
 ## Experiments
 
@@ -998,4 +998,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q008: Does the rule on normal contexts suffice for recovery?](../research/questions/Q008.md) (open)
   - Owner: TLCA-24-simple-general
-  - Next: Use A032 to test general sufficiency after the A031 exclusions.
+  - Next: Check the independent reviews and clean replay of the Q008 counterexample.

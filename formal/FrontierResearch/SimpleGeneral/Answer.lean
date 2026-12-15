@@ -1,0 +1,75 @@
+import FrontierResearch.SimpleGeneral.Equations
+import FrontierResearch.SimpleGeneral.Transfer
+
+/-! Q008 has a negative answer. The same closed Simple candidate
+fails at every common arity above one, for every admissible list. -/
+namespace FrontierResearch.SimpleGeneral
+open T Trace Rows Plotkin Hierarchy
+local infixl:72 " ⬝ " => T.ap
+
+open Candidate
+open Hierarchy.Contexts (Simple simpleIff twoTests)
+
+variable {c : Env} {n : Nat}
+
+/-- The reader exposes exactly four initial lambdas. At the four
+fresh names the body is already rigid up to conversion. -/
+theorem Reader.exactOrder (d : Reader) : Order 4 d.x := by
+  obtain ⟨p,e⟩ := d.order
+  have h : Scope 4 p := (scopeWrap ..).mp (e ▸ d.cx : Closed (wrap 4 p))
+  have f := full 4 p v
+  rw [agree h (s:=fill 4 v v) (q:=v) (fun _ l => slot l _ _),subId,← e] at f
+  exact ⟨p,fun _ g => d.rigid _ _ _ _ _ (f.trans g),e ▸ .refl _⟩
+
+/-- The same two input pairs work for every marker list at that arity.
+Both normalized and unnormalized representations use the same probe.
+The same x answers the two original equations. -/
+theorem counterexample : ∃ x, Closed x ∧ Order 4 x ∧ Simple x ∧
+    ∀ n, ∃ p q u w, Input (n+2) p ∧ Input (n+2) q ∧ Input (n+2) u ∧ Input (n+2) w ∧
+      ¬ Solves (wrap (n+2) p) (wrap (n+2) q) x ∧ Solves (wrap (n+2) u) (wrap (n+2) w) x ∧
+      ∀ c, Markers (n+2) c → ∀ s, Closed s →
+        (Solves (normalized c p) (normalized c q) s ↔
+          Solves (normalized c u) (normalized c w) s) ∧
+        (Enc (n+2) c p q s ↔ Enc (n+2) c u w s) := by
+  obtain ⟨d⟩ := inhabitedReader
+  refine ⟨d.x,d.cx,d.exactOrder,d.simple,fun m =>
+    ⟨input d m false false,input d m false true,input d m true false,input d m true true,
+      valid ..,valid ..,valid ..,valid ..,(originalSplit d m).1,(originalSplit d m).2,?_⟩⟩
+  intro c hc s cs
+  have g := encodedSame d hc s cs
+  exact ⟨g,(Diagram.codes hc (valid ..) (valid ..) _).trans
+    (g.trans (Diagram.codes hc (valid ..) (valid ..) _).symm)⟩
+
+/-- Strictness for the existing point predicate, also for η-free deeds. -/
+theorem insufficient : ∃ x, Closed x ∧ Order 4 x ∧ Simple x ∧
+    ∀ n c, Markers (n+2) c →
+      ¬ Point Closed (n+2) c x ∧ ¬ Point Information.CleanDeed (n+2) c x := by
+  obtain ⟨d⟩ := inhabitedReader
+  exact ⟨d.x,d.cx,d.exactOrder,d.simple,fun _ _ hc =>
+    ⟨lose d hc,fun f => lose d hc ((deeds hc).mp f)⟩⟩
+
+theorem binary (hc : Markers 2 c) : ∃ x, Closed x ∧ Simple x ∧ ¬ Point Closed 2 c x := by
+  obtain ⟨x,h,_,g,l⟩ := insufficient
+  exact ⟨x,h,g,(l 0 c hc).1⟩
+
+/-- The old implication is strict, already at arity two. -/
+theorem strict (hc : Markers (n+2) c) :
+    (∀ x, Closed x → Point Closed (n+2) c x → Simple x) ∧
+    ¬ (∀ x, Closed x → Simple x → Point Closed (n+2) c x) := by
+  obtain ⟨x,h,_,g,l⟩ := insufficient
+  exact ⟨fun _ cx p => (simpleIff cx).mp (twoTests hc cx p),
+    fun r => (l n c hc).1 (r x h g)⟩
+
+/-- Both sides of the strict implication are inhabited at order four.
+The identity fails Simple. Unary point recovery still holds universally. -/
+theorem controls (hc : Markers (n+2) c) :
+    (∃ x, Closed x ∧ Order 4 x ∧ Simple x ∧ Point Closed (n+2) c x) ∧
+    (Closed ident ∧ ¬ Simple ident) ∧
+    (∀ c, Markers 1 c → ∀ x, Closed x → Point Closed 1 c x) := by
+  have h : Shell (wrap 4 loop) := ⟨4,loop,(tagClosed 0).1,.inl rigidLoop,rfl⟩
+  have g := constantReturns hc h
+  exact ⟨⟨_,h.closed,⟨loop,rigidLoop,.refl _⟩,(strict hc).1 _ h.closed g,g⟩,
+    ⟨DeedProbe.safeI.1,fun l => Contexts.control.2 ((simpleIff DeedProbe.safeI.1).mpr l)⟩,
+    fun _ c _ h => Candidate.unary c h⟩
+
+end FrontierResearch.SimpleGeneral

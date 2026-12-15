@@ -12,8 +12,10 @@ closed solutions of the encoded equation from the terms on its two sides.
 [The general Simple test](research/approaches/A032.md) is active on
 `codex/TLCA-24-simple-general-20261215`. TLCA-24-simple-general owns
 the [scoped branch paths](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84#issuecomment-7734986636).
-The [proposed negative answer](research/claims/C204.md) is under review.
-The key check is Simple on arbitrary normal comparisons.
+[C204](research/claims/C204.md) gives a negative answer under review.
+[Lean checks Simple](formal/FrontierResearch/SimpleGeneral/Transfer.lean#L122)
+on arbitrary passive comparisons. [One closed X](formal/FrontierResearch/SimpleGeneral/Answer.lean#L27)
+fails individual recovery at every exact common arity ≥ 2.
 
 [The four-site test](research/approaches/A031.md) · [15 December handoff and checks](notes/2026-12-15-simple81.md)
 
@@ -29,7 +31,7 @@ against every other vector, even at arbitrary finite depths.
 all original answers at the same closed X, for arbitrary finite depths.
 Thus none can hide a changed bit. [C200](research/claims/C200.md)
 also explains why, by the ordinary profile theorem C095, equality
-with 0001 forces the same unordered input pair. General Q008 remains open.
+with 0001 forces the same unordered input pair. C204 uses a different pair.
 
 [A030](research/approaches/A030.md) · [14 December handoff](notes/2026-12-14-point-handoff.md) · [Issue 84](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84).
 [C068](research/claims/C068.md) proves Π⁰₂-completeness of encoded
@@ -52,8 +54,7 @@ uses it to rule out any implementation of the law that rejects
 even one comparison at an abstraction. [C080](research/claims/C080.md)
 extends the necessary tests to all normal equations with a data
 parameter. [C081](research/claims/C081.md) shows this condition is
-Π⁰₂-complete. Whether it [suffices](research/questions/Q008.md) is
-open.
+Π⁰₂-complete. [Q008](research/questions/Q008.md) asks about its converse. See C204 above.
 
 [C082](research/claims/C082.md) transfers a true comparison of the
 form a U = a V. [C083](research/claims/C083.md) gives recovery for
@@ -303,7 +304,7 @@ The exact complexity with all probes remains **open**.
 The [local evidence](results/point-2026-12-14.json)
 distinguishes the kernel checks and ordinary proofs.
 TLCA-24-point releases its paths at handoff. [Q008](research/questions/Q008.md)
-remains open for a new claim.
+continued in A032.
 
 ## Article and supplement
 
