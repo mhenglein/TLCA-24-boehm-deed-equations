@@ -97,7 +97,7 @@ open Build
 
 /-- The program accepts h as its first argument. Hence the normal
 delay of the whole program supplies the needed recursive argument. -/
-theorem inhabitedReader : Nonempty Reader := by
+theorem cleanDelay : ∃ d : Reader, EtaFree d.h := by
   obtain ⟨s,exactly⟩ := fullReader
   let h := DeedProbe.delay (program s)
   have c := programClosed s
@@ -106,7 +106,7 @@ theorem inhabitedReader : Nonempty Reader := by
     ((((Budget.identity h).conv.app (.refl _)).trans (DeedProbe.force c)).app
       (.refl _)).trans (applyProgram s ch)
   refine ⟨⟨value s h,h,valueClosed s ch,ch,(DeedProbe.delaySafe c).2.1,f,
-    ⟨_,rfl⟩,fun q k p t => ⟨_,compute s ch q k p t⟩,?_,?_⟩⟩
+    ⟨_,rfl⟩,fun q k p t => ⟨_,compute s ch q k p t⟩,?_,?_⟩,(DeedProbe.delaySafe c).2.2⟩
   · intro q k p t a b u w j
     have e := (changeSides (compute s ch q k p t) (compute s ch a b u w)).mp j
     obtain ⟨f,g,l,_⟩ := components ((label 0 _ _).mp e)
@@ -118,5 +118,9 @@ theorem inhabitedReader : Nonempty Reader := by
       exact (components ((label 0 _ _).mp a)).2.2.2
     · intro a
       exact (Conv.refl _).app (((Conv.refl _).app (wkCongr a)).abs)
+
+theorem inhabitedReader : Nonempty Reader := by
+  obtain ⟨d,_⟩ := cleanDelay
+  exact ⟨d⟩
 
 end FrontierResearch.SimpleGeneral

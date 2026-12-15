@@ -1,4 +1,4 @@
-import FrontierResearch.SimpleGeneral.Equations
+import FrontierResearch.SimpleGeneral.Shape
 import FrontierResearch.SimpleGeneral.Transfer
 
 /-! Q008 has a negative answer. The same closed Simple candidate
@@ -8,6 +8,7 @@ open T Trace Rows Plotkin Hierarchy
 local infixl:72 " ⬝ " => T.ap
 
 open Candidate
+open Universal (Full SingleExpansion)
 open Hierarchy.Contexts (Simple simpleIff twoTests)
 
 variable {c : Env} {n : Nat}
@@ -21,20 +22,23 @@ theorem Reader.exactOrder (d : Reader) : Order 4 d.x := by
   rw [agree h (s:=fill 4 v v) (q:=v) (fun _ l => slot l _ _),subId,← e] at f
   exact ⟨p,fun _ g => d.rigid _ _ _ _ _ (f.trans g),e ▸ .refl _⟩
 
-/-- The same two input pairs work for every marker list at that arity.
-Both normalized and unnormalized representations use the same probe.
-The same x answers the two original equations. -/
+/-- Full includes the normal-input conditions and use of every slot.
+The two SingleExpansion clauses count 0,0,1,1 redexes, also under the
+prefixes. The bodies precede the choice of markers, and the candidate
+precedes the arity. Both encodings use the same closed probe. -/
 theorem counterexample : ∃ x, Closed x ∧ Order 4 x ∧ Simple x ∧
-    ∀ n, ∃ p q u w, Input (n+2) p ∧ Input (n+2) q ∧ Input (n+2) u ∧ Input (n+2) w ∧
+    ∀ n, ∃ p q u w, Full (n+2) p ∧ Full (n+2) q ∧ Full (n+2) u ∧ Full (n+2) w ∧
+      SingleExpansion (n+2) p q u ∧ SingleExpansion (n+2) p q w ∧
       ¬ Solves (wrap (n+2) p) (wrap (n+2) q) x ∧ Solves (wrap (n+2) u) (wrap (n+2) w) x ∧
       ∀ c, Markers (n+2) c → ∀ s, Closed s →
         (Solves (normalized c p) (normalized c q) s ↔
           Solves (normalized c u) (normalized c w) s) ∧
         (Enc (n+2) c p q s ↔ Enc (n+2) c u w s) := by
-  obtain ⟨d⟩ := inhabitedReader
+  obtain ⟨d,h⟩ := cleanDelay
   refine ⟨d.x,d.cx,d.exactOrder,d.simple,fun m =>
     ⟨input d m false false,input d m false true,input d m true false,input d m true true,
-      valid ..,valid ..,valid ..,valid ..,(originalSplit d m).1,(originalSplit d m).2,?_⟩⟩
+      fullInput ..,fullInput ..,fullInput ..,fullInput ..,sideShape h ..,sideShape h ..,
+      (originalSplit d m).1,(originalSplit d m).2,?_⟩⟩
   intro c hc s cs
   have g := encodedSame d hc s cs
   exact ⟨g,(Diagram.codes hc (valid ..) (valid ..) _).trans

@@ -5893,6 +5893,7 @@
       "depends_on": [
         "C046",
         "C050",
+        "C052",
         "C070",
         "C072",
         "C074",
@@ -5911,6 +5912,7 @@
         "formal/FrontierResearch/SimpleGeneral/Trial.lean",
         "formal/FrontierResearch/SimpleGeneral/Literal.lean",
         "formal/FrontierResearch/SimpleGeneral/Replay.lean",
+        "formal/FrontierResearch/SimpleGeneral/Shape.lean",
         "formal/FrontierResearch/SimpleGeneral/Transfer.lean",
         "formal/FrontierResearch/SimpleGeneral/Answer.lean"
       ],

@@ -14,7 +14,7 @@ closed solutions of the encoded equation from the terms on its two sides.
 the [scoped branch paths](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84#issuecomment-7734986636).
 [C204](research/claims/C204.md) gives a negative answer under review.
 [Lean checks Simple](formal/FrontierResearch/SimpleGeneral/Transfer.lean#L122)
-on arbitrary passive comparisons. [One closed X](formal/FrontierResearch/SimpleGeneral/Answer.lean#L27)
+on arbitrary passive comparisons. [One closed X](formal/FrontierResearch/SimpleGeneral/Answer.lean#L29)
 fails individual recovery at every exact common arity ≥ 2.
 
 [The four-site test](research/approaches/A031.md) · [15 December handoff and checks](notes/2026-12-15-simple81.md)
