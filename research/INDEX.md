@@ -128,7 +128,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A031: Lower orders for the free-tail pair in Q008](../research/approaches/A031.md) (active)
   - Owner: TLCA-24-simple81
-  - Next: Resolve the two reverse inclusions after the new rigid test.
+  - Next: Verify the combined tree and release the bounded investigation.
 
 ## Claims
 
@@ -936,9 +936,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: TLCA-24-simple81
   - Next: Compare the necessary growth with the actual construction in C202.
 
-- [C202: A rigid row for the two direct positions](../research/claims/C202.md) (supported)
+- [C202: A rigid row for the two direct positions](../research/claims/C202.md) (established)
   - Owner: TLCA-24-simple81
-  - Next: Test the reverse inclusions for 0011 and 1011.
+  - Next: Use C203 to cover both directions.
+
+- [C203: A rigid row selecting either expanded-right vector](../research/claims/C203.md) (supported)
+  - Owner: TLCA-24-simple81
+  - Next: Check any other proposed root profile separately.
 
 ## Experiments
 
@@ -952,7 +956,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [E003: Compare all four-site expansions at both lower orders](../experiments/records/E003.md) (completed)
   - Owner: TLCA-24-simple81
-  - Next: Check the two remaining reverse directions for the direct sites.
+  - Next: Recheck both orientations if the recorded cell changes.
 
 ## Questions
 

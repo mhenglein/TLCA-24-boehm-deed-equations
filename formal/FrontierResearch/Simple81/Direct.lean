@@ -7,7 +7,7 @@ namespace FrontierResearch.Simple81.Tape
 open T Rows Plotkin Orbit Information
 local infixl:72 " ⬝ " => T.ap
 
-def probe (j x y z) := wheel x (y ⬝ root ⬝ edge) z (start j y)
+def probe (j x y z) := wheel plain x (y ⬝ root ⬝ edge) z (start j y)
 
 theorem subProbe (j σ x y z) :
     sub σ (probe j x y z) = probe j (sub σ x) (sub σ y) (sub σ z) := by
@@ -17,8 +17,8 @@ theorem firstLaw {i j k} (hi : i ≤ 1) (hj : j ≤ 1) (hk : k ≤ 1) :
     probe j (v 0) (direct i) (v 0 ⬝ root) ≈β probe j (direct k) (v 0) (v 0 ⬝ edge) ↔
       i = j ∧ k = 0 := by
   have p : probe j (v 0) (direct i) (v 0 ⬝ root) ≈β
-      wheel (v 0) middle (v 0 ⬝ root) (start j (direct i)) :=
-    wheelCongr (.refl _) ((applied hi root).app (.refl _)) (.refl _) (.refl _)
+      wheel plain (v 0) middle (v 0 ⬝ root) (start j (direct i)) :=
+    wheelCongr plain (.refl _) ((applied hi root).app (.refl _)) (.refl _) (.refl _)
   constructor
   · intro h
     obtain ⟨m,n,e⟩ := wheelMatch (p.symm.trans h)
@@ -28,7 +28,7 @@ theorem firstLaw {i j k} (hi : i ≤ 1) (hj : j ≤ 1) (hk : k ≤ 1) :
     apply Conv.trans p
     apply Conv.trans (wheelStep ..)
     apply Conv.trans (wheelCycle ..)
-    exact wheelCongr unfoldRoot.symm (.refl _) (.refl _)
+    exact wheelCongr plain unfoldRoot.symm (.refl _) (.refl _)
       (pairCongr (.refl _) ((startIff hi hi).mpr rfl))
 
 theorem target (n) {j} (hj : j ≤ 1) : ∃ a, Closed a ∧ ∀ i k, i ≤ 1 → k ≤ 1 →

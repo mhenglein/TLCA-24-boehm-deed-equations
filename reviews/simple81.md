@@ -89,3 +89,25 @@ are included by leaving the other subterms idle, and each
 parallel step is a finite sequence of ordinary steps by induction
 on its derivation. The reader confirmed the restriction concerns
 a full β-normal form. The count of occurrences remains ordinary.
+
+## Divergent separator
+
+The first reader reconstructed C202 from its outline and then
+checked the six Lean modules leading to
+[8f66bcb](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/8f66bcb93ed5a07c125695261da33ea48289daf8).
+The reader verified that all reducts of D D have a rigid left
+spine, that a common finite iterate gives matching nonempty
+history prefixes, and that the rotation and exchange tests handle
+repeated values. The forced offset is one. The proof gives
+three deeds at each fixed arity and marker family and covers
+arbitrary natural depths. It does not assert minimality or
+distinctness of the three deeds. The reader emphasized that
+the result in [Vector.forward](../formal/FrontierResearch/Simple81/Direct.lean#L78)
+concerns one orientation.
+
+Separately the second reader verified why changing only the
+closed tail could not reverse that test for a right digit 1.
+Even when the live triples line up later, their earliest
+unequal cells remain [u E,B,u B E] and [E,u B E,u E].
+That check concerns C202 only. It motivated checking the
+replacement of the recorded cells in C203 separately.

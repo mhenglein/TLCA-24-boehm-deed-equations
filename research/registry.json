@@ -5673,7 +5673,7 @@
       "status": "active",
       "path": "research/approaches/A031.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Resolve the two reverse inclusions after the new rigid test.",
+      "next_step": "Verify the combined tree and release the bounded investigation.",
       "depends_on": [
         "C050",
         "C080",
@@ -5684,7 +5684,8 @@
         "experiments/records/E003.md",
         "research/claims/C200.md",
         "research/claims/C201.md",
-        "research/claims/C202.md"
+        "research/claims/C202.md",
+        "research/claims/C203.md"
       ],
       "reviews": [
         "reviews/simple81.md"
@@ -5801,10 +5802,10 @@
     {
       "id": "C202",
       "title": "A rigid row for the two direct positions",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C202.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Test the reverse inclusions for 0011 and 1011.",
+      "next_step": "Use C203 to cover both directions.",
       "depends_on": [
         "A031",
         "C025",
@@ -5826,23 +5827,53 @@
       ]
     },
     {
+      "id": "C203",
+      "title": "A rigid row selecting either expanded-right vector",
+      "status": "supported",
+      "path": "research/claims/C203.md",
+      "owner": "TLCA-24-simple81",
+      "next_step": "Check any other proposed root profile separately.",
+      "depends_on": [
+        "A031",
+        "C074",
+        "C202"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Simple81/Machine.lean",
+        "formal/FrontierResearch/Simple81/Wheel.lean",
+        "formal/FrontierResearch/Simple81/Pool.lean",
+        "formal/FrontierResearch/Simple81/Replace.lean",
+        "formal/FrontierResearch/Simple81/Prefix.lean",
+        "formal/FrontierResearch/Simple81/Offset.lean",
+        "formal/FrontierResearch/Simple81/Reverse.lean",
+        "formal/FrontierResearch/Simple81/Exact.lean",
+        "results/simple81.json",
+        "tests/test_simple81.py"
+      ],
+      "reviews": [
+        "reviews/simple81.md"
+      ]
+    },
+    {
       "id": "E003",
       "title": "Compare all four-site expansions at both lower orders",
       "status": "completed",
       "path": "experiments/records/E003.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Check the two remaining reverse directions for the direct sites.",
+      "next_step": "Recheck both orientations if the recorded cell changes.",
       "depends_on": [
         "C198",
         "C199",
-        "C202"
+        "C202",
+        "C203"
       ],
       "evidence": [
         "experiments/simple81.py",
         "tests/test_simple81.py",
         "results/simple81.json",
         "formal/FrontierResearch/Simple81/Table.lean",
-        "formal/FrontierResearch/Simple81/Direct.lean"
+        "formal/FrontierResearch/Simple81/Direct.lean",
+        "formal/FrontierResearch/Simple81/Exact.lean"
       ],
       "reviews": [
         "reviews/simple81.md"

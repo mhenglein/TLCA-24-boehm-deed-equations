@@ -1,14 +1,14 @@
 import FrontierResearch.Simple81.Wheel
 
-/-! Compare a left history with a right history. The closed tail
+/-! Compare a left history plain with a right history. The closed tail
 pins their relative lengths, even at an arbitrarily late meeting. -/
 namespace FrontierResearch.Simple81.Tape
 open T Rows Plotkin Orbit
 local infixl:72 " ⬝ " => T.ap
 
-def left (j i m) := history (v 0) middle (v 0 ⬝ root) (start j (direct i)) m
+def left (j i m) := history plain (v 0) middle (v 0 ⬝ root) (start j (direct i)) m
 def right (j k n) :=
-  history (direct k) (v 0 ⬝ root ⬝ edge) (v 0 ⬝ edge) (start j (v 0)) n
+  history plain (direct k) (v 0 ⬝ root ⬝ edge) (v 0 ⬝ edge) (start j (v 0)) n
 
 /-- Equality to a closed term implies stability under replacing
 the free name by I. This weak property passes to both components. -/

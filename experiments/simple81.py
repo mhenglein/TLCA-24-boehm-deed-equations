@@ -2,7 +2,7 @@
 
 Only normalize the finite row substitutions, using inert names for the
 reader and rigid last reading. Compare reader calls by the proved
-kernels in C198, C199 and C202. This is not a beta-conversion decision procedure.
+kernels in C198, C199, C202 and C203. This is not a beta-conversion decision procedure.
 """
 from __future__ import annotations
 
@@ -103,8 +103,10 @@ def one_bit(calls, references):
     return left == right or {left, right} == set(map(orbit, references))
 
 
-def direct_bit(calls, chosen):
-    """C202. One left step aligns the histories at the only possible offset."""
+def direct_bit(calls, chosen_i, chosen_k):
+    """C202–203. Compare the histories at the only possible offset."""
+    if chosen_i not in (0, 1) or chosen_k not in (0, 1):
+        raise ValueError("direct selector expects two binary digits")
     u, b = 0, OMEGA+1  # here the opaque rigid term is D D from C202
     e = expand(b, 1)
     (x, y, z), (w, s, t) = calls
@@ -122,9 +124,31 @@ def direct_bit(calls, chosen):
 
     left = (x, normal(((y, b), e)), z)
     right = (w, ((s, b), e), t)
-    return (cell(y) == cell(expand(b, chosen))
-            and Counter(left) == cell(s)
-            and Counter(map(advance, left)) == Counter(right))
+    target = expand(b, chosen_i)
+    after = tuple(map(advance, left))
+    if chosen_k == 0:
+        return (cell(y) == cell(target)
+                and Counter(left) == cell(s)
+                and Counter(after) == Counter(right))
+
+    def label(refs, data):
+        # J identifies one class, the three substitutions of E.
+        merged = any(data == Counter(refs[:i] + (e,) + refs[i+1:]) for i in range(3))
+        return Counter(refs), None if merged else data
+
+    def refs(name):
+        return b, normal(((name, b), e)), normal((name, e))
+
+    def item(name):
+        return label(refs(b), cell(name))
+
+    # The two histories begin with one extra cell. A further step
+    # on the left supplies G, with one of the three replacements.
+    recorded = label(after, Counter((e, after[1], after[2])))
+    return (item(y) == item(target)
+            and label(refs(y), Counter(left)) == item(s)
+            and recorded == label(refs(s), Counter(right))
+            and Counter(map(advance, after)) == Counter(map(advance, right)))
 
 
 def compare(bit, a, b):
@@ -154,7 +178,7 @@ def report():
         first = compare(one_read, REFERENCE, d)
         direct = "--"  # outside this test's hypotheses
         if (zero, first) == ("00", "00"):
-            direct = compare(lambda v, owner: direct_bit(rigid[v], owner[0]), REFERENCE, d)
+            direct = compare(lambda v, owner: direct_bit(rigid[v], owner[0], owner[2]), REFERENCE, d)
         if "1" in zero + first + direct:
             status = "SEPARATED"
         else:
