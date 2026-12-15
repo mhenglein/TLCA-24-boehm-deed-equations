@@ -128,7 +128,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A031: Lower orders for the free-tail pair in Q008](../research/approaches/A031.md) (active)
   - Owner: TLCA-24-simple81
-  - Next: Check the persistence obstruction for the three remaining set comparisons.
+  - Next: Verify the combined proof and collect the evidence for integration.
 
 ## Claims
 
@@ -934,7 +934,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C201: A separating first reading must retain all three names at every length](../research/claims/C201.md) (supported)
   - Owner: TLCA-24-simple81
-  - Next: Check the marked lifting across applied eta expansions.
+  - Next: Can a divergent row with unbounded lengths distinguish the direct sites?
 
 ## Experiments
 

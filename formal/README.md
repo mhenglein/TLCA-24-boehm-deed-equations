@@ -8,7 +8,7 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 3,185 declarations across 316 modules, counting the aggregate and proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+The audit covers 3,225 declarations across 321 modules, counting the aggregate and proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
 
 ## One candidate for the free-tail family
 
@@ -23,6 +23,13 @@ See [C200](../research/claims/C200.md) for the proof and limits.
 lower-order witnesses and both directions of 77 separations.
 [Vector.counts](FrontierResearch/Simple81/Table.lean#L85) checks the
 counts independently of the [Python experiment](../experiments/records/E003.md).
+[Vector.normalizedIff](FrontierResearch/Simple81/Boundary.lean#L10)
+connects each raw test to its normalized equation at the same probe.
+[Length.separation](FrontierResearch/Simple81/Boundary.lean#L72) and
+[Length.noNF](FrontierResearch/Simple81/Boundary.lean#L42) rule out
+separations among the four survivors when the first reading on three
+fresh names has a β-normal form. See [C201](../research/claims/C201.md)
+for the stronger growth condition and its limit.
 
 ## Existence, reuse and recognition
 

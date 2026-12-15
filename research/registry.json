@@ -5673,7 +5673,7 @@
       "status": "active",
       "path": "research/approaches/A031.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Check the persistence obstruction for the three remaining set comparisons.",
+      "next_step": "Verify the combined proof and collect the evidence for integration.",
       "depends_on": [
         "C050",
         "C080",
@@ -5682,7 +5682,8 @@
       ],
       "evidence": [
         "experiments/records/E003.md",
-        "research/claims/C200.md"
+        "research/claims/C200.md",
+        "research/claims/C201.md"
       ],
       "reviews": [
         "reviews/simple81.md"
@@ -5778,7 +5779,7 @@
       "status": "supported",
       "path": "research/claims/C201.md",
       "owner": "TLCA-24-simple81",
-      "next_step": "Check the marked lifting across applied eta expansions.",
+      "next_step": "Can a divergent row with unbounded lengths distinguish the direct sites?",
       "depends_on": [
         "A031",
         "C126",
@@ -5786,7 +5787,11 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Simple81/Bodies.lean",
-        "research/claims/C201.md"
+        "formal/FrontierResearch/Simple81/Copies.lean",
+        "formal/FrontierResearch/Simple81/Occurrences.lean",
+        "formal/FrontierResearch/Simple81/Persist.lean",
+        "formal/FrontierResearch/Simple81/Growth.lean",
+        "formal/FrontierResearch/Simple81/Boundary.lean"
       ],
       "reviews": [
         "reviews/simple81.md"

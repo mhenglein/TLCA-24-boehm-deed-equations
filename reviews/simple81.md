@@ -19,6 +19,17 @@ assumption explicit, added the calculation of the two orientations,
 and corrected the direct reference for realizing a row to
 [Reading.realize](../formal/FrontierResearch/Reading.lean#L24).
 
+The same reader checked the Lean statements at
+[db8e2a5](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/commit/db8e2a58908be8f4c8e3dc70c0c7b802dbc1a420).
+The two directions in [Vector.excluded](../formal/FrontierResearch/Simple81/Table.lean#L65)
+use actual η-free deeds. The reader flagged that the raw test
+needs a bridge to normalized codes and that high-order agreement
+is stated for rows. [Vector.normalizedIff](../formal/FrontierResearch/Simple81/Boundary.lean#L10)
+now gives that bridge. We retain the row hypothesis for
+[highAgree](../formal/FrontierResearch/Simple81/Lower.lean).
+[Mask.order](../formal/FrontierResearch/Simple81/Mask.lean#L16)
+uses a rigid body, so the order-one witness has exact order one.
+
 ## Same candidate
 
 The first reading of [C200](../research/claims/C200.md) treated
