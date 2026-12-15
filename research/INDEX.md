@@ -124,7 +124,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A030: Elimination and hardness for individual recovery](../research/approaches/A030.md) (completed)
   - Owner: Unassigned
-  - Next: The investigation is handed off. The classification is open. Test C197 at Q008.
+  - Next: The complexity remains open. Q008 has a negative answer in A032. The special C197 patterns are separate.
 
 - [A031: Lower orders for the free-tail pair in Q008](../research/approaches/A031.md) (completed)
   - Owner: Unassigned
@@ -454,7 +454,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C080: A necessary implication for every normal equation with a data parameter](../research/claims/C080.md) (established)
   - Owner: Unassigned
-  - Next: Test the converse in Q008.
+  - Next: The converse fails by C204. Seek a stronger necessary rule.
 
 - [C081: The necessary rule is Π⁰₂-complete](../research/claims/C081.md) (established)
   - Owner: Unassigned

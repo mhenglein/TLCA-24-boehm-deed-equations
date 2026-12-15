@@ -8,7 +8,7 @@ python3 scripts/check_formal.py
 
 This builds [the aggregate](FrontierResearch.lean) without any package dependencies. [AxiomAudit.lean](AxiomAudit.lean) reads the compiled modules and lists each theorem with a Lean source range, including proof-valued structure projections. The [checker](../scripts/check_formal.py) compares all module names, theorem names and exact axiom sets with the checkout and [inventory](audit.json). It rejects project axioms and unexpected or absent declarations. The allowed foundations are propext, Quot.sound and Classical.choice. The checker then runs `lake env leanchecker --fresh FrontierResearch`. This replays the constants in a fresh environment using the same Lean kernel.
 
-The audit covers 3,510 declarations across 346 modules, counting the aggregate and proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
+The audit covers 3,514 declarations across 346 modules, counting the aggregate and proof-valued projections. It excludes internal generated declarations without source ranges. The kernel replay also checks imports. The [review of the embedding](../reviews/probes.md) and [review of the probe criteria](../reviews/character.md) check the mathematical meaning of the definitions separately.
 
 ## The candidate in Q008
 
@@ -28,6 +28,10 @@ give [Simple](FrontierResearch/SimpleGeneral/Transfer.lean#L122).
 The [strict implication](FrontierResearch/SimpleGeneral/Answer.lean#L60)
 uses the existing definitions. The [controls](FrontierResearch/SimpleGeneral/Answer.lean#L69)
 include a recoverable candidate with the same order and the unary boundary.
+[No closed candidate with a head normal form](FrontierResearch/SimpleGeneral/Answer.lean#L107)
+can pass Simple. In particular [a deed cannot be that candidate](FrontierResearch/SimpleGeneral/Answer.lean#L125).
+The [negative result for deed probes](FrontierResearch/SimpleGeneral/Answer.lean#L48)
+restricts the observations.
 
 ## One candidate for the free-tail family
 

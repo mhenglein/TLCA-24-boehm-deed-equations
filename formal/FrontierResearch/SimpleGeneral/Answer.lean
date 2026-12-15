@@ -76,4 +76,54 @@ theorem controls (hc : Markers (n+2) c) :
     ⟨DeedProbe.safeI.1,fun l => Contexts.control.2 ((simpleIff DeedProbe.safeI.1).mpr l)⟩,
     fun _ c _ h => Candidate.unary c h⟩
 
+/-- If some list of closed βη-normal arguments brings a candidate
+to I, one passive comparison witnesses failure of Simple. -/
+theorem resetFails {x : T} {xs : List T} (ok : ∀ t ∈ xs, Probe.Safe t)
+    (e : Probe.stack x xs ≈β ident) : ¬ Simple x := by
+  have evalStack (σ : Env) :
+      sub σ (Probe.stack (v 2) xs) = Probe.stack (σ 2) xs := by
+    have same : xs.map (sub σ) = xs := by
+      calc
+        _ = xs.map id := List.map_congr_left fun _ hx => fixed (ok _ hx).1 _
+        _ = xs := List.map_id _
+    rw [Probe.stackMap,same,sub]
+  have base := (Probe.cleanStack (m:=3) (t:=v 2)
+    (by simp [Diagram.CleanBody,Input,Neutral,Head]) xs ok).1
+  have test : Contexts.Passive 3 1 (Probe.stack (v 2) xs ⬝ v 1 ⬝ ident) := by
+    have nf := base.2
+    refine ⟨⟨⟨base.1,by simp⟩,bigger DeedProbe.safeI.1 _⟩,
+      ⟨headAp _ _,⟨nf.1,nf.2,trivial⟩,trivial⟩,?_⟩
+    simp only [sub,evalStack]
+    exact ⟨headAp _ _,⟨nf.1,nf.2,trivial⟩,trivial⟩
+  have rhs : Contexts.Passive 3 1 (v 0) := by simp [Contexts.Passive,Interpolate.put]
+  have step : Probe.stack x xs ⬝ eta (v 0) ⬝ ident ≈β v 0 ⬝ ident :=
+    (((e.app (.refl _)).trans (Budget.identity _).conv).app (.refl _)).trans (beta ..)
+  intro h
+  have j := h _ _ test rhs
+  simp only [Contexts.eval,sub,evalStack] at j
+  exact Reuse.appVar (rigidVar _) (step.symm.trans (j step))
+
+/-- Even the arguments under a head variable may diverge. -/
+theorem noHeadForm {x} (h : Simple x) : ¬ HasHead x := by
+  intro a
+  obtain ⟨_,ok,e⟩ := finiteReset (ts:=[x]) (by simpa using a)
+  exact resetFails ok (e x (by simp)) h
+
+theorem noNormalForm {x} (c : Closed x) (h : Simple x) : ¬ Sharp.HasNF x := by
+  rintro ⟨u,e,n⟩
+  have stable {t i} (p : Run i u t) : t = u := by
+    clear e
+    induction p with
+    | nil => rfl
+    | step f _ ih => cases still n f; exact ih n
+  obtain ⟨_,_,_,l,r⟩ := e
+  have cu := Interpolate.runScope c l
+  rw [stable r] at cu
+  obtain ⟨d,i,ys,b,f⟩ := headOfNormal cu n
+  exact noHeadForm h ⟨d,i,ys,b,l.conv.trans (r.conv.symm.trans f)⟩
+
+theorem noDeed {x} (d : Deed x) : ¬ Simple x := by
+  obtain ⟨cx,b,rfl,_,n⟩ := d
+  exact fun h => noNormalForm cx h ⟨_,.refl _,n⟩
+
 end FrontierResearch.SimpleGeneral

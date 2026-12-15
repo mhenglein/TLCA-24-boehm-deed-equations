@@ -2,29 +2,39 @@
 
 [Read the paper (PDF)](output/pdf/tlca24.pdf) · [Editable LaTeX](paper/tlca24.tex) · [Download all sources (ZIP)](https://raw.githubusercontent.com/mhenglein/TLCA-24-boehm-deed-equations/main/output/latex/tlca24-source.zip) · [Lean proof](formal/FrontierResearch.lean) · [Verification](docs/reproduction.md)
 
-[Four-site equations](notes/2026-12-15-simple81.md) admit one deed per closed X that recovers its answer throughout the family. With common arity at least two, shared admissible markers and β alone, [Lean proves](formal/FrontierResearch/Simple81/Exact.lean#L57) that either inclusion against 0001 forces the same vector at arbitrary finite expansion depths. In the [81-vector table](results/simple81.json), all 80 alternatives fail both inclusions. The [reduction from other inputs](research/claims/C095.md) uses a written argument. [General individual recovery](research/questions/Q008.md) remains open.
-
-[One open law with unequal numbers of arguments](research/claims/C186.md) admits a transfer for closed Simple solutions when the arguments are neutral β-normal terms on the external parameters. The [proof](reviews/point-tails.md) is written. Lean verifies a [separate reversible construction](research/claims/C173.md). The complexity of individual recovery remains open.
-
-[Equality of encoded solution sets with one fixed equation](research/claims/C164.md) is Π⁰₂-complete at every positive common arity under the stated syntax and marker assumptions. Lean checks the reduction. The complexity argument is on paper. Individual recovery remains open.
-
-A [written argument](research/claims/C188.md) combines several laws when their parameters can be recovered and the projected data change by permutations from one finite group with an exact test on its tables. [Two three-field laws](research/claims/C197.md) show where this method fails. The [individual recovery question](notes/2026-12-14-point-handoff.md) remains open.
-
-[One deed decides all common consequences of finite shared continuation laws](research/claims/C147.md). The [induction criterion](research/claims/C152.md) works at any finite expansion depth. A [further extension](research/claims/C153.md) allows normal unary arguments under the stated guard hypotheses.
-
-[Finite systems of normal equations and inequations](research/claims/C136.md) are decidable on rigid readings. The [review](reviews/point-stock.md) separates the formal and ordinary arguments. The [existence of a finite retaining family](research/claims/C144.md) is Σ⁰₃-complete under the stated assumptions. This is an ordinary proof. The exact complexity of individual recovery remains open.
-
-[One rigid output](research/claims/C130.md) records equality at each numeral for two arbitrary programs, including open terms. The [review](reviews/point-binary.md) distinguishes the Lean theorem from the extension to enumerable systems of laws.
-
 **[Böhm’s question](https://tlca.di.unito.it/opltlca/problem24.pdf).** What can the solutions of the encoded equation D(F) S =β D(G) S tell us about the solutions of F X =β G X?
 
 **Answer for closed solution sets.** Fix the ordered positive arities and shared [admissible markers](formal/FrontierResearch/Normal.lean#L21). Take closed beta-normal inputs. With no further restriction, the entire encoded solution set determines the original set exactly when both arities are one. If the bodies have no eta redexes, recovery holds exactly when the arities match.
 
 **What this work adds.** At equal arities one fixed translator turns each closed candidate into an exact closed test on the restricted class. At arity two and above, even one internal eta redex can hide the solutions of an arbitrary equation. [See the classification](research/claims/C018.md).
 
-[One β-equation](research/claims/C119.md) expresses agreement at some numeral for two arbitrary open terms. The [review](reviews/point-countable.md) separates the Lean proof from its applications. The complexity of individual recovery remains open.
+**Does Simple suffice at a fixed candidate?** No. One closed X passes every
+[Simple test](research/claims/C080.md). For each common arity ≥ 2, two
+equations have identical closed encoded solution sets but opposite original
+answers at that X. This holds for every shared admissible marker list under
+β alone. All four inputs use every prefix variable. The first pair is η-free
+and the second has one internal η-redex per side. The exact complexity of
+individual recovery remains [open](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84).
 
-[Repeated generation](research/claims/C111.md) is Π⁰₂-complete and [persistence of all frozen terms](research/claims/C112.md) is Π⁰₃-complete even among recoverable candidates. These ordinary proofs leave the complexity of individual recovery open. [Scope and review](reviews/point-extensionality.md)
+[Ordinary proof](research/claims/C204.md) · [Lean theorem](formal/FrontierResearch/SimpleGeneral/Answer.lean#L29) · [Question and history](research/questions/Q008.md)
+
+[Four-site equations](notes/2026-12-15-simple81.md) admit one deed per closed X that recovers its answer throughout the family. With common arity at least two, shared admissible markers and β alone, [Lean proves](formal/FrontierResearch/Simple81/Exact.lean#L57) that either inclusion against 0001 forces the same vector at arbitrary finite expansion depths. In the [81-vector table](results/simple81.json), all 80 alternatives fail both inclusions. The [reduction from other inputs](research/claims/C095.md) uses a written argument.
+
+[One open law with unequal numbers of arguments](research/claims/C186.md) admits a transfer for closed Simple solutions when the arguments are neutral β-normal terms on the external parameters. The [proof](reviews/point-tails.md) is written. Lean verifies a [separate reversible construction](research/claims/C173.md).
+
+[Equality of encoded solution sets with one fixed equation](research/claims/C164.md) is Π⁰₂-complete at every positive common arity under the stated syntax and marker assumptions. Lean checks the reduction. The complexity argument is on paper.
+
+A [written argument](research/claims/C188.md) combines several laws when their parameters can be recovered and the projected data change by permutations from one finite group with an exact test on its tables. [Two three-field laws](research/claims/C197.md) show where this method fails. See the [earlier investigation](notes/2026-12-14-point-handoff.md).
+
+[One deed decides all common consequences of finite shared continuation laws](research/claims/C147.md). The [induction criterion](research/claims/C152.md) works at any finite expansion depth. A [further extension](research/claims/C153.md) allows normal unary arguments under the stated guard hypotheses.
+
+[Finite systems of normal equations and inequations](research/claims/C136.md) are decidable on rigid readings. The [review](reviews/point-stock.md) separates the formal and ordinary arguments. The [existence of a finite retaining family](research/claims/C144.md) is Σ⁰₃-complete under the stated assumptions. This is an ordinary proof.
+
+[One rigid output](research/claims/C130.md) records equality at each numeral for two arbitrary programs, including open terms. The [review](reviews/point-binary.md) distinguishes the Lean theorem from the extension to enumerable systems of laws.
+
+[One β-equation](research/claims/C119.md) expresses agreement at some numeral for two arbitrary open terms. The [review](reviews/point-countable.md) separates the Lean proof from its applications.
+
+[Repeated generation](research/claims/C111.md) is Π⁰₂-complete and [persistence of all frozen terms](research/claims/C112.md) is Π⁰₃-complete even among recoverable candidates. Both are ordinary proofs. [Scope and review](reviews/point-extensionality.md)
 
 [Common consequences of fixed-head erasures](research/claims/C103.md) are decidable under the stated independence conditions. Even a finite list of these laws [still admits the full recovery problem](research/claims/C104.md). Both are ordinary proofs using the [checked erasure argument](research/claims/C102.md).
 
@@ -34,7 +44,7 @@ A [written argument](research/claims/C188.md) combines several laws when their p
 
 Some negative instances do admit finite certificates. For b against any clean neutral P in the preceding variables, [two η-free deeds suffice and one probe cannot](research/claims/C063.md). The classification of all negatives with finite certificates remains open.
 
-**How hard is it to check a probe?** When both the candidate and the probe are given, sufficiency is [Π⁰₂-complete](research/claims/C067.md) at each common arity ≥ 2. [One fixed candidate with decidable original bits](research/claims/C122.md) already gives this hardness. Recovering one candidate’s answer from the whole set on unrestricted inputs is Π⁰₂-hard and in Π⁰₃. [The same candidates work at every common arity ≥ 2](research/claims/C072.md). The exact level remains open, as does the corresponding lower bound for probe sufficiency at a fixed identity candidate. A [necessary rule on normal equations](research/claims/C080.md) is [Π⁰₂-complete](research/claims/C081.md). Whether it [suffices](research/questions/Q008.md) remains open.
+**How hard is it to check a probe?** When both the candidate and the probe are given, sufficiency is [Π⁰₂-complete](research/claims/C067.md) at each common arity ≥ 2. [One fixed candidate with decidable original bits](research/claims/C122.md) already gives this hardness. Recovering one candidate’s answer from the whole set on unrestricted inputs is Π⁰₂-hard and in Π⁰₃. [The same candidates work at every common arity ≥ 2](research/claims/C072.md). The exact level remains open, as does the corresponding lower bound for probe sufficiency at a fixed identity candidate. A [necessary rule on normal equations](research/claims/C080.md) is [Π⁰₂-complete](research/claims/C081.md). It is [strictly weaker than recovery](formal/FrontierResearch/SimpleGeneral/Answer.lean#L60).
 
 **How hard is it to compare two encoded sets?** With no internal η-redex, inclusion and equality are [decidable](research/claims/C023.md). At every common positive arity, including one, [a single redex makes both Π⁰₂-complete](research/claims/C164.md), even with a shared left side. With one equation fixed, equality needs two redexes for this hardness. At arity ≥ 2 [checking one proposed failure of recovery](research/claims/C165.md) can be Π⁰₂-complete even with the candidate and the true equation fixed.
 

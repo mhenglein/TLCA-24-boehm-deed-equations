@@ -5,10 +5,18 @@ This plan records priorities, not assignments. Current ownership belongs in
 
 ## Individual recovery at a Simple candidate
 
-[The profile comparison](approaches/A031.md) is complete. In
-[A032](approaches/A032.md) first test the arity-two implication of
-[Q008](questions/Q008.md) and then apply [C072](claims/C072.md).
-Check all three obligations for a negative answer, including Simple.
+[A032](approaches/A032.md) answers [Q008](questions/Q008.md) negatively.
+[C204](claims/C204.md) gives a closed Simple X and equal encoded observations
+with opposite original answers at X. It uses a different pair from the
+[profile comparison](approaches/A031.md). The [proof](../formal/FrontierResearch/SimpleGeneral/Answer.lean#L29)
+uses every input binder and counts 0,0,1,1 internal η-redexes.
+
+For [issue 84](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84)
+the complexity gap remains. A proposed stronger necessary condition should
+first exclude C204 while allowing recoverable candidates of the same order.
+In particular, test whether the guard and final comparison of C204 can
+give a uniform family of obstructions without introducing a new universal
+quantifier over closed solutions.
 
 ## Certificates and the adaptive question
 
@@ -38,11 +46,11 @@ Check all three obligations for a negative answer, including Simple.
   [C079](claims/C079.md) rules out the law itself whenever
   some comparison at an abstraction is rejected. [C080](claims/C080.md)
   gives a necessary rule on normal contexts. It is [Π⁰₂-complete](claims/C081.md).
-  Does it [detect every failure](questions/Q008.md)? A true comparison
+  [C204](claims/C204.md) shows that this rule misses a failure. A true comparison
   a U = a V [transfers](claims/C082.md). A closed sample stream
   [permits recovery](claims/C083.md) even when [the fixed-first
-  problem](claims/C084.md) is Π⁰₃-complete. Look for a positive
-  comparison using local binders that defeats changing the first slot.
+  problem](claims/C084.md) is Π⁰₃-complete. The guard in C204 uses
+  local binders to control changes of the first reading.
   [C085](claims/C085.md) allows separation of calls whose first
   argument has its own head binder. For distinct application
   trees [C086](claims/C086.md) permits independent abstraction

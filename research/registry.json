@@ -2410,7 +2410,7 @@
       "path": "research/approaches/A030.md",
       "status": "completed",
       "owner": "Unassigned",
-      "next_step": "The investigation is handed off. The classification is open. Test C197 at Q008.",
+      "next_step": "The complexity remains open. Q008 has a negative answer in A032. The special C197 patterns are separate.",
       "depends_on": [
         "C006",
         "C050",
@@ -2839,7 +2839,7 @@
       "path": "research/claims/C080.md",
       "status": "established",
       "owner": "Unassigned",
-      "next_step": "Test the converse in Q008.",
+      "next_step": "The converse fails by C204. Seek a stronger necessary rule.",
       "depends_on": [
         "C006",
         "C072",
@@ -5893,12 +5893,14 @@
       "depends_on": [
         "C046",
         "C050",
+        "C051",
         "C052",
         "C070",
         "C072",
         "C074",
         "C076",
-        "C080"
+        "C080",
+        "C085"
       ],
       "evidence": [
         "research/claims/C204.md",
