@@ -126,6 +126,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: The investigation is handed off. The classification is open. Test C197 at Q008.
 
+- [A031: Lower orders for the free-tail pair in Q008](../research/approaches/A031.md) (active)
+  - Owner: TLCA-24-simple81
+  - Next: Check the translation at the same X for all three remaining comparisons.
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -916,6 +920,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Test the two packed equations without a finite projected action.
 
+- [C198: One rigid row reads a prescribed pair of distinct inner depths](../research/claims/C198.md) (supported)
+  - Owner: TLCA-24-simple81
+  - Next: Check that the shift detects the ordered inner pair even at nonnormalizing arguments.
+
+- [C199: The order-one rows read exactly the positions of depth two](../research/claims/C199.md) (supported)
+  - Owner: TLCA-24-simple81
+  - Next: Check that no two masks collide at order one.
+
+- [C200: One rigid row reproduces all 81 original bits at the same candidate](../research/claims/C200.md) (supported)
+  - Owner: TLCA-24-simple81
+  - Next: Check the reading grammar and reflection of β in Lean.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -925,6 +941,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E002: Check closed βη examples](../experiments/records/E002.md) (completed)
   - Owner: Unassigned
   - Next: Rerun with each clean reproduction
+
+- [E003: Compare all four-site expansions at both lower orders](../experiments/records/E003.md) (completed)
+  - Owner: TLCA-24-simple81
+  - Next: Repeat the lower-order comparisons on a clean checkout.
 
 ## Questions
 

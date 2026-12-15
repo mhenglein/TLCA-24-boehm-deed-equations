@@ -9,6 +9,15 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Individual recovery
 
+[The four-site test](research/approaches/A031.md) compares 0001
+with all 81 expansions in Q008. [Order zero](research/claims/C198.md)
+and [order one](research/claims/C199.md) give 77 exclusions, the
+reference itself and three unresolved set equalities. See the
+[table](results/simple81.json) and [method](experiments/records/E003.md).
+The [proposed translation](research/claims/C200.md) addresses the
+same-X question even for the three survivors. Review and Lean checks
+are in progress on the TLCA-24-simple81 branch.
+
 [A030](research/approaches/A030.md) · [14 December handoff](notes/2026-12-14-point-handoff.md) · [Issue 84](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84).
 [C068](research/claims/C068.md) proves Π⁰₂-completeness of encoded
 inclusion and equality with one internal η-redex. [C069](research/claims/C069.md)

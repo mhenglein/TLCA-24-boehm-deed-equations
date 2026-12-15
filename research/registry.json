@@ -5666,6 +5666,100 @@
         "results/point-2026-12-14.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A031",
+      "title": "Lower orders for the free-tail pair in Q008",
+      "status": "active",
+      "path": "research/approaches/A031.md",
+      "owner": "TLCA-24-simple81",
+      "next_step": "Check the translation at the same X for all three remaining comparisons.",
+      "depends_on": [
+        "C050",
+        "C080",
+        "C095",
+        "C197"
+      ],
+      "evidence": [
+        "experiments/records/E003.md",
+        "research/claims/C200.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C198",
+      "title": "One rigid row reads a prescribed pair of distinct inner depths",
+      "status": "supported",
+      "path": "research/claims/C198.md",
+      "owner": "TLCA-24-simple81",
+      "next_step": "Check that the shift detects the ordered inner pair even at nonnormalizing arguments.",
+      "depends_on": [
+        "A031",
+        "C046",
+        "C074",
+        "C173",
+        "C187"
+      ],
+      "evidence": [
+        "experiments/simple81.py",
+        "tests/test_simple81.py",
+        "results/simple81.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C199",
+      "title": "The order-one rows read exactly the positions of depth two",
+      "status": "supported",
+      "path": "research/claims/C199.md",
+      "owner": "TLCA-24-simple81",
+      "next_step": "Check that no two masks collide at order one.",
+      "depends_on": [
+        "A031",
+        "C046",
+        "C074",
+        "C173"
+      ],
+      "evidence": [
+        "experiments/simple81.py",
+        "tests/test_simple81.py",
+        "results/simple81.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C200",
+      "title": "One rigid row reproduces all 81 original bits at the same candidate",
+      "status": "supported",
+      "path": "research/claims/C200.md",
+      "owner": "TLCA-24-simple81",
+      "next_step": "Check the reading grammar and reflection of β in Lean.",
+      "depends_on": [
+        "A031",
+        "C046"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Relation.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "E003",
+      "title": "Compare all four-site expansions at both lower orders",
+      "status": "completed",
+      "path": "experiments/records/E003.md",
+      "owner": "TLCA-24-simple81",
+      "next_step": "Repeat the lower-order comparisons on a clean checkout.",
+      "depends_on": [
+        "C198",
+        "C199"
+      ],
+      "evidence": [
+        "experiments/simple81.py",
+        "tests/test_simple81.py",
+        "results/simple81.json"
+      ],
+      "reviews": []
     }
   ]
 }
