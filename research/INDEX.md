@@ -126,6 +126,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: The investigation is handed off. The classification is open. Test C197 at Q008.
 
+- [A031: Lower orders for the free-tail pair in Q008](../research/approaches/A031.md) (completed)
+  - Owner: Unassigned
+  - Next: Test another profile with a repeated tail name in dependent arguments.
+
 ## Claims
 
 - [C001: Generic test at common arity](../research/claims/C001.md) (established)
@@ -916,6 +920,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Unassigned
   - Next: Test the two packed equations without a finite projected action.
 
+- [C198: One rigid row reads a prescribed pair of distinct inner depths](../research/claims/C198.md) (established)
+  - Owner: Unassigned
+  - Next: Use C202 for the direct sites of the four survivors.
+
+- [C199: The order-one rows read exactly the positions of depth two](../research/claims/C199.md) (established)
+  - Owner: Unassigned
+  - Next: Use C202 and C203 for the four vectors with reference features.
+
+- [C200: One rigid row reproduces all 81 original bits at the same candidate](../research/claims/C200.md) (established)
+  - Owner: Unassigned
+  - Next: Check whether other examples admit a similar translation with one data token.
+
+- [C201: A separating first reading must retain all three names at every length](../research/claims/C201.md) (established)
+  - Owner: Unassigned
+  - Next: Compare the necessary growth with the actual construction in C202.
+
+- [C202: A rigid row for the two direct positions](../research/claims/C202.md) (established)
+  - Owner: Unassigned
+  - Next: Use C203 to cover both directions.
+
+- [C203: A rigid row selecting either expanded-right vector](../research/claims/C203.md) (established)
+  - Owner: Unassigned
+  - Next: Check any other proposed root profile separately.
+
 ## Experiments
 
 - [E001: Check fixed-parameter β examples](../experiments/records/E001.md) (completed)
@@ -925,6 +953,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E002: Check closed βη examples](../experiments/records/E002.md) (completed)
   - Owner: Unassigned
   - Next: Rerun with each clean reproduction
+
+- [E003: Compare all four-site expansions at both lower orders](../experiments/records/E003.md) (completed)
+  - Owner: Unassigned
+  - Next: Recheck both orientations if the recorded cell changes.
 
 ## Questions
 

@@ -2,6 +2,8 @@
 
 [Read the paper (PDF)](output/pdf/tlca24.pdf) · [Editable LaTeX](paper/tlca24.tex) · [Download all sources (ZIP)](https://raw.githubusercontent.com/mhenglein/TLCA-24-boehm-deed-equations/main/output/latex/tlca24-source.zip) · [Lean proof](formal/FrontierResearch.lean) · [Verification](docs/reproduction.md)
 
+[Four-site equations](notes/2026-12-15-simple81.md) admit one deed per closed X that recovers its answer throughout the family. With common arity at least two, shared admissible markers and β alone, [Lean proves](formal/FrontierResearch/Simple81/Exact.lean#L57) that either inclusion against 0001 forces the same vector at arbitrary finite expansion depths. In the [81-vector table](results/simple81.json), all 80 alternatives fail both inclusions. The [reduction from other inputs](research/claims/C095.md) uses a written argument. [General individual recovery](research/questions/Q008.md) remains open.
+
 [One open law with unequal numbers of arguments](research/claims/C186.md) admits a transfer for closed Simple solutions when the arguments are neutral β-normal terms on the external parameters. The [proof](reviews/point-tails.md) is written. Lean verifies a [separate reversible construction](research/claims/C173.md). The complexity of individual recovery remains open.
 
 [Equality of encoded solution sets with one fixed equation](research/claims/C164.md) is Π⁰₂-complete at every positive common arity under the stated syntax and marker assumptions. Lean checks the reduction. The complexity argument is on paper. Individual recovery remains open.

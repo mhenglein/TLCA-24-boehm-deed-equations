@@ -18,6 +18,15 @@
       ],
       "timeout_seconds": 60,
       "mode": "acceptance"
+    },
+    {
+      "id": "E003",
+      "command": [
+        "{python}",
+        "experiments/simple81.py"
+      ],
+      "timeout_seconds": 60,
+      "mode": "acceptance"
     }
   ]
 }

@@ -5666,6 +5666,226 @@
         "results/point-2026-12-14.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A031",
+      "title": "Lower orders for the free-tail pair in Q008",
+      "status": "completed",
+      "path": "research/approaches/A031.md",
+      "owner": "Unassigned",
+      "next_step": "Test another profile with a repeated tail name in dependent arguments.",
+      "depends_on": [
+        "C050",
+        "C080",
+        "C095",
+        "C197"
+      ],
+      "evidence": [
+        "experiments/records/E003.md",
+        "research/claims/C200.md",
+        "research/claims/C201.md",
+        "research/claims/C202.md",
+        "research/claims/C203.md",
+        "notes/2026-12-15-simple81.md"
+      ],
+      "reviews": [
+        "reviews/simple81.md"
+      ]
+    },
+    {
+      "id": "C198",
+      "title": "One rigid row reads a prescribed pair of distinct inner depths",
+      "status": "established",
+      "path": "research/claims/C198.md",
+      "owner": "Unassigned",
+      "next_step": "Use C202 for the direct sites of the four survivors.",
+      "depends_on": [
+        "A031",
+        "C046",
+        "C074",
+        "C173",
+        "C187"
+      ],
+      "evidence": [
+        "experiments/simple81.py",
+        "tests/test_simple81.py",
+        "results/simple81.json",
+        "formal/FrontierResearch/Simple81/Orbit.lean",
+        "formal/FrontierResearch/Simple81/Permute.lean",
+        "formal/FrontierResearch/Simple81/Shift.lean",
+        "formal/FrontierResearch/Simple81/Rigid.lean",
+        "formal/FrontierResearch/Simple81/Lower.lean",
+        "formal/FrontierResearch/Simple81/Table.lean",
+        "notes/2026-12-15-simple81.md"
+      ],
+      "reviews": [
+        "reviews/simple81.md"
+      ]
+    },
+    {
+      "id": "C199",
+      "title": "The order-one rows read exactly the positions of depth two",
+      "status": "established",
+      "path": "research/claims/C199.md",
+      "owner": "Unassigned",
+      "next_step": "Use C202 and C203 for the four vectors with reference features.",
+      "depends_on": [
+        "A031",
+        "C046",
+        "C074",
+        "C173"
+      ],
+      "evidence": [
+        "experiments/simple81.py",
+        "tests/test_simple81.py",
+        "results/simple81.json",
+        "formal/FrontierResearch/Simple81/Orbit.lean",
+        "formal/FrontierResearch/Simple81/Permute.lean",
+        "formal/FrontierResearch/Simple81/Mask.lean",
+        "formal/FrontierResearch/Simple81/Lower.lean",
+        "formal/FrontierResearch/Simple81/Table.lean",
+        "notes/2026-12-15-simple81.md"
+      ],
+      "reviews": [
+        "reviews/simple81.md"
+      ]
+    },
+    {
+      "id": "C200",
+      "title": "One rigid row reproduces all 81 original bits at the same candidate",
+      "status": "established",
+      "path": "research/claims/C200.md",
+      "owner": "Unassigned",
+      "next_step": "Check whether other examples admit a similar translation with one data token.",
+      "depends_on": [
+        "A031",
+        "C046"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Simple81/Answer.lean",
+        "formal/FrontierResearch/Simple81/Bodies.lean",
+        "formal/FrontierResearch/Simple81/Laws.lean",
+        "formal/FrontierResearch/Simple81/Expand.lean",
+        "formal/FrontierResearch/Simple81/Meaning.lean",
+        "formal/FrontierResearch/Simple81/Reduce.lean",
+        "formal/FrontierResearch/Simple81/Unique.lean",
+        "formal/FrontierResearch/Simple81/Reading.lean",
+        "formal/FrontierResearch/Simple81/Translate.lean",
+        "formal/FrontierResearch/Reading.lean",
+        "formal/FrontierResearch/Relation.lean",
+        "notes/2026-12-15-simple81.md"
+      ],
+      "reviews": [
+        "reviews/simple81.md"
+      ]
+    },
+    {
+      "id": "C201",
+      "title": "A separating first reading must retain all three names at every length",
+      "status": "established",
+      "path": "research/claims/C201.md",
+      "owner": "Unassigned",
+      "next_step": "Compare the necessary growth with the actual construction in C202.",
+      "depends_on": [
+        "A031",
+        "C126",
+        "C199"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Simple81/Bodies.lean",
+        "formal/FrontierResearch/Simple81/Copies.lean",
+        "formal/FrontierResearch/Simple81/Occurrences.lean",
+        "formal/FrontierResearch/Simple81/Persist.lean",
+        "formal/FrontierResearch/Simple81/Growth.lean",
+        "formal/FrontierResearch/Simple81/Boundary.lean",
+        "notes/2026-12-15-simple81.md"
+      ],
+      "reviews": [
+        "reviews/simple81.md"
+      ]
+    },
+    {
+      "id": "C202",
+      "title": "A rigid row for the two direct positions",
+      "status": "established",
+      "path": "research/claims/C202.md",
+      "owner": "Unassigned",
+      "next_step": "Use C203 to cover both directions.",
+      "depends_on": [
+        "A031",
+        "C025",
+        "C198",
+        "C199"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Simple81/Endless.lean",
+        "formal/FrontierResearch/Simple81/Chronicle.lean",
+        "formal/FrontierResearch/Simple81/Machine.lean",
+        "formal/FrontierResearch/Simple81/Wheel.lean",
+        "formal/FrontierResearch/Simple81/Align.lean",
+        "formal/FrontierResearch/Simple81/Direct.lean",
+        "results/simple81.json",
+        "tests/test_simple81.py",
+        "notes/2026-12-15-simple81.md"
+      ],
+      "reviews": [
+        "reviews/simple81.md"
+      ]
+    },
+    {
+      "id": "C203",
+      "title": "A rigid row selecting either expanded-right vector",
+      "status": "established",
+      "path": "research/claims/C203.md",
+      "owner": "Unassigned",
+      "next_step": "Check any other proposed root profile separately.",
+      "depends_on": [
+        "A031",
+        "C074",
+        "C202"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Simple81/Machine.lean",
+        "formal/FrontierResearch/Simple81/Wheel.lean",
+        "formal/FrontierResearch/Simple81/Pool.lean",
+        "formal/FrontierResearch/Simple81/Replace.lean",
+        "formal/FrontierResearch/Simple81/Prefix.lean",
+        "formal/FrontierResearch/Simple81/Offset.lean",
+        "formal/FrontierResearch/Simple81/Reverse.lean",
+        "formal/FrontierResearch/Simple81/Exact.lean",
+        "results/simple81.json",
+        "tests/test_simple81.py",
+        "notes/2026-12-15-simple81.md"
+      ],
+      "reviews": [
+        "reviews/simple81.md"
+      ]
+    },
+    {
+      "id": "E003",
+      "title": "Compare all four-site expansions at both lower orders",
+      "status": "completed",
+      "path": "experiments/records/E003.md",
+      "owner": "Unassigned",
+      "next_step": "Recheck both orientations if the recorded cell changes.",
+      "depends_on": [
+        "C198",
+        "C199",
+        "C202",
+        "C203"
+      ],
+      "evidence": [
+        "experiments/simple81.py",
+        "tests/test_simple81.py",
+        "results/simple81.json",
+        "formal/FrontierResearch/Simple81/Table.lean",
+        "formal/FrontierResearch/Simple81/Direct.lean",
+        "formal/FrontierResearch/Simple81/Exact.lean",
+        "notes/2026-12-15-simple81.md"
+      ],
+      "reviews": [
+        "reviews/simple81.md"
+      ]
     }
   ]
 }

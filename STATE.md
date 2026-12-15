@@ -9,6 +9,22 @@ closed solutions of the encoded equation from the terms on its two sides.
 
 ## Individual recovery
 
+[The four-site test](research/approaches/A031.md) · [15 December handoff and checks](notes/2026-12-15-simple81.md)
+
+We compared 0001 with all 81 expansions in Q008. [Order zero](research/claims/C198.md)
+and [order one](research/claims/C199.md) give 77 exclusions.
+[The shifting history](research/claims/C202.md) separates the last
+three using the growth required by [C201](research/claims/C201.md).
+[The replacement test](research/claims/C203.md) completes the
+reverse comparisons. Only 0001 is equal in the [table](results/simple81.json).
+[Both inclusions fail](formal/FrontierResearch/Simple81/Exact.lean#L57)
+against every other vector, even at arbitrary finite depths.
+[One η-free deed](formal/FrontierResearch/Simple81/Answer.lean) reproduces
+all original answers at the same closed X, for arbitrary finite depths.
+Thus none can hide a changed bit. [C200](research/claims/C200.md)
+also explains why, by the ordinary profile theorem C095, equality
+with 0001 forces the same unordered input pair. General Q008 remains open.
+
 [A030](research/approaches/A030.md) · [14 December handoff](notes/2026-12-14-point-handoff.md) · [Issue 84](https://github.com/mhenglein/TLCA-24-boehm-deed-equations/issues/84).
 [C068](research/claims/C068.md) proves Π⁰₂-completeness of encoded
 inclusion and equality with one internal η-redex. [C069](research/claims/C069.md)

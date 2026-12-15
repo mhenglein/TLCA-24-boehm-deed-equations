@@ -41,6 +41,7 @@ import FrontierResearch.Hierarchy.PointContextErase
 import FrontierResearch.Hierarchy.PointSpineErasure
 import FrontierResearch.Hierarchy.PointOneReduction
 import FrontierResearch.Hierarchy.PointReversible
+import FrontierResearch.Simple81.Exact
 
 /-!
 ## Reading the results
@@ -123,4 +124,11 @@ use n+2, and count the first argument among the prefix variables.
   PointReversible.lean gives an exact quotient by reversible
   transitions between open terms, including one law with
   separate projections to its parameters.
+* Simple81/Answer.lean reproduces the original answer on all four-site
+  expansions of the free-tail example at once, at every closed X.
+  Simple81/Table.lean checks the 77 two-way separations of E003.
+  Simple81/Boundary.lean gives a necessary condition on every
+  separating probe between the four survivors. Simple81/Direct.lean
+  proves that three fixed deeds isolate the reference at all depths.
+  Simple81/Exact.lean settles both inclusions at the reference.
 -/
