@@ -950,7 +950,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C204: A Simple candidate with equal encoded sets and opposite original answers](../research/claims/C204.md) (supported)
   - Owner: TLCA-24-simple-general
-  - Next: Check the packet condition and the whole counterexample in Lean.
+  - Next: Transfer equality through arbitrary nested displays and verify Simple.
 
 ## Experiments
 

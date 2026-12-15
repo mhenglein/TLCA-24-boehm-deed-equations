@@ -5888,7 +5888,7 @@
       "path": "research/claims/C204.md",
       "status": "supported",
       "owner": "TLCA-24-simple-general",
-      "next_step": "Check the packet condition and the whole counterexample in Lean.",
+      "next_step": "Transfer equality through arbitrary nested displays and verify Simple.",
       "depends_on": [
         "C046",
         "C050",
@@ -5903,7 +5903,13 @@
         "formal/FrontierResearch/SimpleGeneral/Build.lean",
         "formal/FrontierResearch/SimpleGeneral/Equations.lean",
         "formal/FrontierResearch/SimpleGeneral/Pin.lean",
-        "formal/FrontierResearch/SimpleGeneral/Reader.lean"
+        "formal/FrontierResearch/SimpleGeneral/Reader.lean",
+        "formal/FrontierResearch/SimpleGeneral/Displays.lean",
+        "formal/FrontierResearch/SimpleGeneral/Parse.lean",
+        "formal/FrontierResearch/SimpleGeneral/Support.lean",
+        "formal/FrontierResearch/SimpleGeneral/Trial.lean",
+        "formal/FrontierResearch/SimpleGeneral/Literal.lean",
+        "formal/FrontierResearch/SimpleGeneral/Replay.lean"
       ],
       "reviews": []
     },

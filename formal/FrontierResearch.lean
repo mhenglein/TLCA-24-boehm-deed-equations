@@ -43,6 +43,8 @@ import FrontierResearch.Hierarchy.PointOneReduction
 import FrontierResearch.Hierarchy.PointReversible
 import FrontierResearch.Simple81.Exact
 import FrontierResearch.SimpleGeneral.Equations
+import FrontierResearch.SimpleGeneral.Replay
+import FrontierResearch.SimpleGeneral.Support
 
 /-!
 ## Reading the results
@@ -134,4 +136,6 @@ use n+2, and count the first argument among the prefix variables.
   Simple81/Exact.lean settles both inclusions at the reference.
 * SimpleGeneral/Equations.lean constructs the closed candidate and
   checks the loss of individual recovery by two normal equations.
+  Replay.lean checks the auxiliary test under the split. Support.lean
+  transports the closed-representative condition.
 -/
